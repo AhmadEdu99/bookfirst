@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BookNow! — SK Dato Sharif Hamid</title>
+<meta name="application-name" content="BookNow!">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BookNow!">
+<meta name="theme-color" id="metaThemeColor" content="#090A0F">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230a84ff'/%3E%3Cstop offset='38%25' stop-color='%235e5ce6'/%3E%3Cstop offset='70%25' stop-color='%23bf5af2'/%3E%3Cstop offset='100%25' stop-color='%23ff375f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 13h24a3.5 3.5 0 0 1 3.5 3.5v34.2a1 1 0 0 1-1.6.8L32 41l-13.9 10.5a1 1 0 0 1-1.6-.8V16.5A3.5 3.5 0 0 1 20 13z' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M28.5 23.5 32 21v14' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" id="appleTouchIcon" sizes="180x180">
+<link rel="manifest" id="appManifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -143,66 +151,125 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   display:flex;width:max-content;align-items:center;will-change:transform;
   animation:bfMarquee var(--marquee-dur,26s) linear infinite;
 }
-.notice-wrap:hover .notice-belt,.notice-wrap:active .notice-belt{animation-play-state:paused}
-.notice-item{
-  display:inline-flex;align-items:center;gap:10px;padding:0 28px;white-space:nowrap;
-  border-right:1px solid var(--line);
-}
+.notice-wrap:hover .notice-belt{animation-play-state:paused}
+@keyframes bfMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.notice-item{display:inline-flex;align-items:center;gap:10px;padding:0 28px;white-space:nowrap}
 .notice-tag{
   display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;
-  font-size:.7rem;font-weight:800;background:var(--fill);color:var(--blue);flex:none;
+  background:var(--fill);color:var(--blue);font-size:.7rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;
 }
 .notice-tag.imp{background:var(--red-bg);color:var(--red)}
-.notice-tag.sch{background:var(--amber-bg);color:var(--amber)}
-.notice-title{font-size:.9rem;font-weight:800;letter-spacing:-.015em;color:var(--fg)}
+.notice-tag.sch{background:var(--green-bg);color:var(--green)}
+.notice-title{font-weight:700;font-size:.88rem;color:var(--fg)}
 .notice-sep{color:var(--fg-3);opacity:.6}
-.notice-body{font-size:.86rem;color:var(--fg-2);font-weight:500}
-@keyframes bfMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.notice-body{font-size:.86rem;color:var(--fg-2)}
 
-.showcase{position:relative;border-radius:34px;overflow:hidden;background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-2);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
+/* Showcase Gelangsar Bilik pada Tab Utama */
+.showcase{
+  border-radius:32px;overflow:hidden;background:var(--glass-strong);border:1px solid var(--line);
+  box-shadow:var(--shadow-1);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+}
 .sc-viewport{overflow:hidden;touch-action:pan-y}
-.sc-track{display:flex;transition:transform .78s cubic-bezier(.22,1,.36,1);will-change:transform}
-.sc-slide{flex:0 0 100%;width:100%;display:grid;grid-template-columns:1.15fr 1fr;min-height:390px}
-.sc-media{position:relative;overflow:hidden;background:var(--fill);min-height:320px}
-.sc-media img,.sc-media svg.art{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
-.sc-slide.is-active .sc-media img,.sc-slide.is-active .sc-media svg.art{transform:scale(1.03)}
-.sc-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.35),transparent 45%);pointer-events:none}
-.sc-info{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:34px 36px;min-width:0}
-.sc-info h2{margin:0;font-size:clamp(1.6rem,3.4vw,2.4rem);letter-spacing:-.035em;font-weight:800;line-height:1.08}
-.sc-info p{margin:0;color:var(--fg-2);font-size:.95rem}
-.sc-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
-.sc-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;border-top:1px solid var(--line);background:var(--glass)}
+.sc-track{display:flex;transition:transform .72s var(--ease);will-change:transform}
+.sc-slide{flex:0 0 100%;min-width:100%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:stretch}
+.sc-media{position:relative;min-height:330px;overflow:hidden;background:var(--fill)}
+.sc-media img,.sc-media svg.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.sc-slide.is-active .sc-media svg.art{transform:scale(1.03)}
+.sc-info{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:30px 32px}
+.sc-info h2{margin:0;font-size:clamp(1.45rem,3vw,2.05rem);letter-spacing:-.035em;font-weight:800;line-height:1.1}
+.sc-info p{margin:0;color:var(--fg-2);font-size:.94rem;font-weight:600}
+.sc-act{margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
+.sc-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 24px;border-top:1px solid var(--line);background:var(--glass);
+}
 .sc-dots{display:flex;align-items:center;gap:8px}
-.sc-dot{position:relative;width:10px;height:10px;padding:0;border:0;border-radius:999px;background:var(--line);cursor:pointer;overflow:hidden;transition:width .45s var(--spring),background-color .3s}
-.sc-dot[aria-selected="true"]{width:42px;background:var(--fill)}
-.sc-dot[aria-selected="true"]::after{content:"";position:absolute;inset:0;border-radius:999px;background:var(--brand);transform-origin:left;animation:dotFill 6s linear forwards}
-@keyframes dotFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.sc-arrows{display:flex;gap:8px}
+.sc-dot{
+  width:10px;height:10px;padding:0;border:0;border-radius:999px;background:var(--line);cursor:pointer;
+  transition:width .4s var(--spring),background-color .3s;
+}
+.sc-dot[aria-selected="true"]{width:30px;background:var(--brand)}
+.sc-arrows{display:flex;align-items:center;gap:8px}
 
-/* Pemilih Tarikh Gaya Apple pada Tab Jadual */
+/* Pemilih Tarikh & Popover Kalendar Gaya Apple pada Tab Jadual */
+.sched-date-wrap{position:relative;z-index:40;display:inline-flex;align-items:center}
 .sched-date-bar{
-  display:inline-flex;align-items:center;gap:6px;padding:5px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;
   background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-1);
-  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);flex-wrap:wrap;
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
 }
-.sched-date-bar .icon-btn{width:36px;height:36px;border-color:transparent;background:var(--fill)}
-.sched-date-bar .sched-date-inp{
-  width:auto;min-width:146px;min-height:36px;padding:6px 12px;border-radius:999px;
-  font-size:15px;font-weight:700;text-align:center;background:var(--bg-2);color:var(--fg);
-  box-shadow:none;cursor:pointer;
+.sched-date-btn{
+  display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 14px;
+  border:0;border-radius:999px;background:var(--fill);color:var(--fg);
+  font-size:.86rem;font-weight:700;cursor:pointer;white-space:nowrap;
+  transition:background-color .25s,transform .35s var(--spring),box-shadow .25s;
+}
+.sched-date-btn:hover{background:var(--line)}
+.sched-date-btn:active{transform:scale(.97)}
+.sched-date-btn[aria-expanded="true"]{background:var(--bg-2);box-shadow:0 4px 14px rgba(10,132,255,.22)}
+.cal-pop{
+  position:absolute;top:calc(100% + 10px);right:0;z-index:45;width:min(324px,92vw);
+  padding:16px;border-radius:26px;background:var(--sheet-bg);border:1px solid var(--line);
+  box-shadow:var(--shadow-2);-webkit-backdrop-filter:saturate(180%) blur(28px);backdrop-filter:saturate(180%) blur(28px);
+  animation:pop .32s var(--spring) both;transform-origin:top right;
+}
+.cal-pop-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.cal-pop-title{font-size:.94rem;font-weight:800;letter-spacing:-.02em;padding-left:4px}
+.cal-pop-nav{display:flex;gap:4px}
+.cal-pop-nav .icon-btn{width:34px;height:34px}
+.cal-pop-dow,.cal-pop-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cal-pop-dow{text-align:center;font-size:.66rem;font-weight:700;color:var(--fg-3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.cal-pop-day{
+  position:relative;aspect-ratio:1;min-height:36px;border:0;border-radius:12px;
+  background:transparent;color:var(--fg);font-size:.84rem;font-weight:600;
+  font-variant-numeric:tabular-nums;cursor:pointer;display:grid;place-items:center;
+  transition:background-color .2s,transform .32s var(--spring),color .2s;
+}
+.cal-pop-day:hover{background:var(--fill)}
+.cal-pop-day.is-other{color:var(--fg-3);opacity:.45}
+.cal-pop-day.is-today{box-shadow:inset 0 0 0 1.5px var(--blue-2);color:var(--blue);font-weight:800}
+.cal-pop-day.is-hol:not(.is-sel){background:var(--red-bg);color:var(--red)}
+.cal-pop-day.is-sel{
+  background:var(--brand-btn);color:#fff;font-weight:800;opacity:1;
+  transform:scale(1.05);box-shadow:0 6px 14px rgba(94,92,230,.36);
+}
+.cal-pop-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
+}
+@media (max-width:640px){
+  .cal-pop{left:0;right:auto;transform-origin:top left}
 }
 
-/* Tab Semakan: Carian Spotlight & Kad Hasil Gaya Premium Apple (Tanpa Kod Tempahan) */
+/* Tab Semakan: Carian Spotlight & Kad Hasil Gaya Premium Apple */
 .check-bar{
   display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px;border-radius:28px;
   background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-1);
-  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);margin-bottom:20px;
+  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);margin-bottom:14px;
   transition:transform .42s var(--spring),box-shadow .38s var(--ease),border-color .3s;
 }
 .check-in-wrap{position:relative;display:flex;align-items:center;flex:1 1 220px;min-width:0}
 .check-in-wrap.is-date{flex:0 1 195px}
 .check-in-wrap .ic{position:absolute;left:14px;color:var(--fg-3);pointer-events:none;z-index:1}
-.check-in-wrap .inp{padding-left:40px;font-weight:600}
+.check-in-wrap .inp{padding-left:40px;padding-right:38px;font-weight:600}
+.check-in-wrap.is-date .inp{padding-right:12px}
+.check-clear-in{
+  position:absolute;right:8px;width:28px;height:28px;border:0;border-radius:999px;
+  background:var(--fill);color:var(--fg-3);display:grid;place-items:center;cursor:pointer;
+  transition:background-color .2s,color .2s,transform .25s var(--spring);
+}
+.check-clear-in:hover{background:var(--line);color:var(--fg);transform:scale(1.06)}
+.check-quick{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 18px;padding:0 4px;
+  font-size:.8rem;color:var(--fg-3);
+}
+.check-quick-chip{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;
+  border:1px solid var(--line);background:var(--glass-strong);color:var(--fg-2);
+  font-size:.78rem;font-weight:600;cursor:pointer;
+  transition:transform .3s var(--spring),border-color .25s,color .25s,background-color .25s;
+}
+.check-quick-chip:hover{border-color:var(--blue-2);color:var(--fg);transform:translateY(-1px)}
 .check-summary{
   display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;
   padding:14px 18px;border-radius:24px;margin-bottom:18px;
@@ -212,14 +279,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .check-sum-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.86rem;color:var(--fg-2)}
 .check-sum-meta strong{color:var(--fg);font-weight:700}
 .check-sum-count{
-  display:inline-flex;align-items:center;justify-content:center;padding:3px 10px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;padding:4px 11px;border-radius:999px;
   background:var(--brand-soft);color:var(--fg);font-size:.76rem;font-weight:800;font-variant-numeric:tabular-nums;
 }
 .check-sum-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
 .res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
 .res-card{
-  position:relative;display:flex;flex-direction:column;gap:16px;padding:22px;border-radius:30px;
+  position:relative;display:flex;flex-direction:column;gap:15px;padding:22px;border-radius:30px;
   background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-1);
   -webkit-backdrop-filter:saturate(160%) blur(24px);backdrop-filter:saturate(160%) blur(24px);
   overflow:hidden;isolation:isolate;
@@ -293,7 +360,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;
   padding:14px 16px;border-radius:20px;background:var(--fill);border:1px solid var(--line);
 }
-.res-date-lbl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-3)}
+.res-date-lbl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-3)}
 .res-date-val{font-size:.98rem;font-weight:800;letter-spacing:-.015em;color:var(--fg);margin-top:2px}
 .res-time-box{text-align:right}
 .res-time-val{font-size:1.05rem;font-weight:800;letter-spacing:-.02em;color:var(--fg);font-variant-numeric:tabular-nums}
@@ -302,21 +369,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   background:var(--bg-2);border:1px solid var(--line);font-size:.7rem;font-weight:700;color:var(--fg-2);
 }
 
-/* Penunjuk Kemajuan Status 3-Langkah */
-.res-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:2px 0}
-.res-step{display:flex;flex-direction:column;gap:5px}
-.res-step-bar{height:4px;border-radius:999px;background:var(--line);overflow:hidden;position:relative}
-.res-step.done .res-step-bar{background:var(--green)}
-.res-step.active .res-step-bar{background:var(--orange)}
-.res-step.fail .res-step-bar{background:var(--red)}
-.res-step.muted .res-step-bar{background:var(--fg-3)}
-.res-step span{font-size:.69rem;font-weight:700;color:var(--fg-3);line-height:1.15}
-.res-step.done span,.res-step.active span,.res-step.fail span{color:var(--fg-2)}
-
-.res-details{display:grid;gap:6px}
-.res-who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.9rem;font-weight:700;color:var(--fg)}
-.res-unit{padding:2px 9px;border-radius:999px;background:var(--fill);font-size:.74rem;font-weight:600;color:var(--fg-2)}
-.res-purp{font-size:.88rem;color:var(--fg-2);line-height:1.45;overflow-wrap:anywhere}
+.res-details{display:grid;gap:8px;padding:2px 2px 0}
+.res-who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.92rem;font-weight:700;color:var(--fg)}
+.res-unit{padding:2px 10px;border-radius:999px;background:var(--fill);font-size:.74rem;font-weight:600;color:var(--fg-2)}
+.res-purp{font-size:.88rem;color:var(--fg-2);line-height:1.48;overflow-wrap:anywhere}
 .res-note{
   display:flex;align-items:flex-start;gap:8px;padding:10px 13px;border-radius:16px;
   background:var(--red-bg);border:1px solid color-mix(in srgb,var(--red) 28%,transparent);
@@ -326,6 +382,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
   padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--fg-3);
 }
+.res-ts{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
 
 /* Buttons (44px min touch target) */
 .btn{
@@ -1069,11 +1126,14 @@ const S = {
     heroSlide: 0,
     todayFilter: 'all',
     schedDate: '',
+    schedCalOpen: false,
+    schedCalMonth: '',
     checkQuery: '',
     checkDate: '',
     checkContact: '',
     checkStatusFilter: 'all',
     checkSearched: false,
+    checkLoading: false,
     checkErr: '',
     admTab: 'queue', // 'queue' | 'all' | 'schedule' | 'settings'
     fRoom: 'all', fStatus: 'all',
@@ -1598,6 +1658,8 @@ function renderChrome() {
     onClick: () => {
       S.theme = S.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', S.theme);
+      const mt = $('#metaThemeColor');
+      if (mt) mt.setAttribute('content', S.theme === 'dark' ? '#090A0F' : '#f5f5f7');
       try { localStorage.setItem(LS.theme, S.theme); } catch (e) {}
       renderChrome();
     }
@@ -1660,6 +1722,7 @@ function go(v) {
   if (v === 'admin' && !S.isAdmin) v = 'home';
   S.view = v; S.animUntil = Date.now() + 900;
   S.ui.rejecting = null; S.ui.confirmId = null; S.ui.deleteId = null; S.ui.bulkClearConfirm = false;
+  S.ui.schedCalOpen = false;
   if (v === 'check') {
     S.ui.checkSearched = false;
     S.ui.checkStatusFilter = 'all';
@@ -1839,42 +1902,117 @@ function viewRooms() {
 }
 
 /* ================= 9A. PAPARAN 3: TAB JADUAL (GARIS MASA SELANG 30 MINIT) ================= */
+function renderSchedCalendarPopover() {
+  const selDate = S.ui.schedDate || todayStr();
+  const ts = todayStr();
+  if (!S.ui.schedCalMonth) S.ui.schedCalMonth = selDate.slice(0, 7);
+  const [yy, mm] = S.ui.schedCalMonth.split('-').map(Number);
+  const firstOfMonth = new Date(yy, mm - 1, 1);
+  const startOffset = (firstOfMonth.getDay() + 6) % 7;
+  const gridStart = addDays(firstOfMonth, -startOffset);
+  const daysInMonth = new Date(yy, mm, 0).getDate();
+  const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+
+  const shiftMonth = delta => {
+    const d = new Date(yy, mm - 1 + delta, 1);
+    S.ui.schedCalMonth = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+    renderAll();
+  };
+
+  const dayButtons = [];
+  for (let i = 0; i < totalCells; i++) {
+    const d = addDays(gridStart, i);
+    const ds = ymd(d);
+    const isOther = d.getMonth() !== (mm - 1);
+    const isSel = ds === selDate;
+    const isTod = ds === ts;
+    const hol = getAnyHolidayOn(ds);
+    const cls = [
+      'cal-pop-day',
+      isOther ? 'is-other' : '',
+      isTod ? 'is-today' : '',
+      hol ? 'is-hol' : '',
+      isSel ? 'is-sel' : ''
+    ].filter(Boolean).join(' ');
+
+    dayButtons.push(h('button', {
+      type:'button', class:cls,
+      'aria-pressed':String(isSel),
+      title: hol ? `${dLong(ds)} (${hol.title})` : dLong(ds),
+      onClick: () => {
+        S.ui.schedDate = ds;
+        S.ui.schedCalMonth = ds.slice(0, 7);
+        S.ui.schedCalOpen = false;
+        renderAll();
+      }
+    }, String(d.getDate())));
+  }
+
+  return h('div', { class:'cal-pop', role:'dialog', 'aria-label':'Pilih tarikh jadual' },
+    h('div', { class:'cal-pop-head' },
+      h('span', { class:'cal-pop-title' }, `${MON_FULL[mm - 1]} ${yy}`),
+      h('div', { class:'cal-pop-nav' },
+        h('button', { type:'button', class:'icon-btn', 'aria-label':'Bulan sebelumnya', onClick:() => shiftMonth(-1) }, ic('left', 16)),
+        h('button', { type:'button', class:'icon-btn', 'aria-label':'Bulan seterusnya', onClick:() => shiftMonth(1) }, ic('right', 16))
+      )
+    ),
+    h('div', { class:'cal-pop-dow' }, DOW.map(x => h('span', null, x))),
+    h('div', { class:'cal-pop-grid' }, dayButtons),
+    h('div', { class:'cal-pop-foot' },
+      h('button', {
+        type:'button', class:'btn primary sm', style:{ minHeight:'36px', padding:'5px 14px', fontSize:'.8rem' },
+        onClick: () => {
+          const today = todayStr();
+          S.ui.schedDate = today;
+          S.ui.schedCalMonth = today.slice(0, 7);
+          S.ui.schedCalOpen = false;
+          renderAll();
+        }
+      }, ic('calendar', 14), 'Hari Ini'),
+      h('button', {
+        type:'button', class:'btn ghost sm', style:{ minHeight:'36px', padding:'5px 12px', fontSize:'.78rem' },
+        onClick: () => { S.ui.schedCalOpen = false; renderAll(); }
+      }, 'Tutup')
+    )
+  );
+}
+
 function viewToday() {
   const root = h('div', null);
   if (!S.ui.schedDate) S.ui.schedDate = todayStr();
   const t = S.ui.schedDate, isToday = t === todayStr();
   const holAll = getAnyHolidayOn(t), wk = isWeekend(t), nm = nowMin();
-  const clockStr = `${pad(new Date().getHours())}:${pad(new Date().getMinutes())}`;
-  const dayLabel = holAll ? `Hari Cuti Rasmi — ${holAll.title}` : (wk ? 'Hujung Minggu' : '07:00 – 17:00');
+  const dObj = parseD(t);
+  const btnDateLabel = isToday ? `Hari Ini · ${dObj.getDate()} ${MON[dObj.getMonth()]}` : `${dObj.getDate()} ${MON[dObj.getMonth()]} ${dObj.getFullYear()}`;
+  const subTxt = holAll ? `${dLong(t)} · Hari Cuti Rasmi — ${holAll.title}` : (wk ? `${dLong(t)} · Hujung Minggu` : dLong(t));
 
   const shiftSchedDate = delta => {
     clearFocusOverlay();
     S.ui.schedDate = ymd(addDays(parseD(S.ui.schedDate), delta));
+    S.ui.schedCalMonth = S.ui.schedDate.slice(0, 7);
+    S.ui.schedCalOpen = false;
     renderAll();
   };
 
   root.append(riseEl(h('div', { class:'page-h' },
-    h('div', null, h('h2', null, 'Jadual'), h('p', null, `${dLong(t)} · ${dayLabel}`)),
-    h('div', { style:{ display:'flex', flexWrap:'wrap', gap:'8px', alignItems:'center' } },
+    h('div', null, h('h2', null, 'Jadual'), h('p', null, subTxt)),
+    h('div', { class:'sched-date-wrap', id:'schedDateWrap' },
       h('div', { class:'sched-date-bar', role:'group', 'aria-label':'Navigasi tarikh jadual' },
         h('button', { type:'button', class:'icon-btn', 'aria-label':'Hari sebelumnya', title:'Hari sebelumnya', onClick:() => shiftSchedDate(-1) }, ic('left', 17)),
-        h('input', {
-          class:'inp sched-date-inp', type:'date',
-          value:t, 'aria-label':'Pilih tarikh jadual',
-          onChange() {
+        h('button', {
+          type:'button', class:'sched-date-btn',
+          'aria-expanded':String(!!S.ui.schedCalOpen),
+          'aria-haspopup':'dialog',
+          onClick: () => {
             clearFocusOverlay();
-            if (!this.value) { this.value = S.ui.schedDate; return; }
-            S.ui.schedDate = this.value;
+            S.ui.schedCalOpen = !S.ui.schedCalOpen;
+            if (S.ui.schedCalOpen) S.ui.schedCalMonth = S.ui.schedDate.slice(0, 7);
             renderAll();
           }
-        }),
-        h('button', { type:'button', class:'icon-btn', 'aria-label':'Hari seterusnya', title:'Hari seterusnya', onClick:() => shiftSchedDate(1) }, ic('right', 17)),
-        !isToday ? h('button', {
-          type:'button', class:'btn ghost sm', style:{ minHeight:'36px', padding:'4px 12px', fontSize:'.78rem' },
-          onClick:() => { clearFocusOverlay(); S.ui.schedDate = todayStr(); renderAll(); }
-        }, 'Hari Ini') : null
+        }, ic('calendar', 15), btnDateLabel),
+        h('button', { type:'button', class:'icon-btn', 'aria-label':'Hari seterusnya', title:'Hari seterusnya', onClick:() => shiftSchedDate(1) }, ic('right', 17))
       ),
-      isToday ? h('span', { class:'lv tabular', style:{ display:'inline-flex', alignItems:'center', gap:'6px', padding:'8px 14px', borderRadius:'999px', background:'var(--glass-strong)', border:'1px solid var(--line)', fontSize:'.82rem', fontWeight:700 } }, ic('clock', 15), clockStr) : null
+      S.ui.schedCalOpen ? renderSchedCalendarPopover() : null
     )
   ), 0));
 
@@ -1976,33 +2114,39 @@ function viewToday() {
       return;
     }
     getBlocksOn(r.id, t).forEach(b => events.push({ kind:'block', room:r.name, start:b.start, end:b.end, title:'Masa Dikosongkan Admin', sub:b.reason || 'Dikosongkan oleh pentadbir' }));
-    getApprovedBookingsOn(r.id, t).forEach(b => events.push({ kind:'approved', room:r.name, start:b.start, end:b.end, title:b.name + (b.unit ? ` · ${b.unit}` : ''), sub:b.purpose }));
+    getApprovedBookingsOn(r.id, t).forEach(b => events.push({ kind:'approved', room:r.name, start:b.start, end:b.end, title:b.name, unit:b.unit, sub:b.purpose, done:isPastBooking(b) }));
   });
-  events.sort((a, b) => a.start - b.start);
+  events.sort((a, b) => a.start - b.start || a.room.localeCompare(b.room));
 
   if (!events.length) {
-    root.append(h('div', { class:'empty' },
-      h('div', { class:'orb' }, ic('calendar', 30)),
-      h('h3', null, 'Tiada sesi disahkan'),
-      h('p', null, 'Semua slot bilik pada tarikh ini masih terbuka untuk tempahan.'),
-      h('button', { type:'button', class:'btn primary', onClick:() => go('rooms') }, 'Tempah')));
+    root.append(riseEl(h('div', { class:'empty' },
+      h('div', { class:'orb' }, ic('calendar', 28)),
+      h('h3', null, 'Tiada sesi dijadualkan'),
+      h('p', null, holAll ? `Cuti rasmi: ${holAll.title}` : (wk ? 'Tiada sesi pada hujung minggu.' : 'Semua slot masih terbuka untuk tempahan pada tarikh ini.')),
+      (!holAll && !wk) ? h('button', { type:'button', class:'btn primary', onClick:() => openBookingSheet(f === 'all' ? 'makmal' : f, t) }, ic('calendar', 16), 'Tempah Sekarang') : null
+    ), 3));
   } else {
-    root.append(h('div', { class:'list' }, events.map(ev => {
-      const pCls = ev.kind === 'approved' ? 'approved' : (ev.kind === 'block' ? 'block' : 'hol');
-      const pTxt = ev.kind === 'approved' ? 'Diluluskan' : (ev.kind === 'block' ? 'Dikosongkan Admin' : 'Cuti');
-      return h('article', { class:'item' },
-        h('div', { class:'dbox' }, h('b', null, fm(ev.start)), h('span', null, fm(ev.end))),
+    root.append(h('div', { class:'list' }, events.map((ev, idx) => {
+      const stCls = ev.kind === 'hol' ? 'hol' : (ev.kind === 'block' ? 'block' : (ev.done ? 'done' : 'approved'));
+      const stTxt = ev.kind === 'hol' ? 'Cuti' : (ev.kind === 'block' ? 'Dikosongkan' : (ev.done ? 'Selesai' : 'Diluluskan'));
+      const dObj = parseD(t);
+      return riseEl(h('article', { class:'item' },
+        h('div', { class:'dbox' }, h('b', null, String(dObj.getDate())), h('span', null, MON[dObj.getMonth()])),
         h('div', { class:'imain' },
-          h('div', { class:'itop' }, h('strong', null, ev.room), h('span', { class:`pill ${pCls}` }, pTxt)),
-          h('div', { class:'isub' }, ev.title),
-          h('div', { class:'imeta' }, ev.sub)),
-        h('div', { class:'iact' }));
+          h('div', { class:'itop' },
+            h('strong', null, ev.room),
+            h('span', { class:'tm' }, `${fm(ev.start)} – ${fm(ev.end)}`),
+            h('span', { class:`pill ${stCls}` }, stTxt)),
+          h('div', { class:'isub' }, h('strong', null, ev.title), ev.unit ? ` · ${ev.unit}` : '', ev.sub ? ` — ${ev.sub}` : '')
+        )
+      ), 3 + Math.min(idx, 6));
     })));
   }
+
   return root;
 }
 
-/* ================= 9B. PAPARAN 4: TAB SEMAKAN (GAYA PREMIUM APPLE, TANPA KOD TEMPAHAN) ================= */
+/* ================= 9B. PAPARAN 4: TAB SEMAKAN (GAYA PREMIUM APPLE) ================= */
 function roomIconName(roomId) {
   return roomId === 'makmal' ? 'laptop' : (roomId === 'pusat' ? 'desktop' : 'tv');
 }
@@ -2026,14 +2170,30 @@ function viewCheck() {
   root.append(riseEl(h('div', { class:'page-h' },
     h('div', null,
       h('h2', null, 'Semakan Status'),
-      h('p', null, 'Cari tempahan mengikut No. Telefon, Emel atau Tarikh.'))
+      h('p', null, 'Masukkan No. Telefon, Emel atau pilih Tarikh untuk menyemak status tempahan.'))
   ), 0));
+
+  const clearQueryBtn = h('button', {
+    type:'button', class:'check-clear-in', 'aria-label':'Padam teks carian',
+    hidden: !(S.ui.checkQuery && S.ui.checkQuery.length),
+    onClick() {
+      S.ui.checkQuery = '';
+      S.ui.checkErr = '';
+      contactIn.value = '';
+      clearQueryBtn.hidden = true;
+      contactIn.focus();
+    }
+  }, ic('x', 13));
 
   const contactIn = h('input', {
     class:'inp', type:'text', maxlength:'80',
     placeholder:'No. Telefon atau Emel',
     value:S.ui.checkQuery || '',
-    onInput() { S.ui.checkQuery = this.value; S.ui.checkErr = ''; }
+    onInput() {
+      S.ui.checkQuery = this.value;
+      S.ui.checkErr = '';
+      clearQueryBtn.hidden = !this.value.length;
+    }
   });
 
   const dateIn = h('input', {
@@ -2043,44 +2203,66 @@ function viewCheck() {
     onChange() { S.ui.checkDate = this.value; S.ui.checkErr = ''; }
   });
 
+  const runSearch = async (rawContact, rawDate) => {
+    if (S.ui.checkLoading) return;
+    if (!rawContact && !rawDate) {
+      S.ui.checkErr = 'Sila masukkan No. Telefon / Emel atau pilih Tarikh.';
+      S.ui.checkSearched = false;
+      renderAll();
+      return;
+    }
+    if (rawContact && normContactKey(rawContact).length < 5) {
+      S.ui.checkErr = 'Sila masukkan No. Telefon atau Emel yang sah.';
+      S.ui.checkSearched = false;
+      renderAll();
+      return;
+    }
+    S.ui.checkQuery = rawContact;
+    S.ui.checkContact = rawContact;
+    S.ui.checkDate = rawDate;
+    S.ui.checkStatusFilter = 'all';
+    S.ui.checkErr = '';
+    if (S.mode === 'cloud') {
+      S.ui.checkLoading = true;
+      renderAll();
+      await syncFromSupabase(false);
+      S.ui.checkLoading = false;
+    }
+    S.ui.checkSearched = true;
+    if (rawContact) rememberMyContact(rawContact);
+    renderAll();
+  };
+
   root.append(riseEl(h('form', {
     class:'check-bar',
     onSubmit: async (e) => {
       e.preventDefault();
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
       clearFocusOverlay();
-      const rawContact = String(contactIn.value || '').trim();
-      const rawDate = String(dateIn.value || '').trim();
-      if (!rawContact && !rawDate) {
-        S.ui.checkErr = 'Sila masukkan No. Telefon / Emel atau pilih Tarikh.';
-        S.ui.checkSearched = false;
-        renderAll();
-        return;
-      }
-      if (rawContact && normContactKey(rawContact).length < 5) {
-        S.ui.checkErr = 'Sila masukkan No. Telefon atau Emel yang sah.';
-        S.ui.checkSearched = false;
-        renderAll();
-        return;
-      }
-      S.ui.checkQuery = rawContact;
-      S.ui.checkContact = rawContact;
-      S.ui.checkDate = rawDate;
-      S.ui.checkStatusFilter = 'all';
-      S.ui.checkErr = '';
-      if (S.mode === 'cloud') await syncFromSupabase(false);
-      S.ui.checkSearched = true;
-      if (rawContact) rememberMyContact(rawContact);
-      renderAll();
+      await runSearch(String(contactIn.value || '').trim(), String(dateIn.value || '').trim());
     }
   },
-    h('div', { class:'check-in-wrap' }, ic('search', 16), contactIn),
+    h('div', { class:'check-in-wrap' }, ic('search', 16), contactIn, clearQueryBtn),
     h('div', { class:'check-in-wrap is-date' }, ic('calendar', 16), dateIn),
-    h('button', { type:'submit', class:'btn primary' }, ic('search', 16), 'Cari')
+    h('button', { type:'submit', class:'btn primary', disabled: S.ui.checkLoading ? true : null },
+      S.ui.checkLoading ? h('span', { class:'spin' }) : ic('search', 16),
+      S.ui.checkLoading ? 'Mencari...' : 'Cari')
   ), 1));
 
+  // Cip carian pantas jika terdapat sejarah hubungan pada peranti ini
+  const savedContact = getMyContact();
+  if (savedContact && (!S.ui.checkSearched || normContactKey(savedContact) !== normContactKey(S.ui.checkContact))) {
+    root.append(riseEl(h('div', { class:'check-quick' },
+      h('span', null, 'Carian pantas:'),
+      h('button', {
+        type:'button', class:'check-quick-chip',
+        onClick: () => runSearch(savedContact, S.ui.checkDate || '')
+      }, ic(savedContact.includes('@') ? 'mail' : 'phone', 13), savedContact)
+    ), 1));
+  }
+
   if (S.ui.checkErr) {
-    root.append(h('div', { class:'err', style:{ marginTop:'-10px', marginBottom:'14px', paddingLeft:'6px' } }, S.ui.checkErr));
+    root.append(h('div', { class:'err', style:{ marginTop:'-4px', marginBottom:'14px', paddingLeft:'6px' } }, S.ui.checkErr));
   }
 
   // Kosongkan semua paparan tempahan sehingga butang Cari ditekan
@@ -2141,7 +2323,7 @@ function viewCheck() {
       h('div', { class:'orb' }, ic('search', 28)),
       h('h3', null, 'Tiada rekod tempahan ditemui'),
       h('p', null, 'Semak semula No. Telefon, Emel atau Tarikh yang dimasukkan.'),
-      h('button', { type:'button', class:'btn primary', onClick:() => go('rooms') }, ic('calendar', 16), 'Tempah')
+      h('button', { type:'button', class:'btn primary', onClick:() => go('rooms') }, ic('calendar', 16), 'Tempah Bilik')
     ), 2));
     return root;
   }
@@ -2152,7 +2334,7 @@ function viewCheck() {
     return b.status === sf;
   });
 
-  // Paparan Kad Hasil Semakan Gaya Premium Apple (Tanpa Kod Tempahan)
+  // Paparan Kad Hasil Semakan Gaya Premium Apple
   root.append(h('div', { class:'res-grid' }, results.map((b, idx) => {
     const r = ROOM_BY[b.room];
     const isApproved = b.status === 'approved';
@@ -2168,12 +2350,6 @@ function viewCheck() {
       : (b.status === 'cancelled' ? 'Dibatalkan' : 'Menunggu')));
 
     const rel = relativeDateBadge(b);
-
-    // Langkah Kemajuan 3-Peringkat
-    const s1 = 'done';
-    const s2 = isPending ? 'active' : (isPastDone ? 'muted' : (isApproved ? 'done' : 'fail'));
-    const s3 = isPending ? '' : (isPastDone ? 'muted' : (isApproved ? 'done' : 'fail'));
-    const s3Label = isRed ? (b.status === 'cancelled' ? 'Dibatalkan' : 'Ditolak') : 'Disahkan';
 
     const card = h('article', {
       class:`res-card ${tone}`,
@@ -2202,12 +2378,6 @@ function viewCheck() {
           h('span', { class:'res-dur-chip' }, dur(b.end - b.start)))
       ),
 
-      h('div', { class:'res-steps', 'aria-label':'Kemajuan status tempahan' },
-        h('div', { class:`res-step ${s1}` }, h('div', { class:'res-step-bar' }), h('span', null, 'Dihantar')),
-        h('div', { class:`res-step ${s2}` }, h('div', { class:'res-step-bar' }), h('span', null, isPending ? 'Semakan Admin' : 'Disemak')),
-        h('div', { class:`res-step ${s3}` }, h('div', { class:'res-step-bar' }), h('span', null, s3Label))
-      ),
-
       h('div', { class:'res-details' },
         h('div', { class:'res-who' },
           h('span', null, b.name),
@@ -2217,7 +2387,7 @@ function viewCheck() {
       ),
 
       h('div', { class:'res-foot' },
-        h('span', { class:'tabular' }, `Dihantar ${fmtExactTime(b.createdAt)}`),
+        h('span', { class:'res-ts' }, ic('clock', 13), fmtExactTime(b.createdAt)),
         isApproved && !isPastDone
           ? h('button', {
               type:'button', class:'btn ghost sm', style:{ minHeight:'36px', padding:'5px 13px', fontSize:'.78rem' },
@@ -2880,96 +3050,244 @@ function renderSheetSched() {
   wrap.append(h('div', { class:'sched' }, list.map(x =>
     h('div', { class:'sc' },
       h('span', { class:'t' }, `${fm(x.start)}–${fm(x.end)}`),
-      h('span', { class:'w' }, h('b', null, x.title), ` · ${x.sub}`),
-      h('span', { class:`pill ${x.kind}` }, x.kind === 'approved' ? 'Diluluskan' : 'Dikosongkan')))));
+      h('div', { class:'w' }, h('b', null, x.title), x.sub ? ` — ${x.sub}` : ''),
+      h('span', { class:`pill ${x.kind === 'block' ? 'block' : 'approved'}` }, x.kind === 'block' ? 'Sekatan' : 'Disahkan'))
+  )));
 }
 
-function validContact(type, val) {
-  val = val.trim();
-  if (type === 'phone') return /^(\+?60|0)1[0-9]{8,9}$/.test(val.replace(/[\s-]/g, ''));
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+function validateContact(type, val) {
+  const v = String(val || '').trim();
+  if (!v) return false;
+  if (type === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  const digits = v.replace(/\D/g, '');
+  return digits.length >= 9 && digits.length <= 15;
 }
 
 function renderSheetFoot() {
-  const foot = $('#shFoot'); if (!foot || Sh.done) return;
-  const sub = $('#durSub'); if (sub) sub.textContent = Sh.start != null ? dur(Sh.end - Sh.start) : '';
-  foot.replaceChildren();
-  const sum = Sh.start != null
-    ? h('div', { class:'sum' }, h('b', null, Sh.room.name), h('span', null, `${dShort(Sh.date)} · ${fm(Sh.start)}–${fm(Sh.end)} · ${dur(Sh.end - Sh.start)}`))
-    : h('div', { class:'sum' }, h('b', null, 'Pilih masa'), h('span', null, `${dShort(Sh.date)} · ketik slot masa untuk mula`));
-  const name = clamp(($('#fName') || {}).value, 60);
-  const contact = clamp(($('#fContact') || {}).value, 80);
-  const purpose = clamp(($('#fWhy') || {}).value, 160);
-  const ready = Sh.start != null && name && contact && purpose && !Sh.submitting;
+  const foot = $('#shFoot'); if (!foot) return; foot.replaceChildren();
+  const durSub = $('#durSub');
+  if (durSub) {
+    durSub.textContent = (Sh.start != null && Sh.end != null)
+      ? `${fm(Sh.start)} – ${fm(Sh.end)} (${dur(Sh.end - Sh.start)})`
+      : '';
+  }
 
-  foot.append(sum, h('button', { type:'button', class:'btn primary', disabled:ready ? null : true, onClick:submitBooking },
-    Sh.submitting ? h('span', { class:'spin' }) : ic('check', 17),
-    Sh.submitting ? 'Mengunci slot...' : (S.isAdmin ? 'Tempah (Lulus Automatik)' : 'Hantar Tempahan')));
-}
-
-async function submitBooking() {
-  if (Sh.submitting) return;
-  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-  clearFocusOverlay();
-  const name = clamp(($('#fName') || {}).value, 60);
-  const unit = clamp(($('#fUnit') || {}).value, 40);
-  const contactValue = clamp(($('#fContact') || {}).value, 80);
-  const purpose = clamp(($('#fWhy') || {}).value, 160);
-
-  if (!validContact(Sh.contactType, contactValue)) {
-    toast(Sh.contactType === 'phone' ? 'Sila masukkan No. Telefon Malaysia yang sah (cth. 012-3456789).' : 'Sila masukkan alamat Emel yang sah.', 'bad');
+  if (Sh.done) {
+    const rec = Sh.done;
+    foot.append(
+      h('div', { class:'sum' },
+        h('b', null, `Rujukan #${rec.ref}`),
+        h('span', null, `${dShort(rec.date)} · ${fm(rec.start)}–${fm(rec.end)}`)),
+      h('div', { style:{ display:'flex', gap:'10px', flexWrap:'wrap' } },
+        h('button', {
+          type:'button', class:'btn ghost',
+          onClick: () => {
+            closeDialog($('#sheet'));
+            S.ui.checkQuery = rec.contactValue || '';
+            S.ui.checkContact = rec.contactValue || '';
+            S.ui.checkDate = '';
+            S.ui.checkSearched = true;
+            go('check');
+          }
+        }, ic('search', 16), 'Semak Status'),
+        h('button', { type:'button', class:'btn primary', onClick:() => closeDialog($('#sheet')) }, 'Selesai'))
+    );
     return;
   }
 
-  Sh.submitting = true; renderSheetFoot();
+  const nameVal = clamp($('#fName')?.value, 60);
+  const contactVal = clamp($('#fContact')?.value, 80);
+  const whyVal = clamp($('#fWhy')?.value, 160);
+  const hasSlot = Sh.start != null && Sh.end != null;
+  const ok = hasSlot && nameVal.length >= 2 && validateContact(Sh.contactType, contactVal) && whyVal.length >= 3 && !Sh.submitting;
+
+  foot.append(
+    h('div', { class:'sum' },
+      h('b', null, Sh.room ? Sh.room.name : ''),
+      h('span', null, hasSlot
+        ? `${dShort(Sh.date)} · ${fm(Sh.start)} – ${fm(Sh.end)} (${dur(Sh.end - Sh.start)})`
+        : `${dShort(Sh.date)} · Sila pilih masa`)),
+    h('div', { style:{ display:'flex', gap:'10px' } },
+      h('button', { type:'button', class:'btn ghost', disabled:Sh.submitting ? true : null, onClick:() => closeDialog($('#sheet')) }, 'Batal'),
+      h('button', {
+        type:'button', class:'btn primary', disabled:!ok ? true : null,
+        onClick:submitBooking
+      },
+        Sh.submitting ? h('span', { class:'spin' }) : ic('check', 16),
+        Sh.submitting ? 'Menghantar...' : (S.isAdmin ? 'Sahkan Tempahan' : 'Hantar Tempahan')))
+  );
+}
+
+async function submitBooking() {
+  if (Sh.submitting || Sh.start == null || Sh.end == null) return;
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  clearFocusOverlay();
+
+  const name = clamp($('#fName')?.value, 60);
+  const unit = clamp($('#fUnit')?.value, 40);
+  const contactValue = clamp($('#fContact')?.value, 80);
+  const purpose = clamp($('#fWhy')?.value, 160);
+
+  if (name.length < 2) { toast('Sila masukkan nama penempah.', 'bad'); return; }
+  if (!validateContact(Sh.contactType, contactValue)) {
+    toast(Sh.contactType === 'email' ? 'Sila masukkan alamat emel yang sah.' : 'Sila masukkan nombor telefon yang sah.', 'bad');
+    return;
+  }
+  if (purpose.length < 3) { toast('Sila nyatakan tujuan penggunaan bilik.', 'bad'); return; }
+  if (getHolidayOn(Sh.room.id, Sh.date) || isWeekend(Sh.date)) {
+    toast('Tarikh yang dipilih ditutup untuk tempahan.', 'bad'); return;
+  }
+
+  Sh.submitting = true;
+  renderSheetFoot();
+
   try {
-    const rec = await dbCreateBooking({
-      room:Sh.room.id, date:Sh.date, start:Sh.start, end:Sh.end,
-      name, unit, contactType:Sh.contactType, contactValue, purpose,
-      status: S.isAdmin ? 'approved' : 'pending'
-    });
-    Sh.done = rec;
-    Sh.submitting = false;
     setLastUser({ name, unit, contactType:Sh.contactType, contactValue });
     rememberMyContact(contactValue);
-    rememberMyRef(rec.id);
-    rememberMyRef(rec.ref);
-    S.ui.checkQuery = contactValue;
-    S.ui.checkDate = rec.date;
-    renderAll();
 
-    const body = $('#shBody'), foot = $('#shFoot');
-    body.replaceChildren(h('div', { class:'done' },
-      h('div', { class:'ring' }, h('span', { html:'<svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' })),
-      h('h3', null, S.isAdmin ? 'Tempahan Diluluskan' : 'Tempahan Dikunci & Dihantar'),
-      h('p', null, S.isAdmin
-        ? 'Slot telah dikunci dan diluluskan secara automatik.'
-        : 'Gunakan No. Telefon atau Emel anda pada tab Semakan untuk melihat status kelulusan.'),
-      h('div', { class:'recap-box' },
-        h('strong', { style:{ fontSize:'1.02rem', letterSpacing:'-.015em' } }, Sh.room.name),
-        h('span', { class:'tabular', style:{ fontSize:'.9rem', color:'var(--fg-2)', fontWeight:700 } }, `${dLong(rec.date)}`),
-        h('span', { class:'pill ' + (S.isAdmin ? 'approved' : 'pending') }, `${fm(rec.start)} – ${fm(rec.end)} · ${dur(rec.end - rec.start)}`)
-      )
-    ));
-    foot.replaceChildren(
-      h('button', { type:'button', class:'btn ghost', onClick:() => closeDialog($('#sheet')) }, 'Tutup'),
-      h('button', { type:'button', class:'btn primary', onClick:() => { closeDialog($('#sheet')); go('check'); } }, 'Pergi ke Semakan')
-    );
+    const rec = await dbCreateBooking({
+      room: Sh.room.id,
+      date: Sh.date,
+      start: Sh.start,
+      end: Sh.end,
+      name,
+      unit,
+      contactType: Sh.contactType,
+      contactValue,
+      purpose,
+      status: S.isAdmin ? 'approved' : 'pending'
+    });
+
+    rememberMyRef(rec.ref);
+    Sh.done = rec;
+    Sh.submitting = false;
+
+    const body = $('#shBody');
+    if (body) {
+      body.replaceChildren(h('div', { class:'done' },
+        h('div', { class:'ring', html:'<svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' }),
+        h('h3', null, rec.status === 'approved' ? 'Tempahan Disahkan!' : 'Permohonan Dihantar!'),
+        h('p', null, rec.status === 'approved'
+          ? 'Slot anda telah disahkan secara automatik dalam jadual.'
+          : 'Slot anda dikunci mengikut giliran (First Come, First Serve) sementara menunggu pengesahan Admin.'),
+        h('div', { class:'recap-box' },
+          h('strong', null, `${Sh.room.name} · ${dLong(rec.date)}`),
+          h('span', { class:'tabular', style:{ color:'var(--fg-2)', fontWeight:'700' } }, `${fm(rec.start)} – ${fm(rec.end)} (${dur(rec.end - rec.start)})`),
+          h('button', {
+            type:'button', class:'recap-code', title:'Salin kod rujukan',
+            onClick: () => { if (copyText(rec.ref)) toast(`Kod rujukan ${rec.ref} disalin.`); }
+          }, ic('copy', 16), `#${rec.ref}`)
+        )
+      ));
+    }
+
+    renderSheetFoot();
+    renderAll();
+    toast(rec.status === 'approved' ? `Tempahan #${rec.ref} disahkan.` : `Tempahan #${rec.ref} berjaya dihantar.`);
   } catch (e) {
     Sh.submitting = false;
     if (e && e.code === 'SLOT_TAKEN') {
-      toast('Maaf, slot ini baru sahaja diambil oleh guru lain. Sila pilih masa lain.', 'bad');
-      Sh.start = null; Sh.end = null; renderSheetSlots();
+      Sh.start = null; Sh.end = null;
+      await syncFromSupabase(true);
+      renderSheetSlots(); renderSheetSched(); renderSheetFoot();
+      toast('Maaf, slot ini baru sahaja ditempah. Sila pilih masa lain.', 'bad');
     } else if (e && e.code === 'OFFLINE') {
-      toast('Tiada sambungan internet. Sila semak rangkaian anda dan cuba lagi.', 'bad');
+      renderSheetFoot();
+      toast('Tiada sambungan internet. Sila cuba semula.', 'bad');
     } else {
-      toast('Tidak dapat menghantar tempahan: ' + (e && e.message ? e.message : 'Ralat pelayan.'), 'bad');
+      renderSheetFoot();
+      toast('Gagal menghantar tempahan. Sila cuba lagi.', 'bad');
     }
-    if (!Sh.done) renderSheetFoot();
   }
 }
 
-/* ================= 13. INISIALISASI & PENDENGAR MASA NYATA ================= */
+/* ================= 13. INISIALISASI, IKON HOMESCREEN & PENDENGAR MASA NYATA ================= */
+function renderBrandIconBlob(size) {
+  return new Promise(resolve => {
+    try {
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const ctx = c.getContext('2d');
+      if (!ctx) { resolve(''); return; }
+
+      const r = size * 0.24;
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.lineTo(size - r, 0);
+      ctx.quadraticCurveTo(size, 0, size, r);
+      ctx.lineTo(size, size - r);
+      ctx.quadraticCurveTo(size, size, size - r, size);
+      ctx.lineTo(r, size);
+      ctx.quadraticCurveTo(0, size, 0, size - r);
+      ctx.lineTo(0, r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.closePath();
+
+      const g = ctx.createLinearGradient(0, 0, size, size);
+      g.addColorStop(0, '#0a84ff');
+      g.addColorStop(0.38, '#5e5ce6');
+      g.addColorStop(0.70, '#bf5af2');
+      g.addColorStop(1, '#ff375f');
+      ctx.fillStyle = g;
+      ctx.fill();
+
+      const s = size / 24;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2.2 * s;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      ctx.beginPath();
+      ctx.moveTo(7 * s, 3.5 * s);
+      ctx.lineTo(17 * s, 3.5 * s);
+      ctx.quadraticCurveTo(18.5 * s, 3.5 * s, 18.5 * s, 5 * s);
+      ctx.lineTo(18.5 * s, 20.2 * s);
+      ctx.quadraticCurveTo(18.5 * s, 20.8 * s, 17.86 * s, 20.52 * s);
+      ctx.lineTo(12 * s, 16 * s);
+      ctx.lineTo(6.14 * s, 20.52 * s);
+      ctx.quadraticCurveTo(5.5 * s, 20.8 * s, 5.5 * s, 20.2 * s);
+      ctx.lineTo(5.5 * s, 5 * s);
+      ctx.quadraticCurveTo(5.5 * s, 3.5 * s, 7 * s, 3.5 * s);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(10.4 * s, 8.6 * s);
+      ctx.lineTo(12 * s, 7.5 * s);
+      ctx.lineTo(12 * s, 13.5 * s);
+      ctx.stroke();
+
+      c.toBlob(blob => resolve(blob ? URL.createObjectURL(blob) : ''), 'image/png');
+    } catch (e) {
+      resolve('');
+    }
+  });
+}
+
+async function initAppIcons() {
+  const [icon180, icon512] = await Promise.all([renderBrandIconBlob(180), renderBrandIconBlob(512)]);
+  const touchEl = $('#appleTouchIcon');
+  if (touchEl && icon180) touchEl.setAttribute('href', icon180);
+
+  const manifestEl = $('#appManifest');
+  if (manifestEl && (icon180 || icon512)) {
+    const manifest = {
+      name: 'BookNow! — SK Dato Sharif Hamid',
+      short_name: 'BookNow!',
+      description: 'Sistem Tempahan Bilik Khas SK Dato Sharif Hamid',
+      start_url: './',
+      display: 'standalone',
+      background_color: '#090A0F',
+      theme_color: '#090A0F',
+      icons: [
+        ...(icon180 ? [{ src: icon180, sizes: '180x180', type: 'image/png' }] : []),
+        ...(icon512 ? [{ src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] : [])
+      ]
+    };
+    const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+    manifestEl.setAttribute('href', URL.createObjectURL(mBlob));
+  }
+}
+
 let pollTimer = null;
 function scheduleCloudPoll() {
   if (pollTimer) clearInterval(pollTimer);
@@ -2979,11 +3297,14 @@ function scheduleCloudPoll() {
 }
 
 async function boot() {
+  initAppIcons();
   try {
     S.theme = localStorage.getItem(LS.theme) || 'dark';
     S.isAdmin = localStorage.getItem(LS.adminSess) === '1';
   } catch (e) {}
   document.documentElement.setAttribute('data-theme', S.theme);
+  const mt = $('#metaThemeColor');
+  if (mt) mt.setAttribute('content', S.theme === 'dark' ? '#090A0F' : '#f5f5f7');
 
   const defaultHash = await sha256('BookFirst2026');
   S.adminCreds = { username:'admin', passwordHash:defaultHash };
@@ -3119,6 +3440,16 @@ document.addEventListener('focusout', e => {
 $('#kbBlur').addEventListener('click', () => {
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   clearFocusOverlay();
+});
+
+document.addEventListener('click', e => {
+  if (S.ui.schedCalOpen) {
+    const wrap = $('#schedDateWrap');
+    if (wrap && !wrap.contains(e.target)) {
+      S.ui.schedCalOpen = false;
+      renderAll();
+    }
+  }
 });
 
 window.addEventListener('resize', placeInd);
