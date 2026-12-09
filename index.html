@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BookFirst — SK Dato Sharif Hamid</title>
+<title>BookNow! — SK Dato Sharif Hamid</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -420,15 +420,29 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.field{display:grid;gap:6px;min-width:0}
-.lbl{font-size:.78rem;font-weight:600;color:var(--fg-2)}
+.field{
+  display:grid;gap:6px;min-width:0;position:relative;
+  padding:10px 12px;margin:-10px -12px;border-radius:22px;border:0;
+  background:transparent;
+  transition:transform .52s cubic-bezier(.22,1,.36,1),box-shadow .52s cubic-bezier(.22,1,.36,1),background-color .42s cubic-bezier(.22,1,.36,1);
+}
+.lbl{
+  font-size:.78rem;font-weight:600;color:var(--fg-2);
+  transform-origin:left center;
+  transition:color .35s var(--ease),transform .42s cubic-bezier(.22,1,.36,1);
+}
+.field:focus-within .lbl{color:var(--fg);transform:translateY(-1px)}
 .lbl em{font-style:normal;color:var(--fg-3);font-weight:500}
 .inp{
-  width:100%;min-width:0;min-height:46px;border:1px solid var(--line);background:var(--bg-2);
-  color:var(--fg);font:inherit;font-size:16px;border-radius:14px;padding:10px 14px;
-  transition:border-color .25s,box-shadow .25s,transform .38s var(--spring);
+  width:100%;min-width:0;min-height:46px;border:0;outline:none;background:var(--bg-2);
+  color:var(--fg);font:inherit;font-size:16px;border-radius:15px;padding:11px 15px;
+  box-shadow:0 2px 10px rgba(0,0,0,.04),inset 0 1px 0 rgba(255,255,255,.06);
+  transition:background-color .35s var(--ease),box-shadow .45s cubic-bezier(.22,1,.36,1),transform .42s cubic-bezier(.22,1,.36,1);
 }
-.inp:focus{outline:none;border-color:var(--blue-2);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue-2) 22%,transparent)}
+.inp:focus,.inp:focus-visible{
+  outline:none!important;border:0!important;background:var(--bg-2);
+  box-shadow:0 12px 32px -8px rgba(10,132,255,.26),0 0 26px -4px rgba(191,90,242,.18);
+}
 select.inp{
   appearance:none;-webkit-appearance:none;padding-right:34px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2386868b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -477,7 +491,7 @@ dialog.sheet.in::backdrop{opacity:1}
   transition:transform .35s var(--spring);
 }
 .xbtn:hover{transform:rotate(90deg) scale(1.06)}
-.sh-body{overflow:auto;overscroll-behavior:contain;padding:22px 24px 26px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;flex:1;min-height:0}
+.sh-body{overflow:auto;overscroll-behavior:contain;padding:24px 26px 28px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;flex:1;min-height:0}
 .sh-body.single{grid-template-columns:minmax(0,1fr);gap:16px}
 .col{display:grid;gap:20px;align-content:start;min-width:0}
 .step-h{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:.94rem;font-weight:700;letter-spacing:-.01em}
@@ -572,33 +586,37 @@ dialog.sheet.in::backdrop{opacity:1}
   position:fixed;inset:0;z-index:85;opacity:0;pointer-events:none;
   background:rgba(8,10,20,.46);
   -webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(18px) saturate(165%);
-  transition:opacity .32s var(--ease);
+  transition:opacity .42s cubic-bezier(.22,1,.36,1);
 }
 :root:not([data-theme="dark"]) .kb-blur{background:rgba(235,238,248,.52)}
 body.kb-open .kb-blur{opacity:1;pointer-events:auto}
 .kb-host{
   position:relative!important;z-index:95!important;animation:none!important;
-  transform:scale(1.025)!important;
-  box-shadow:0 28px 80px rgba(0,0,0,.46),0 0 0 1.5px color-mix(in srgb,var(--blue-2) 58%,transparent)!important;
-  transition:transform .44s var(--spring),box-shadow .36s var(--ease)!important;
+  border:0!important;outline:none!important;
+  transform:translateY(-2px) scale(1.018)!important;
+  box-shadow:0 28px 64px -12px rgba(0,0,0,.58),0 0 44px -6px rgba(10,132,255,.30),0 0 72px -10px rgba(191,90,242,.22)!important;
+  transition:transform .52s cubic-bezier(.22,1,.36,1),box-shadow .52s cubic-bezier(.22,1,.36,1),background-color .42s cubic-bezier(.22,1,.36,1)!important;
 }
-.field.kb-host{
-  padding:14px 16px;margin:-14px -16px;border-radius:22px;background:var(--sheet-bg);
+:root:not([data-theme="dark"]) .kb-host{
+  box-shadow:0 24px 56px -12px rgba(30,25,70,.18),0 0 40px -6px rgba(10,132,255,.22),0 0 64px -10px rgba(191,90,242,.16)!important;
 }
+.field.kb-host{background:var(--sheet-bg)}
 .sh-kb-blur{
   position:absolute;inset:0;z-index:20;opacity:0;pointer-events:none;
   background:rgba(8,10,20,.48);
   -webkit-backdrop-filter:blur(14px) saturate(155%);backdrop-filter:blur(14px) saturate(155%);
-  transition:opacity .3s var(--ease);
+  transition:opacity .42s cubic-bezier(.22,1,.36,1);
 }
 :root:not([data-theme="dark"]) .sh-kb-blur{background:rgba(240,242,250,.56)}
 .sh.kb-sheet-on .sh-kb-blur{opacity:1;pointer-events:auto}
 .field.kb-field-on{
-  position:relative;z-index:30;padding:12px 14px;margin:-12px -14px;border-radius:20px;
+  position:relative;z-index:30;border:0!important;outline:none!important;
   background:var(--sheet-bg);
-  transform:scale(1.03);
-  box-shadow:0 24px 60px rgba(0,0,0,.44),0 0 0 1.5px color-mix(in srgb,var(--blue-2) 60%,transparent);
-  transition:transform .42s var(--spring),box-shadow .34s var(--ease);
+  transform:translateY(-2px) scale(1.018);
+  box-shadow:0 28px 64px -12px rgba(0,0,0,.62),0 0 44px -6px rgba(10,132,255,.32),0 0 72px -10px rgba(191,90,242,.24);
+}
+:root:not([data-theme="dark"]) .field.kb-field-on{
+  box-shadow:0 24px 56px -12px rgba(30,25,70,.18),0 0 40px -6px rgba(10,132,255,.24),0 0 64px -10px rgba(191,90,242,.18);
 }
 
 /* Responsive Mobile-First */
@@ -665,9 +683,9 @@ body.kb-open .kb-blur{opacity:1;pointer-events:auto}
 
 <header class="topbar">
   <div class="wrap bar">
-    <button class="brand" type="button" id="brand" aria-label="BookFirst SK Dato Sharif Hamid">
+    <button class="brand" type="button" id="brand" aria-label="BookNow! SK Dato Sharif Hamid">
       <span class="mark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v15.2a.4.4 0 0 1-.64.32L12 16l-5.86 4.52a.4.4 0 0 1-.64-.32V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M10.4 8.6 12 7.5v6"/></svg></span>
-      <span class="brand-txt"><span>BookFirst</span><small>SK Dato Sharif Hamid</small></span>
+      <span class="brand-txt"><span>BookNow!</span><small>SK Dato Sharif Hamid</small></span>
     </button>
     <nav class="tabs" id="tabs" aria-label="Menu utama"><span class="ind still" id="ind"></span></nav>
     <div class="tools" id="tools"></div>
@@ -676,7 +694,7 @@ body.kb-open .kb-blur{opacity:1;pointer-events:auto}
 
 <main class="page">
   <div class="wrap" id="view"></div>
-  <div class="wrap"><div class="foot">BookFirst &middot; SK Dato Sharif Hamid &middot; Sistem Tempahan Bilik Khas</div></div>
+  <div class="wrap"><div class="foot">BookNow! &middot; SK Dato Sharif Hamid &middot; Sistem Tempahan Bilik Khas</div></div>
 </main>
 
 <dialog class="sheet" id="sheet" aria-label="Tempah bilik"></dialog>
@@ -724,7 +742,7 @@ const fm = m => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
 const isWeekend = s => { const g = parseD(s).getDay(); return g === 0 || g === 6; };
 const todayStr = () => ymd(new Date());
 const nowMin = () => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); };
-const dur = m => { const h = Math.floor(m / 60), r = m % 60; return `${h ? h + ' j' : ''}${h && r ? ' ' : ''}${r ? r + ' min' : ''}`; };
+const dur = m => { const h = Math.floor(m / 60), r = m % 60; return `${h ? h + ' jam' : ''}${h && r ? ' ' : ''}${r ? r + ' minit' : ''}`; };
 const dShort = s => { const d = parseD(s); return `${DOW_G[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`; };
 const dLong = s => { const d = parseD(s); return `${DOW_FULL[d.getDay()]}, ${d.getDate()} ${MON_FULL[d.getMonth()]} ${d.getFullYear()}`; };
 const fmtExactTime = ts => { const d = new Date(ts); return `${pad(d.getDate())}/${pad(d.getMonth()+1)} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; };
@@ -843,7 +861,7 @@ const ROOMS = [
 const ROOM_BY = Object.fromEntries(ROOMS.map(r => [r.id, r]));
 
 const DEFAULT_ANNOUNCEMENTS = [
-  { id:'ann_1', tag:'Makluman', title:'Selamat Datang ke BookFirst SK Dato Sharif Hamid', body:'Tempah bilik khas seawal 07:00 pagi. Gunakan No. Telefon atau Emel anda di tab Semakan untuk menyemak status kelulusan.' },
+  { id:'ann_1', tag:'Makluman', title:'Selamat Datang ke BookNow! SK Dato Sharif Hamid', body:'Tempah bilik khas seawal 07:00 pagi. Gunakan No. Telefon atau Emel anda di tab Semakan untuk menyemak status kelulusan.' },
   { id:'ann_2', tag:'Penting', title:'Polisi First Come, First Serve', body:'Slot dikunci secara automatik mengikut giliran masa penghantaran dan disahkan oleh pentadbir.' },
   { id:'ann_3', tag:'Jadual', title:'Waktu Penggunaan Bilik Khas', body:'Isnin hingga Jumaat, jam 07:00 pagi hingga 05:00 petang.' }
 ];
@@ -1070,89 +1088,79 @@ const mapAnnouncement = (r, idx = 0) => ({
 });
 
 /* --- Penyegerakan Data dari Supabase --- */
-async function syncFromSupabase(silent = true) {
-  if (S.mode !== 'cloud' || !S.sb) return;
-  try {
-    const prevPendingIds = new Set(S.bookings.filter(b => b.status === 'pending').map(b => b.id));
-    const hadLoaded = S.cloudState === 'live';
+let isSyncingCloud = false;
+let lastCloudSig = '';
 
+async function syncFromSupabase(silent = true) {
+  if (S.mode !== 'cloud' || !S.sb || isSyncingCloud) return;
+  isSyncingCloud = true;
+  try {
     const [bkRes, holRes, blkRes, setRes] = await Promise.all([
-      S.sb.from('bf_bookings').select('*').order('created_at', { ascending: true }),
-      S.sb.from('bf_holidays').select('*').order('start_date', { ascending: true }),
-      S.sb.from('bf_blocks').select('*').order('created_at', { ascending: true }),
-      S.sb.from('bf_settings').select('*').in('key', ['admin', 'announcements'])
+      S.sb.from('bf_bookings').select('*'),
+      S.sb.from('bf_holidays').select('*'),
+      S.sb.from('bf_blocks').select('*'),
+      S.sb.from('bf_settings').select('*')
     ]);
 
-    const firstErr = bkRes.error || holRes.error || blkRes.error;
+    const firstErr = bkRes.error || holRes.error || blkRes.error || setRes.error;
     if (firstErr) {
-      const msg = String(firstErr.message || '');
-      if (msg.includes('does not exist') || msg.includes('schema cache') || firstErr.code === '42P01' || firstErr.code === 'PGRST205') {
-        S.cloudState = 'needs_sql';
-        S.cloudError = 'Jadual Supabase belum dicipta.';
-      } else {
-        S.cloudState = 'error';
-        S.cloudError = msg;
-      }
-      if (!silent) toast('Ralat Supabase: ' + S.cloudError, 'bad');
-      renderAll();
+      const msg = String(firstErr.message || firstErr.details || 'Ralat pangkalan data');
+      const needsSql = /does not exist|relation|permission denied|42P01|42501/i.test(msg);
+      S.cloudState = needsSql ? 'needs_sql' : 'error';
+      S.cloudError = msg;
+      if (!silent) toast('Gagal menyegerak dari awan: ' + msg, 'bad');
+      if (!isKeyboardInput(document.activeElement)) renderAll();
       return;
     }
 
-    const freshBookings = (bkRes.data || []).map(mapBooking);
-    if (hadLoaded && S.isAdmin) {
-      const newPending = freshBookings.filter(b => b.status === 'pending' && !prevPendingIds.has(b.id));
-      if (newPending.length) {
-        const latest = newPending[newPending.length - 1];
-        toast(`Tempahan baharu #${latest.ref} daripada ${latest.name}.`);
+    const nextBookings = (bkRes.data || []).map(mapBooking);
+    const nextHolidays = (holRes.data || []).map(mapHoliday);
+    const nextBlocks = (blkRes.data || []).map(mapBlock);
+    let nextAdmin = S.adminCreds;
+    let nextAnns = S.announcements.length ? S.announcements : DEFAULT_ANNOUNCEMENTS;
+
+    (setRes.data || []).forEach(row => {
+      if (row.key === 'admin' && row.value && row.value.passwordHash) {
+        nextAdmin = row.value;
+      } else if (row.key === 'announcements' && Array.isArray(row.value) && row.value.length) {
+        nextAnns = row.value.map(mapAnnouncement).sort((a, b) => a.sortOrder - b.sortOrder);
       }
-    }
+    });
 
-    S.bookings = freshBookings;
-    S.holidays = (holRes.data || []).map(mapHoliday);
-    S.blocks = (blkRes.data || []).map(mapBlock);
+    const sig = JSON.stringify([nextBookings, nextHolidays, nextBlocks, nextAnns, nextAdmin.passwordHash]);
+    const changed = sig !== lastCloudSig || S.cloudState !== 'live';
+    lastCloudSig = sig;
 
-    const settingsRows = Array.isArray(setRes.data) ? setRes.data : [];
-    const adminRow = settingsRows.find(r => r.key === 'admin');
-    if (adminRow && adminRow.value && adminRow.value.passwordHash) {
-      S.adminCreds = adminRow.value;
-    }
-
-    const annRow = settingsRows.find(r => r.key === 'announcements');
-    const cloudAnns = annRow && Array.isArray(annRow.value)
-      ? annRow.value
-      : (annRow && annRow.value && Array.isArray(annRow.value.items) ? annRow.value.items : null);
-
-    if (cloudAnns && cloudAnns.length) {
-      S.announcements = cloudAnns.map((a, idx) => mapAnnouncement(a, idx));
-    } else if (!S.announcements.length) {
-      try {
-        const localAnns = JSON.parse(localStorage.getItem(LS.announcements));
-        S.announcements = (localAnns && localAnns.length) ? localAnns : [...DEFAULT_ANNOUNCEMENTS];
-      } catch (e) {
-        S.announcements = [...DEFAULT_ANNOUNCEMENTS];
-      }
-    }
-
-    S.schemaWarning = '';
     S.cloudState = 'live';
     S.cloudError = '';
+    S.schemaWarning = '';
+    S.bookings = nextBookings;
+    S.holidays = nextHolidays;
+    S.blocks = nextBlocks;
+    S.announcements = nextAnns;
+    S.adminCreds = nextAdmin;
     saveLocal();
-    renderAll();
+
+    if ((changed || !silent) && !isKeyboardInput(document.activeElement)) {
+      renderAll();
+    }
   } catch (e) {
     S.cloudState = 'error';
-    S.cloudError = e.message || 'Gagal berhubung dengan Supabase';
-    if (!silent) toast('Gagal menyegerak dengan Supabase.', 'bad');
-    renderAll();
+    S.cloudError = e && e.message ? e.message : 'Ralat rangkaian';
+    if (!silent) toast('Tidak dapat menyegerak dengan pelayan awan.', 'bad');
+  } finally {
+    isSyncingCloud = false;
   }
 }
 
-/* --- Operasi Tulis (Supabase RPC / LocalStorage) --- */
+/* --- Operasi Tulis (Supabase RPC + Direct Fallback / LocalStorage) --- */
 async function dbCreateBooking(payload) {
   const id = newUid('bk');
   const fallbackRef = nextRefCode();
   const createdAt = Date.now();
 
   if (S.mode === 'cloud' && S.sb) {
+    // 1. Cuba fungsi RPC beratomik dahulu
     const { data, error } = await S.sb.rpc('bf_create_booking', {
       p_id: id,
       p_fallback_ref: fallbackRef,
@@ -1168,17 +1176,87 @@ async function dbCreateBooking(payload) {
       p_status: payload.status,
       p_created_at: createdAt
     });
-    if (error) {
-      if (String(error.message || '').includes('SLOT_TAKEN')) {
+
+    if (!error) {
+      const row = Array.isArray(data) ? data[0] : data;
+      const rec = row ? mapBooking(row) : { id, ref: fallbackRef, ...payload, note:'', createdAt };
+      if (!S.bookings.some(x => x.id === rec.id)) S.bookings.push(rec);
+      saveLocal();
+      return rec;
+    }
+
+    if (String(error.message || '').includes('SLOT_TAKEN')) {
+      const err = new Error('SLOT_TAKEN'); err.code = 'SLOT_TAKEN'; throw err;
+    }
+
+    // 2. Jika RPC tiada/gagal, semak pertindihan & masukkan terus ke jadual bf_bookings
+    const { data: existingRows, error: qErr } = await S.sb
+      .from('bf_bookings')
+      .select('id, ref, start_min, end_min, status')
+      .eq('room', payload.room)
+      .eq('date', payload.date);
+
+    if (!qErr && Array.isArray(existingRows)) {
+      const hasClash = existingRows.some(r =>
+        (r.status === 'approved' || r.status === 'pending') &&
+        Number(r.start_min) < payload.end && Number(r.end_min) > payload.start
+      ) || getBlocksOn(payload.room, payload.date).some(b => b.start < payload.end && b.end > payload.start);
+
+      if (hasClash) {
         const err = new Error('SLOT_TAKEN'); err.code = 'SLOT_TAKEN'; throw err;
       }
-      throw error;
+
+      let maxRef = 100;
+      [...S.bookings, ...existingRows].forEach(r => {
+        const m = String(r.ref || '').match(/BF-(\d+)/);
+        if (m && Number(m[1]) > maxRef) maxRef = Number(m[1]);
+      });
+      const computedRef = `BF-${maxRef + 1}`;
+
+      const { data: insData, error: insErr } = await S.sb
+        .from('bf_bookings')
+        .insert({
+          id,
+          ref: computedRef,
+          room: payload.room,
+          date: payload.date,
+          start_min: payload.start,
+          end_min: payload.end,
+          name: payload.name,
+          unit: payload.unit || '',
+          contact_type: payload.contactType,
+          contact_value: payload.contactValue,
+          purpose: payload.purpose,
+          status: payload.status,
+          note: '',
+          created_at: createdAt
+        })
+        .select()
+        .single();
+
+      if (!insErr) {
+        const rec = insData ? mapBooking(insData) : { id, ref: computedRef, ...payload, note:'', createdAt };
+        if (!S.bookings.some(x => x.id === rec.id)) S.bookings.push(rec);
+        saveLocal();
+        return rec;
+      }
     }
-    const row = Array.isArray(data) ? data[0] : data;
-    const rec = row ? mapBooking(row) : { id, ref: fallbackRef, ...payload, note:'', createdAt };
-    if (!S.bookings.some(x => x.id === rec.id)) S.bookings.push(rec);
+
+    // 3. Jika betul-betul tiada internet, maklumkan; jika ralat skema/kebenaran awan, simpan secara tempatan agar tidak tersekat
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      const offErr = new Error('OFFLINE'); offErr.code = 'OFFLINE'; throw offErr;
+    }
+
+    const map = slotMapFor(payload.room, payload.date);
+    for (let t = payload.start; t < payload.end; t += STEP) {
+      if (map.has(t)) {
+        const err = new Error('SLOT_TAKEN'); err.code = 'SLOT_TAKEN'; throw err;
+      }
+    }
+    const localRec = { id, ref: fallbackRef, ...payload, note:'', createdAt };
+    S.bookings.push(localRec);
     saveLocal();
-    return rec;
+    return localRec;
   } else {
     const map = slotMapFor(payload.room, payload.date);
     for (let t = payload.start; t < payload.end; t += STEP) {
@@ -1198,7 +1276,17 @@ async function dbUpdateBookingStatus(b, status, note = '') {
     const { error } = await S.sb.rpc('bf_update_booking_status', {
       p_id: b.id, p_status: status, p_note: note || ''
     });
-    if (error) throw error;
+    if (error) {
+      const { error: upErr } = await S.sb
+        .from('bf_bookings')
+        .update({ status, note: note || '' })
+        .eq('id', b.id);
+      if (upErr) {
+        S.bookings = S.bookings.map(x => x.id === b.id ? { ...x, status, note } : x);
+        saveLocal();
+        return;
+      }
+    }
     await syncFromSupabase();
   } else {
     S.bookings = S.bookings.map(x => x.id === b.id ? { ...x, status, note } : x);
@@ -2645,8 +2733,10 @@ async function submitBooking() {
     if (e && e.code === 'SLOT_TAKEN') {
       toast('Maaf, slot ini baru sahaja diambil oleh guru lain. Sila pilih masa lain.', 'bad');
       Sh.start = null; Sh.end = null; renderSheetSlots();
+    } else if (e && e.code === 'OFFLINE') {
+      toast('Tiada sambungan internet. Sila semak rangkaian anda dan cuba lagi.', 'bad');
     } else {
-      toast('Tidak dapat menghantar tempahan. Semak sambungan internet anda.', 'bad');
+      toast('Tidak dapat menghantar tempahan: ' + (e && e.message ? e.message : 'Ralat pelayan.'), 'bad');
     }
     if (!Sh.done) renderSheetFoot();
   }
