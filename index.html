@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 /* =========================================================================
-   BookFirst — Apple Gradient Glassmorphism & Mobile-First iOS UX
+   BookFirst — Estetika Apple Aurora, Glassmorphism & iOS Mobile-First UX
    ========================================================================= */
 :root{
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,sans-serif;
@@ -31,7 +31,7 @@
   color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --bg:#090A0F; --bg-2:#161720; --sheet-bg:rgba(22,23,32,.95);
+  --bg:#090A0F; --bg-2:#161720; --sheet-bg:rgba(20,21,30,.95);
   --glass:rgba(24,25,36,.64); --glass-strong:rgba(24,25,36,.84);
   --fg:#f5f5f7; --fg-2:#c7c7cc; --fg-3:#8e8e93;
   --line:rgba(235,235,245,.15); --fill:rgba(140,140,160,.20);
@@ -83,8 +83,8 @@ a:hover{text-decoration:underline}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--glass-strong);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
 .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;border-bottom:1px solid var(--line)}
 .topbar::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px)}
-.bar{display:flex;align-items:center;gap:12px;height:62px}
-.brand{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--fg);font-weight:800;font-size:1.12rem;letter-spacing:-.025em;cursor:pointer;padding:6px 6px 6px 0;border-radius:12px;min-height:44px}
+.bar{display:flex;align-items:center;gap:10px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--fg);font-weight:800;font-size:1.12rem;letter-spacing:-.025em;cursor:pointer;padding:6px 4px 6px 0;border-radius:12px;min-height:44px}
 .mark{width:32px;height:32px;border-radius:10px;background:var(--brand);display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px rgba(94,92,230,.38);transition:transform .5s var(--spring)}
 .brand:hover .mark{transform:rotate(-8deg) scale(1.08)}
 
@@ -97,6 +97,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ind.still{transition:none}
 
 .tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+.sync-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  font-size:.74rem;font-weight:700;border:1px solid var(--line);white-space:nowrap;
+}
+.sync-pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.sync-pill.cloud{background:var(--green-bg);color:var(--green);border-color:color-mix(in srgb,var(--green) 30%,transparent)}
+.sync-pill.cloud i{animation:pulse 2s infinite}
+.sync-pill.local{background:var(--amber-bg);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 30%,transparent)}
+
 .icon-btn{width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--fill);color:var(--fg);display:grid;place-items:center;cursor:pointer;transition:transform .35s var(--spring),background-color .25s}
 .icon-btn:hover{background:var(--line);transform:scale(1.05)}
 .icon-btn:active{transform:scale(.94)}
@@ -112,6 +121,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 45%,transparent)}60%{box-shadow:0 0 0 7px transparent}}
 @keyframes sheen{to{background-position:100% 0}}
 @keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
 
 /* Hero */
 .hero{padding:46px 0 26px}
@@ -169,7 +180,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .st{
   position:absolute;left:14px;top:14px;z-index:2;display:inline-flex;align-items:center;gap:7px;
   padding:5px 12px 5px 10px;border-radius:999px;font-size:.76rem;font-weight:700;
-  background:rgba(255,255,255,.86);color:#1d1d1f;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  background:rgba(255,255,255,.88);color:#1d1d1f;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
 }
 .st i{width:8px;height:8px;border-radius:50%;background:#8e8e93}
 .st.free i{background:#30d158;color:#30d158;animation:pulse 2s infinite}
@@ -216,11 +227,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .stat span{font-size:.8rem;color:var(--fg-2);font-weight:600}
 
 /* Today Visual Timeline Dashboard */
-.panel{padding:22px;border-radius:28px;background:var(--glass-strong);border:1px solid var(--line);margin-bottom:20px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.panel{padding:22px;border-radius:28px;background:var(--glass-strong);border:1px solid var(--line);margin-bottom:20px;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
 .panel h3{margin:0 0 4px;font-size:1.08rem;letter-spacing:-.015em}
 .panel > p{margin:0 0 16px;color:var(--fg-2);font-size:.88rem}
 .tline-grid{display:grid;gap:14px}
-.tline-row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;align-items:center}
+.tline-row{display:grid;grid-template-columns:175px minmax(0,1fr);gap:14px;align-items:center}
 .tline-lbl{font-weight:700;font-size:.88rem;line-height:1.25}
 .tline-lbl small{display:block;font-weight:500;font-size:.74rem;color:var(--fg-3);margin-top:2px}
 .tline-track{position:relative;height:36px;border-radius:12px;background:var(--fill);overflow:hidden;border:1px solid var(--line)}
@@ -234,7 +245,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tline-block.hol{left:0;right:0;background:var(--red-bg);color:var(--red);justify-content:center}
 .tline-needle{position:absolute;top:0;bottom:0;width:2px;background:#ff375f;z-index:4;box-shadow:0 0 8px #ff375f}
 .tline-needle::before{content:"";position:absolute;top:-2px;left:-3px;width:8px;height:8px;border-radius:50%;background:#ff375f}
-.tline-axis{display:flex;justify-content:space-between;margin-left:184px;margin-top:6px;font-size:.7rem;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.tline-axis{display:flex;justify-content:space-between;margin-left:189px;margin-top:6px;font-size:.7rem;color:var(--fg-3);font-variant-numeric:tabular-nums}
+
+/* Holiday Banner */
+.hol-banner{
+  display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:20px;margin-bottom:18px;
+  background:var(--red-bg);border:1px solid color-mix(in srgb,var(--red) 30%,transparent);color:var(--red);font-weight:600;font-size:.9rem;
+}
 
 /* List Items */
 .list{display:grid;gap:12px}
@@ -245,9 +262,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
 }
 .item:hover{transform:translateY(-2px);box-shadow:var(--shadow-1)}
-.dbox{width:62px;padding:9px 0;border-radius:18px;text-align:center;background:var(--brand-soft);line-height:1.1}
-.dbox b{display:block;font-size:1.45rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.dbox span{font-size:.68rem;font-weight:700;color:var(--fg-2);text-transform:uppercase;letter-spacing:.07em}
+.dbox{width:64px;padding:9px 0;border-radius:18px;text-align:center;background:var(--brand-soft);line-height:1.1}
+.dbox b{display:block;font-size:1.38rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.dbox span{font-size:.66rem;font-weight:700;color:var(--fg-2);text-transform:uppercase;letter-spacing:.05em}
 .imain{min-width:0}
 .itop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .itop strong{font-size:.98rem;letter-spacing:-.015em}
@@ -275,7 +292,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .empty h3{margin:0;font-size:1.15rem;letter-spacing:-.02em}
 .empty p{margin:0 0 10px;color:var(--fg-2);max-width:42ch;font-size:.9rem}
 
-/* Forms */
+/* Forms & Code Box */
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -295,11 +312,15 @@ select.inp{
   background-repeat:no-repeat;background-position:right 13px center;
 }
 textarea.inp{resize:vertical;min-height:74px}
+textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;min-height:110px}
 .err{color:var(--red);font-size:.82rem;font-weight:600;min-height:1.1em}
 .pwd-wrap{position:relative;display:flex;align-items:center}
 .pwd-wrap .inp{padding-right:46px}
 .pwd-eye{position:absolute;right:6px;width:36px;height:36px;border:0;background:none;color:var(--fg-3);cursor:pointer;display:grid;place-items:center;border-radius:10px}
 .pwd-eye:hover{color:var(--fg)}
+.guide-list{margin:0;padding-left:18px;display:grid;gap:6px;font-size:.86rem;color:var(--fg-2)}
+.guide-list b{color:var(--fg)}
+.guide-list code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;padding:2px 6px;border-radius:6px;background:var(--fill);color:var(--fg)}
 
 /* Modal / iOS Bottom Sheet */
 dialog.sheet{
@@ -310,7 +331,7 @@ dialog.sheet[open]{
   display:flex;align-items:center;justify-content:center;
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
 }
-dialog.sheet::backdrop{background:rgba(10,8,24,.52);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);opacity:0;transition:opacity .35s var(--ease)}
+dialog.sheet::backdrop{background:rgba(10,8,24,.54);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);opacity:0;transition:opacity .35s var(--ease)}
 dialog.sheet.in::backdrop{opacity:1}
 .sh{
   position:relative;width:min(1000px,100%);max-height:100%;display:flex;flex-direction:column;
@@ -356,7 +377,7 @@ dialog.sheet.in::backdrop{opacity:1}
 .day:hover:not(:disabled){background:var(--fill)}
 .day:disabled{color:var(--fg-3);opacity:.42;cursor:not-allowed}
 .day.today{box-shadow:inset 0 0 0 1.5px var(--blue-2)}
-.day.hol-day{background:var(--red-bg);color:var(--red);opacity:.85}
+.day.hol-day{background:var(--red-bg);color:var(--red);opacity:.88}
 .day[aria-pressed="true"]{background:var(--brand-btn);color:#fff;transform:scale(1.06);box-shadow:0 8px 18px rgba(94,92,230,.38)}
 .day .dt{position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--blue-2)}
 .day[aria-pressed="true"] .dt{background:#fff}
@@ -406,11 +427,18 @@ dialog.sheet.in::backdrop{opacity:1}
 .done p{margin:0;color:var(--fg-2);max-width:44ch;font-size:.92rem}
 .recap{margin-top:4px;padding:12px 18px;border-radius:18px;background:var(--fill);font-weight:700;font-variant-numeric:tabular-nums;font-size:.9rem}
 
-/* Toasts */
-.toasts{position:fixed;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:100;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 16px}
-.toast{max-width:min(440px,100%);padding:11px 18px;border-radius:999px;background:rgba(24,25,36,.95);color:#fff;border:1px solid rgba(255,255,255,.14);font-size:.86rem;font-weight:600;box-shadow:0 14px 40px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:flex;gap:10px;align-items:center;animation:rise .45s var(--spring) both;transition:opacity .35s,transform .35s}
+/* Dynamic Island Style Toasts */
+.toasts{position:fixed;left:0;right:0;top:calc(16px + env(safe-area-inset-top,0px));z-index:120;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 16px}
+.toast{
+  max-width:min(440px,100%);padding:11px 18px;border-radius:999px;
+  background:rgba(16,17,24,.94);color:#fff;border:1px solid rgba(255,255,255,.16);
+  font-size:.86rem;font-weight:600;box-shadow:0 14px 40px rgba(0,0,0,.42);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  display:flex;gap:10px;align-items:center;animation:pop .4s var(--spring) both;
+  transition:opacity .35s,transform .35s;
+}
 .toast.bad{background:rgba(190,24,40,.96)}
-.toast.out{opacity:0;transform:translateY(10px)}
+.toast.out{opacity:0;transform:translateY(-10px) scale(.95)}
 
 /* Responsive Mobile-First */
 @media (max-width:980px){
@@ -437,7 +465,6 @@ dialog.sheet.in::backdrop{opacity:1}
   .tab .bdg{position:absolute;top:3px;right:calc(50% - 22px)}
   .ind{top:5px;bottom:5px;background:var(--fill);box-shadow:none}
   .page{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
-  .toasts{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
   .hero{padding-top:30px}
   .item{grid-template-columns:auto minmax(0,1fr)}
   .item .iact{grid-column:1/-1;justify-content:flex-start}
@@ -450,7 +477,8 @@ dialog.sheet.in::backdrop{opacity:1}
   .sh-foot{padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px))}
   .sh-foot .btn{flex:1}
   .grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .adm-pill .txt{display:none}
+  .sync-pill .txt,.adm-pill .txt,.hide-sm{display:none}
+  .sync-pill{padding:7px}
   .adm-pill{padding:4px}
 }
 @media (max-width:520px){
@@ -488,69 +516,102 @@ dialog.sheet.in::backdrop{opacity:1}
 <dialog class="sheet" id="loginSheet" aria-label="Log Masuk Admin"></dialog>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<script>
-(function(){
-'use strict';
-
-/* ================= 1. KONSTANTA & PEMBANTU ================= */
-var DAY_START=450, DAY_END=1020, STEP=30, WEEKS=4; // 07:30 - 17:00
-var DOW=['Isn','Sel','Rab','Kha','Jum','Sab','Ahd'];
-var DOW_G=['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'];
-var DOW_FULL=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
-var MON=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
-var MON_FULL=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
-var STATUS_TXT={pending:'Menunggu',approved:'Diluluskan',rejected:'Ditolak',cancelled:'Dibatalkan',block:'Dikosongkan',done:'Selesai'};
-
-var LS_KEYS={
-  bookings:'bf_v2_bookings',
-  holidays:'bf_v2_holidays',
-  blocks:'bf_v2_blocks',
-  adminPwd:'bf_v2_admin_pwd',
-  adminSess:'bf_v2_admin_sess',
-  theme:'bf_v2_theme',
-  lastUser:'bf_v2_last_user'
+<script type="module">
+/* =========================================================================
+   KONFIGURASI FIREBASE FIRESTORE (UNTUK DEPLOY KE VERCEL)
+   -------------------------------------------------------------------------
+   Tampal konfigurasi projek Firebase anda di bawah sebelum deploy ke Vercel.
+   Jika dibiarkan kosong, BookFirst berjalan dalam "Mod Tempatan" (localStorage)
+   atau menggunakan konfigurasi ujian daripada tab "Tetapan & Awan" Admin.
+   ========================================================================= */
+const FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
 };
 
-var $=function(s,r){return (r||document).querySelector(s);};
-var pad=function(n){return String(n).padStart(2,'0');};
-var ymd=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());};
-var parseD=function(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);};
-var addDays=function(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);};
-var fm=function(m){return pad(Math.floor(m/60))+':'+pad(m%60);};
-var isWeekend=function(s){var g=parseD(s).getDay();return g===0||g===6;};
-var todayStr=function(){return ymd(new Date());};
-var nowMin=function(){var n=new Date();return n.getHours()*60+n.getMinutes();};
-function dur(m){var h=Math.floor(m/60),r=m%60;return (h?h+' j':'')+(h&&r?' ':'')+(r?r+' min':'');}
-function dShort(s){var d=parseD(s);return DOW_G[d.getDay()]+', '+d.getDate()+' '+MON[d.getMonth()];}
-function dLong(s){var d=parseD(s);return DOW_FULL[d.getDay()]+', '+d.getDate()+' '+MON_FULL[d.getMonth()]+' '+d.getFullYear();}
-function fmtExactTime(ts){var d=new Date(ts);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());}
-function endDT(b){var d=parseD(b.date);d.setHours(Math.floor(b.end/60),b.end%60,0,0);return d;}
-function isPastSlot(date,m){var t=todayStr();if(date<t) return true;if(date===t&&m+STEP<=nowMin()) return true;return false;}
-function isPastBooking(b){return endDT(b)<new Date();}
-function clamp(s,n){s=String(s||'').trim();return s.length>n?s.slice(0,n):s;}
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {
+  getFirestore, collection, doc, setDoc, deleteDoc, updateDoc,
+  onSnapshot, runTransaction
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-function h(tag,attrs){
-  var el=document.createElement(tag);
-  if(attrs){Object.keys(attrs).forEach(function(k){
-    var v=attrs[k]; if(v==null||v===false) return;
-    if(k==='class') el.className=v;
-    else if(k==='html') el.innerHTML=v;
-    else if(k==='style'&&typeof v==='object'){Object.keys(v).forEach(function(s){if(s.indexOf('--')===0) el.style.setProperty(s,v[s]); else el.style[s]=v[s];});}
-    else if(k.slice(0,2)==='on') el.addEventListener(k.slice(2).toLowerCase(),v);
-    else if(v===true) el.setAttribute(k,'');
-    else el.setAttribute(k,v);
-  });}
-  for(var i=2;i<arguments.length;i++) add(el,arguments[i]);
-  return el;
+/* ================= 1. KONSTANTA & PEMBANTU ================= */
+const DAY_START = 450, DAY_END = 1020, STEP = 30, WEEKS = 4; // 07:30 - 17:00
+const DOW = ['Isn','Sel','Rab','Kha','Jum','Sab','Ahd'];
+const DOW_G = ['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'];
+const DOW_FULL = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+const MON = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+const MON_FULL = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+const STATUS_TXT = { pending:'Menunggu', approved:'Diluluskan', rejected:'Ditolak', cancelled:'Dibatalkan', block:'Dikosongkan', done:'Selesai' };
+
+const LS = {
+  bookings: 'bf_v3_bookings',
+  holidays: 'bf_v3_holidays',
+  blocks: 'bf_v3_blocks',
+  adminSettings: 'bf_v3_admin_settings',
+  adminSess: 'bf_v3_admin_sess',
+  theme: 'bf_v3_theme',
+  lastUser: 'bf_v3_last_user',
+  fbOverride: 'bf_firebase_override'
+};
+
+const $ = (s, r = document) => r.querySelector(s);
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseD = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const fm = m => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+const isWeekend = s => { const g = parseD(s).getDay(); return g === 0 || g === 6; };
+const todayStr = () => ymd(new Date());
+const nowMin = () => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); };
+const dur = m => { const h = Math.floor(m / 60), r = m % 60; return `${h ? h + ' j' : ''}${h && r ? ' ' : ''}${r ? r + ' min' : ''}`; };
+const dShort = s => { const d = parseD(s); return `${DOW_G[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`; };
+const dLong = s => { const d = parseD(s); return `${DOW_FULL[d.getDay()]}, ${d.getDate()} ${MON_FULL[d.getMonth()]} ${d.getFullYear()}`; };
+const fmtExactTime = ts => { const d = new Date(ts); return `${pad(d.getDate())}/${pad(d.getMonth()+1)} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; };
+const endDT = b => { const d = parseD(b.date); d.setHours(Math.floor(b.end / 60), b.end % 60, 0, 0); return d; };
+const isPastSlot = (date, m) => { const t = todayStr(); return date < t || (date === t && m + STEP <= nowMin()); };
+const isPastBooking = b => endDT(b) < new Date();
+const clamp = (s, n) => { s = String(s || '').trim(); return s.length > n ? s.slice(0, n) : s; };
+const newUid = p => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+
+async function sha256(str) {
+  const buf = new TextEncoder().encode(str);
+  const hash = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
-function add(el,kid){
-  if(kid==null||kid===false) return;
-  if(Array.isArray(kid)){kid.forEach(function(k){add(el,k);});return;}
-  el.append(kid.nodeType?kid:document.createTextNode(String(kid)));
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'html') el.innerHTML = v;
+      else if (k === 'style' && typeof v === 'object') {
+        for (const [sk, sv] of Object.entries(v)) {
+          if (sk.startsWith('--')) el.style.setProperty(sk, sv);
+          else el.style[sk] = sv;
+        }
+      } else if (k.startsWith('on')) el.addEventListener(k.slice(2).toLowerCase(), v);
+      else if (v === true) el.setAttribute(k, '');
+      else el.setAttribute(k, v);
+    }
+  }
+  const appendKid = kid => {
+    if (kid == null || kid === false) return;
+    if (Array.isArray(kid)) kid.forEach(appendKid);
+    else el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  };
+  kids.forEach(appendKid);
+  return el;
 }
 
 /* ================= 2. IKON SVG ================= */
-var P={
+const P = {
   laptop:'<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/>',
   projector:'<rect x="3" y="8" width="18" height="9" rx="2.5"/><circle cx="15.5" cy="12.5" r="2.2"/><path d="M6 17v2M18 17v2M6.5 12.5h3"/>',
   desktop:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
@@ -568,696 +629,889 @@ var P={
   eye:'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/>',
   phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6.3 6.3l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/>',
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
-  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>'
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',
+  cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>'
 };
-function ic(name,size){
-  size=size||18;
-  return h('span',{class:'ic',html:'<svg viewBox="0 0 24 24" width="'+size+'" height="'+size+'" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[name]+'</svg>'});
-}
+const ic = (name, size = 18) => h('span', { class:'ic', html:`<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name]}</svg>` });
 
 /* ================= 3. 3 BILIK KHAS & ILUSTRASI SVG APPLE GRADIENT ================= */
-var ROOMS=[
-  {id:'makmal',name:'Makmal Komputer Sekolah',blurb:'Untuk kelas ICT, latihan dalam talian dan bengkel. Setiap murid mempunyai laptop sendiri.',
-   gear:[{i:'laptop',n:20,t:'Laptop murid'},{i:'laptop',n:1,t:'Laptop guru'},{i:'projector',n:1,t:'LCD Projector'}]},
-  {id:'pusat',name:'Pusat Sumber Sekolah',blurb:'Ruang rujukan, NILAM digital dan carian maklumat dengan komputer untuk kegunaan bersama.',
-   gear:[{i:'desktop',n:4,t:'Komputer'}]},
-  {id:'mesyuarat',name:'Bilik Mesyuarat',blurb:'Untuk mesyuarat rasmi, taklimat panitia dan perbincangan, lengkap dengan paparan TV.',
-   gear:[{i:'tv',n:1,t:'TV'}]}
+const ROOMS = [
+  { id:'makmal', name:'Makmal Komputer Sekolah', blurb:'Untuk kelas ICT, latihan dalam talian dan bengkel. Setiap murid mempunyai laptop sendiri.',
+    gear:[{ i:'laptop', n:20, t:'Laptop murid' }, { i:'laptop', n:1, t:'Laptop guru' }, { i:'projector', n:1, t:'LCD Projector' }] },
+  { id:'pusat', name:'Pusat Sumber Sekolah', blurb:'Ruang rujukan, NILAM digital dan carian maklumat dengan komputer untuk kegunaan bersama.',
+    gear:[{ i:'desktop', n:4, t:'Komputer' }] },
+  { id:'mesyuarat', name:'Bilik Mesyuarat', blurb:'Untuk mesyuarat rasmi, taklimat panitia dan perbincangan, lengkap dengan paparan TV.',
+    gear:[{ i:'tv', n:1, t:'TV' }] }
 ];
-var ROOM_BY={}; ROOMS.forEach(function(r){ROOM_BY[r.id]=r;});
+const ROOM_BY = Object.fromEntries(ROOMS.map(r => [r.id, r]));
 
-function rng(seed){var s=seed>>>0;return function(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
-function R(x,y,w,hh,f,rx,ex){return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="'+(rx||0).toFixed(1)+'" fill="'+f+'" '+(ex||'')+'/>';}
-function svgUri(s){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);}
-var HEAD='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">';
-function grad(id,a,b,x2,y2){return '<linearGradient id="'+id+'" x1="0" y1="0" x2="'+(x2==null?1:x2)+'" y2="'+(y2==null?1:y2)+'"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>';}
-var SCREEN='<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset=".55" stop-color="#bf5af2"/><stop offset="1" stop-color="#ff375f"/></linearGradient>';
+function rng(seed){let s=seed>>>0;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
+const R = (x,y,w,hh,f,rx=0,ex='') => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" rx="${rx.toFixed(1)}" fill="${f}" ${ex}/>`;
+const svgUri = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+const HEAD = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">';
+const grad = (id,a,b,x2=1,y2=1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const SCREEN = '<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset=".55" stop-color="#bf5af2"/><stop offset="1" stop-color="#ff375f"/></linearGradient>';
 
 function sceneMakmal(){
-  var o=HEAD+'<defs>'+grad('w','#dbe8ff','#eee2ff')+grad('f','#cdd8f0','#a3b3d8',0,1)+SCREEN+grad('l','#64d2ff','#5e5ce6')+'</defs>';
-  o+=R(0,0,640,236,'url(#w)')+R(0,236,640,164,'url(#f)')+R(0,232,640,6,'#fff',0,'opacity=".65"');
-  o+='<polygon points="314,16 326,16 438,158 202,158" fill="#fff" opacity=".28"/>';
-  o+=R(196,22,248,8,'#8e8e93',4)+R(204,30,232,128,'url(#s)',8);
-  o+=R(228,58,120,10,'#fff',5,'opacity=".9"')+R(228,78,168,8,'#fff',4,'opacity=".55"')+R(228,94,138,8,'#fff',4,'opacity=".55"');
-  o+='<circle cx="396" cy="126" r="17" fill="none" stroke="#fff" stroke-width="6" opacity=".85"/>';
-  o+=R(296,0,48,16,'#3a3a3c',6)+'<circle cx="320" cy="16" r="5" fill="#ffd60a"/>';
-  o+=R(34,56,122,84,'#fff',8,'opacity=".92"')+'<path d="M50 78h62M50 95h86M50 112h46" stroke="#0a84ff" stroke-width="4" stroke-linecap="round" opacity=".7"/>';
-  o+=R(486,52,112,86,'#fff',10,'opacity=".6"')+R(494,60,96,70,'url(#s)',6,'opacity=".28"');
-  o+=R(486,176,116,10,'#fff',4)+R(492,186,6,40,'#c7c7cc')+R(590,186,6,40,'#c7c7cc');
-  o+=R(520,172,40,4,'#8e8e93',2)+R(524,148,32,24,'#ff9f0a',3)+'<circle cx="540" cy="160" r="3.2" fill="#fff" opacity=".9"/>';
-  for(var r=0;r<5;r++){
-    var sc=0.62+r*0.14, y=252+r*30;
-    for(var c=0;c<4;c++){
-      var x=320+(c-1.5)*128*sc;
-      o+='<ellipse cx="'+x.toFixed(1)+'" cy="'+(y+14*sc).toFixed(1)+'" rx="'+(52*sc).toFixed(1)+'" ry="'+(4*sc).toFixed(1)+'" fill="#1d1d1f" opacity=".08"/>';
-      o+=R(x-50*sc,y,100*sc,9*sc,'#fff',3*sc)+R(x-17*sc,y+13*sc,34*sc,11*sc,'#5e5ce6',5*sc,'opacity=".7"');
-      o+=R(x-21*sc,y-3*sc,42*sc,4*sc,'#8e8e93',2*sc)+R(x-18*sc,y-25*sc,36*sc,22*sc,'url(#l)',3*sc);
-      o+='<circle cx="'+x.toFixed(1)+'" cy="'+(y-14*sc).toFixed(1)+'" r="'+(3*sc).toFixed(1)+'" fill="#fff" opacity=".9"/>';
+  let o = HEAD+'<defs>'+grad('w','#dbe8ff','#eee2ff')+grad('f','#cdd8f0','#a3b3d8',0,1)+SCREEN+grad('l','#64d2ff','#5e5ce6')+'</defs>';
+  o += R(0,0,640,236,'url(#w)')+R(0,236,640,164,'url(#f)')+R(0,232,640,6,'#fff',0,'opacity=".65"');
+  o += '<polygon points="314,16 326,16 438,158 202,158" fill="#fff" opacity=".28"/>';
+  o += R(196,22,248,8,'#8e8e93',4)+R(204,30,232,128,'url(#s)',8);
+  o += R(228,58,120,10,'#fff',5,'opacity=".9"')+R(228,78,168,8,'#fff',4,'opacity=".55"')+R(228,94,138,8,'#fff',4,'opacity=".55"');
+  o += '<circle cx="396" cy="126" r="17" fill="none" stroke="#fff" stroke-width="6" opacity=".85"/>';
+  o += R(296,0,48,16,'#3a3a3c',6)+'<circle cx="320" cy="16" r="5" fill="#ffd60a"/>';
+  o += R(34,56,122,84,'#fff',8,'opacity=".92"')+'<path d="M50 78h62M50 95h86M50 112h46" stroke="#0a84ff" stroke-width="4" stroke-linecap="round" opacity=".7"/>';
+  o += R(486,52,112,86,'#fff',10,'opacity=".6"')+R(494,60,96,70,'url(#s)',6,'opacity=".28"');
+  o += R(486,176,116,10,'#fff',4)+R(492,186,6,40,'#c7c7cc')+R(590,186,6,40,'#c7c7cc');
+  o += R(520,172,40,4,'#8e8e93',2)+R(524,148,32,24,'#ff9f0a',3)+'<circle cx="540" cy="160" r="3.2" fill="#fff" opacity=".9"/>';
+  for(let r=0;r<5;r++){
+    const sc=0.62+r*0.14, y=252+r*30;
+    for(let c=0;c<4;c++){
+      const x=320+(c-1.5)*128*sc;
+      o += `<ellipse cx="${x.toFixed(1)}" cy="${(y+14*sc).toFixed(1)}" rx="${(52*sc).toFixed(1)}" ry="${(4*sc).toFixed(1)}" fill="#1d1d1f" opacity=".08"/>`;
+      o += R(x-50*sc,y,100*sc,9*sc,'#fff',3*sc)+R(x-17*sc,y+13*sc,34*sc,11*sc,'#5e5ce6',5*sc,'opacity=".7"');
+      o += R(x-21*sc,y-3*sc,42*sc,4*sc,'#8e8e93',2*sc)+R(x-18*sc,y-25*sc,36*sc,22*sc,'url(#l)',3*sc);
+      o += `<circle cx="${x.toFixed(1)}" cy="${(y-14*sc).toFixed(1)}" r="${(3*sc).toFixed(1)}" fill="#fff" opacity=".9"/>`;
     }
   }
   return svgUri(o+'</svg>');
 }
 function scenePusat(){
-  var rnd=rng(11), cols=['#0a84ff','#5e5ce6','#bf5af2','#ff375f','#ff9f0a','#30d158','#64d2ff','#ffd60a'];
-  var o=HEAD+'<defs>'+grad('w','#ffe9dc','#ffe0ee')+grad('f','#f2dfcf','#e0c1ac',0,1)+grad('m','#64d2ff','#0a84ff')+'</defs>';
-  o+=R(0,0,640,250,'url(#w)')+R(0,250,640,150,'url(#f)')+R(0,246,640,6,'#fff',0,'opacity=".6"');
-  for(var i=0;i<3;i++){
-    var x=28+i*196,y=26,w=180,hh=196;
-    o+=R(x,y,w,hh,'#d7a96f',10)+R(x+8,y+8,w-16,hh-16,'#f4dcb8',6);
-    var rows=4, rh=(hh-16)/rows;
-    for(var r=0;r<rows;r++){
-      var bx=x+14, by=y+8+(r+1)*rh;
+  const rnd=rng(11), cols=['#0a84ff','#5e5ce6','#bf5af2','#ff375f','#ff9f0a','#30d158','#64d2ff','#ffd60a'];
+  let o = HEAD+'<defs>'+grad('w','#ffe9dc','#ffe0ee')+grad('f','#f2dfcf','#e0c1ac',0,1)+grad('m','#64d2ff','#0a84ff')+'</defs>';
+  o += R(0,0,640,250,'url(#w)')+R(0,250,640,150,'url(#f)')+R(0,246,640,6,'#fff',0,'opacity=".6"');
+  for(let i=0;i<3;i++){
+    const x=28+i*196,y=26,w=180,hh=196;
+    o += R(x,y,w,hh,'#d7a96f',10)+R(x+8,y+8,w-16,hh-16,'#f4dcb8',6);
+    const rows=4, rh=(hh-16)/rows;
+    for(let r=0;r<rows;r++){
+      let bx=x+14, by=y+8+(r+1)*rh;
       while(bx<x+w-24){
-        var bw=7+Math.floor(rnd()*7), bh=rh*(0.55+rnd()*0.33);
-        o+=R(bx,by-5-bh,bw,bh,cols[Math.floor(rnd()*cols.length)],1.5);
-        bx+=bw+1.5;
+        const bw=7+Math.floor(rnd()*7), bh=rh*(0.55+rnd()*0.33);
+        o += R(bx,by-5-bh,bw,bh,cols[Math.floor(rnd()*cols.length)],1.5);
+        bx += bw+1.5;
       }
-      o+=R(x+8,by-5,w-16,5,'#b98550',2);
+      o += R(x+8,by-5,w-16,5,'#b98550',2);
     }
   }
-  o+=R(70,302,500,14,'#fff',7)+R(90,316,8,52,'#c7c7cc')+R(542,316,8,52,'#c7c7cc');
-  for(var k=0;k<4;k++){
-    var cx=130+k*127;
-    o+=R(cx-26,330,52,24,'#5e5ce6',12,'opacity=".8"');
-    o+=R(cx-42,236,84,54,'#1c1c1e',7)+R(cx-37,241,74,44,'url(#m)',4)+R(cx-4,290,8,10,'#8e8e93')+R(cx-16,298,32,4,'#8e8e93',2);
-    o+=R(cx-24,246,34,4,'#fff',2,'opacity=".8"')+R(cx-24,255,48,4,'#fff',2,'opacity=".45"')+R(cx-24,264,26,4,'#fff',2,'opacity=".45"');
-    o+=R(cx-27,305,54,6,'#e5e5ea',3);
+  o += R(70,302,500,14,'#fff',7)+R(90,316,8,52,'#c7c7cc')+R(542,316,8,52,'#c7c7cc');
+  for(let k=0;k<4;k++){
+    const cx=130+k*127;
+    o += R(cx-26,330,52,24,'#5e5ce6',12,'opacity=".8"');
+    o += R(cx-42,236,84,54,'#1c1c1e',7)+R(cx-37,241,74,44,'url(#m)',4)+R(cx-4,290,8,10,'#8e8e93')+R(cx-16,298,32,4,'#8e8e93',2);
+    o += R(cx-24,246,34,4,'#fff',2,'opacity=".8"')+R(cx-24,255,48,4,'#fff',2,'opacity=".45"')+R(cx-24,264,26,4,'#fff',2,'opacity=".45"');
+    o += R(cx-27,305,54,6,'#e5e5ea',3);
   }
-  o+=R(220,0,60,8,'#fff',4,'opacity=".9"')+R(380,0,60,8,'#fff',4,'opacity=".9"');
+  o += R(220,0,60,8,'#fff',4,'opacity=".9"')+R(380,0,60,8,'#fff',4,'opacity=".9"');
   return svgUri(o+'</svg>');
 }
 function sceneMesyuarat(){
-  var o=HEAD+'<defs>'+grad('w','#e6eeff','#f1e6ff')+grad('f','#d3dbed','#aebad8',0,1)+SCREEN+grad('sky','#9ad0ff','#ffd1b0',0,1)+grad('t','#f7efe4','#e2cfb8',0,1)+'</defs>';
-  o+=R(0,0,640,250,'url(#w)')+R(0,250,640,150,'url(#f)')+R(0,246,640,6,'#fff',0,'opacity=".6"');
-  o+=R(40,38,130,114,'#fff',10)+R(48,46,114,98,'url(#sky)',6)+R(103,46,4,98,'#fff')+R(48,93,114,4,'#fff');
-  o+='<ellipse cx="362" cy="170" rx="150" ry="14" fill="#bf5af2" opacity=".18"/>';
-  o+=R(262,36,200,118,'#1c1c1e',9)+R(268,42,188,106,'url(#s)',5);
-  o+='<circle cx="320" cy="96" r="22" fill="none" stroke="#fff" stroke-width="7" opacity=".85"/>'+R(356,82,70,9,'#fff',4,'opacity=".9"')+R(356,100,50,7,'#fff',3,'opacity=".55"');
-  o+=R(298,160,128,8,'#d1d1d6',4);
-  for(var i=0;i<5;i++) o+=R(150+i*75,196,52,28,'#5e5ce6',13,'opacity=".85"');
-  o+=R(118,222,404,106,'url(#t)',48)+R(136,232,368,44,'#fff',34,'opacity=".28"');
-  o+=R(200,262,36,26,'#fff',3)+R(262,266,36,26,'#fff',3,'opacity=".9"')+R(400,258,40,28,'#fff',3);
-  o+='<circle cx="338" cy="278" r="9" fill="#ff9f0a"/><circle cx="470" cy="280" r="7" fill="#30d158"/>';
-  for(var j=0;j<5;j++) o+=R(150+j*75,322,52,28,'#5e5ce6',13);
-  o+=R(80,252,30,44,'#5e5ce6',14)+R(530,252,30,44,'#5e5ce6',14);
+  let o = HEAD+'<defs>'+grad('w','#e6eeff','#f1e6ff')+grad('f','#d3dbed','#aebad8',0,1)+SCREEN+grad('sky','#9ad0ff','#ffd1b0',0,1)+grad('t','#f7efe4','#e2cfb8',0,1)+'</defs>';
+  o += R(0,0,640,250,'url(#w)')+R(0,250,640,150,'url(#f)')+R(0,246,640,6,'#fff',0,'opacity=".6"');
+  o += R(40,38,130,114,'#fff',10)+R(48,46,114,98,'url(#sky)',6)+R(103,46,4,98,'#fff')+R(48,93,114,4,'#fff');
+  o += '<ellipse cx="362" cy="170" rx="150" ry="14" fill="#bf5af2" opacity=".18"/>';
+  o += R(262,36,200,118,'#1c1c1e',9)+R(268,42,188,106,'url(#s)',5);
+  o += '<circle cx="320" cy="96" r="22" fill="none" stroke="#fff" stroke-width="7" opacity=".85"/>'+R(356,82,70,9,'#fff',4,'opacity=".9"')+R(356,100,50,7,'#fff',3,'opacity=".55"');
+  o += R(298,160,128,8,'#d1d1d6',4);
+  for(let i=0;i<5;i++) o += R(150+i*75,196,52,28,'#5e5ce6',13,'opacity=".85"');
+  o += R(118,222,404,106,'url(#t)',48)+R(136,232,368,44,'#fff',34,'opacity=".28"');
+  o += R(200,262,36,26,'#fff',3)+R(262,266,36,26,'#fff',3,'opacity=".9"')+R(400,258,40,28,'#fff',3);
+  o += '<circle cx="338" cy="278" r="9" fill="#ff9f0a"/><circle cx="470" cy="280" r="7" fill="#30d158"/>';
+  for(let j=0;j<5;j++) o += R(150+j*75,322,52,28,'#5e5ce6',13);
+  o += R(80,252,30,44,'#5e5ce6',14)+R(530,252,30,44,'#5e5ce6',14);
   return svgUri(o+'</svg>');
 }
-var IMG={makmal:sceneMakmal(),pusat:scenePusat(),mesyuarat:sceneMesyuarat()};
+const IMG = { makmal:sceneMakmal(), pusat:scenePusat(), mesyuarat:sceneMesyuarat() };
 
-/* ================= 4. STATE & LOCALSTORAGE ================= */
-var S={
-  theme:'dark',
-  isAdmin:false,
-  adminPwd:'BookFirst2026',
-  view:'rooms', // 'rooms' | 'today' | 'admin'
-  animUntil:0,
-  bookings:[],
-  holidays:[],
-  blocks:[],
-  ui:{
-    todayFilter:'all',
-    admTab:'queue', // 'queue' | 'all' | 'schedule' | 'settings'
-    fRoom:'all', fStatus:'all',
-    rejecting:null, rejNote:{}, confirmId:null,
-    hol:{start:'',end:'',reason:''},
-    blk:{room:'all',type:'date',date:'',dow:5,start:750,end:870,reason:''}
+/* ================= 4. STATE & DATA LAYER (FIRESTORE + LOCAL FALLBACK) ================= */
+const S = {
+  mode: 'local', // 'cloud' | 'local'
+  db: null,
+  projectId: '',
+  configSource: '', // 'code' | 'override' | ''
+  theme: 'dark',
+  isAdmin: false,
+  adminCreds: { username: 'admin', passwordHash: '' },
+  view: 'rooms', // 'rooms' | 'today' | 'admin'
+  animUntil: 0,
+  bookings: [],
+  holidays: [],
+  blocks: [],
+  ui: {
+    todayFilter: 'all',
+    admTab: 'queue', // 'queue' | 'all' | 'schedule' | 'settings'
+    fRoom: 'all', fStatus: 'all',
+    rejecting: null, rejNote: {}, confirmId: null, busy: {},
+    hol: { startDate:'', endDate:'', room:'all', title:'' },
+    blk: { mode:'date', date:'', weekday:5, start:750, end:870, room:'all', reason:'' }
   }
 };
 
-function seedData(){
-  var t=todayStr(), now=Date.now();
+function getActiveFirebaseConfig() {
+  if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
+    return { cfg: FIREBASE_CONFIG, source: 'code' };
+  }
+  try {
+    const raw = localStorage.getItem(LS.fbOverride);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.apiKey && parsed.projectId) return { cfg: parsed, source: 'override' };
+    }
+  } catch (e) {}
+  return { cfg: null, source: '' };
+}
+
+function seedLocalData() {
+  const t = todayStr(), now = Date.now();
   return {
-    bookings:[
-      {id:'BF-101',room:'makmal',date:t,start:480,end:600,name:'Cikgu Nurul Aina',contactType:'phone',contact:'012-7845210',unit:'4 Amanah',purpose:'PdPc Amali Sains Komputer: Hamparan Elektronik',status:'approved',note:'',at:now-1000*60*180},
-      {id:'BF-102',room:'mesyuarat',date:t,start:630,end:720,name:'En. Mohd Hafiz',contactType:'email',contact:'hafiz.ismail@moe-dl.edu.my',unit:'Unit Kokurikulum',purpose:'Mesyuarat Penyelarasan Hari Sukan',status:'approved',note:'',at:now-1000*60*125},
-      {id:'BF-103',room:'pusat',date:t,start:870,end:960,name:'Pn. Kavitha',contactType:'phone',contact:'019-4512388',unit:'3 Bestari',purpose:'Program NILAM Digital & Kajian Sejarah',status:'pending',note:'',at:now-1000*60*45},
-      {id:'BF-104',room:'makmal',date:t,start:840,end:930,name:'Cikgu Ahmad Syafiq',contactType:'email',contact:'syafiq.roslan@moe-dl.edu.my',unit:'5 Sains',purpose:'Bengkel Asas Pengaturcaraan Python',status:'pending',note:'',at:now-1000*60*12}
+    bookings: [
+      { id:'b_101', ref:'BF-101', room:'makmal', date:t, start:480, end:600, name:'Cikgu Nurul Aina', unit:'4 Amanah', contactType:'phone', contactValue:'012-7845210', purpose:'PdPc Amali Sains Komputer: Hamparan Elektronik', status:'approved', note:'', createdAt:now - 1000*60*180 },
+      { id:'b_102', ref:'BF-102', room:'mesyuarat', date:t, start:630, end:720, name:'En. Mohd Hafiz', unit:'Unit Kokurikulum', contactType:'email', contactValue:'hafiz.ismail@moe-dl.edu.my', purpose:'Mesyuarat Penyelarasan Hari Sukan', status:'approved', note:'', createdAt:now - 1000*60*125 },
+      { id:'b_103', ref:'BF-103', room:'pusat', date:t, start:870, end:960, name:'Pn. Kavitha', unit:'3 Bestari', contactType:'phone', contactValue:'019-4512388', purpose:'Program NILAM Digital & Kajian Sejarah', status:'pending', note:'', createdAt:now - 1000*60*45 },
+      { id:'b_104', ref:'BF-104', room:'makmal', date:t, start:840, end:930, name:'Cikgu Ahmad Syafiq', unit:'5 Sains', contactType:'email', contactValue:'syafiq.roslan@moe-dl.edu.my', purpose:'Bengkel Asas Pengaturcaraan Python', status:'pending', note:'', createdAt:now - 1000*60*12 }
     ],
-    holidays:[
-      {id:'HOL-1',start:ymd(addDays(new Date(),5)),end:ymd(addDays(new Date(),5)),reason:'Hari Sukan Tahunan Sekolah'}
+    holidays: [
+      { id:'hol_1', startDate:ymd(addDays(new Date(), 5)), endDate:ymd(addDays(new Date(), 5)), room:'all', title:'Hari Sukan Tahunan Sekolah', createdAt:now - 1000*60*300 }
     ],
-    blocks:[
-      {id:'BLK-1',room:'all',type:'weekly',date:'',dow:5,start:735,end:885,reason:'Rehat & Solat Jumaat'},
-      {id:'BLK-2',room:'makmal',type:'date',date:t,dow:null,start:750,end:810,reason:'Penyelenggaraan Berkala Laptop'}
+    blocks: [
+      { id:'blk_1', mode:'weekly', date:'', weekday:5, start:735, end:885, room:'all', reason:'Rehat & Solat Jumaat', createdAt:now - 1000*60*300 },
+      { id:'blk_2', mode:'date', date:t, weekday:null, start:750, end:810, room:'makmal', reason:'Penyelenggaraan Berkala Laptop', createdAt:now - 1000*60*200 }
     ]
   };
 }
 
-function loadAll(){
-  var seed=seedData();
-  try{
-    S.bookings=JSON.parse(localStorage.getItem(LS_KEYS.bookings))||seed.bookings;
-    S.holidays=JSON.parse(localStorage.getItem(LS_KEYS.holidays))||seed.holidays;
-    S.blocks=JSON.parse(localStorage.getItem(LS_KEYS.blocks))||seed.blocks;
-    S.adminPwd=localStorage.getItem(LS_KEYS.adminPwd)||'BookFirst2026';
-    S.isAdmin=localStorage.getItem(LS_KEYS.adminSess)==='1';
-    S.theme=localStorage.getItem(LS_KEYS.theme)||'dark';
-  }catch(e){
-    S.bookings=seed.bookings; S.holidays=seed.holidays; S.blocks=seed.blocks;
-  }
-  document.documentElement.setAttribute('data-theme',S.theme);
-}
-function saveAll(){
-  try{
-    localStorage.setItem(LS_KEYS.bookings,JSON.stringify(S.bookings));
-    localStorage.setItem(LS_KEYS.holidays,JSON.stringify(S.holidays));
-    localStorage.setItem(LS_KEYS.blocks,JSON.stringify(S.blocks));
-    localStorage.setItem(LS_KEYS.adminPwd,S.adminPwd);
-    localStorage.setItem(LS_KEYS.adminSess,S.isAdmin?'1':'0');
-    localStorage.setItem(LS_KEYS.theme,S.theme);
-  }catch(e){}
-}
-function getLastUser(){
-  try{return JSON.parse(localStorage.getItem(LS_KEYS.lastUser))||{};}catch(e){return {};}
-}
-function setLastUser(u){
-  try{localStorage.setItem(LS_KEYS.lastUser,JSON.stringify(u));}catch(e){}
+function saveLocal() {
+  try {
+    localStorage.setItem(LS.bookings, JSON.stringify(S.bookings));
+    localStorage.setItem(LS.holidays, JSON.stringify(S.holidays));
+    localStorage.setItem(LS.blocks, JSON.stringify(S.blocks));
+    localStorage.setItem(LS.adminSettings, JSON.stringify(S.adminCreds));
+  } catch (e) {}
 }
 
-/* ================= 5. LOGIK JADUAL, CUTI & PENGESANAN SLOT ================= */
-function getHolidayOn(dateStr){
-  return S.holidays.find(function(x){return dateStr>=x.start && dateStr<=x.end;})||null;
+function getLastUser() { try { return JSON.parse(localStorage.getItem(LS.lastUser)) || {}; } catch (e) { return {}; } }
+function setLastUser(u) { try { localStorage.setItem(LS.lastUser, JSON.stringify(u)); } catch (e) {} }
+
+function slotKeys(room, date, start, end) {
+  const keys = [];
+  for (let t = start; t < end; t += STEP) {
+    keys.push(`${room}_${date}_${pad(Math.floor(t / 60))}${pad(t % 60)}`);
+  }
+  return keys;
 }
-function getBlocksOn(roomId,dateStr){
-  var dow=parseD(dateStr).getDay();
-  return S.blocks.filter(function(b){
-    var rOk=(b.room==='all'||b.room===roomId);
-    var dOk=(b.type==='weekly')?(Number(b.dow)===dow):(b.date===dateStr);
+
+function nextRefCode() {
+  let max = 100;
+  S.bookings.forEach(b => {
+    const m = String(b.ref || '').match(/BF-(\d+)/);
+    if (m && Number(m[1]) > max) max = Number(m[1]);
+  });
+  return `BF-${max + 1}`;
+}
+
+/* --- Operasi Data (Cloud Firestore / LocalStorage) --- */
+async function dbCreateBooking(payload) {
+  const id = newUid('bk');
+  const refCode = nextRefCode();
+  const createdAt = Date.now();
+  const record = {
+    ref: refCode, room: payload.room, date: payload.date, start: payload.start, end: payload.end,
+    name: payload.name, unit: payload.unit, contactType: payload.contactType, contactValue: payload.contactValue,
+    purpose: payload.purpose, status: payload.status, note: '', createdAt
+  };
+
+  if (S.mode === 'cloud' && S.db) {
+    const keys = slotKeys(payload.room, payload.date, payload.start, payload.end);
+    await runTransaction(S.db, async (tx) => {
+      // Semak semua kunci slot secara atomik
+      const slotRefs = keys.map(k => doc(S.db, 'slots', k));
+      const snaps = await Promise.all(slotRefs.map(r => tx.get(r)));
+      for (const snap of snaps) {
+        if (snap.exists()) {
+          const err = new Error('SLOT_TAKEN');
+          err.code = 'SLOT_TAKEN';
+          throw err;
+        }
+      }
+      // Kunci semua slot & cipta dokumen tempahan dalam transaksi yang sama
+      slotRefs.forEach(r => tx.set(r, { bookingId: id, createdAt }));
+      tx.set(doc(S.db, 'bookings', id), record);
+    });
+    return { id, ...record };
+  } else {
+    // Semakan tempatan
+    const map = slotMapFor(payload.room, payload.date);
+    for (let t = payload.start; t < payload.end; t += STEP) {
+      if (map.has(t)) {
+        const err = new Error('SLOT_TAKEN');
+        err.code = 'SLOT_TAKEN';
+        throw err;
+      }
+    }
+    const full = { id, ...record };
+    S.bookings.push(full);
+    saveLocal();
+    return full;
+  }
+}
+
+async function dbUpdateBookingStatus(b, status, note = '') {
+  if (S.mode === 'cloud' && S.db) {
+    await updateDoc(doc(S.db, 'bookings', b.id), { status, note });
+    if (status === 'rejected' || status === 'cancelled') {
+      const keys = slotKeys(b.room, b.date, b.start, b.end);
+      await Promise.all(keys.map(k => deleteDoc(doc(S.db, 'slots', k)).catch(() => {})));
+    }
+  } else {
+    S.bookings = S.bookings.map(x => x.id === b.id ? { ...x, status, note } : x);
+    saveLocal();
+  }
+}
+
+async function dbAddHoliday(hol) {
+  const id = newUid('hol');
+  const rec = { ...hol, createdAt: Date.now() };
+  if (S.mode === 'cloud' && S.db) {
+    await setDoc(doc(S.db, 'holidays', id), rec);
+  } else {
+    S.holidays.push({ id, ...rec });
+    saveLocal();
+  }
+}
+async function dbDeleteHoliday(id) {
+  if (S.mode === 'cloud' && S.db) await deleteDoc(doc(S.db, 'holidays', id));
+  else { S.holidays = S.holidays.filter(x => x.id !== id); saveLocal(); }
+}
+
+async function dbAddBlock(blk) {
+  const id = newUid('blk');
+  const rec = { ...blk, createdAt: Date.now() };
+  if (S.mode === 'cloud' && S.db) {
+    await setDoc(doc(S.db, 'blocks', id), rec);
+  } else {
+    S.blocks.push({ id, ...rec });
+    saveLocal();
+  }
+}
+async function dbDeleteBlock(id) {
+  if (S.mode === 'cloud' && S.db) await deleteDoc(doc(S.db, 'blocks', id));
+  else { S.blocks = S.blocks.filter(x => x.id !== id); saveLocal(); }
+}
+
+async function dbUpdateAdminPassword(newPwd) {
+  const passwordHash = await sha256(newPwd);
+  const creds = { username: S.adminCreds.username || 'admin', passwordHash };
+  if (S.mode === 'cloud' && S.db) {
+    await setDoc(doc(S.db, 'settings', 'admin'), creds, { merge: true });
+  }
+  S.adminCreds = creds;
+  saveLocal();
+}
+
+/* ================= 5. LOGIK JADUAL, CUTI & STATUS ================= */
+function getHolidayOn(roomId, dateStr) {
+  return S.holidays.find(x =>
+    dateStr >= x.startDate && dateStr <= x.endDate && (x.room === 'all' || x.room === roomId)
+  ) || null;
+}
+function getAnyHolidayToday(dateStr) {
+  return S.holidays.find(x => dateStr >= x.startDate && dateStr <= x.endDate && x.room === 'all') || null;
+}
+function getBlocksOn(roomId, dateStr) {
+  const dow = parseD(dateStr).getDay();
+  return S.blocks.filter(b => {
+    const rOk = b.room === 'all' || b.room === roomId;
+    const dOk = b.mode === 'weekly' ? Number(b.weekday) === dow : b.date === dateStr;
     return rOk && dOk;
   });
 }
-function getActiveBookingsOn(roomId,dateStr){
-  return S.bookings.filter(function(b){
-    return b.room===roomId && b.date===dateStr && (b.status==='approved'||b.status==='pending');
-  });
+function getActiveBookingsOn(roomId, dateStr) {
+  return S.bookings.filter(b => b.room === roomId && b.date === dateStr && (b.status === 'approved' || b.status === 'pending'));
 }
-function getApprovedBookingsOn(roomId,dateStr){
-  return S.bookings.filter(function(b){
-    return b.room===roomId && b.date===dateStr && b.status==='approved';
-  });
+function getApprovedBookingsOn(roomId, dateStr) {
+  return S.bookings.filter(b => b.room === roomId && b.date === dateStr && b.status === 'approved');
 }
-function getPendingQueue(){
-  return S.bookings.filter(function(b){return b.status==='pending';})
-    .sort(function(a,b){return a.at-b.at||(a.id<b.id?-1:1);});
+function getPendingQueue() {
+  return S.bookings.filter(b => b.status === 'pending').sort((a, b) => a.createdAt - b.createdAt || (a.id < b.id ? -1 : 1));
 }
-function slotMapFor(roomId,dateStr){
-  var m=new Map();
-  getBlocksOn(roomId,dateStr).forEach(function(blk){
-    for(var t=blk.start;t<blk.end;t+=STEP) m.set(t,{kind:'block',data:blk});
+function slotMapFor(roomId, dateStr) {
+  const m = new Map();
+  getBlocksOn(roomId, dateStr).forEach(blk => {
+    for (let t = blk.start; t < blk.end; t += STEP) m.set(t, { kind:'block', data:blk });
   });
-  getActiveBookingsOn(roomId,dateStr).forEach(function(bk){
-    for(var t=bk.start;t<bk.end;t+=STEP){
-      if(!m.has(t)||bk.status==='approved') m.set(t,{kind:'booking',data:bk});
+  getActiveBookingsOn(roomId, dateStr).forEach(bk => {
+    for (let t = bk.start; t < bk.end; t += STEP) {
+      if (!m.has(t) || bk.status === 'approved') m.set(t, { kind:'booking', data:bk });
     }
   });
   return m;
 }
-function roomStatusNow(r){
-  var t=todayStr(), nm=nowMin(), hol=getHolidayOn(t);
-  if(hol) return {cls:'hol',txt:'Hari Cuti'};
-  if(isWeekend(t)||nm<DAY_START||nm>=DAY_END) return {cls:'off',txt:'Di luar waktu'};
-  var slot=DAY_START+Math.floor((nm-DAY_START)/STEP)*STEP;
-  var blks=getBlocksOn(r.id,t);
-  if(blks.some(function(b){return slot>=b.start&&slot<b.end;})) return {cls:'blk',txt:'Dikosongkan Admin'};
-  var apps=getApprovedBookingsOn(r.id,t);
-  if(apps.some(function(b){return slot>=b.start&&slot<b.end;})) return {cls:'busy',txt:'Sedang digunakan'};
-  return {cls:'free',txt:'Kosong sekarang'};
+function roomStatusNow(r) {
+  const t = todayStr(), nm = nowMin();
+  const hol = getHolidayOn(r.id, t);
+  if (hol) return { cls:'hol', txt:'Cuti / Ditutup' };
+  if (isWeekend(t) || nm < DAY_START || nm >= DAY_END) return { cls:'off', txt:'Di luar waktu' };
+  const slot = DAY_START + Math.floor((nm - DAY_START) / STEP) * STEP;
+  if (getBlocksOn(r.id, t).some(b => slot >= b.start && slot < b.end)) return { cls:'blk', txt:'Dikosongkan Admin' };
+  if (getApprovedBookingsOn(r.id, t).some(b => slot >= b.start && slot < b.end)) return { cls:'busy', txt:'Sedang digunakan' };
+  return { cls:'free', txt:'Kosong sekarang' };
 }
-function firstBookableDate(){
-  var base=new Date();
-  for(var i=0;i<WEEKS*7;i++){
-    var d=ymd(addDays(base,i));
-    if(isWeekend(d)||getHolidayOn(d)) continue;
-    if(i===0&&nowMin()>=DAY_END-STEP) continue;
+function firstBookableDate(roomId) {
+  const base = new Date();
+  for (let i = 0; i < WEEKS * 7; i++) {
+    const d = ymd(addDays(base, i));
+    if (isWeekend(d) || getHolidayOn(roomId, d)) continue;
+    if (i === 0 && nowMin() >= DAY_END - STEP) continue;
     return d;
   }
   return todayStr();
 }
-function nextRefId(){
-  var max=100;
-  S.bookings.forEach(function(b){
-    var m=String(b.id).match(/BF-(\d+)/);
-    if(m&&Number(m[1])>max) max=Number(m[1]);
-  });
-  return 'BF-'+(max+1);
-}
 
-/* ================= 6. TOAST ================= */
-function toast(msg,kind){
-  var host=$('#toasts');
-  var openDlg=$('#sheet').open?$('#sheet'):($('#loginSheet').open?$('#loginSheet'):null);
-  if(openDlg){host=openDlg.querySelector('.toasts')||host;}
-  var t=h('div',{class:'toast'+(kind==='bad'?' bad':''),role:'status'},kind==='bad'?ic('x',16):ic('check',16),msg);
+/* ================= 6. TOAST (DYNAMIC ISLAND) ================= */
+function toast(msg, kind = 'ok') {
+  let host = $('#toasts');
+  const openDlg = $('#sheet').open ? $('#sheet') : ($('#loginSheet').open ? $('#loginSheet') : null);
+  if (openDlg) host = openDlg.querySelector('.toasts') || host;
+  const t = h('div', { class:'toast' + (kind === 'bad' ? ' bad' : ''), role:'status' }, kind === 'bad' ? ic('x', 16) : ic('check', 16), msg);
   host.append(t);
-  setTimeout(function(){t.classList.add('out');setTimeout(function(){t.remove();},360);},3400);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 360); }, 3500);
 }
 
-/* ================= 7. NAVIGASI & HEADER ================= */
-function renderChrome(){
-  // Tabs
-  var tabs=$('#tabs'), ind=$('#ind');
-  var items=[['rooms','Bilik','rooms'],['today','Jadual Hari Ini','calendar']];
-  if(S.isAdmin) items.push(['admin','Admin','shield']);
-  var pendCount=getPendingQueue().length;
+/* ================= 7. HEADER & NAVIGASI ================= */
+function renderChrome() {
+  const tabs = $('#tabs'), ind = $('#ind');
+  const items = [['rooms', 'Bilik', 'rooms'], ['today', 'Jadual Hari Ini', 'calendar']];
+  if (S.isAdmin) items.push(['admin', 'Admin', 'shield']);
+  const pendCount = getPendingQueue().length;
+
   tabs.replaceChildren(ind);
-  items.forEach(function(it){
-    var b=h('button',{type:'button',class:'tab','aria-current':S.view===it[0]?'page':null,onClick:function(){go(it[0]);}},
-      ic(it[2],18),it[1],(it[0]==='admin'&&pendCount)?h('span',{class:'bdg'},String(pendCount)):null);
-    tabs.append(b);
+  items.forEach(([id, label, icon]) => {
+    tabs.append(h('button', {
+      type:'button', class:'tab', 'aria-current': S.view === id ? 'page' : null,
+      onClick: () => go(id)
+    }, ic(icon, 18), label, (id === 'admin' && pendCount) ? h('span', { class:'bdg' }, String(pendCount)) : null));
   });
   placeInd();
 
-  // Right Tools (Theme Toggle + Admin Login / Profile)
-  var tools=$('#tools'); tools.replaceChildren();
-  tools.append(h('button',{
-    type:'button',class:'icon-btn',
-    'aria-label':S.theme==='dark'?'Tukar ke Mod Cerah':'Tukar ke Mod Gelap',
-    title:S.theme==='dark'?'Mod Cerah':'Mod Gelap',
-    onClick:function(){
-      S.theme=S.theme==='dark'?'light':'dark';
-      document.documentElement.setAttribute('data-theme',S.theme);
-      saveAll(); renderChrome();
+  const tools = $('#tools'); tools.replaceChildren();
+
+  // Lencana Status Sambungan (Awan Langsung vs Mod Tempatan)
+  tools.append(h('span', {
+    class: `sync-pill ${S.mode === 'cloud' ? 'cloud' : 'local'}`,
+    title: S.mode === 'cloud' ? `Bersambung ke Firebase (${S.projectId})` : 'Mod Tempatan (localStorage)'
+  }, h('i'), h('span', { class:'txt' }, S.mode === 'cloud' ? 'Awan Langsung' : 'Mod Tempatan')));
+
+  // Butang Tukar Tema Gelap/Cerah
+  tools.append(h('button', {
+    type:'button', class:'icon-btn',
+    'aria-label': S.theme === 'dark' ? 'Tukar ke Mod Cerah' : 'Tukar ke Mod Gelap',
+    title: S.theme === 'dark' ? 'Mod Cerah' : 'Mod Gelap',
+    onClick: () => {
+      S.theme = S.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', S.theme);
+      try { localStorage.setItem(LS.theme, S.theme); } catch (e) {}
+      renderChrome();
     }
-  },ic(S.theme==='dark'?'sun':'moon',18)));
+  }, ic(S.theme === 'dark' ? 'sun' : 'moon', 18)));
 
-  if(S.isAdmin){
+  // Butang Admin / Log Keluar
+  if (S.isAdmin) {
     tools.append(
-      h('span',{class:'adm-pill'},h('span',{class:'av'},'A'),h('span',{class:'txt'},'Admin')),
-      h('button',{type:'button',class:'btn ghost sm',onClick:doLogout,title:'Log Keluar'},ic('logout',15),h('span',{class:'txt'},'Keluar'))
+      h('span', { class:'adm-pill' }, h('span', { class:'av' }, 'A'), h('span', { class:'txt' }, 'Admin')),
+      h('button', { type:'button', class:'btn ghost sm', onClick:doLogout, title:'Log Keluar' }, ic('logout', 15), h('span', { class:'hide-sm' }, 'Keluar'))
     );
-  }else{
+  } else {
     tools.append(
-      h('button',{type:'button',class:'btn ghost sm',onClick:openLoginSheet},ic('lock',15),'Log Masuk Admin')
+      h('button', { type:'button', class:'btn ghost sm', onClick:openLoginSheet }, ic('shield', 16), 'Admin')
     );
   }
 }
-function placeInd(){
-  var ind=$('#ind'), cur=$('#tabs [aria-current="page"]'); if(!ind||!cur) return;
-  ind.style.width=cur.offsetWidth+'px';
-  ind.style.transform='translateX('+cur.offsetLeft+'px)';
-  if(ind.classList.contains('still')) requestAnimationFrame(function(){requestAnimationFrame(function(){ind.classList.remove('still');});});
+
+function placeInd() {
+  const ind = $('#ind'), cur = $('#tabs [aria-current="page"]');
+  if (!ind || !cur) return;
+  ind.style.width = cur.offsetWidth + 'px';
+  ind.style.transform = `translateX(${cur.offsetLeft}px)`;
+  if (ind.classList.contains('still')) requestAnimationFrame(() => requestAnimationFrame(() => ind.classList.remove('still')));
 }
-function go(v){
-  if(v==='admin'&&!S.isAdmin) v='rooms';
-  S.view=v; S.animUntil=Date.now()+900; S.ui.rejecting=null; S.ui.confirmId=null;
+
+function go(v) {
+  if (v === 'admin' && !S.isAdmin) v = 'rooms';
+  S.view = v; S.animUntil = Date.now() + 900; S.ui.rejecting = null; S.ui.confirmId = null;
   renderAll();
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo({ top:0, behavior:'smooth' });
 }
-function riseEl(el,n){if(Date.now()<S.animUntil){el.classList.add('rise');el.style.setProperty('--d',(n*60)+'ms');}return el;}
+const riseEl = (el, n) => { if (Date.now() < S.animUntil) { el.classList.add('rise'); el.style.setProperty('--d', `${n * 60}ms`); } return el; };
 
-function renderAll(){
+function renderAll() {
   renderChrome();
-  var view=$('#view');
-  var node=S.view==='today'?viewToday():(S.view==='admin'&&S.isAdmin?viewAdmin():viewRooms());
+  const view = $('#view');
+  const node = S.view === 'today' ? viewToday() : (S.view === 'admin' && S.isAdmin ? viewAdmin() : viewRooms());
   view.replaceChildren(node);
-}
-
-/* ================= 8. PAPARAN 1: BILIK KHAS (GURU & ADMIN) ================= */
-function cardMiniTimeline(r){
-  var t=todayStr(), hol=getHolidayOn(t), wk=isWeekend(t), nm=nowMin();
-  var blks=getBlocksOn(r.id,t), apps=getApprovedBookingsOn(r.id,t);
-  var segs=[], free=0;
-  for(var m=DAY_START;m<DAY_END;m+=STEP){
-    var past=m+STEP<=nm, now=nm>=m&&nm<m+STEP;
-    var isBlk=blks.some(function(b){return m>=b.start&&m<b.end;});
-    var isApp=apps.some(function(b){return m>=b.start&&m<b.end;});
-    var cls=hol?'hol':(isApp?'busy':(isBlk?'blk':''));
-    if(past&&!hol) cls+=' past';
-    if(now&&!wk&&!hol) cls+=' now';
-    if(!hol&&!wk&&!isBlk&&!isApp&&!past) free++;
-    segs.push(h('i',{class:cls.trim(),title:fm(m)}));
+  if ($('#sheet').open && !Sh.done) {
+    renderSheetCal(); renderSheetSlots(); renderSheetSched(); renderSheetFoot();
   }
-  var cap=hol?('Cuti: '+hol.reason):(wk?'Hujung minggu':(free?'Hari ini: '+dur(free*STEP)+' kosong':'Hari ini: penuh'));
-  return {segs:segs,cap:cap};
 }
 
-function viewRooms(){
-  var root=h('div',null), t=todayStr(), hol=getHolidayOn(t), nowD=new Date();
-  var freeCount=ROOMS.filter(function(r){return roomStatusNow(r).cls==='free';}).length;
-  var closed=ROOMS.every(function(r){var c=roomStatusNow(r).cls;return c==='off'||c==='hol';});
+/* ================= 8. PAPARAN 1: TAB BILIK (GURU) ================= */
+function cardMiniTimeline(r) {
+  const t = todayStr(), hol = getHolidayOn(r.id, t), wk = isWeekend(t), nm = nowMin();
+  const blks = getBlocksOn(r.id, t), apps = getApprovedBookingsOn(r.id, t);
+  const segs = []; let free = 0;
+  for (let m = DAY_START; m < DAY_END; m += STEP) {
+    const past = m + STEP <= nm, now = nm >= m && nm < m + STEP;
+    const isBlk = blks.some(b => m >= b.start && m < b.end);
+    const isApp = apps.some(b => m >= b.start && m < b.end);
+    let cls = hol ? 'hol' : (isApp ? 'busy' : (isBlk ? 'blk' : ''));
+    if (past && !hol) cls += ' past';
+    if (now && !wk && !hol) cls += ' now';
+    if (!hol && !wk && !isBlk && !isApp && !past) free++;
+    segs.push(h('i', { class:cls.trim(), title:fm(m) }));
+  }
+  const cap = hol ? `Cuti: ${hol.title}` : (wk ? 'Hujung minggu' : (free ? `Hari ini: ${dur(free * STEP)} kosong` : 'Hari ini: penuh'));
+  return { segs, cap };
+}
 
-  root.append(h('section',{class:'hero'},
-    riseEl(h('span',{class:'eyebrow'},ic('bolt',14),'Tempahan bilik sekolah'),0),
-    riseEl(h('h1',null,'Tempah dulu.',h('br'),h('span',{class:'grad'},'Siapa cepat, dia dapat.')),1),
-    riseEl(h('p',{class:'lead'},'Tempah Makmal Komputer, Pusat Sumber atau Bilik Mesyuarat dalam beberapa saat. Slot dikunci untuk penempah pertama, dan admin mengesahkan setiap tempahan.'),2),
-    riseEl(h('div',{class:'live'},
-      h('span',{class:'lv'},ic('calendar',16),dLong(t)),
-      hol
-        ? h('span',{class:'lv'},h('span',{class:'rd'}),'Hari Cuti: '+hol.reason)
+function viewRooms() {
+  const root = h('div', null), t = todayStr(), holAll = getAnyHolidayToday(t);
+  const freeCount = ROOMS.filter(r => roomStatusNow(r).cls === 'free').length;
+  const closed = ROOMS.every(r => { const c = roomStatusNow(r).cls; return c === 'off' || c === 'hol'; });
+
+  root.append(h('section', { class:'hero' },
+    riseEl(h('span', { class:'eyebrow' }, ic('bolt', 14), 'Tempahan bilik sekolah'), 0),
+    riseEl(h('h1', null, 'Tempah dulu.', h('br'), h('span', { class:'grad' }, 'Siapa cepat, dia dapat.')), 1),
+    riseEl(h('p', { class:'lead' }, 'Tempah Makmal Komputer, Pusat Sumber atau Bilik Mesyuarat dalam beberapa saat. Slot dikunci secara atomik untuk penempah pertama, dan admin mengesahkan setiap tempahan.'), 2),
+    riseEl(h('div', { class:'live' },
+      h('span', { class:'lv' }, ic('calendar', 16), dLong(t)),
+      holAll
+        ? h('span', { class:'lv' }, h('span', { class:'rd' }), `Hari Cuti: ${holAll.title}`)
         : (closed
-            ? h('span',{class:'lv'},ic('clock',16),'Waktu tempahan 07:30 hingga 17:00, Isnin hingga Jumaat')
-            : h('span',{class:'lv'},h('span',{class:'gd'}),freeCount+' daripada 3 bilik kosong sekarang'))
-    ),3)
+            ? h('span', { class:'lv' }, ic('clock', 16), 'Waktu tempahan 07:30 hingga 17:00, Isnin hingga Jumaat')
+            : h('span', { class:'lv' }, h('span', { class:'gd' }), `${freeCount} daripada 3 bilik kosong sekarang`))
+    ), 3)
   ));
 
-  var cards=ROOMS.map(function(r,idx){
-    var st=roomStatusNow(r), tl=cardMiniTimeline(r);
-    var gear=h('div',{class:'gear'},r.gear.map(function(g){return h('span',{class:'chip'},ic(g.i,15),h('b',null,String(g.n)),g.t);}));
-    var card=h('article',{class:'room',
-      onPointermove:function(e){var b=this.getBoundingClientRect();this.style.setProperty('--mx',(e.clientX-b.left)+'px');this.style.setProperty('--my',(e.clientY-b.top)+'px');}},
-      h('div',{class:'pic'},
-        h('img',{src:IMG[r.id],alt:'Ilustrasi '+r.name,width:640,height:400}),
-        h('span',{class:'st '+st.cls},h('i'),st.txt)),
-      h('div',{class:'rbody'},
-        h('div',null,h('h2',null,r.name),h('p',null,r.blurb)),
+  root.append(h('div', { class:'rooms' }, ROOMS.map((r, idx) => {
+    const st = roomStatusNow(r), tl = cardMiniTimeline(r);
+    const gear = h('div', { class:'gear' }, r.gear.map(g => h('span', { class:'chip' }, ic(g.i, 15), h('b', null, String(g.n)), g.t)));
+    const card = h('article', {
+      class:'room',
+      onPointermove(e) { const b = this.getBoundingClientRect(); this.style.setProperty('--mx', `${e.clientX - b.left}px`); this.style.setProperty('--my', `${e.clientY - b.top}px`); }
+    },
+      h('div', { class:'pic' }, h('img', { src:IMG[r.id], alt:`Ilustrasi ${r.name}`, width:640, height:400 }), h('span', { class:`st ${st.cls}` }, h('i'), st.txt)),
+      h('div', { class:'rbody' },
+        h('div', null, h('h2', null, r.name), h('p', null, r.blurb)),
         gear,
-        h('div',{class:'tl'},
-          h('div',{class:'tl-h'},h('span',null,'Jadual hari ini'),h('span',null,tl.cap)),
-          h('div',{class:'tbar'},tl.segs),
-          h('div',{class:'tl-x'},h('span',null,'07:30'),h('span',null,'12:00'),h('span',null,'17:00'))),
-        h('div',{class:'rfoot'},
-          h('button',{type:'button',class:'btn primary',onClick:function(){openBookingSheet(r.id);}},ic('calendar',17),'Tempah bilik'))));
-    return riseEl(card,4+idx);
-  });
-  root.append(h('div',{class:'rooms'},cards));
+        h('div', { class:'tl' },
+          h('div', { class:'tl-h' }, h('span', null, 'Jadual hari ini'), h('span', null, tl.cap)),
+          h('div', { class:'tbar' }, tl.segs),
+          h('div', { class:'tl-x' }, h('span', null, '07:30'), h('span', null, '12:00'), h('span', null, '17:00'))),
+        h('div', { class:'rfoot' },
+          h('button', { type:'button', class:'btn primary', onClick:() => openBookingSheet(r.id) }, ic('calendar', 17), 'Tempah Bilik'))));
+    return riseEl(card, 4 + idx);
+  })));
   return root;
 }
 
-/* ================= 9. PAPARAN 2: DASHBOARD JADUAL HARI INI (GURU) ================= */
-function viewToday(){
-  var root=h('div',null), t=todayStr(), hol=getHolidayOn(t), wk=isWeekend(t), nm=nowMin();
-  var dayLabel=hol?('Hari Cuti Rasmi — '+hol.reason):(wk?'Hujung Minggu':'Hari Persekolahan • 07:30 – 17:00');
-  var clockStr=pad(new Date().getHours())+':'+pad(new Date().getMinutes());
+/* ================= 9. PAPARAN 2: TAB JADUAL HARI INI (GURU) ================= */
+function viewToday() {
+  const root = h('div', null), t = todayStr(), holAll = getAnyHolidayToday(t), wk = isWeekend(t), nm = nowMin();
+  const clockStr = `${pad(new Date().getHours())}:${pad(new Date().getMinutes())}`;
+  const dayLabel = holAll ? `Hari Cuti Rasmi — ${holAll.title}` : (wk ? 'Hujung Minggu' : 'Hari Persekolahan • 07:30 – 17:00');
 
-  root.append(riseEl(h('div',{class:'page-h'},
-    h('div',null,
-      h('h2',null,'Jadual Hari Ini'),
-      h('p',null,dLong(t)+' · '+dayLabel)),
-    h('span',{class:'lv tabular'},ic('clock',16),'Masa semasa: '+clockStr)
-  ),0));
+  root.append(riseEl(h('div', { class:'page-h' },
+    h('div', null, h('h2', null, 'Jadual Hari Ini'), h('p', null, `${dLong(t)} · ${dayLabel}`)),
+    h('span', { class:'lv tabular' }, ic('clock', 16), `Sekarang: ${clockStr}`)
+  ), 0));
 
-  // Metrik Ringkas Hari Ini
-  var freeNow=ROOMS.filter(function(r){return roomStatusNow(r).cls==='free';}).length;
-  var appToday=S.bookings.filter(function(b){return b.date===t&&b.status==='approved';}).length;
-  var blkToday=hol?3:ROOMS.reduce(function(acc,r){return acc+getBlocksOn(r.id,t).length;},0);
+  if (holAll) {
+    root.append(h('div', { class:'hol-banner' }, ic('calendar', 20), `Hari Cuti Rasmi Sekolah: ${holAll.title}. Semua bilik ditutup hari ini.`));
+  }
 
-  root.append(riseEl(h('div',{class:'stats'},
-    h('div',{class:'stat'},h('b',null,String(freeNow)),h('span',null,'Bilik kosong sekarang')),
-    h('div',{class:'stat'},h('b',null,String(appToday)),h('span',null,'Sesi diluluskan hari ini')),
-    h('div',{class:'stat'},h('b',null,String(blkToday)),h('span',null,hol?'Bilik ditutup (Cuti)':'Slot dikosongkan Admin'))
-  ),1));
+  const freeNow = ROOMS.filter(r => roomStatusNow(r).cls === 'free').length;
+  const appToday = S.bookings.filter(b => b.date === t && b.status === 'approved').length;
+  const blkToday = ROOMS.reduce((acc, r) => acc + (getHolidayOn(r.id, t) ? 1 : getBlocksOn(r.id, t).length), 0);
 
-  // Garis Masa Visual (07:30 - 17:00) dengan Live Needle
-  var span=DAY_END-DAY_START;
-  var showNeedle=!wk&&!hol&&nm>=DAY_START&&nm<=DAY_END;
-  var needlePct=((nm-DAY_START)/span)*100;
+  root.append(riseEl(h('div', { class:'stats' },
+    h('div', { class:'stat' }, h('b', null, String(freeNow)), h('span', null, 'Bilik kosong sekarang')),
+    h('div', { class:'stat' }, h('b', null, String(appToday)), h('span', null, 'Sesi diluluskan hari ini')),
+    h('div', { class:'stat' }, h('b', null, String(blkToday)), h('span', null, 'Sekatan / Cuti hari ini'))
+  ), 1));
 
-  var rows=ROOMS.map(function(r){
-    var track=h('div',{class:'tline-track'});
-    if(hol){
-      track.append(h('div',{class:'tline-block hol'},'Cuti: '+hol.reason));
-    }else{
-      getBlocksOn(r.id,t).forEach(function(blk){
-        var l=((Math.max(DAY_START,blk.start)-DAY_START)/span)*100;
-        var w=((Math.min(DAY_END,blk.end)-Math.max(DAY_START,blk.start))/span)*100;
-        if(w>0) track.append(h('div',{class:'tline-block blk',style:{left:l+'%',width:w+'%'},title:'Dikosongkan: '+blk.reason+' ('+fm(blk.start)+'–'+fm(blk.end)+')'},blk.reason||'Dikosongkan'));
+  // Garis Masa Visual (07:30 - 17:00)
+  const span = DAY_END - DAY_START;
+  const showNeedle = !wk && nm >= DAY_START && nm <= DAY_END;
+  const needlePct = ((nm - DAY_START) / span) * 100;
+
+  const rows = ROOMS.map(r => {
+    const hol = getHolidayOn(r.id, t);
+    const track = h('div', { class:'tline-track' });
+    if (hol) {
+      track.append(h('div', { class:'tline-block hol' }, `Cuti: ${hol.title}`));
+    } else {
+      getBlocksOn(r.id, t).forEach(blk => {
+        const l = ((Math.max(DAY_START, blk.start) - DAY_START) / span) * 100;
+        const w = ((Math.min(DAY_END, blk.end) - Math.max(DAY_START, blk.start)) / span) * 100;
+        if (w > 0) track.append(h('div', { class:'tline-block blk', style:{ left:`${l}%`, width:`${w}%` }, title:`Dikosongkan: ${blk.reason} (${fm(blk.start)}–${fm(blk.end)})` }, blk.reason || 'Dikosongkan'));
       });
-      getApprovedBookingsOn(r.id,t).forEach(function(bk){
-        var l=((Math.max(DAY_START,bk.start)-DAY_START)/span)*100;
-        var w=((Math.min(DAY_END,bk.end)-Math.max(DAY_START,bk.start))/span)*100;
-        if(w>0) track.append(h('div',{class:'tline-block app',style:{left:l+'%',width:w+'%'},title:bk.name+' • '+bk.purpose+' ('+fm(bk.start)+'–'+fm(bk.end)+')'},bk.name));
+      getApprovedBookingsOn(r.id, t).forEach(bk => {
+        const l = ((Math.max(DAY_START, bk.start) - DAY_START) / span) * 100;
+        const w = ((Math.min(DAY_END, bk.end) - Math.max(DAY_START, bk.start)) / span) * 100;
+        if (w > 0) track.append(h('div', { class:'tline-block app', style:{ left:`${l}%`, width:`${w}%` }, title:`${bk.name} • ${bk.purpose} (${fm(bk.start)}–${fm(bk.end)})` }, bk.name));
       });
-      if(showNeedle) track.append(h('div',{class:'tline-needle',style:{left:needlePct+'%'},title:'Masa semasa: '+clockStr}));
+      if (showNeedle) track.append(h('div', { class:'tline-needle', style:{ left:`${needlePct}%` }, title:`Sekarang: ${clockStr}` }));
     }
-    var st=roomStatusNow(r);
-    return h('div',{class:'tline-row'},
-      h('div',{class:'tline-lbl'},r.name,h('small',null,st.txt)),
+    return h('div', { class:'tline-row' },
+      h('div', { class:'tline-lbl' }, r.name, h('small', null, roomStatusNow(r).txt)),
       track);
   });
 
-  root.append(riseEl(h('section',{class:'panel'},
-    h('h3',null,'Garis Masa Penggunaan Hari Ini'),
-    h('p',null,'Hanya memaparkan sesi yang telah disahkan oleh Admin dan masa yang dikosongkan.'),
-    h('div',{class:'tline-grid'},rows),
-    h('div',{class:'tline-axis'},h('span',null,'07:30'),h('span',null,'10:00'),h('span',null,'12:00'),h('span',null,'14:30'),h('span',null,'17:00'))
-  ),2));
+  root.append(riseEl(h('section', { class:'panel' },
+    h('h3', null, 'Garis Masa Penggunaan Hari Ini'),
+    h('p', null, 'Memaparkan sesi yang telah diluluskan oleh Admin serta masa yang dikosongkan.'),
+    h('div', { class:'tline-grid' }, rows),
+    h('div', { class:'tline-axis' }, h('span', null, '07:30'), h('span', null, '10:00'), h('span', null, '12:00'), h('span', null, '14:30'), h('span', null, '17:00'))
+  ), 2));
 
-  // Penapis Senarai Sesi Hari Ini
-  var f=S.ui.todayFilter;
-  var filterBar=h('div',{class:'seg',role:'group','aria-label':'Tapis bilik hari ini'},
-    [['all','Semua'],['makmal','Makmal Komputer'],['pusat','Pusat Sumber'],['mesyuarat','Bilik Mesyuarat']].map(function(o){
-      return h('button',{type:'button','aria-pressed':String(f===o[0]),onClick:function(){S.ui.todayFilter=o[0];renderAll();}},o[1]);
-    })
-  );
-  root.append(h('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:'12px',marginBottom:'14px'}},
-    h('h3',{style:{margin:0,fontSize:'1.12rem'}},'Senarai Sesi Disahkan & Masa Dikosongkan'),filterBar));
+  // Penapis & Senarai Kronologi Hari Ini (TIADA status giliran/pending dipaparkan)
+  const f = S.ui.todayFilter;
+  root.append(h('div', { style:{ display:'flex', justifyContent:'space-between', alignItems:'center', flexWrap:'wrap', gap:'12px', marginBottom:'14px' } },
+    h('h3', { style:{ margin:0, fontSize:'1.1rem' } }, 'Senarai Sesi Diluluskan & Masa Dikosongkan'),
+    h('div', { class:'seg', role:'group', 'aria-label':'Tapis bilik' },
+      [['all','Semua'], ['makmal','Makmal Komputer'], ['pusat','Pusat Sumber'], ['mesyuarat','Bilik Mesyuarat']].map(([val, lbl]) =>
+        h('button', { type:'button', 'aria-pressed':String(f === val), onClick:() => { S.ui.todayFilter = val; renderAll(); } }, lbl)))
+  ));
 
-  // Bina Senarai Acara (TIDAK memaparkan permohonan menunggu/giliran)
-  var targetRooms=f==='all'?ROOMS:ROOMS.filter(function(r){return r.id===f;});
-  var events=[];
-  targetRooms.forEach(function(r){
-    if(hol){
-      events.push({kind:'hol',room:r.name,start:DAY_START,end:DAY_END,title:'Hari Cuti Rasmi',sub:hol.reason});
+  const targetRooms = f === 'all' ? ROOMS : ROOMS.filter(r => r.id === f);
+  const events = [];
+  targetRooms.forEach(r => {
+    const hol = getHolidayOn(r.id, t);
+    if (hol) {
+      events.push({ kind:'hol', room:r.name, start:DAY_START, end:DAY_END, title:'Cuti / Ditutup', sub:hol.title });
       return;
     }
-    getBlocksOn(r.id,t).forEach(function(b){
-      events.push({kind:'block',room:r.name,start:b.start,end:b.end,title:'Masa Dikosongkan Admin',sub:b.reason||'Dikosongkan oleh pentadbir'});
-    });
-    getApprovedBookingsOn(r.id,t).forEach(function(b){
-      events.push({kind:'approved',room:r.name,start:b.start,end:b.end,title:b.name+(b.unit?' · '+b.unit:''),sub:b.purpose});
-    });
+    getBlocksOn(r.id, t).forEach(b => events.push({ kind:'block', room:r.name, start:b.start, end:b.end, title:'Masa Dikosongkan Admin', sub:b.reason || 'Dikosongkan oleh pentadbir' }));
+    getApprovedBookingsOn(r.id, t).forEach(b => events.push({ kind:'approved', room:r.name, start:b.start, end:b.end, title:b.name + (b.unit ? ` · ${b.unit}` : ''), sub:b.purpose }));
   });
-  events.sort(function(a,b){return a.start-b.start;});
+  events.sort((a, b) => a.start - b.start);
 
-  if(!events.length){
-    root.append(h('div',{class:'empty'},
-      h('div',{class:'orb'},ic('calendar',30)),
-      h('h3',null,'Tiada sesi disahkan hari ini'),
-      h('p',null,'Semua slot bilik yang dipilih masih terbuka untuk tempahan.'),
-      h('button',{type:'button',class:'btn primary',onClick:function(){go('rooms');}},'Tempah bilik')));
-  }else{
-    root.append(h('div',{class:'list'},events.map(function(ev){
-      var pillCls=ev.kind==='approved'?'approved':(ev.kind==='block'?'block':'hol');
-      var pillTxt=ev.kind==='approved'?'Diluluskan':(ev.kind==='block'?'Dikosongkan Admin':'Cuti');
-      return h('article',{class:'item'},
-        h('div',{class:'dbox'},h('b',null,fm(ev.start)),h('span',null,'hingga '+fm(ev.end))),
-        h('div',{class:'imain'},
-          h('div',{class:'itop'},h('strong',null,ev.room),h('span',{class:'pill '+pillCls},pillTxt)),
-          h('div',{class:'isub'},ev.title),
-          h('div',{class:'imeta'},ev.sub)),
-        h('div',{class:'iact'}));
+  if (!events.length) {
+    root.append(h('div', { class:'empty' },
+      h('div', { class:'orb' }, ic('calendar', 30)),
+      h('h3', null, 'Tiada sesi disahkan hari ini'),
+      h('p', null, 'Semua slot bilik yang dipilih masih terbuka untuk tempahan.'),
+      h('button', { type:'button', class:'btn primary', onClick:() => go('rooms') }, 'Tempah Bilik')));
+  } else {
+    root.append(h('div', { class:'list' }, events.map(ev => {
+      const pCls = ev.kind === 'approved' ? 'approved' : (ev.kind === 'block' ? 'block' : 'hol');
+      const pTxt = ev.kind === 'approved' ? 'Diluluskan' : (ev.kind === 'block' ? 'Dikosongkan Admin' : 'Cuti');
+      return h('article', { class:'item' },
+        h('div', { class:'dbox' }, h('b', null, fm(ev.start)), h('span', null, fm(ev.end))),
+        h('div', { class:'imain' },
+          h('div', { class:'itop' }, h('strong', null, ev.room), h('span', { class:`pill ${pCls}` }, pTxt)),
+          h('div', { class:'isub' }, ev.title),
+          h('div', { class:'imeta' }, ev.sub)),
+        h('div', { class:'iact' }));
     })));
   }
   return root;
 }
 
-/* ================= 10. PAPARAN 3: PANEL ADMIN (4 SUB-TAB) ================= */
-function timeOpts(from,to,sel){
-  var a=[]; for(var m=from;m<=to;m+=STEP) a.push(h('option',{value:String(m),selected:m===sel?true:null},fm(m))); return a;
+/* ================= 10. PAPARAN 3: PORTAL ADMIN (4 SUB-TAB) ================= */
+function timeOpts(from, to, sel) {
+  const a = [];
+  for (let m = from; m <= to; m += STEP) a.push(h('option', { value:String(m), selected:m === sel ? true : null }, fm(m)));
+  return a;
 }
 
-function adminBookingCard(b,queuePos){
-  var d=parseD(b.date), r=ROOM_BY[b.room], st=(b.status==='approved'&&isPastBooking(b))?'done':b.status;
-  var contactLink=b.contactType==='phone'
-    ? h('a',{href:'tel:'+b.contact.replace(/[\s-]/g,'')},ic('phone',13),' '+b.contact)
-    : h('a',{href:'mailto:'+b.contact},ic('mail',13),' '+b.contact);
+function adminBookingCard(b, queuePos) {
+  const d = parseD(b.date), r = ROOM_BY[b.room], st = (b.status === 'approved' && isPastBooking(b)) ? 'done' : b.status;
+  const busy = !!S.ui.busy[b.id];
+  const contactLink = b.contactType === 'phone'
+    ? h('a', { href:`tel:${String(b.contactValue).replace(/[\s-]/g, '')}` }, ic('phone', 13), ' ', b.contactValue)
+    : h('a', { href:`mailto:${b.contactValue}` }, ic('mail', 13), ' ', b.contactValue);
 
-  var top=h('div',{class:'itop'},
-    queuePos!=null?h('span',{class:'qbadge'},'#'+(queuePos+1)+' dalam giliran'):null,
-    h('span',{class:'refcode'},'#'+b.id),
-    h('strong',null,r?r.name:b.room),
-    h('span',{class:'tm'},fm(b.start)+' – '+fm(b.end)),
-    h('span',{class:'pill '+st},STATUS_TXT[st]));
+  const top = h('div', { class:'itop' },
+    queuePos != null ? h('span', { class:'qbadge' }, `#${queuePos + 1} dalam giliran`) : null,
+    h('span', { class:'refcode' }, `#${b.ref}`),
+    h('strong', null, r ? r.name : b.room),
+    h('span', { class:'tm' }, `${fm(b.start)} – ${fm(b.end)}`),
+    h('span', { class:`pill ${st}` }, STATUS_TXT[st]));
 
-  var main=h('div',{class:'imain'},
+  const main = h('div', { class:'imain' },
     top,
-    h('div',{class:'isub'},h('strong',null,b.name),b.unit?(' · '+b.unit):'',' — ',b.purpose),
-    h('div',{class:'imeta'},contactLink,h('span',{class:'tabular'},'Cap masa: '+fmtExactTime(b.at))),
-    b.status==='rejected'&&b.note?h('div',{class:'inote'},'Sebab ditolak: '+b.note):null);
+    h('div', { class:'isub' }, h('strong', null, b.name), b.unit ? ` · ${b.unit}` : '', ' — ', b.purpose),
+    h('div', { class:'imeta' }, contactLink, h('span', { class:'tabular' }, `Dihantar: ${fmtExactTime(b.createdAt)}`)),
+    b.status === 'rejected' && b.note ? h('div', { class:'inote' }, `Sebab ditolak: ${b.note}`) : null);
 
-  var act=h('div',{class:'iact'});
-  if(S.ui.rejecting===b.id){
-    act.append(h('div',{class:'ask'},
-      h('input',{class:'inp',type:'text',maxlength:'140',placeholder:'Sebab penolakan (pilihan)',value:S.ui.rejNote[b.id]||'',
-        onInput:function(){S.ui.rejNote[b.id]=this.value;},
-        onKeydown:function(e){if(e.key==='Enter') adminDecide(b.id,'rejected',this.value);}}),
-      h('button',{type:'button',class:'btn bad sm',onClick:function(){adminDecide(b.id,'rejected',S.ui.rejNote[b.id]||'');}},'Sahkan Tolak'),
-      h('button',{type:'button',class:'btn ghost sm',onClick:function(){S.ui.rejecting=null;renderAll();}},'Kembali')));
-  }else if(S.ui.confirmId===b.id){
+  const act = h('div', { class:'iact' });
+  if (S.ui.rejecting === b.id) {
+    act.append(h('div', { class:'ask' },
+      h('input', {
+        class:'inp', type:'text', maxlength:'140', placeholder:'Sebab penolakan (pilihan)', value:S.ui.rejNote[b.id] || '',
+        onInput() { S.ui.rejNote[b.id] = this.value; },
+        onKeydown(e) { if (e.key === 'Enter') handleAdminDecide(b, 'rejected', this.value); }
+      }),
+      h('button', { type:'button', class:'btn bad sm', disabled:busy, onClick:() => handleAdminDecide(b, 'rejected', S.ui.rejNote[b.id] || '') }, 'Sahkan Tolak'),
+      h('button', { type:'button', class:'btn ghost sm', onClick:() => { S.ui.rejecting = null; renderAll(); } }, 'Kembali')));
+  } else if (S.ui.confirmId === b.id) {
     act.append(
-      h('span',{class:'imeta'},'Batalkan tempahan ini?'),
-      h('button',{type:'button',class:'btn bad sm',onClick:function(){adminDecide(b.id,'cancelled','Dibatalkan oleh admin');}},'Ya, Batalkan'),
-      h('button',{type:'button',class:'btn ghost sm',onClick:function(){S.ui.confirmId=null;renderAll();}},'Kembali'));
-  }else{
-    if(b.status==='pending'){
+      h('span', { class:'imeta' }, 'Batalkan & buka semula slot?'),
+      h('button', { type:'button', class:'btn bad sm', disabled:busy, onClick:() => handleAdminDecide(b, 'cancelled', 'Dibatalkan oleh admin') }, 'Ya, Batalkan'),
+      h('button', { type:'button', class:'btn ghost sm', onClick:() => { S.ui.confirmId = null; renderAll(); } }, 'Kembali'));
+  } else {
+    if (b.status === 'pending') {
       act.append(
-        h('button',{type:'button',class:'btn good sm',onClick:function(){adminDecide(b.id,'approved','');}},ic('check',15),'Lulus'),
-        h('button',{type:'button',class:'btn bad sm',onClick:function(){S.ui.rejecting=b.id;S.ui.confirmId=null;renderAll();}},ic('x',15),'Tolak'));
-    }else if(b.status==='approved'&&!isPastBooking(b)){
-      act.append(h('button',{type:'button',class:'btn ghost sm',onClick:function(){S.ui.confirmId=b.id;S.ui.rejecting=null;renderAll();}},'Batalkan'));
+        h('button', { type:'button', class:'btn good sm', disabled:busy, onClick:() => handleAdminDecide(b, 'approved', '') }, ic('check', 15), 'Lulus'),
+        h('button', { type:'button', class:'btn bad sm', disabled:busy, onClick:() => { S.ui.rejecting = b.id; S.ui.confirmId = null; renderAll(); } }, ic('x', 15), 'Tolak'));
+    } else if (b.status === 'approved' && !isPastBooking(b)) {
+      act.append(h('button', { type:'button', class:'btn ghost sm', disabled:busy, onClick:() => { S.ui.confirmId = b.id; S.ui.rejecting = null; renderAll(); } }, 'Batalkan'));
     }
   }
-  return h('article',{class:'item'},
-    h('div',{class:'dbox'},h('b',null,String(d.getDate())),h('span',null,MON[d.getMonth()])),
-    main,act);
+  return h('article', { class:'item' },
+    h('div', { class:'dbox' }, h('b', null, String(d.getDate())), h('span', null, MON[d.getMonth()])),
+    main, act);
 }
 
-function adminDecide(id,status,note){
-  S.bookings=S.bookings.map(function(b){
-    return b.id===id?Object.assign({},b,{status:status,note:clamp(note,140)}):b;
-  });
-  S.ui.rejecting=null; S.ui.confirmId=null;
-  saveAll(); renderAll();
-  toast(status==='approved'?'Tempahan #'+id+' diluluskan.':(status==='rejected'?'Tempahan #'+id+' ditolak. Slot dibuka semula.':'Tempahan #'+id+' dibatalkan.'));
+async function handleAdminDecide(b, status, note) {
+  S.ui.busy[b.id] = true; renderAll();
+  try {
+    await dbUpdateBookingStatus(b, status, clamp(note, 140));
+    S.ui.rejecting = null; S.ui.confirmId = null;
+    toast(status === 'approved' ? `Tempahan #${b.ref} diluluskan.` : (status === 'rejected' ? `Tempahan #${b.ref} ditolak. Slot dibuka semula.` : `Tempahan #${b.ref} dibatalkan.`));
+  } catch (e) {
+    toast('Gagal mengemas kini status. Sila cuba lagi.', 'bad');
+  } finally {
+    delete S.ui.busy[b.id]; renderAll();
+  }
 }
 
-function viewAdmin(){
-  var root=h('div',null), tab=S.ui.admTab, queue=getPendingQueue();
-  root.append(riseEl(h('div',{class:'page-h'},
-    h('div',null,h('h2',null,'Panel Admin'),h('p',null,'Urus giliran tempahan (First Come, First Serve), rekod, hari cuti dan masa dikosongkan.')),
-    h('div',{class:'seg',role:'group','aria-label':'Sub-tab Admin'},
-      [['queue','Status Giliran ('+queue.length+')'],['all','Semua Rekod'],['schedule','Cuti & Masa Dikosongkan'],['settings','Tetapan Admin']].map(function(o){
-        return h('button',{type:'button','aria-pressed':String(tab===o[0]),onClick:function(){S.ui.admTab=o[0];renderAll();}},o[1]);
-      }))
-  ),0));
+function viewAdmin() {
+  const root = h('div', null), tab = S.ui.admTab, queue = getPendingQueue();
 
-  /* --- SUB-TAB 1: STATUS GILIRAN (KHUSUS ADMIN) --- */
-  if(tab==='queue'){
-    if(!queue.length){
-      root.append(h('div',{class:'empty'},
-        h('div',{class:'orb'},ic('check',30)),
-        h('h3',null,'Semua permohonan telah disemak'),
-        h('p',null,'Tiada tempahan berstatus Menunggu buat masa ini.')));
-    }else{
-      root.append(h('div',{class:'list'},queue.map(function(b,i){return adminBookingCard(b,i);})));
+  root.append(riseEl(h('div', { class:'page-h' },
+    h('div', null, h('h2', null, 'Portal Admin'), h('p', null, 'Urus giliran tempahan (First Come, First Serve), rekod, cuti dan sambungan awan.')),
+    h('div', { class:'seg', role:'group', 'aria-label':'Sub-tab Admin' },
+      [['queue', `Status Giliran (${queue.length})`], ['all', 'Semua Rekod'], ['schedule', 'Cuti & Masa Dikosongkan'], ['settings', 'Tetapan & Awan']].map(([val, lbl]) =>
+        h('button', { type:'button', 'aria-pressed':String(tab === val), onClick:() => { S.ui.admTab = val; renderAll(); } }, lbl)))
+  ), 0));
+
+  /* --- SUB-TAB 1: STATUS GILIRAN (FCFS) --- */
+  if (tab === 'queue') {
+    if (!queue.length) {
+      root.append(h('div', { class:'empty' },
+        h('div', { class:'orb' }, ic('check', 30)),
+        h('h3', null, 'Semua permohonan telah disemak'),
+        h('p', null, 'Tiada tempahan berstatus Menunggu buat masa ini.')));
+    } else {
+      root.append(h('div', { class:'list' }, queue.map((b, i) => adminBookingCard(b, i))));
     }
   }
 
   /* --- SUB-TAB 2: SEMUA REKOD --- */
-  else if(tab==='all'){
-    var f=S.ui;
-    root.append(h('div',{class:'filters'},
-      h('select',{class:'inp',style:{maxWidth:'240px'},onChange:function(){f.fRoom=this.value;renderAll();}},
-        h('option',{value:'all',selected:f.fRoom==='all'?true:null},'Semua bilik'),
-        ROOMS.map(function(r){return h('option',{value:r.id,selected:f.fRoom===r.id?true:null},r.name);})),
-      h('select',{class:'inp',style:{maxWidth:'210px'},onChange:function(){f.fStatus=this.value;renderAll();}},
-        [['all','Semua status'],['pending','Menunggu'],['approved','Diluluskan'],['rejected','Ditolak'],['cancelled','Dibatalkan']].map(function(o){
-          return h('option',{value:o[0],selected:f.fStatus===o[0]?true:null},o[1]);
-        }))
+  else if (tab === 'all') {
+    const f = S.ui;
+    root.append(h('div', { class:'filters' },
+      h('select', { class:'inp', style:{ maxWidth:'240px' }, onChange() { f.fRoom = this.value; renderAll(); } },
+        h('option', { value:'all', selected:f.fRoom === 'all' ? true : null }, 'Semua bilik'),
+        ROOMS.map(r => h('option', { value:r.id, selected:f.fRoom === r.id ? true : null }, r.name))),
+      h('select', { class:'inp', style:{ maxWidth:'210px' }, onChange() { f.fStatus = this.value; renderAll(); } },
+        [['all','Semua status'], ['pending','Menunggu'], ['approved','Diluluskan'], ['rejected','Ditolak'], ['cancelled','Dibatalkan']].map(([v, l]) =>
+          h('option', { value:v, selected:f.fStatus === v ? true : null }, l)))
     ));
-    var rows=S.bookings.filter(function(b){
-      return (f.fRoom==='all'||b.room===f.fRoom)&&(f.fStatus==='all'||b.status===f.fStatus);
-    }).sort(function(a,b){return b.at-a.at;});
-    if(!rows.length){
-      root.append(h('div',{class:'empty'},h('div',{class:'orb'},ic('calendar',30)),h('h3',null,'Tiada rekod'),h('p',null,'Tiada tempahan sepadan dengan penapis yang dipilih.')));
-    }else{
-      root.append(h('div',{class:'list'},rows.map(function(b){
-        var qIdx=queue.findIndex(function(q){return q.id===b.id;});
-        return adminBookingCard(b,qIdx>=0?qIdx:null);
+    const rows = S.bookings.filter(b => (f.fRoom === 'all' || b.room === f.fRoom) && (f.fStatus === 'all' || b.status === f.fStatus))
+      .sort((a, b) => b.createdAt - a.createdAt);
+    if (!rows.length) {
+      root.append(h('div', { class:'empty' }, h('div', { class:'orb' }, ic('calendar', 30)), h('h3', null, 'Tiada rekod'), h('p', null, 'Tiada tempahan sepadan dengan penapis ini.')));
+    } else {
+      root.append(h('div', { class:'list' }, rows.map(b => {
+        const qIdx = queue.findIndex(q => q.id === b.id);
+        return adminBookingCard(b, qIdx >= 0 ? qIdx : null);
       })));
     }
   }
 
   /* --- SUB-TAB 3: CUTI & MASA DIKOSONGKAN --- */
-  else if(tab==='schedule'){
-    var hol=S.ui.hol, blk=S.ui.blk;
-    if(!hol.start) hol.start=todayStr();
-    if(!hol.end) hol.end=hol.start;
-    if(!blk.date) blk.date=todayStr();
+  else if (tab === 'schedule') {
+    const hol = S.ui.hol, blk = S.ui.blk;
+    if (!hol.startDate) hol.startDate = todayStr();
+    if (!hol.endDate) hol.endDate = hol.startDate;
+    if (!blk.date) blk.date = todayStr();
 
     // Borang Hari Cuti
-    var holErr=h('div',{class:'err'});
-    root.append(h('form',{class:'panel',onSubmit:function(e){
-      e.preventDefault();
-      if(!hol.start){holErr.textContent='Sila pilih tarikh mula.';return;}
-      var endD=hol.end||hol.start;
-      if(endD<hol.start){holErr.textContent='Tarikh tamat tidak boleh sebelum tarikh mula.';return;}
-      var reason=clamp(hol.reason,100);
-      if(!reason){holErr.textContent='Sila masukkan nama atau sebab cuti.';return;}
-      S.holidays.push({id:'HOL-'+Date.now(),start:hol.start,end:endD,reason:reason});
-      hol.reason=''; saveAll(); renderAll(); toast('Hari cuti berjaya ditetapkan.');
-    }},
-      h('h3',null,'Tetapkan Hari Cuti'),
-      h('p',null,'Pilih satu tarikh atau julat tarikh. Semua bilik akan ditutup secara automatik pada kalendar guru.'),
-      h('div',{class:'grid3'},
-        h('div',{class:'field'},h('label',{class:'lbl'},'Tarikh Mula'),h('input',{class:'inp',type:'date',value:hol.start,min:todayStr(),required:true,onChange:function(){hol.start=this.value;if(hol.end<hol.start) hol.end=hol.start;renderAll();}})),
-        h('div',{class:'field'},h('label',{class:'lbl'},'Tarikh Tamat ',h('em',null,'(pilihan)')),h('input',{class:'inp',type:'date',value:hol.end,min:hol.start,onChange:function(){hol.end=this.value;}})),
-        h('div',{class:'field'},h('label',{class:'lbl'},'Nama / Sebab Cuti'),h('input',{class:'inp',type:'text',maxlength:'100',placeholder:'cth. Cuti Penggal / Hari Sukan',value:hol.reason,required:true,onInput:function(){hol.reason=this.value;}}))
+    const holErr = h('div', { class:'err' });
+    root.append(h('form', {
+      class:'panel',
+      onSubmit: async (e) => {
+        e.preventDefault();
+        const endD = hol.endDate || hol.startDate;
+        if (!hol.startDate) { holErr.textContent = 'Sila pilih tarikh mula.'; return; }
+        if (endD < hol.startDate) { holErr.textContent = 'Tarikh tamat tidak boleh sebelum tarikh mula.'; return; }
+        const title = clamp(hol.title, 100);
+        if (!title) { holErr.textContent = 'Sila masukkan nama cuti.'; return; }
+        holErr.textContent = '';
+        await dbAddHoliday({ startDate:hol.startDate, endDate:endD, room:hol.room, title });
+        hol.title = ''; renderAll(); toast('Hari cuti berjaya disimpan.');
+      }
+    },
+      h('h3', null, 'Tetapkan Hari Cuti'),
+      h('p', null, 'Tarikh cuti akan dimatikan secara automatik pada kalendar guru.'),
+      h('div', { class:'grid4' },
+        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh Mula'), h('input', { class:'inp', type:'date', value:hol.startDate, min:todayStr(), required:true, onChange() { hol.startDate = this.value; if (hol.endDate < hol.startDate) hol.endDate = hol.startDate; renderAll(); } })),
+        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh Tamat'), h('input', { class:'inp', type:'date', value:hol.endDate, min:hol.startDate, onChange() { hol.endDate = this.value; } })),
+        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Bilik'),
+          h('select', { class:'inp', onChange() { hol.room = this.value; } },
+            h('option', { value:'all', selected:hol.room === 'all' ? true : null }, 'Semua Bilik'),
+            ROOMS.map(r => h('option', { value:r.id, selected:hol.room === r.id ? true : null }, r.name)))),
+        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Nama Cuti'), h('input', { class:'inp', type:'text', maxlength:'100', placeholder:'cth. Hari Sukan / Cuti Penggal', value:hol.title, required:true, onInput() { hol.title = this.value; } }))
       ),
-      h('div',{style:{display:'flex',gap:'12px',alignItems:'center',marginTop:'14px',flexWrap:'wrap'}},
-        h('button',{type:'submit',class:'btn primary'},'Simpan Hari Cuti'),holErr),
-      S.holidays.length?h('div',{class:'list',style:{marginTop:'16px'}},S.holidays.map(function(x){
-        var rangeTxt=x.start===x.end?dLong(x.start):(dShort(x.start)+' – '+dShort(x.end));
-        return h('div',{class:'sc'},
-          h('span',{class:'pill hol'},'Cuti'),
-          h('div',{class:'w'},h('b',null,rangeTxt),' — ',x.reason),
-          h('button',{type:'button',class:'btn bad sm',onClick:function(){S.holidays=S.holidays.filter(function(k){return k.id!==x.id;});saveAll();renderAll();toast('Hari cuti dibuang.');}},'Buang'));
-      })):null
+      h('div', { style:{ display:'flex', gap:'12px', alignItems:'center', marginTop:'14px', flexWrap:'wrap' } },
+        h('button', { type:'submit', class:'btn primary' }, 'Simpan Hari Cuti'), holErr),
+      S.holidays.length ? h('div', { class:'list', style:{ marginTop:'16px' } }, S.holidays.map(x => {
+        const rangeTxt = x.startDate === x.endDate ? dLong(x.startDate) : `${dShort(x.startDate)} – ${dShort(x.endDate)}`;
+        const rName = x.room === 'all' ? 'Semua Bilik' : (ROOM_BY[x.room]?.name || x.room);
+        return h('div', { class:'sc' },
+          h('span', { class:'pill hol' }, 'Cuti'),
+          h('div', { class:'w' }, h('b', null, `${rangeTxt} · ${rName}`), ` — ${x.title}`),
+          h('button', { type:'button', class:'btn bad sm', onClick:async () => { await dbDeleteHoliday(x.id); renderAll(); toast('Hari cuti dipadam.'); } }, 'Padam'));
+      })) : null
     ));
 
     // Borang Masa Dikosongkan
-    var blkErr=h('div',{class:'err'});
-    root.append(h('form',{class:'panel',onSubmit:function(e){
-      e.preventDefault();
-      if(blk.end<=blk.start){blkErr.textContent='Masa tamat mesti selepas masa mula.';return;}
-      var reason=clamp(blk.reason,100)||'Dikosongkan oleh Admin';
-      if(blk.type==='date'&&!blk.date){blkErr.textContent='Sila pilih tarikh.';return;}
-      S.blocks.push({id:'BLK-'+Date.now(),room:blk.room,type:blk.type,date:blk.type==='date'?blk.date:'',dow:blk.type==='weekly'?Number(blk.dow):null,start:blk.start,end:blk.end,reason:reason});
-      blk.reason=''; saveAll(); renderAll(); toast('Masa dikosongkan berjaya disimpan.');
-    }},
-      h('h3',null,'Tetapkan Masa Dikosongkan'),
-      h('p',null,'Sekat julat masa tertentu (tarikh khas atau berulang setiap minggu) bagi semua bilik atau bilik spesifik.'),
-      h('div',{class:'grid4'},
-        h('div',{class:'field'},h('label',{class:'lbl'},'Bilik'),
-          h('select',{class:'inp',onChange:function(){blk.room=this.value;}},
-            h('option',{value:'all',selected:blk.room==='all'?true:null},'Semua Bilik'),
-            ROOMS.map(function(r){return h('option',{value:r.id,selected:blk.room===r.id?true:null},r.name);}))),
-        h('div',{class:'field'},h('label',{class:'lbl'},'Jenis Sekatan'),
-          h('select',{class:'inp',onChange:function(){blk.type=this.value;renderAll();}},
-            h('option',{value:'date',selected:blk.type==='date'?true:null},'Tarikh Tertentu'),
-            h('option',{value:'weekly',selected:blk.type==='weekly'?true:null},'Berulang Mingguan'))),
-        blk.type==='date'
-          ? h('div',{class:'field'},h('label',{class:'lbl'},'Tarikh'),h('input',{class:'inp',type:'date',value:blk.date,min:todayStr(),onChange:function(){blk.date=this.value;}}))
-          : h('div',{class:'field'},h('label',{class:'lbl'},'Hari Mingguan'),
-              h('select',{class:'inp',onChange:function(){blk.dow=Number(this.value);}},
-                [[1,'Setiap Isnin'],[2,'Setiap Selasa'],[3,'Setiap Rabu'],[4,'Setiap Khamis'],[5,'Setiap Jumaat']].map(function(o){
-                  return h('option',{value:String(o[0]),selected:blk.dow===o[0]?true:null},o[1]);
-                }))),
-        h('div',{class:'field'},h('label',{class:'lbl'},'Sebab'),h('input',{class:'inp',type:'text',maxlength:'100',placeholder:'cth. Rehat Jumaat / Penyelenggaraan',value:blk.reason,onInput:function(){blk.reason=this.value;}}))
+    const blkErr = h('div', { class:'err' });
+    root.append(h('form', {
+      class:'panel',
+      onSubmit: async (e) => {
+        e.preventDefault();
+        if (blk.end <= blk.start) { blkErr.textContent = 'Masa tamat mesti selepas masa mula.'; return; }
+        if (blk.mode === 'date' && !blk.date) { blkErr.textContent = 'Sila pilih tarikh.'; return; }
+        blkErr.textContent = '';
+        await dbAddBlock({
+          mode:blk.mode, date:blk.mode === 'date' ? blk.date : '',
+          weekday:blk.mode === 'weekly' ? Number(blk.weekday) : null,
+          start:blk.start, end:blk.end, room:blk.room,
+          reason:clamp(blk.reason, 100) || 'Dikosongkan oleh Admin'
+        });
+        blk.reason = ''; renderAll(); toast('Masa dikosongkan berjaya disimpan.');
+      }
+    },
+      h('h3', null, 'Tetapkan Masa Dikosongkan'),
+      h('p', null, 'Sekat julat masa tertentu (tarikh khas atau berulang mingguan Isnin–Jumaat).'),
+      h('div', { class:'grid4' },
+        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Bilik'),
+          h('select', { class:'inp', onChange() { blk.room = this.value; } },
+            h('option', { value:'all', selected:blk.room === 'all' ? true : null }, 'Semua Bilik'),
+            ROOMS.map(r => h('option', { value:r.id, selected:blk.room === r.id ? true : null }, r.name)))),
+        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Jenis Sekatan'),
+          h('select', { class:'inp', onChange() { blk.mode = this.value; renderAll(); } },
+            h('option', { value:'date', selected:blk.mode === 'date' ? true : null }, 'Tarikh Tertentu'),
+            h('option', { value:'weekly', selected:blk.mode === 'weekly' ? true : null }, 'Berulang Mingguan'))),
+        blk.mode === 'date'
+          ? h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh'), h('input', { class:'inp', type:'date', value:blk.date, min:todayStr(), onChange() { blk.date = this.value; } }))
+          : h('div', { class:'field' }, h('label', { class:'lbl' }, 'Hari Mingguan'),
+              h('select', { class:'inp', onChange() { blk.weekday = Number(this.value); } },
+                [[1,'Setiap Isnin'], [2,'Setiap Selasa'], [3,'Setiap Rabu'], [4,'Setiap Khamis'], [5,'Setiap Jumaat']].map(([v, l]) =>
+                  h('option', { value:String(v), selected:blk.weekday === v ? true : null }, l)))),
+        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Sebab'), h('input', { class:'inp', type:'text', maxlength:'100', placeholder:'cth. Rehat Jumaat / Penyelenggaraan', value:blk.reason, onInput() { blk.reason = this.value; } }))
       ),
-      h('div',{class:'grid2',style:{marginTop:'12px'}},
-        h('div',{class:'field'},h('label',{class:'lbl'},'Masa Mula'),h('select',{class:'inp',onChange:function(){blk.start=+this.value;if(blk.end<=blk.start) blk.end=blk.start+STEP;renderAll();}},timeOpts(DAY_START,DAY_END-STEP,blk.start))),
-        h('div',{class:'field'},h('label',{class:'lbl'},'Masa Tamat'),h('select',{class:'inp',onChange:function(){blk.end=+this.value;}},timeOpts(blk.start+STEP,DAY_END,blk.end)))
+      h('div', { class:'grid2', style:{ marginTop:'12px' } },
+        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Masa Mula'), h('select', { class:'inp', onChange() { blk.start = +this.value; if (blk.end <= blk.start) blk.end = blk.start + STEP; renderAll(); } }, timeOpts(DAY_START, DAY_END - STEP, blk.start))),
+        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Masa Tamat'), h('select', { class:'inp', onChange() { blk.end = +this.value; } }, timeOpts(blk.start + STEP, DAY_END, blk.end)))
       ),
-      h('div',{style:{display:'flex',gap:'12px',alignItems:'center',marginTop:'14px',flexWrap:'wrap'}},
-        h('button',{type:'submit',class:'btn primary'},ic('lock',15),'Simpan Masa Dikosongkan'),blkErr),
-      S.blocks.length?h('div',{class:'list',style:{marginTop:'16px'}},S.blocks.map(function(x){
-        var when=x.type==='weekly'?('Setiap '+DOW_FULL[x.dow]):dShort(x.date);
-        var rName=x.room==='all'?'Semua Bilik':(ROOM_BY[x.room]?ROOM_BY[x.room].name:x.room);
-        return h('div',{class:'sc'},
-          h('span',{class:'pill block'},fm(x.start)+'–'+fm(x.end)),
-          h('div',{class:'w'},h('b',null,when+' · '+rName),' — ',x.reason),
-          h('button',{type:'button',class:'btn bad sm',onClick:function(){S.blocks=S.blocks.filter(function(k){return k.id!==x.id;});saveAll();renderAll();toast('Masa dikosongkan dibuang.');}},'Buang'));
-      })):null
+      h('div', { style:{ display:'flex', gap:'12px', alignItems:'center', marginTop:'14px', flexWrap:'wrap' } },
+        h('button', { type:'submit', class:'btn primary' }, ic('lock', 15), 'Simpan Masa Dikosongkan'), blkErr),
+      S.blocks.length ? h('div', { class:'list', style:{ marginTop:'16px' } }, S.blocks.map(x => {
+        const when = x.mode === 'weekly' ? `Setiap ${DOW_FULL[x.weekday]}` : dShort(x.date);
+        const rName = x.room === 'all' ? 'Semua Bilik' : (ROOM_BY[x.room]?.name || x.room);
+        return h('div', { class:'sc' },
+          h('span', { class:'pill block' }, `${fm(x.start)}–${fm(x.end)}`),
+          h('div', { class:'w' }, h('b', null, `${when} · ${rName}`), ` — ${x.reason}`),
+          h('button', { type:'button', class:'btn bad sm', onClick:async () => { await dbDeleteBlock(x.id); renderAll(); toast('Sekatan masa dipadam.'); } }, 'Padam'));
+      })) : null
     ));
   }
 
-  /* --- SUB-TAB 4: TETAPAN ADMIN --- */
-  else if(tab==='settings'){
-    var pErr=h('div',{class:'err'});
-    var oldIn=h('input',{class:'inp',type:'password',placeholder:'Kata laluan semasa',required:true});
-    var newIn=h('input',{class:'inp',type:'password',placeholder:'Kata laluan baharu (min 6 aksara)',required:true});
-    var cfmIn=h('input',{class:'inp',type:'password',placeholder:'Sahkan kata laluan baharu',required:true});
+  /* --- SUB-TAB 4: TETAPAN & AWAN --- */
+  else if (tab === 'settings') {
+    // 1. Status Sambungan Firebase & Ujian Konfigurasi
+    const fbErr = h('div', { class:'err' });
+    const savedOverride = (() => { try { return localStorage.getItem(LS.fbOverride) || ''; } catch (e) { return ''; } })();
+    const fbInput = h('textarea', {
+      class:'inp mono',
+      placeholder:'{\n  "apiKey": "...",\n  "authDomain": "...",\n  "projectId": "...",\n  "storageBucket": "...",\n  "messagingSenderId": "...",\n  "appId": "..."\n}',
+      value: savedOverride
+    });
 
-    root.append(h('form',{class:'panel',style:{maxWidth:'540px'},onSubmit:function(e){
-      e.preventDefault();
-      if(oldIn.value!==S.adminPwd){pErr.textContent='Kata laluan semasa tidak tepat.';return;}
-      if(newIn.value.length<6){pErr.textContent='Kata laluan baharu mesti sekurang-kurangnya 6 aksara.';return;}
-      if(newIn.value!==cfmIn.value){pErr.textContent='Pengesahan kata laluan tidak sepadan.';return;}
-      S.adminPwd=newIn.value; saveAll();
-      oldIn.value=''; newIn.value=''; cfmIn.value=''; pErr.textContent='';
-      toast('Kata laluan Admin berjaya dikemas kini.');
-    }},
-      h('h3',null,'Tukar Kata Laluan Admin'),
-      h('p',null,'Kata laluan baharu akan disimpan secara kekal pada pelayar ini.'),
-      h('div',{style:{display:'grid',gap:'12px'}},
-        h('div',{class:'field'},h('label',{class:'lbl'},'Kata Laluan Semasa'),oldIn),
-        h('div',{class:'field'},h('label',{class:'lbl'},'Kata Laluan Baharu'),newIn),
-        h('div',{class:'field'},h('label',{class:'lbl'},'Sahkan Kata Laluan Baharu'),cfmIn),
+    root.append(h('section', { class:'panel' },
+      h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'10px', marginBottom:'8px' } },
+        h('h3', { style:{ margin:0 } }, 'Status Sambungan Firebase Firestore'),
+        h('span', { class:`sync-pill ${S.mode === 'cloud' ? 'cloud' : 'local'}` }, h('i'), S.mode === 'cloud' ? `Awan Langsung (${S.projectId})` : 'Mod Tempatan (localStorage)')
+      ),
+      h('p', null, S.mode === 'cloud'
+        ? `Disambungkan melalui ${S.configSource === 'code' ? 'FIREBASE_CONFIG dalam fail index.html (Mod Produksi)' : 'konfigurasi ujian tempatan'}. Semua tempahan dan sekatan disegerakkan secara masa nyata.`
+        : 'Belum disambungkan ke Firebase. Anda boleh menampal JSON firebaseConfig di bawah untuk menguji sambungan awan serta-merta.'),
+      h('div', { class:'field' }, h('label', { class:'lbl' }, 'Ujian Pantas JSON firebaseConfig ', h('em', null, '(disimpan dalam bf_firebase_override)')), fbInput),
+      fbErr,
+      h('div', { style:{ display:'flex', gap:'10px', marginTop:'10px', flexWrap:'wrap' } },
+        h('button', {
+          type:'button', class:'btn primary sm',
+          onClick: () => {
+            try {
+              const obj = JSON.parse(fbInput.value.trim());
+              if (!obj.apiKey || !obj.projectId) { fbErr.textContent = 'JSON mesti mengandungi apiKey dan projectId.'; return; }
+              localStorage.setItem(LS.fbOverride, JSON.stringify(obj));
+              location.reload();
+            } catch (e) { fbErr.textContent = 'Format JSON tidak sah. Pastikan kunci menggunakan tanda petik berganda (").'; }
+          }
+        }, ic('cloud', 15), 'Simpan & Sambung Awan'),
+        savedOverride ? h('button', {
+          type:'button', class:'btn ghost sm',
+          onClick: () => { localStorage.removeItem(LS.fbOverride); location.reload(); }
+        }, 'Padam Konfigurasi Ujian') : null
+      )
+    ));
+
+    // 2. Panduan Ringkas Deploy Vercel
+    root.append(h('section', { class:'panel' },
+      h('h3', null, 'Panduan Ringkas Deploy ke Vercel'),
+      h('p', null, 'Ikuti 3 langkah ini untuk mengaktifkan sistem rasmi sekolah anda di awan:'),
+      h('ol', { class:'guide-list' },
+        h('li', null, 'Buka ', h('b', null, 'Firebase Console'), ', cipta projek baharu, aktifkan ', h('b', null, 'Firestore Database'), ' dan salin objek ', h('code', null, 'firebaseConfig'), '.'),
+        h('li', null, 'Tampal nilai tersebut ke dalam pemboleh ubah ', h('code', null, 'FIREBASE_CONFIG'), ' di bahagian atas skrip fail ', h('code', null, 'index.html'), '.'),
+        h('li', null, 'Muat naik fail ', h('code', null, 'index.html'), ' ke repositori GitHub dan klik ', h('b', null, 'Import & Deploy'), ' di Vercel (atau jalankan ', h('code', null, 'npx vercel --prod'), ').')
+      )
+    ));
+
+    // 3. Tukar Kata Laluan Admin & Log Keluar
+    const pErr = h('div', { class:'err' });
+    const oldIn = h('input', { class:'inp', type:'password', placeholder:'Kata laluan semasa', required:true });
+    const newIn = h('input', { class:'inp', type:'password', placeholder:'Kata laluan baharu (min 6 aksara)', required:true });
+    const cfmIn = h('input', { class:'inp', type:'password', placeholder:'Sahkan kata laluan baharu', required:true });
+
+    root.append(h('form', {
+      class:'panel', style:{ maxWidth:'540px' },
+      onSubmit: async (e) => {
+        e.preventDefault();
+        const oldHash = await sha256(oldIn.value);
+        if (oldHash !== S.adminCreds.passwordHash) { pErr.textContent = 'Kata laluan semasa tidak tepat.'; return; }
+        if (newIn.value.length < 6) { pErr.textContent = 'Kata laluan baharu mesti sekurang-kurangnya 6 aksara.'; return; }
+        if (newIn.value !== cfmIn.value) { pErr.textContent = 'Pengesahan kata laluan tidak sepadan.'; return; }
+        pErr.textContent = '';
+        await dbUpdateAdminPassword(newIn.value);
+        oldIn.value = ''; newIn.value = ''; cfmIn.value = '';
+        toast('Kata laluan Admin berjaya dikemas kini.');
+      }
+    },
+      h('h3', null, 'Tukar Kata Laluan Admin'),
+      h('p', null, 'Kata laluan disulitkan dengan SHA-256 dan disimpan ke Firestore / storan tempatan.'),
+      h('div', { style:{ display:'grid', gap:'12px' } },
+        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Kata Laluan Semasa'), oldIn),
+        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Kata Laluan Baharu'), newIn),
+        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Sahkan Kata Laluan Baharu'), cfmIn),
         pErr,
-        h('div',{style:{display:'flex',gap:'10px',flexWrap:'wrap'}},
-          h('button',{type:'submit',class:'btn primary'},'Kemaskini Kata Laluan'),
-          h('button',{type:'button',class:'btn bad',onClick:doLogout},ic('logout',16),'Log Keluar Admin'))
+        h('div', { style:{ display:'flex', gap:'10px', flexWrap:'wrap' } },
+          h('button', { type:'submit', class:'btn primary' }, 'Kemaskini Kata Laluan'),
+          h('button', { type:'button', class:'btn bad', onClick:doLogout }, ic('logout', 16), 'Log Keluar Admin'))
       )
     ));
   }
@@ -1265,295 +1519,371 @@ function viewAdmin(){
 }
 
 /* ================= 11. MODAL LOG MASUK ADMIN ================= */
-function openLoginSheet(){
-  var dlg=$('#loginSheet'); dlg.replaceChildren();
-  var idIn=h('input',{class:'inp',type:'text',placeholder:'admin',autocomplete:'username',required:true});
-  var pwdIn=h('input',{class:'inp',type:'password',placeholder:'Masukkan kata laluan',autocomplete:'current-password',required:true});
-  var errEl=h('div',{class:'err'});
-  var showPwd=false;
+function openLoginSheet() {
+  const dlg = $('#loginSheet'); dlg.replaceChildren();
+  const idIn = h('input', { class:'inp', type:'text', placeholder:'admin', autocomplete:'username', required:true });
+  const pwdIn = h('input', { class:'inp', type:'password', placeholder:'Masukkan kata laluan', autocomplete:'current-password', required:true });
+  const errEl = h('div', { class:'err' });
+  let showPwd = false;
 
-  var eyeBtn=h('button',{type:'button',class:'pwd-eye','aria-label':'Tunjuk atau sembunyi kata laluan',onClick:function(){
-    showPwd=!showPwd; pwdIn.type=showPwd?'text':'password';
-  }},ic('eye',18));
+  const eyeBtn = h('button', {
+    type:'button', class:'pwd-eye', 'aria-label':'Tunjuk atau sembunyi kata laluan',
+    onClick: () => { showPwd = !showPwd; pwdIn.type = showPwd ? 'text' : 'password'; }
+  }, ic('eye', 18));
 
-  var form=h('form',{class:'sh-body single',onSubmit:function(e){
-    e.preventDefault();
-    if(idIn.value.trim()==='admin'&&pwdIn.value===S.adminPwd){
-      S.isAdmin=true; saveAll(); closeDialog(dlg);
-      S.view='admin'; S.ui.admTab='queue'; renderAll();
-      toast('Selamat datang, Admin.');
-    }else{
-      errEl.textContent='ID Admin atau Kata Laluan tidak sah.';
+  const form = h('form', {
+    class:'sh-body single',
+    onSubmit: async (e) => {
+      e.preventDefault();
+      const inputHash = await sha256(pwdIn.value);
+      if (idIn.value.trim() === (S.adminCreds.username || 'admin') && inputHash === S.adminCreds.passwordHash) {
+        S.isAdmin = true;
+        try { localStorage.setItem(LS.adminSess, '1'); } catch (err) {}
+        closeDialog(dlg);
+        S.view = 'admin'; S.ui.admTab = 'queue'; renderAll();
+        toast('Selamat datang, Admin.');
+      } else {
+        errEl.textContent = 'ID Admin atau Kata Laluan tidak sah.';
+      }
     }
-  }},
-    h('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',gap:'12px'}},
-      h('div',null,h('h3',{style:{margin:0,fontSize:'1.25rem'}},'Log Masuk Admin'),h('p',{style:{margin:'2px 0 0',color:'var(--fg-2)',fontSize:'.84rem'}},'Akses pengurusan giliran & hari cuti sekolah.')),
-      h('button',{type:'button',class:'btn ghost sm',onClick:function(){idIn.value='admin';pwdIn.value=S.adminPwd;errEl.textContent='';}},'Isi Pantas (Demo)')
+  },
+    h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'12px' } },
+      h('div', null, h('h3', { style:{ margin:0, fontSize:'1.25rem' } }, 'Log Masuk Admin'), h('p', { style:{ margin:'2px 0 0', color:'var(--fg-2)', fontSize:'.84rem' } }, 'Urus giliran FCFS, hari cuti & masa dikosongkan.')),
+      S.mode === 'local' ? h('button', { type:'button', class:'btn ghost sm', onClick:() => { idIn.value = 'admin'; pwdIn.value = 'BookFirst2026'; errEl.textContent = ''; } }, 'Isi Pantas') : null
     ),
-    h('div',{class:'field'},h('label',{class:'lbl'},'ID Admin'),idIn),
-    h('div',{class:'field'},h('label',{class:'lbl'},'Kata Laluan'),h('div',{class:'pwd-wrap'},pwdIn,eyeBtn)),
+    h('div', { class:'field' }, h('label', { class:'lbl' }, 'ID Admin'), idIn),
+    h('div', { class:'field' }, h('label', { class:'lbl' }, 'Kata Laluan'), h('div', { class:'pwd-wrap' }, pwdIn, eyeBtn)),
     errEl,
-    h('div',{style:{display:'flex',gap:'10px',marginTop:'4px'}},
-      h('button',{type:'button',class:'btn ghost',style:{flex:1},onClick:function(){closeDialog(dlg);}},'Batal'),
-      h('button',{type:'submit',class:'btn primary',style:{flex:2}},ic('lock',16),'Log Masuk'))
+    h('div', { style:{ display:'flex', gap:'10px', marginTop:'4px' } },
+      h('button', { type:'button', class:'btn ghost', style:{ flex:1 }, onClick:() => closeDialog(dlg) }, 'Batal'),
+      h('button', { type:'submit', class:'btn primary', style:{ flex:2 } }, ic('lock', 16), 'Log Masuk'))
   );
 
-  dlg.append(h('div',{class:'sh narrow',role:'document'},h('div',{class:'drag-pill'}),form),h('div',{class:'toasts'}));
+  dlg.append(h('div', { class:'sh narrow', role:'document' }, h('div', { class:'drag-pill' }), form), h('div', { class:'toasts' }));
   openDialog(dlg);
 }
-function doLogout(){
-  S.isAdmin=false; saveAll();
-  if(S.view==='admin') S.view='rooms';
+
+function doLogout() {
+  S.isAdmin = false;
+  try { localStorage.setItem(LS.adminSess, '0'); } catch (e) {}
+  if (S.view === 'admin') S.view = 'rooms';
   renderAll(); toast('Anda telah log keluar daripada akaun Admin.');
 }
 
-/* ================= 12. MODAL TEMPAHAN (BOOKING SHEET) ================= */
-var Sh={room:null,date:null,start:null,end:null,contactType:'phone',done:null};
+/* ================= 12. SHEET TEMPAHAN GURU (iOS BOTTOM SHEET) ================= */
+let Sh = { room:null, date:null, start:null, end:null, contactType:'phone', submitting:false, done:null };
 
-function openDialog(dlg){
-  document.documentElement.style.overflow='hidden';
-  try{dlg.showModal();}catch(e){dlg.setAttribute('open','');}
-  requestAnimationFrame(function(){requestAnimationFrame(function(){dlg.classList.add('in');});});
+function openDialog(dlg) {
+  document.documentElement.style.overflow = 'hidden';
+  try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
+  requestAnimationFrame(() => requestAnimationFrame(() => dlg.classList.add('in')));
 }
-function closeDialog(dlg){
-  if(!dlg||!dlg.open) return;
+function closeDialog(dlg) {
+  if (!dlg || !dlg.open) return;
   dlg.classList.remove('in');
-  setTimeout(function(){
-    try{dlg.close();}catch(e){dlg.removeAttribute('open');}
-    dlg.replaceChildren(); document.documentElement.style.overflow='';
-  },340);
+  setTimeout(() => {
+    try { dlg.close(); } catch (e) { dlg.removeAttribute('open'); }
+    dlg.replaceChildren(); document.documentElement.style.overflow = '';
+  }, 340);
 }
 
-function openBookingSheet(roomId){
-  var last=getLastUser();
-  Sh={room:ROOM_BY[roomId],date:firstBookableDate(),start:null,end:null,contactType:last.contactType||'phone',done:null};
-  var dlg=$('#sheet'); dlg.replaceChildren();
+function openBookingSheet(roomId) {
+  const last = getLastUser();
+  Sh = { room:ROOM_BY[roomId], date:firstBookableDate(roomId), start:null, end:null, contactType:last.contactType || 'phone', submitting:false, done:null };
+  const dlg = $('#sheet'); dlg.replaceChildren();
 
-  var hero=h('div',{class:'sh-hero'},
-    h('img',{src:IMG[Sh.room.id],alt:''}),
-    h('div',{class:'sh-cap'},
-      h('small',null,'Tempah bilik • First Come, First Serve'),
-      h('h3',null,Sh.room.name),
-      h('div',{class:'gear'},Sh.room.gear.map(function(g){return h('span',{class:'chip'},ic(g.i,14),h('b',null,String(g.n)),g.t);}))),
-    h('button',{type:'button',class:'xbtn','aria-label':'Tutup',onClick:function(){closeDialog(dlg);}},ic('x',18)));
+  const hero = h('div', { class:'sh-hero' },
+    h('img', { src:IMG[Sh.room.id], alt:'' }),
+    h('div', { class:'sh-cap' },
+      h('small', null, 'Tempah bilik • First Come, First Serve'),
+      h('h3', null, Sh.room.name),
+      h('div', { class:'gear' }, Sh.room.gear.map(g => h('span', { class:'chip' }, ic(g.i, 14), h('b', null, String(g.n)), g.t)))),
+    h('button', { type:'button', class:'xbtn', 'aria-label':'Tutup', onClick:() => closeDialog(dlg) }, ic('x', 18)));
 
-  var nameIn=h('input',{id:'fName',class:'inp',type:'text',maxlength:'60',placeholder:'cth. Cikgu Aminah binti Ali',value:last.name||'',onInput:renderSheetFoot});
-  var unitIn=h('input',{id:'fUnit',class:'inp',type:'text',maxlength:'40',placeholder:'cth. 4 Amanah / Panitia',value:last.unit||'',onInput:renderSheetFoot});
-  var contactIn=h('input',{id:'fContact',class:'inp',type:Sh.contactType==='phone'?'tel':'email',maxlength:'80',
-    placeholder:Sh.contactType==='phone'?'cth. 012-3456789':'cth. cikgu@moe-dl.edu.my',
-    value:last.contact||'',onInput:renderSheetFoot});
-  var whyIn=h('textarea',{id:'fWhy',class:'inp',maxlength:'160',rows:'2',placeholder:'cth. Kelas ICT: latihan hamparan elektronik',onInput:renderSheetFoot});
+  const nameIn = h('input', { id:'fName', class:'inp', type:'text', maxlength:'60', placeholder:'cth. Cikgu Aminah binti Ali', value:last.name || '', onInput:renderSheetFoot });
+  const unitIn = h('input', { id:'fUnit', class:'inp', type:'text', maxlength:'40', placeholder:'cth. 4 Amanah / Panitia', value:last.unit || '', onInput:renderSheetFoot });
+  const contactIn = h('input', {
+    id:'fContact', class:'inp', type:Sh.contactType === 'phone' ? 'tel' : 'email', maxlength:'80',
+    placeholder:Sh.contactType === 'phone' ? 'cth. 012-3456789' : 'cth. cikgu@moe-dl.edu.my',
+    value:last.contactValue || '', onInput:renderSheetFoot
+  });
+  const whyIn = h('textarea', { id:'fWhy', class:'inp', maxlength:'160', rows:'2', placeholder:'cth. Kelas ICT: latihan hamparan elektronik', onInput:renderSheetFoot });
 
-  var contactSeg=h('div',{class:'seg',id:'cSeg',style:{marginBottom:'8px'}},
-    h('button',{type:'button','aria-pressed':String(Sh.contactType==='phone'),onClick:function(){switchContactType('phone');}},'No. Telefon'),
-    h('button',{type:'button','aria-pressed':String(Sh.contactType==='email'),onClick:function(){switchContactType('email');}},'Emel')
+  const contactSeg = h('div', { class:'seg', id:'cSeg', style:{ marginBottom:'8px' } },
+    h('button', { type:'button', 'aria-pressed':String(Sh.contactType === 'phone'), onClick:() => switchContactType('phone') }, 'No. Telefon'),
+    h('button', { type:'button', 'aria-pressed':String(Sh.contactType === 'email'), onClick:() => switchContactType('email') }, 'Emel')
   );
 
-  var left=h('div',{class:'col'},
-    h('section',null,h('h4',{class:'step-h'},h('span',{class:'step-n'},'1'),'Pilih tarikh'),h('div',{id:'calWrap'})),
-    h('section',null,h('h4',{class:'step-h'},ic('clock',16),'Jadual disahkan pada tarikh ini'),h('div',{id:'schedWrap'})));
+  const left = h('div', { class:'col' },
+    h('section', null, h('h4', { class:'step-h' }, h('span', { class:'step-n' }, '1'), 'Pilih tarikh'), h('div', { id:'calWrap' })),
+    h('section', null, h('h4', { class:'step-h' }, ic('clock', 16), 'Jadual disahkan pada tarikh ini'), h('div', { id:'schedWrap' })));
 
-  var right=h('div',{class:'col'},
-    h('section',null,
-      h('h4',{class:'step-h'},h('span',{class:'step-n'},'2'),'Pilih masa',h('span',{class:'sub',id:'durSub'})),
-      h('div',{id:'slotWrap'}),
-      h('p',{class:'hint'},'Ketik masa mula, kemudian ketik masa tamat untuk tempoh lebih panjang (slot 30 minit).'),
-      h('div',{class:'legend'},
-        h('span',null,h('i'),'Kosong'),
-        h('span',null,h('i',{class:'s'}),'Dipilih'),
-        h('span',null,h('i',{class:'k'}),'Dikosongkan'),
-        h('span',null,h('i',{class:'b'}),'Tidak tersedia'))),
-    h('section',null,
-      h('h4',{class:'step-h'},h('span',{class:'step-n'},'3'),'Butiran penempah'),
-      h('div',{class:'grid2'},
-        h('div',{class:'field'},h('label',{class:'lbl',for:'fName'},'Nama Guru'),nameIn),
-        h('div',{class:'field'},h('label',{class:'lbl',for:'fUnit'},'Kelas / Unit ',h('em',null,'(pilihan)')),unitIn)),
-      h('div',{class:'field',style:{marginTop:'12px'}},
-        h('label',{class:'lbl',for:'fContact'},'Hubungan (No. Telefon atau Emel)'),contactSeg,contactIn),
-      h('div',{class:'field',style:{marginTop:'12px'}},
-        h('label',{class:'lbl',for:'fWhy'},'Tujuan Penggunaan'),whyIn)));
+  const right = h('div', { class:'col' },
+    h('section', null,
+      h('h4', { class:'step-h' }, h('span', { class:'step-n' }, '2'), 'Pilih masa', h('span', { class:'sub', id:'durSub' })),
+      h('div', { id:'slotWrap' }),
+      h('p', { class:'hint' }, 'Ketik masa mula, kemudian ketik masa tamat untuk tempoh lebih panjang (slot 30 minit).'),
+      h('div', { class:'legend' },
+        h('span', null, h('i'), 'Kosong'),
+        h('span', null, h('i', { class:'s' }), 'Dipilih'),
+        h('span', null, h('i', { class:'k' }), 'Dikosongkan'),
+        h('span', null, h('i', { class:'b' }), 'Tidak tersedia'))),
+    h('section', null,
+      h('h4', { class:'step-h' }, h('span', { class:'step-n' }, '3'), 'Butiran penempah'),
+      h('div', { class:'grid2' },
+        h('div', { class:'field' }, h('label', { class:'lbl', for:'fName' }, 'Nama Penempah'), nameIn),
+        h('div', { class:'field' }, h('label', { class:'lbl', for:'fUnit' }, 'Kelas / Unit ', h('em', null, '(pilihan)')), unitIn)),
+      h('div', { class:'field', style:{ marginTop:'12px' } },
+        h('label', { class:'lbl', for:'fContact' }, 'Hubungan (No. Telefon atau Emel)'), contactSeg, contactIn),
+      h('div', { class:'field', style:{ marginTop:'12px' } },
+        h('label', { class:'lbl', for:'fWhy' }, 'Tujuan Penggunaan'), whyIn)));
 
   dlg.append(
-    h('div',{class:'sh',role:'document'},
-      h('div',{class:'drag-pill'}),
-      hero,
-      h('div',{class:'sh-body',id:'shBody'},left,right),
-      h('div',{class:'sh-foot',id:'shFoot'})),
-    h('div',{class:'toasts'}));
+    h('div', { class:'sh', role:'document' },
+      h('div', { class:'drag-pill' }), hero,
+      h('div', { class:'sh-body', id:'shBody' }, left, right),
+      h('div', { class:'sh-foot', id:'shFoot' })),
+    h('div', { class:'toasts' }));
 
   renderSheetCal(); renderSheetSlots(); renderSheetSched(); renderSheetFoot();
   openDialog(dlg);
 }
 
-function switchContactType(t){
-  Sh.contactType=t;
-  var seg=$('#cSeg'), inp=$('#fContact');
-  if(seg){
-    seg.children[0].setAttribute('aria-pressed',String(t==='phone'));
-    seg.children[1].setAttribute('aria-pressed',String(t==='email'));
+function switchContactType(t) {
+  Sh.contactType = t;
+  const seg = $('#cSeg'), inp = $('#fContact');
+  if (seg) {
+    seg.children[0].setAttribute('aria-pressed', String(t === 'phone'));
+    seg.children[1].setAttribute('aria-pressed', String(t === 'email'));
   }
-  if(inp){
-    inp.type=t==='phone'?'tel':'email';
-    inp.placeholder=t==='phone'?'cth. 012-3456789':'cth. cikgu@moe-dl.edu.my';
+  if (inp) {
+    inp.type = t === 'phone' ? 'tel' : 'email';
+    inp.placeholder = t === 'phone' ? 'cth. 012-3456789' : 'cth. cikgu@moe-dl.edu.my';
     inp.focus();
   }
   renderSheetFoot();
 }
 
-function renderSheetCal(){
-  var wrap=$('#calWrap'); if(!wrap) return; wrap.replaceChildren();
-  var t=new Date(), dow=(t.getDay()+6)%7, mon=addDays(t,-dow), ts=todayStr();
-  var last=addDays(mon,WEEKS*7-1);
-  var label=mon.getMonth()===last.getMonth()?MON_FULL[mon.getMonth()]+' '+mon.getFullYear():MON[mon.getMonth()]+' – '+MON[last.getMonth()]+' '+last.getFullYear();
-  var cells=[];
-  for(var i=0;i<WEEKS*7;i++){
-    (function(i){
-      var d=addDays(mon,i), ds=ymd(d), past=ds<ts, wk=isWeekend(ds), hol=getHolidayOn(ds);
-      var appCnt=getApprovedBookingsOn(Sh.room.id,ds).length;
-      var cls='day'+(ds===ts?' today':'')+(hol?' hol-day':'');
-      cells.push(h('button',{
-        type:'button',class:cls,'aria-pressed':String(Sh.date===ds),
-        disabled:(past||wk||hol)?true:null,
-        title:hol?('Hari Cuti: '+hol.reason):(wk?'Hujung minggu':dLong(ds)),
-        onClick:function(){Sh.date=ds;Sh.start=null;Sh.end=null;renderSheetCal();renderSheetSlots();renderSheetSched();renderSheetFoot();}
-      },
-        hol?h('span',{class:'mo'},'Cuti'):(d.getDate()===1||i===0?h('span',{class:'mo'},MON[d.getMonth()]):null),
-        String(d.getDate()),
-        (!hol&&!past&&appCnt)?h('span',{class:'dt'}):null));
-    })(i);
+function renderSheetCal() {
+  const wrap = $('#calWrap'); if (!wrap) return; wrap.replaceChildren();
+  const t = new Date(), dow = (t.getDay() + 6) % 7, mon = addDays(t, -dow), ts = todayStr();
+  const last = addDays(mon, WEEKS * 7 - 1);
+  const label = mon.getMonth() === last.getMonth() ? `${MON_FULL[mon.getMonth()]} ${mon.getFullYear()}` : `${MON[mon.getMonth()]} – ${MON[last.getMonth()]} ${last.getFullYear()}`;
+  const cells = [];
+  for (let i = 0; i < WEEKS * 7; i++) {
+    const d = addDays(mon, i), ds = ymd(d), past = ds < ts, wk = isWeekend(ds), hol = getHolidayOn(Sh.room.id, ds);
+    const appCnt = getApprovedBookingsOn(Sh.room.id, ds).length;
+    cells.push(h('button', {
+      type:'button', class:`day${ds === ts ? ' today' : ''}${hol ? ' hol-day' : ''}`,
+      'aria-pressed': String(Sh.date === ds), disabled:(past || wk || hol) ? true : null,
+      title: hol ? `Hari Cuti: ${hol.title}` : (wk ? 'Hujung minggu' : dLong(ds)),
+      onClick: () => { Sh.date = ds; Sh.start = null; Sh.end = null; renderSheetCal(); renderSheetSlots(); renderSheetSched(); renderSheetFoot(); }
+    },
+      hol ? h('span', { class:'mo' }, 'Cuti') : (d.getDate() === 1 || i === 0 ? h('span', { class:'mo' }, MON[d.getMonth()]) : null),
+      String(d.getDate()),
+      (!hol && !past && appCnt) ? h('span', { class:'dt' }) : null));
   }
-  wrap.append(h('div',{class:'cal-m'},label),h('div',{class:'dow'},DOW.map(function(x){return h('span',null,x);})),h('div',{class:'days'},cells));
+  wrap.append(h('div', { class:'cal-m' }, label), h('div', { class:'dow' }, DOW.map(x => h('span', null, x))), h('div', { class:'days' }, cells));
 }
 
-function renderSheetSlots(){
-  var wrap=$('#slotWrap'); if(!wrap) return; wrap.replaceChildren();
-  var map=slotMapFor(Sh.room.id,Sh.date), cells=[];
-  for(var m=DAY_START;m<DAY_END;m+=STEP){
-    (function(m){
-      var entry=map.get(m), past=isPastSlot(Sh.date,m), sel=Sh.start!=null&&m>=Sh.start&&m<Sh.end;
-      var cls='slot', sm='';
-      if(past){cls+=' past';}
-      else if(entry){
-        if(entry.kind==='block'){cls+=' blk';sm='Dikosongkan';}
-        else{cls+=' busy';sm='Penuh';} // Guru tidak melihat status giliran menunggu
-      }
-      if(sel){cls+=' sel';sm='Dipilih';}
-      cells.push(h('button',{
-        type:'button',class:cls,disabled:(past||entry)?true:null,
-        'aria-pressed':String(!!sel),
-        title:entry&&entry.kind==='block'?('Dikosongkan: '+entry.data.reason):null,
-        onClick:function(){pickSlot(m);}
-      },fm(m),sm?h('small',null,sm):null));
-    })(m);
+function renderSheetSlots() {
+  const wrap = $('#slotWrap'); if (!wrap) return; wrap.replaceChildren();
+  const map = slotMapFor(Sh.room.id, Sh.date), cells = [];
+  for (let m = DAY_START; m < DAY_END; m += STEP) {
+    const entry = map.get(m), past = isPastSlot(Sh.date, m), sel = Sh.start != null && m >= Sh.start && m < Sh.end;
+    let cls = 'slot', sm = '';
+    if (past) cls += ' past';
+    else if (entry) {
+      if (entry.kind === 'block') { cls += ' blk'; sm = 'Dikosongkan'; }
+      else { cls += ' busy'; sm = 'Penuh'; }
+    }
+    if (sel) { cls += ' sel'; sm = 'Dipilih'; }
+    cells.push(h('button', {
+      type:'button', class:cls, disabled:(past || entry) ? true : null,
+      'aria-pressed': String(!!sel),
+      title: entry && entry.kind === 'block' ? `Dikosongkan: ${entry.data.reason}` : null,
+      onClick: () => pickSlot(m)
+    }, fm(m), sm ? h('small', null, sm) : null));
   }
-  wrap.append(h('div',{class:'slots'},cells));
+  wrap.append(h('div', { class:'slots' }, cells));
 }
 
-function pickSlot(m){
-  var map=slotMapFor(Sh.room.id,Sh.date);
-  if(Sh.start==null){Sh.start=m;Sh.end=m+STEP;}
-  else if(Sh.end-Sh.start===STEP){
-    if(m===Sh.start){Sh.start=null;Sh.end=null;}
-    else if(m>Sh.start){
-      var ok=true; for(var t=Sh.start;t<=m;t+=STEP){if(map.has(t)||isPastSlot(Sh.date,t)) ok=false;}
-      if(ok) Sh.end=m+STEP; else{Sh.start=m;Sh.end=m+STEP;}
-    }else{Sh.start=m;Sh.end=m+STEP;}
-  }else{Sh.start=m;Sh.end=m+STEP;}
+function pickSlot(m) {
+  const map = slotMapFor(Sh.room.id, Sh.date);
+  if (Sh.start == null) { Sh.start = m; Sh.end = m + STEP; }
+  else if (Sh.end - Sh.start === STEP) {
+    if (m === Sh.start) { Sh.start = null; Sh.end = null; }
+    else if (m > Sh.start) {
+      let ok = true;
+      for (let t = Sh.start; t <= m; t += STEP) if (map.has(t) || isPastSlot(Sh.date, t)) ok = false;
+      if (ok) Sh.end = m + STEP; else { Sh.start = m; Sh.end = m + STEP; }
+    } else { Sh.start = m; Sh.end = m + STEP; }
+  } else { Sh.start = m; Sh.end = m + STEP; }
   renderSheetSlots(); renderSheetFoot();
 }
 
-function renderSheetSched(){
-  var wrap=$('#schedWrap'); if(!wrap) return; wrap.replaceChildren();
-  // Hanya paparkan sesi DILULUSKAN dan DIKOSONGKAN (tiada giliran menunggu)
-  var list=[];
-  getBlocksOn(Sh.room.id,Sh.date).forEach(function(b){list.push({start:b.start,end:b.end,kind:'block',title:'Dikosongkan Admin',sub:b.reason});});
-  getApprovedBookingsOn(Sh.room.id,Sh.date).forEach(function(b){list.push({start:b.start,end:b.end,kind:'approved',title:b.name,sub:b.purpose});});
-  list.sort(function(a,b){return a.start-b.start;});
-  if(!list.length){wrap.append(h('div',{class:'none'},'Belum ada sesi disahkan pada '+dShort(Sh.date)+'.'));return;}
-  wrap.append(h('div',{class:'sched'},list.map(function(x){
-    return h('div',{class:'sc'},
-      h('span',{class:'t'},fm(x.start)+'–'+fm(x.end)),
-      h('span',{class:'w'},h('b',null,x.title),' · ',x.sub),
-      h('span',{class:'pill '+x.kind},x.kind==='approved'?'Diluluskan':'Dikosongkan'));
-  })));
+function renderSheetSched() {
+  const wrap = $('#schedWrap'); if (!wrap) return; wrap.replaceChildren();
+  const list = [];
+  getBlocksOn(Sh.room.id, Sh.date).forEach(b => list.push({ start:b.start, end:b.end, kind:'block', title:'Dikosongkan Admin', sub:b.reason }));
+  getApprovedBookingsOn(Sh.room.id, Sh.date).forEach(b => list.push({ start:b.start, end:b.end, kind:'approved', title:b.name, sub:b.purpose }));
+  list.sort((a, b) => a.start - b.start);
+  if (!list.length) { wrap.append(h('div', { class:'none' }, `Belum ada sesi disahkan pada ${dShort(Sh.date)}.`)); return; }
+  wrap.append(h('div', { class:'sched' }, list.map(x =>
+    h('div', { class:'sc' },
+      h('span', { class:'t' }, `${fm(x.start)}–${fm(x.end)}`),
+      h('span', { class:'w' }, h('b', null, x.title), ` · ${x.sub}`),
+      h('span', { class:`pill ${x.kind}` }, x.kind === 'approved' ? 'Diluluskan' : 'Dikosongkan')))));
 }
 
-function validContact(type,val){
-  val=val.trim();
-  if(type==='phone') return /^(\+?60|0)1[0-9]{8,9}$/.test(val.replace(/[\s-]/g,''));
+function validContact(type, val) {
+  val = val.trim();
+  if (type === 'phone') return /^(\+?60|0)1[0-9]{8,9}$/.test(val.replace(/[\s-]/g, ''));
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
 }
 
-function renderSheetFoot(){
-  var foot=$('#shFoot'); if(!foot||Sh.done) return;
-  var sub=$('#durSub'); if(sub) sub.textContent=Sh.start!=null?dur(Sh.end-Sh.start):'';
+function renderSheetFoot() {
+  const foot = $('#shFoot'); if (!foot || Sh.done) return;
+  const sub = $('#durSub'); if (sub) sub.textContent = Sh.start != null ? dur(Sh.end - Sh.start) : '';
   foot.replaceChildren();
-  var sum=Sh.start!=null
-    ? h('div',{class:'sum'},h('b',null,Sh.room.name),h('span',null,dShort(Sh.date)+' · '+fm(Sh.start)+'–'+fm(Sh.end)+' · '+dur(Sh.end-Sh.start)))
-    : h('div',{class:'sum'},h('b',null,'Pilih masa'),h('span',null,dShort(Sh.date)+' · ketik slot masa untuk mula'));
-  var name=clamp(($('#fName')||{}).value,60);
-  var contact=clamp(($('#fContact')||{}).value,80);
-  var purpose=clamp(($('#fWhy')||{}).value,160);
-  var ready=Sh.start!=null&&name&&contact&&purpose;
+  const sum = Sh.start != null
+    ? h('div', { class:'sum' }, h('b', null, Sh.room.name), h('span', null, `${dShort(Sh.date)} · ${fm(Sh.start)}–${fm(Sh.end)} · ${dur(Sh.end - Sh.start)}`))
+    : h('div', { class:'sum' }, h('b', null, 'Pilih masa'), h('span', null, `${dShort(Sh.date)} · ketik slot masa untuk mula`));
+  const name = clamp(($('#fName') || {}).value, 60);
+  const contact = clamp(($('#fContact') || {}).value, 80);
+  const purpose = clamp(($('#fWhy') || {}).value, 160);
+  const ready = Sh.start != null && name && contact && purpose && !Sh.submitting;
 
-  foot.append(sum,h('button',{type:'button',class:'btn primary',disabled:ready?null:true,onClick:submitBooking},
-    ic('check',17),S.isAdmin?'Tempah (Lulus Automatik)':'Hantar Tempahan'));
+  foot.append(sum, h('button', { type:'button', class:'btn primary', disabled:ready ? null : true, onClick:submitBooking },
+    Sh.submitting ? h('span', { class:'spin' }) : ic('check', 17),
+    Sh.submitting ? 'Mengunci slot...' : (S.isAdmin ? 'Tempah (Lulus Automatik)' : 'Hantar Tempahan')));
 }
 
-function submitBooking(){
-  var name=clamp(($('#fName')||{}).value,60);
-  var unit=clamp(($('#fUnit')||{}).value,40);
-  var contact=clamp(($('#fContact')||{}).value,80);
-  var purpose=clamp(($('#fWhy')||{}).value,160);
+async function submitBooking() {
+  if (Sh.submitting) return;
+  const name = clamp(($('#fName') || {}).value, 60);
+  const unit = clamp(($('#fUnit') || {}).value, 40);
+  const contactValue = clamp(($('#fContact') || {}).value, 80);
+  const purpose = clamp(($('#fWhy') || {}).value, 160);
 
-  if(!validContact(Sh.contactType,contact)){
-    toast(Sh.contactType==='phone'?'Sila masukkan No. Telefon Malaysia yang sah (cth. 012-3456789).':'Sila masukkan alamat Emel yang sah.','bad');
+  if (!validContact(Sh.contactType, contactValue)) {
+    toast(Sh.contactType === 'phone' ? 'Sila masukkan No. Telefon Malaysia yang sah (cth. 012-3456789).' : 'Sila masukkan alamat Emel yang sah.', 'bad');
     return;
   }
-  var map=slotMapFor(Sh.room.id,Sh.date);
-  for(var t=Sh.start;t<Sh.end;t+=STEP){
-    if(map.has(t)){toast('Slot ini tidak lagi tersedia. Sila pilih masa lain.','bad');renderSheetSlots();return;}
+
+  Sh.submitting = true; renderSheetFoot();
+  try {
+    const rec = await dbCreateBooking({
+      room:Sh.room.id, date:Sh.date, start:Sh.start, end:Sh.end,
+      name, unit, contactType:Sh.contactType, contactValue, purpose,
+      status: S.isAdmin ? 'approved' : 'pending'
+    });
+    setLastUser({ name, unit, contactType:Sh.contactType, contactValue });
+    Sh.done = rec;
+    renderAll();
+
+    const body = $('#shBody'), foot = $('#shFoot');
+    body.replaceChildren(h('div', { class:'done' },
+      h('div', { class:'ring' }, h('span', { html:'<svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' })),
+      h('h3', null, S.isAdmin ? 'Tempahan Diluluskan' : 'Tempahan Dikunci & Dihantar'),
+      h('p', null, S.isAdmin
+        ? 'Slot telah dikunci dan diluluskan secara automatik kerana anda log masuk sebagai Admin.'
+        : `Slot anda telah dikunci mengikut giliran masa. Pengesahan daripada Admin akan dimaklumkan melalui ${Sh.contactType === 'phone' ? 'No. Telefon' : 'Emel'} (${contactValue}).`),
+      h('div', { class:'recap' }, `#${rec.ref} · ${Sh.room.name} · ${dShort(rec.date)} · ${fm(rec.start)}–${fm(rec.end)}`)
+    ));
+    foot.replaceChildren(
+      h('button', { type:'button', class:'btn ghost', onClick:() => closeDialog($('#sheet')) }, 'Tutup'),
+      h('button', { type:'button', class:'btn primary', onClick:() => { closeDialog($('#sheet')); go('today'); } }, 'Lihat Jadual Hari Ini')
+    );
+  } catch (e) {
+    if (e && e.code === 'SLOT_TAKEN') {
+      toast('Maaf, slot ini baru sahaja diambil oleh guru lain. Sila pilih masa lain.', 'bad');
+      Sh.start = null; Sh.end = null; renderSheetSlots();
+    } else {
+      toast('Tidak dapat menghantar tempahan. Semak sambungan internet anda.', 'bad');
+    }
+  } finally {
+    Sh.submitting = false; if (!Sh.done) renderSheetFoot();
   }
-
-  var ref=nextRefId();
-  var rec={
-    id:ref,room:Sh.room.id,date:Sh.date,start:Sh.start,end:Sh.end,
-    name:name,unit:unit,contactType:Sh.contactType,contact:contact,purpose:purpose,
-    status:S.isAdmin?'approved':'pending',note:'',at:Date.now()
-  };
-  S.bookings.push(rec);
-  setLastUser({name:name,unit:unit,contactType:Sh.contactType,contact:contact});
-  saveAll(); renderAll();
-
-  Sh.done=rec;
-  var body=$('#shBody'), foot=$('#shFoot');
-  body.replaceChildren(h('div',{class:'done'},
-    h('div',{class:'ring'},h('span',{html:'<svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'})),
-    h('h3',null,S.isAdmin?'Tempahan Diluluskan':'Tempahan Dikunci & Dihantar'),
-    h('p',null,S.isAdmin?'Slot telah dikunci dan diluluskan secara automatik kerana anda log masuk sebagai Admin.':'Slot anda telah dikunci mengikut giliran masa sementara menunggu pengesahan daripada Admin.'),
-    h('div',{class:'recap'},'#'+rec.id+' · '+Sh.room.name+' · '+dShort(rec.date)+' · '+fm(rec.start)+'–'+fm(rec.end))
-  ));
-  foot.replaceChildren(
-    h('button',{type:'button',class:'btn ghost',onClick:function(){closeDialog($('#sheet'));}},'Tutup'),
-    h('button',{type:'button',class:'btn primary',onClick:function(){closeDialog($('#sheet'));go('today');}},'Lihat Jadual Hari Ini')
-  );
 }
 
-/* ================= 13. INISIALISASI ================= */
-$('#brand').addEventListener('click',function(){go('rooms');});
-['sheet','loginSheet'].forEach(function(id){
-  var d=$('#'+id);
-  d.addEventListener('cancel',function(e){e.preventDefault();closeDialog(d);});
-  d.addEventListener('click',function(e){if(e.target===d) closeDialog(d);});
-});
-window.addEventListener('resize',placeInd);
-if(document.fonts&&document.fonts.ready) document.fonts.ready.then(placeInd);
+/* ================= 13. INISIALISASI & PENDENGAR MASA NYATA ================= */
+async function boot() {
+  // Tema & sesi admin
+  try {
+    S.theme = localStorage.getItem(LS.theme) || 'dark';
+    S.isAdmin = localStorage.getItem(LS.adminSess) === '1';
+  } catch (e) {}
+  document.documentElement.setAttribute('data-theme', S.theme);
 
-loadAll();
-S.animUntil=Date.now()+900;
-renderAll();
-setInterval(function(){if(!$('#sheet').open&&!$('#loginSheet').open) renderAll();},30000);
-})();
+  const defaultHash = await sha256('BookFirst2026');
+  S.adminCreds = { username:'admin', passwordHash:defaultHash };
+
+  const { cfg, source } = getActiveFirebaseConfig();
+  if (cfg) {
+    try {
+      const app = initializeApp(cfg);
+      S.db = getFirestore(app);
+      S.mode = 'cloud';
+      S.projectId = cfg.projectId;
+      S.configSource = source;
+
+      // Pendengar masa nyata onSnapshot untuk semua koleksi
+      onSnapshot(collection(S.db, 'bookings'), snap => {
+        S.bookings = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+        renderAll();
+      });
+      onSnapshot(collection(S.db, 'holidays'), snap => {
+        S.holidays = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+        renderAll();
+      });
+      onSnapshot(collection(S.db, 'blocks'), snap => {
+        S.blocks = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+        renderAll();
+      });
+      onSnapshot(doc(S.db, 'settings', 'admin'), snap => {
+        if (snap.exists() && snap.data().passwordHash) {
+          S.adminCreds = snap.data();
+        }
+      });
+    } catch (e) {
+      S.mode = 'local';
+      toast('Sambungan Firebase gagal. Beralih ke Mod Tempatan.', 'bad');
+      loadLocalFallback(defaultHash);
+    }
+  } else {
+    loadLocalFallback(defaultHash);
+  }
+
+  S.animUntil = Date.now() + 900;
+  renderAll();
+}
+
+function loadLocalFallback(defaultHash) {
+  const seed = seedLocalData();
+  try {
+    S.bookings = JSON.parse(localStorage.getItem(LS.bookings)) || seed.bookings;
+    S.holidays = JSON.parse(localStorage.getItem(LS.holidays)) || seed.holidays;
+    S.blocks = JSON.parse(localStorage.getItem(LS.blocks)) || seed.blocks;
+    const savedAdmin = JSON.parse(localStorage.getItem(LS.adminSettings));
+    if (savedAdmin && savedAdmin.passwordHash) S.adminCreds = savedAdmin;
+    else S.adminCreds = { username:'admin', passwordHash:defaultHash };
+  } catch (e) {
+    S.bookings = seed.bookings; S.holidays = seed.holidays; S.blocks = seed.blocks;
+  }
+}
+
+$('#brand').addEventListener('click', () => go('rooms'));
+['sheet', 'loginSheet'].forEach(id => {
+  const d = $('#' + id);
+  d.addEventListener('cancel', e => { e.preventDefault(); closeDialog(d); });
+  d.addEventListener('click', e => { if (e.target === d) closeDialog(d); });
+});
+window.addEventListener('resize', placeInd);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInd);
+setInterval(() => { if (!$('#sheet').open && !$('#loginSheet').open) renderAll(); }, 30000);
+
+boot();
 </script>
 </body>
 </html>
