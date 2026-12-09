@@ -247,10 +247,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tline-needle::before{content:"";position:absolute;top:-2px;left:-3px;width:8px;height:8px;border-radius:50%;background:#ff375f}
 .tline-axis{display:flex;justify-content:space-between;margin-left:189px;margin-top:6px;font-size:.7rem;color:var(--fg-3);font-variant-numeric:tabular-nums}
 
-/* Holiday Banner */
+/* Banners */
 .hol-banner{
   display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:20px;margin-bottom:18px;
   background:var(--red-bg);border:1px solid color-mix(in srgb,var(--red) 30%,transparent);color:var(--red);font-weight:600;font-size:.9rem;
+}
+.warn-banner{
+  display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:20px;margin-bottom:18px;
+  background:var(--amber-bg);border:1px solid color-mix(in srgb,var(--amber) 30%,transparent);color:var(--amber);font-weight:600;font-size:.88rem;
 }
 
 /* List Items */
@@ -292,7 +296,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .empty h3{margin:0;font-size:1.15rem;letter-spacing:-.02em}
 .empty p{margin:0 0 10px;color:var(--fg-2);max-width:42ch;font-size:.9rem}
 
-/* Forms & Code Box */
+/* Forms & SQL Code Box */
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -312,13 +316,26 @@ select.inp{
   background-repeat:no-repeat;background-position:right 13px center;
 }
 textarea.inp{resize:vertical;min-height:74px}
-textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;min-height:110px}
+.sql-box{
+  position:relative;border-radius:18px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--bg) 75%,var(--bg-2));overflow:hidden;
+}
+.sql-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 14px;border-bottom:1px solid var(--line);background:var(--fill);
+  font-size:.78rem;font-weight:700;color:var(--fg-2);
+}
+.sql-pre{
+  margin:0;padding:14px;max-height:220px;overflow:auto;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.76rem;line-height:1.5;color:var(--fg-2);white-space:pre;
+}
 .err{color:var(--red);font-size:.82rem;font-weight:600;min-height:1.1em}
 .pwd-wrap{position:relative;display:flex;align-items:center}
 .pwd-wrap .inp{padding-right:46px}
 .pwd-eye{position:absolute;right:6px;width:36px;height:36px;border:0;background:none;color:var(--fg-3);cursor:pointer;display:grid;place-items:center;border-radius:10px}
 .pwd-eye:hover{color:var(--fg)}
-.guide-list{margin:0;padding-left:18px;display:grid;gap:6px;font-size:.86rem;color:var(--fg-2)}
+.guide-list{margin:0;padding-left:18px;display:grid;gap:7px;font-size:.86rem;color:var(--fg-2)}
 .guide-list b{color:var(--fg)}
 .guide-list code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;padding:2px 6px;border-radius:6px;background:var(--fill);color:var(--fg)}
 
@@ -518,26 +535,179 @@ dialog.sheet.in::backdrop{opacity:1}
 
 <script type="module">
 /* =========================================================================
-   KONFIGURASI FIREBASE FIRESTORE (UNTUK DEPLOY KE VERCEL)
+   KONFIGURASI SUPABASE (UNTUK DEPLOY RASMI KE VERCEL)
    -------------------------------------------------------------------------
-   Tampal konfigurasi projek Firebase anda di bawah sebelum deploy ke Vercel.
+   Tampal Project URL & Anon Public Key daripada Supabase Project Settings > API
+   di bawah sebelum muat naik ke GitHub & Vercel.
    Jika dibiarkan kosong, BookFirst berjalan dalam "Mod Tempatan" (localStorage)
-   atau menggunakan konfigurasi ujian daripada tab "Tetapan & Awan" Admin.
+   atau menggunakan kunci ujian yang disimpan melalui tab "Tetapan & Awan" Admin.
    ========================================================================= */
-const FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+const SUPABASE_CONFIG = {
+  url: "",      // Contoh: "https://abcdefghijklmno.supabase.co"
+  anonKey: ""   // Contoh: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 };
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import {
-  getFirestore, collection, doc, setDoc, deleteDoc, updateDoc,
-  onSnapshot, runTransaction
-} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+/* ================= 0. SKRIP SQL PERSEDIAAN SUPABASE (1 KLIK) ================= */
+const SUPABASE_SQL = `-- BookFirst: Skrip Persediaan Supabase (Jalankan sekali di SQL Editor)
+create sequence if not exists public.bf_ref_seq start 101;
+
+create table if not exists public.bf_bookings (
+  id text primary key,
+  ref text not null,
+  room text not null,
+  date text not null,
+  start_min integer not null,
+  end_min integer not null,
+  name text not null,
+  unit text default '',
+  contact_type text not null,
+  contact_value text not null,
+  purpose text not null,
+  status text not null default 'pending',
+  note text default '',
+  created_at bigint not null
+);
+
+create table if not exists public.bf_slots (
+  slot_key text primary key,
+  booking_id text not null references public.bf_bookings(id) on delete cascade,
+  created_at bigint not null
+);
+
+create table if not exists public.bf_holidays (
+  id text primary key,
+  start_date text not null,
+  end_date text not null,
+  room text not null default 'all',
+  title text not null,
+  created_at bigint not null
+);
+
+create table if not exists public.bf_blocks (
+  id text primary key,
+  mode text not null default 'date',
+  date text default '',
+  weekday integer,
+  start_min integer not null,
+  end_min integer not null,
+  room text not null default 'all',
+  reason text default '',
+  created_at bigint not null
+);
+
+create table if not exists public.bf_settings (
+  key text primary key,
+  value jsonb not null,
+  updated_at bigint not null
+);
+
+-- Fungsi Atomik First Come, First Serve (Kunci slot dalam 1 transaksi PostgreSQL)
+create or replace function public.bf_create_booking(
+  p_id text,
+  p_room text,
+  p_date text,
+  p_start integer,
+  p_end integer,
+  p_name text,
+  p_unit text,
+  p_contact_type text,
+  p_contact_value text,
+  p_purpose text,
+  p_status text,
+  p_created_at bigint
+) returns public.bf_bookings
+language plpgsql
+security definer
+as $$
+declare
+  v_ref text;
+  v_t integer;
+  v_key text;
+  v_row public.bf_bookings;
+begin
+  v_ref := 'BF-' || nextval('public.bf_ref_seq');
+
+  insert into public.bf_bookings (
+    id, ref, room, date, start_min, end_min, name, unit,
+    contact_type, contact_value, purpose, status, note, created_at
+  ) values (
+    p_id, v_ref, p_room, p_date, p_start, p_end, p_name, coalesce(p_unit, ''),
+    p_contact_type, p_contact_value, p_purpose, p_status, '', p_created_at
+  ) returning * into v_row;
+
+  v_t := p_start;
+  while v_t < p_end loop
+    v_key := p_room || '_' || p_date || '_' || lpad((v_t / 60)::text, 2, '0') || lpad((v_t % 60)::text, 2, '0');
+    insert into public.bf_slots (slot_key, booking_id, created_at)
+    values (v_key, p_id, p_created_at);
+    v_t := v_t + 30;
+  end loop;
+
+  return v_row;
+end;
+$$;
+
+-- Fungsi Kemas Kini Status & Lepaskan Kunci Slot (Jika Ditolak / Dibatalkan)
+create or replace function public.bf_update_booking_status(
+  p_id text,
+  p_status text,
+  p_note text default ''
+) returns void
+language plpgsql
+security definer
+as $$
+begin
+  update public.bf_bookings
+  set status = p_status, note = coalesce(p_note, '')
+  where id = p_id;
+
+  if p_status in ('rejected', 'cancelled') then
+    delete from public.bf_slots where booking_id = p_id;
+  end if;
+end;
+$$;
+
+-- Polisi Akses Awam (RLS) untuk Guru & Portal Admin BookFirst
+alter table public.bf_bookings enable row level security;
+alter table public.bf_slots enable row level security;
+alter table public.bf_holidays enable row level security;
+alter table public.bf_blocks enable row level security;
+alter table public.bf_settings enable row level security;
+
+drop policy if exists "bf_all_bookings" on public.bf_bookings;
+create policy "bf_all_bookings" on public.bf_bookings for all using (true) with check (true);
+
+drop policy if exists "bf_all_slots" on public.bf_slots;
+create policy "bf_all_slots" on public.bf_slots for all using (true) with check (true);
+
+drop policy if exists "bf_all_holidays" on public.bf_holidays;
+create policy "bf_all_holidays" on public.bf_holidays for all using (true) with check (true);
+
+drop policy if exists "bf_all_blocks" on public.bf_blocks;
+create policy "bf_all_blocks" on public.bf_blocks for all using (true) with check (true);
+
+drop policy if exists "bf_all_settings" on public.bf_settings;
+create policy "bf_all_settings" on public.bf_settings for all using (true) with check (true);
+
+grant execute on function public.bf_create_booking to anon, authenticated;
+grant execute on function public.bf_update_booking_status to anon, authenticated;
+
+-- Aktifkan kemas kini Masa Nyata (Supabase Realtime)
+do $$
+declare
+  tbl text;
+begin
+  foreach tbl in array array['bf_bookings','bf_holidays','bf_blocks','bf_settings'] loop
+    if not exists (
+      select 1 from pg_publication_tables
+      where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = tbl
+    ) then
+      execute format('alter publication supabase_realtime add table public.%I', tbl);
+    end if;
+  end loop;
+end $$;`;
 
 /* ================= 1. KONSTANTA & PEMBANTU ================= */
 const DAY_START = 450, DAY_END = 1020, STEP = 30, WEEKS = 4; // 07:30 - 17:00
@@ -549,14 +719,14 @@ const MON_FULL = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos',
 const STATUS_TXT = { pending:'Menunggu', approved:'Diluluskan', rejected:'Ditolak', cancelled:'Dibatalkan', block:'Dikosongkan', done:'Selesai' };
 
 const LS = {
-  bookings: 'bf_v3_bookings',
-  holidays: 'bf_v3_holidays',
-  blocks: 'bf_v3_blocks',
-  adminSettings: 'bf_v3_admin_settings',
-  adminSess: 'bf_v3_admin_sess',
-  theme: 'bf_v3_theme',
-  lastUser: 'bf_v3_last_user',
-  fbOverride: 'bf_firebase_override'
+  bookings: 'bf_v4_bookings',
+  holidays: 'bf_v4_holidays',
+  blocks: 'bf_v4_blocks',
+  adminSettings: 'bf_v4_admin_settings',
+  adminSess: 'bf_v4_admin_sess',
+  theme: 'bf_v4_theme',
+  lastUser: 'bf_v4_last_user',
+  sbOverride: 'bf_supabase_override'
 };
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -571,7 +741,7 @@ const nowMin = () => { const n = new Date(); return n.getHours() * 60 + n.getMin
 const dur = m => { const h = Math.floor(m / 60), r = m % 60; return `${h ? h + ' j' : ''}${h && r ? ' ' : ''}${r ? r + ' min' : ''}`; };
 const dShort = s => { const d = parseD(s); return `${DOW_G[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`; };
 const dLong = s => { const d = parseD(s); return `${DOW_FULL[d.getDay()]}, ${d.getDate()} ${MON_FULL[d.getMonth()]} ${d.getFullYear()}`; };
-const fmtExactTime = ts => { const d = new Date(ts); return `${pad(d.getDate())}/${pad(d.getMonth()+1)} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; };
+const fmtExactTime = ts => { const d = new Date(Number(ts)); return `${pad(d.getDate())}/${pad(d.getMonth()+1)} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; };
 const endDT = b => { const d = parseD(b.date); d.setHours(Math.floor(b.end / 60), b.end % 60, 0, 0); return d; };
 const isPastSlot = (date, m) => { const t = todayStr(); return date < t || (date === t && m + STEP <= nowMin()); };
 const isPastBooking = b => endDT(b) < new Date();
@@ -582,6 +752,23 @@ async function sha256(str) {
   const buf = new TextEncoder().encode(str);
   const hash = await crypto.subtle.digest('SHA-256', buf);
   return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function copyText(text) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) {
+    return false;
+  }
 }
 
 function h(tag, attrs, ...kids) {
@@ -630,7 +817,9 @@ const P = {
   phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6.3 6.3l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/>',
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
   logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',
-  cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>'
+  cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+  copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  refresh:'<path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/>'
 };
 const ic = (name, size = 18) => h('span', { class:'ic', html:`<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name]}</svg>` });
 
@@ -723,12 +912,13 @@ function sceneMesyuarat(){
 }
 const IMG = { makmal:sceneMakmal(), pusat:scenePusat(), mesyuarat:sceneMesyuarat() };
 
-/* ================= 4. STATE & DATA LAYER (FIRESTORE + LOCAL FALLBACK) ================= */
+/* ================= 4. STATE & DATA LAYER (SUPABASE + LOCAL FALLBACK) ================= */
 const S = {
   mode: 'local', // 'cloud' | 'local'
-  db: null,
-  projectId: '',
+  sb: null,
+  sbHost: '',
   configSource: '', // 'code' | 'override' | ''
+  schemaWarning: '',
   theme: 'dark',
   isAdmin: false,
   adminCreds: { username: 'admin', passwordHash: '' },
@@ -747,18 +937,45 @@ const S = {
   }
 };
 
-function getActiveFirebaseConfig() {
-  if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
-    return { cfg: FIREBASE_CONFIG, source: 'code' };
+function getActiveSupabaseConfig() {
+  if (SUPABASE_CONFIG && SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey) {
+    return { cfg: { url: SUPABASE_CONFIG.url.trim(), anonKey: SUPABASE_CONFIG.anonKey.trim() }, source: 'code' };
   }
   try {
-    const raw = localStorage.getItem(LS.fbOverride);
+    const raw = localStorage.getItem(LS.sbOverride);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && parsed.apiKey && parsed.projectId) return { cfg: parsed, source: 'override' };
+      if (parsed && parsed.url && parsed.anonKey) {
+        return { cfg: { url: parsed.url.trim(), anonKey: parsed.anonKey.trim() }, source: 'override' };
+      }
     }
   } catch (e) {}
   return { cfg: null, source: '' };
+}
+
+function mapBookingFromDb(row) {
+  return {
+    id: row.id, ref: row.ref, room: row.room, date: row.date,
+    start: Number(row.start_min), end: Number(row.end_min),
+    name: row.name, unit: row.unit || '',
+    contactType: row.contact_type, contactValue: row.contact_value,
+    purpose: row.purpose, status: row.status, note: row.note || '',
+    createdAt: Number(row.created_at)
+  };
+}
+function mapHolidayFromDb(row) {
+  return {
+    id: row.id, startDate: row.start_date, endDate: row.end_date,
+    room: row.room, title: row.title, createdAt: Number(row.created_at)
+  };
+}
+function mapBlockFromDb(row) {
+  return {
+    id: row.id, mode: row.mode, date: row.date || '',
+    weekday: row.weekday == null ? null : Number(row.weekday),
+    start: Number(row.start_min), end: Number(row.end_min),
+    room: row.room, reason: row.reason || '', createdAt: Number(row.created_at)
+  };
 }
 
 function seedLocalData() {
@@ -792,15 +1009,7 @@ function saveLocal() {
 function getLastUser() { try { return JSON.parse(localStorage.getItem(LS.lastUser)) || {}; } catch (e) { return {}; } }
 function setLastUser(u) { try { localStorage.setItem(LS.lastUser, JSON.stringify(u)); } catch (e) {} }
 
-function slotKeys(room, date, start, end) {
-  const keys = [];
-  for (let t = start; t < end; t += STEP) {
-    keys.push(`${room}_${date}_${pad(Math.floor(t / 60))}${pad(t % 60)}`);
-  }
-  return keys;
-}
-
-function nextRefCode() {
+function nextLocalRefCode() {
   let max = 100;
   S.bookings.forEach(b => {
     const m = String(b.ref || '').match(/BF-(\d+)/);
@@ -809,37 +1018,74 @@ function nextRefCode() {
   return `BF-${max + 1}`;
 }
 
-/* --- Operasi Data (Cloud Firestore / LocalStorage) --- */
+/* --- Muat Semua Jadual dari Supabase --- */
+async function syncFromSupabase() {
+  if (S.mode !== 'cloud' || !S.sb) return;
+  try {
+    const [bRes, hRes, kRes, sRes] = await Promise.all([
+      S.sb.from('bf_bookings').select('*').order('created_at', { ascending: false }),
+      S.sb.from('bf_holidays').select('*').order('start_date', { ascending: true }),
+      S.sb.from('bf_blocks').select('*').order('created_at', { ascending: false }),
+      S.sb.from('bf_settings').select('*').eq('key', 'admin').maybeSingle()
+    ]);
+
+    const firstErr = bRes.error || hRes.error || kRes.error || sRes.error;
+    if (firstErr) {
+      if (firstErr.code === '42P01' || /relation .* does not exist/i.test(firstErr.message || '')) {
+        S.schemaWarning = 'Jadual Supabase belum dibina. Sila salin & jalankan Kod SQL di tab Tetapan & Awan.';
+      } else {
+        S.schemaWarning = `Ralat Supabase: ${firstErr.message}`;
+      }
+      renderAll();
+      return;
+    }
+
+    S.schemaWarning = '';
+    S.bookings = (bRes.data || []).map(mapBookingFromDb);
+    S.holidays = (hRes.data || []).map(mapHolidayFromDb);
+    S.blocks = (kRes.data || []).map(mapBlockFromDb);
+    if (sRes.data && sRes.data.value && sRes.data.value.passwordHash) {
+      S.adminCreds = sRes.data.value;
+    }
+    renderAll();
+  } catch (e) {
+    S.schemaWarning = 'Tidak dapat mencapai pelayan Supabase. Semak URL dan sambungan internet.';
+    renderAll();
+  }
+}
+
+/* --- Operasi Data (Supabase Atomik / LocalStorage) --- */
 async function dbCreateBooking(payload) {
   const id = newUid('bk');
-  const refCode = nextRefCode();
   const createdAt = Date.now();
-  const record = {
-    ref: refCode, room: payload.room, date: payload.date, start: payload.start, end: payload.end,
-    name: payload.name, unit: payload.unit, contactType: payload.contactType, contactValue: payload.contactValue,
-    purpose: payload.purpose, status: payload.status, note: '', createdAt
-  };
 
-  if (S.mode === 'cloud' && S.db) {
-    const keys = slotKeys(payload.room, payload.date, payload.start, payload.end);
-    await runTransaction(S.db, async (tx) => {
-      // Semak semua kunci slot secara atomik
-      const slotRefs = keys.map(k => doc(S.db, 'slots', k));
-      const snaps = await Promise.all(slotRefs.map(r => tx.get(r)));
-      for (const snap of snaps) {
-        if (snap.exists()) {
-          const err = new Error('SLOT_TAKEN');
-          err.code = 'SLOT_TAKEN';
-          throw err;
-        }
-      }
-      // Kunci semua slot & cipta dokumen tempahan dalam transaksi yang sama
-      slotRefs.forEach(r => tx.set(r, { bookingId: id, createdAt }));
-      tx.set(doc(S.db, 'bookings', id), record);
+  if (S.mode === 'cloud' && S.sb) {
+    const { data, error } = await S.sb.rpc('bf_create_booking', {
+      p_id: id,
+      p_room: payload.room,
+      p_date: payload.date,
+      p_start: payload.start,
+      p_end: payload.end,
+      p_name: payload.name,
+      p_unit: payload.unit || '',
+      p_contact_type: payload.contactType,
+      p_contact_value: payload.contactValue,
+      p_purpose: payload.purpose,
+      p_status: payload.status,
+      p_created_at: createdAt
     });
-    return { id, ...record };
+    if (error) {
+      if (error.code === '23505' || /duplicate key/i.test(error.message || '')) {
+        const err = new Error('SLOT_TAKEN');
+        err.code = 'SLOT_TAKEN';
+        throw err;
+      }
+      throw error;
+    }
+    const mapped = mapBookingFromDb(data);
+    await syncFromSupabase();
+    return mapped;
   } else {
-    // Semakan tempatan
     const map = slotMapFor(payload.room, payload.date);
     for (let t = payload.start; t < payload.end; t += STEP) {
       if (map.has(t)) {
@@ -848,7 +1094,12 @@ async function dbCreateBooking(payload) {
         throw err;
       }
     }
-    const full = { id, ...record };
+    const full = {
+      id, ref: nextLocalRefCode(), room: payload.room, date: payload.date,
+      start: payload.start, end: payload.end, name: payload.name, unit: payload.unit,
+      contactType: payload.contactType, contactValue: payload.contactValue,
+      purpose: payload.purpose, status: payload.status, note: '', createdAt
+    };
     S.bookings.push(full);
     saveLocal();
     return full;
@@ -856,12 +1107,12 @@ async function dbCreateBooking(payload) {
 }
 
 async function dbUpdateBookingStatus(b, status, note = '') {
-  if (S.mode === 'cloud' && S.db) {
-    await updateDoc(doc(S.db, 'bookings', b.id), { status, note });
-    if (status === 'rejected' || status === 'cancelled') {
-      const keys = slotKeys(b.room, b.date, b.start, b.end);
-      await Promise.all(keys.map(k => deleteDoc(doc(S.db, 'slots', k)).catch(() => {})));
-    }
+  if (S.mode === 'cloud' && S.sb) {
+    const { error } = await S.sb.rpc('bf_update_booking_status', {
+      p_id: b.id, p_status: status, p_note: note || ''
+    });
+    if (error) throw error;
+    await syncFromSupabase();
   } else {
     S.bookings = S.bookings.map(x => x.id === b.id ? { ...x, status, note } : x);
     saveLocal();
@@ -870,39 +1121,67 @@ async function dbUpdateBookingStatus(b, status, note = '') {
 
 async function dbAddHoliday(hol) {
   const id = newUid('hol');
-  const rec = { ...hol, createdAt: Date.now() };
-  if (S.mode === 'cloud' && S.db) {
-    await setDoc(doc(S.db, 'holidays', id), rec);
+  const createdAt = Date.now();
+  if (S.mode === 'cloud' && S.sb) {
+    const { error } = await S.sb.from('bf_holidays').insert({
+      id, start_date: hol.startDate, end_date: hol.endDate,
+      room: hol.room, title: hol.title, created_at: createdAt
+    });
+    if (error) throw error;
+    await syncFromSupabase();
   } else {
-    S.holidays.push({ id, ...rec });
+    S.holidays.push({ id, ...hol, createdAt });
     saveLocal();
   }
 }
+
 async function dbDeleteHoliday(id) {
-  if (S.mode === 'cloud' && S.db) await deleteDoc(doc(S.db, 'holidays', id));
-  else { S.holidays = S.holidays.filter(x => x.id !== id); saveLocal(); }
+  if (S.mode === 'cloud' && S.sb) {
+    const { error } = await S.sb.from('bf_holidays').delete().eq('id', id);
+    if (error) throw error;
+    await syncFromSupabase();
+  } else {
+    S.holidays = S.holidays.filter(x => x.id !== id);
+    saveLocal();
+  }
 }
 
 async function dbAddBlock(blk) {
   const id = newUid('blk');
-  const rec = { ...blk, createdAt: Date.now() };
-  if (S.mode === 'cloud' && S.db) {
-    await setDoc(doc(S.db, 'blocks', id), rec);
+  const createdAt = Date.now();
+  if (S.mode === 'cloud' && S.sb) {
+    const { error } = await S.sb.from('bf_blocks').insert({
+      id, mode: blk.mode, date: blk.date || '', weekday: blk.weekday,
+      start_min: blk.start, end_min: blk.end, room: blk.room,
+      reason: blk.reason || '', created_at: createdAt
+    });
+    if (error) throw error;
+    await syncFromSupabase();
   } else {
-    S.blocks.push({ id, ...rec });
+    S.blocks.push({ id, ...blk, createdAt });
     saveLocal();
   }
 }
+
 async function dbDeleteBlock(id) {
-  if (S.mode === 'cloud' && S.db) await deleteDoc(doc(S.db, 'blocks', id));
-  else { S.blocks = S.blocks.filter(x => x.id !== id); saveLocal(); }
+  if (S.mode === 'cloud' && S.sb) {
+    const { error } = await S.sb.from('bf_blocks').delete().eq('id', id);
+    if (error) throw error;
+    await syncFromSupabase();
+  } else {
+    S.blocks = S.blocks.filter(x => x.id !== id);
+    saveLocal();
+  }
 }
 
 async function dbUpdateAdminPassword(newPwd) {
   const passwordHash = await sha256(newPwd);
   const creds = { username: S.adminCreds.username || 'admin', passwordHash };
-  if (S.mode === 'cloud' && S.db) {
-    await setDoc(doc(S.db, 'settings', 'admin'), creds, { merge: true });
+  if (S.mode === 'cloud' && S.sb) {
+    const { error } = await S.sb.from('bf_settings').upsert({
+      key: 'admin', value: creds, updated_at: Date.now()
+    });
+    if (error) throw error;
   }
   S.adminCreds = creds;
   saveLocal();
@@ -974,7 +1253,7 @@ function toast(msg, kind = 'ok') {
   if (openDlg) host = openDlg.querySelector('.toasts') || host;
   const t = h('div', { class:'toast' + (kind === 'bad' ? ' bad' : ''), role:'status' }, kind === 'bad' ? ic('x', 16) : ic('check', 16), msg);
   host.append(t);
-  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 360); }, 3500);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 360); }, 3600);
 }
 
 /* ================= 7. HEADER & NAVIGASI ================= */
@@ -995,11 +1274,12 @@ function renderChrome() {
 
   const tools = $('#tools'); tools.replaceChildren();
 
-  // Lencana Status Sambungan (Awan Langsung vs Mod Tempatan)
+  // Lencana Status Sambungan (Supabase Awan Langsung vs Mod Tempatan)
+  const isCloudLive = S.mode === 'cloud' && !S.schemaWarning;
   tools.append(h('span', {
-    class: `sync-pill ${S.mode === 'cloud' ? 'cloud' : 'local'}`,
-    title: S.mode === 'cloud' ? `Bersambung ke Firebase (${S.projectId})` : 'Mod Tempatan (localStorage)'
-  }, h('i'), h('span', { class:'txt' }, S.mode === 'cloud' ? 'Awan Langsung' : 'Mod Tempatan')));
+    class: `sync-pill ${isCloudLive ? 'cloud' : 'local'}`,
+    title: isCloudLive ? `Bersambung ke Supabase (${S.sbHost})` : (S.schemaWarning || 'Mod Tempatan (localStorage)')
+  }, h('i'), h('span', { class:'txt' }, isCloudLive ? 'Awan Langsung' : (S.mode === 'cloud' ? 'Perlu SQL' : 'Mod Tempatan'))));
 
   // Butang Tukar Tema Gelap/Cerah
   tools.append(h('button', {
@@ -1076,6 +1356,10 @@ function viewRooms() {
   const root = h('div', null), t = todayStr(), holAll = getAnyHolidayToday(t);
   const freeCount = ROOMS.filter(r => roomStatusNow(r).cls === 'free').length;
   const closed = ROOMS.every(r => { const c = roomStatusNow(r).cls; return c === 'off' || c === 'hol'; });
+
+  if (S.schemaWarning && S.isAdmin) {
+    root.append(h('div', { class:'warn-banner', style:{ marginTop:'16px' } }, ic('cloud', 18), S.schemaWarning));
+  }
 
   root.append(h('section', { class:'hero' },
     riseEl(h('span', { class:'eyebrow' }, ic('bolt', 14), 'Tempahan bilik sekolah'), 0),
@@ -1280,7 +1564,7 @@ async function handleAdminDecide(b, status, note) {
     S.ui.rejecting = null; S.ui.confirmId = null;
     toast(status === 'approved' ? `Tempahan #${b.ref} diluluskan.` : (status === 'rejected' ? `Tempahan #${b.ref} ditolak. Slot dibuka semula.` : `Tempahan #${b.ref} dibatalkan.`));
   } catch (e) {
-    toast('Gagal mengemas kini status. Sila cuba lagi.', 'bad');
+    toast('Gagal mengemas kini status. Sila semak sambungan Supabase.', 'bad');
   } finally {
     delete S.ui.busy[b.id]; renderAll();
   }
@@ -1290,11 +1574,15 @@ function viewAdmin() {
   const root = h('div', null), tab = S.ui.admTab, queue = getPendingQueue();
 
   root.append(riseEl(h('div', { class:'page-h' },
-    h('div', null, h('h2', null, 'Portal Admin'), h('p', null, 'Urus giliran tempahan (First Come, First Serve), rekod, cuti dan sambungan awan.')),
+    h('div', null, h('h2', null, 'Portal Admin'), h('p', null, 'Urus giliran tempahan (First Come, First Serve), rekod, cuti dan sambungan Supabase.')),
     h('div', { class:'seg', role:'group', 'aria-label':'Sub-tab Admin' },
       [['queue', `Status Giliran (${queue.length})`], ['all', 'Semua Rekod'], ['schedule', 'Cuti & Masa Dikosongkan'], ['settings', 'Tetapan & Awan']].map(([val, lbl]) =>
         h('button', { type:'button', 'aria-pressed':String(tab === val), onClick:() => { S.ui.admTab = val; renderAll(); } }, lbl)))
   ), 0));
+
+  if (S.schemaWarning) {
+    root.append(h('div', { class:'warn-banner' }, ic('cloud', 18), S.schemaWarning));
+  }
 
   /* --- SUB-TAB 1: STATUS GILIRAN (FCFS) --- */
   if (tab === 'queue') {
@@ -1350,8 +1638,10 @@ function viewAdmin() {
         const title = clamp(hol.title, 100);
         if (!title) { holErr.textContent = 'Sila masukkan nama cuti.'; return; }
         holErr.textContent = '';
-        await dbAddHoliday({ startDate:hol.startDate, endDate:endD, room:hol.room, title });
-        hol.title = ''; renderAll(); toast('Hari cuti berjaya disimpan.');
+        try {
+          await dbAddHoliday({ startDate:hol.startDate, endDate:endD, room:hol.room, title });
+          hol.title = ''; renderAll(); toast('Hari cuti berjaya disimpan.');
+        } catch (err) { toast('Gagal menyimpan hari cuti.', 'bad'); }
       }
     },
       h('h3', null, 'Tetapkan Hari Cuti'),
@@ -1373,7 +1663,7 @@ function viewAdmin() {
         return h('div', { class:'sc' },
           h('span', { class:'pill hol' }, 'Cuti'),
           h('div', { class:'w' }, h('b', null, `${rangeTxt} · ${rName}`), ` — ${x.title}`),
-          h('button', { type:'button', class:'btn bad sm', onClick:async () => { await dbDeleteHoliday(x.id); renderAll(); toast('Hari cuti dipadam.'); } }, 'Padam'));
+          h('button', { type:'button', class:'btn bad sm', onClick:async () => { try { await dbDeleteHoliday(x.id); renderAll(); toast('Hari cuti dipadam.'); } catch (e) { toast('Gagal memadam.', 'bad'); } } }, 'Padam'));
       })) : null
     ));
 
@@ -1386,13 +1676,15 @@ function viewAdmin() {
         if (blk.end <= blk.start) { blkErr.textContent = 'Masa tamat mesti selepas masa mula.'; return; }
         if (blk.mode === 'date' && !blk.date) { blkErr.textContent = 'Sila pilih tarikh.'; return; }
         blkErr.textContent = '';
-        await dbAddBlock({
-          mode:blk.mode, date:blk.mode === 'date' ? blk.date : '',
-          weekday:blk.mode === 'weekly' ? Number(blk.weekday) : null,
-          start:blk.start, end:blk.end, room:blk.room,
-          reason:clamp(blk.reason, 100) || 'Dikosongkan oleh Admin'
-        });
-        blk.reason = ''; renderAll(); toast('Masa dikosongkan berjaya disimpan.');
+        try {
+          await dbAddBlock({
+            mode:blk.mode, date:blk.mode === 'date' ? blk.date : '',
+            weekday:blk.mode === 'weekly' ? Number(blk.weekday) : null,
+            start:blk.start, end:blk.end, room:blk.room,
+            reason:clamp(blk.reason, 100) || 'Dikosongkan oleh Admin'
+          });
+          blk.reason = ''; renderAll(); toast('Masa dikosongkan berjaya disimpan.');
+        } catch (err) { toast('Gagal menyimpan sekatan masa.', 'bad'); }
       }
     },
       h('h3', null, 'Tetapkan Masa Dikosongkan'),
@@ -1426,59 +1718,97 @@ function viewAdmin() {
         return h('div', { class:'sc' },
           h('span', { class:'pill block' }, `${fm(x.start)}–${fm(x.end)}`),
           h('div', { class:'w' }, h('b', null, `${when} · ${rName}`), ` — ${x.reason}`),
-          h('button', { type:'button', class:'btn bad sm', onClick:async () => { await dbDeleteBlock(x.id); renderAll(); toast('Sekatan masa dipadam.'); } }, 'Padam'));
+          h('button', { type:'button', class:'btn bad sm', onClick:async () => { try { await dbDeleteBlock(x.id); renderAll(); toast('Sekatan masa dipadam.'); } catch (e) { toast('Gagal memadam.', 'bad'); } } }, 'Padam'));
       })) : null
     ));
   }
 
-  /* --- SUB-TAB 4: TETAPAN & AWAN --- */
+  /* --- SUB-TAB 4: TETAPAN & AWAN (SUPABASE + SQL 1-KLIK) --- */
   else if (tab === 'settings') {
-    // 1. Status Sambungan Firebase & Ujian Konfigurasi
-    const fbErr = h('div', { class:'err' });
-    const savedOverride = (() => { try { return localStorage.getItem(LS.fbOverride) || ''; } catch (e) { return ''; } })();
-    const fbInput = h('textarea', {
-      class:'inp mono',
-      placeholder:'{\n  "apiKey": "...",\n  "authDomain": "...",\n  "projectId": "...",\n  "storageBucket": "...",\n  "messagingSenderId": "...",\n  "appId": "..."\n}',
-      value: savedOverride
+    const sbErr = h('div', { class:'err' });
+    let savedCfg = { url:'', anonKey:'' };
+    try {
+      const raw = localStorage.getItem(LS.sbOverride);
+      if (raw) savedCfg = JSON.parse(raw);
+    } catch (e) {}
+
+    const urlIn = h('input', {
+      class:'inp', type:'url', placeholder:'https://xxxxxxxxxxxx.supabase.co',
+      value: savedCfg.url || SUPABASE_CONFIG.url || ''
+    });
+    const keyIn = h('input', {
+      class:'inp', type:'text', placeholder:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
+      value: savedCfg.anonKey || SUPABASE_CONFIG.anonKey || ''
     });
 
+    const isCloudLive = S.mode === 'cloud' && !S.schemaWarning;
+
+    // 1. Status & Sambungan Supabase
     root.append(h('section', { class:'panel' },
       h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'10px', marginBottom:'8px' } },
-        h('h3', { style:{ margin:0 } }, 'Status Sambungan Firebase Firestore'),
-        h('span', { class:`sync-pill ${S.mode === 'cloud' ? 'cloud' : 'local'}` }, h('i'), S.mode === 'cloud' ? `Awan Langsung (${S.projectId})` : 'Mod Tempatan (localStorage)')
+        h('h3', { style:{ margin:0 } }, 'Sambungan Awan Langsung (Supabase)'),
+        h('span', { class:`sync-pill ${isCloudLive ? 'cloud' : 'local'}` }, h('i'),
+          isCloudLive ? `Awan Langsung (${S.sbHost})` : (S.mode === 'cloud' ? 'Tersambung • Perlu Jalankan SQL' : 'Mod Tempatan (localStorage)'))
       ),
-      h('p', null, S.mode === 'cloud'
-        ? `Disambungkan melalui ${S.configSource === 'code' ? 'FIREBASE_CONFIG dalam fail index.html (Mod Produksi)' : 'konfigurasi ujian tempatan'}. Semua tempahan dan sekatan disegerakkan secara masa nyata.`
-        : 'Belum disambungkan ke Firebase. Anda boleh menampal JSON firebaseConfig di bawah untuk menguji sambungan awan serta-merta.'),
-      h('div', { class:'field' }, h('label', { class:'lbl' }, 'Ujian Pantas JSON firebaseConfig ', h('em', null, '(disimpan dalam bf_firebase_override)')), fbInput),
-      fbErr,
-      h('div', { style:{ display:'flex', gap:'10px', marginTop:'10px', flexWrap:'wrap' } },
+      h('p', null, isCloudLive
+        ? `Disambungkan melalui ${S.configSource === 'code' ? 'SUPABASE_CONFIG dalam index.html (Mod Produksi)' : 'tetapan sambungan tempatan'}. Kunci slot atomik FCFS & Supabase Realtime sedang aktif.`
+        : 'Log masuk Supabase guna akaun GitHub, salin Project URL & anon public key (Project Settings > API), dan tampal di bawah untuk sambungan awan masa nyata.'),
+      h('div', { class:'grid2' },
+        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Supabase Project URL'), urlIn),
+        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Supabase Anon Public Key'), keyIn)
+      ),
+      sbErr,
+      h('div', { style:{ display:'flex', gap:'10px', marginTop:'12px', flexWrap:'wrap' } },
         h('button', {
           type:'button', class:'btn primary sm',
           onClick: () => {
-            try {
-              const obj = JSON.parse(fbInput.value.trim());
-              if (!obj.apiKey || !obj.projectId) { fbErr.textContent = 'JSON mesti mengandungi apiKey dan projectId.'; return; }
-              localStorage.setItem(LS.fbOverride, JSON.stringify(obj));
-              location.reload();
-            } catch (e) { fbErr.textContent = 'Format JSON tidak sah. Pastikan kunci menggunakan tanda petik berganda (").'; }
+            const url = urlIn.value.trim().replace(/\/+$/, '');
+            const anonKey = keyIn.value.trim();
+            if (!/^https:\/\/.+\.supabase\.co$/i.test(url)) {
+              sbErr.textContent = 'Project URL tidak sah. Pastikan bermula dengan https:// dan berakhir .supabase.co';
+              return;
+            }
+            if (anonKey.length < 20) {
+              sbErr.textContent = 'Anon Public Key terlalu pendek atau tidak sah.';
+              return;
+            }
+            sbErr.textContent = '';
+            try { localStorage.setItem(LS.sbOverride, JSON.stringify({ url, anonKey })); } catch (e) {}
+            location.reload();
           }
         }, ic('cloud', 15), 'Simpan & Sambung Awan'),
-        savedOverride ? h('button', {
+        S.mode === 'cloud' ? h('button', {
           type:'button', class:'btn ghost sm',
-          onClick: () => { localStorage.removeItem(LS.fbOverride); location.reload(); }
-        }, 'Padam Konfigurasi Ujian') : null
+          onClick: async () => { await syncFromSupabase(); toast('Data Supabase disegerakkan.'); }
+        }, ic('refresh', 15), 'Segerak Semula') : null,
+        savedCfg.url ? h('button', {
+          type:'button', class:'btn bad sm',
+          onClick: () => { try { localStorage.removeItem(LS.sbOverride); } catch (e) {} location.reload(); }
+        }, 'Putuskan & Guna Mod Tempatan') : null
       )
     ));
 
-    // 2. Panduan Ringkas Deploy Vercel
+    // 2. Panduan Persediaan SQL Satu Klik (Supabase) + Deploy Vercel
     root.append(h('section', { class:'panel' },
-      h('h3', null, 'Panduan Ringkas Deploy ke Vercel'),
-      h('p', null, 'Ikuti 3 langkah ini untuk mengaktifkan sistem rasmi sekolah anda di awan:'),
-      h('ol', { class:'guide-list' },
-        h('li', null, 'Buka ', h('b', null, 'Firebase Console'), ', cipta projek baharu, aktifkan ', h('b', null, 'Firestore Database'), ' dan salin objek ', h('code', null, 'firebaseConfig'), '.'),
-        h('li', null, 'Tampal nilai tersebut ke dalam pemboleh ubah ', h('code', null, 'FIREBASE_CONFIG'), ' di bahagian atas skrip fail ', h('code', null, 'index.html'), '.'),
-        h('li', null, 'Muat naik fail ', h('code', null, 'index.html'), ' ke repositori GitHub dan klik ', h('b', null, 'Import & Deploy'), ' di Vercel (atau jalankan ', h('code', null, 'npx vercel --prod'), ').')
+      h('h3', null, 'Panduan Persediaan SQL Satu Klik & Deploy Vercel'),
+      h('p', null, 'Cipta jadual pangkalan data, fungsi kunci slot atomik First Come, First Serve dan kemas kini masa nyata dalam 3 langkah:'),
+      h('ol', { class:'guide-list', style:{ marginBottom:'16px' } },
+        h('li', null, 'Buka ', h('b', null, 'supabase.com'), ', log masuk guna ', h('b', null, 'GitHub'), ', dan cipta projek baharu (pilih rantau ', h('code', null, 'Singapore'), ').'),
+        h('li', null, 'Klik butang ', h('b', null, 'Salin Kod SQL'), ' di bawah, buka ', h('b', null, 'SQL Editor > New query'), ' di Supabase, tampal dan klik ', h('b', null, 'Run'), '.'),
+        h('li', null, 'Salin ', h('code', null, 'Project URL'), ' & ', h('code', null, 'anon public key'), ' ke dalam ', h('code', null, 'SUPABASE_CONFIG'), ' di bahagian atas ', h('code', null, 'index.html'), ', kemudian muat naik ke GitHub & ', h('b', null, 'Deploy di Vercel'), '.')
+      ),
+      h('div', { class:'sql-box' },
+        h('div', { class:'sql-head' },
+          h('span', null, 'bookfirst_supabase_setup.sql (PostgreSQL + Atomic FCFS + Realtime)'),
+          h('button', {
+            type:'button', class:'btn primary sm',
+            onClick: () => {
+              if (copyText(SUPABASE_SQL)) toast('Kod SQL berjaya disalin! Tampal di Supabase SQL Editor dan klik Run.');
+              else toast('Gagal menyalin secara automatik. Sila pilih dan salin teks secara manual.', 'bad');
+            }
+          }, ic('copy', 15), 'Salin Kod SQL')
+        ),
+        h('pre', { class:'sql-pre' }, SUPABASE_SQL)
       )
     ));
 
@@ -1497,13 +1827,15 @@ function viewAdmin() {
         if (newIn.value.length < 6) { pErr.textContent = 'Kata laluan baharu mesti sekurang-kurangnya 6 aksara.'; return; }
         if (newIn.value !== cfmIn.value) { pErr.textContent = 'Pengesahan kata laluan tidak sepadan.'; return; }
         pErr.textContent = '';
-        await dbUpdateAdminPassword(newIn.value);
-        oldIn.value = ''; newIn.value = ''; cfmIn.value = '';
-        toast('Kata laluan Admin berjaya dikemas kini.');
+        try {
+          await dbUpdateAdminPassword(newIn.value);
+          oldIn.value = ''; newIn.value = ''; cfmIn.value = '';
+          toast('Kata laluan Admin berjaya dikemas kini.');
+        } catch (err) { toast('Gagal mengemas kini kata laluan.', 'bad'); }
       }
     },
       h('h3', null, 'Tukar Kata Laluan Admin'),
-      h('p', null, 'Kata laluan disulitkan dengan SHA-256 dan disimpan ke Firestore / storan tempatan.'),
+      h('p', null, 'Kata laluan disulitkan dengan SHA-256 dan disimpan ke Supabase / storan tempatan.'),
       h('div', { style:{ display:'grid', gap:'12px' } },
         h('div', { class:'field' }, h('label', { class:'lbl' }, 'Kata Laluan Semasa'), oldIn),
         h('div', { class:'field' }, h('label', { class:'lbl' }, 'Kata Laluan Baharu'), newIn),
@@ -1548,7 +1880,7 @@ function openLoginSheet() {
     }
   },
     h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'12px' } },
-      h('div', null, h('h3', { style:{ margin:0, fontSize:'1.25rem' } }, 'Log Masuk Admin'), h('p', { style:{ margin:'2px 0 0', color:'var(--fg-2)', fontSize:'.84rem' } }, 'Urus giliran FCFS, hari cuti & masa dikosongkan.')),
+      h('div', null, h('h3', { style:{ margin:0, fontSize:'1.25rem' } }, 'Log Masuk Admin'), h('p', { style:{ margin:'2px 0 0', color:'var(--fg-2)', fontSize:'.84rem' } }, 'Urus giliran FCFS, hari cuti & sambungan Supabase.')),
       S.mode === 'local' ? h('button', { type:'button', class:'btn ghost sm', onClick:() => { idIn.value = 'admin'; pwdIn.value = 'BookFirst2026'; errEl.textContent = ''; } }, 'Isi Pantas') : null
     ),
     h('div', { class:'field' }, h('label', { class:'lbl' }, 'ID Admin'), idIn),
@@ -1788,7 +2120,7 @@ async function submitBooking() {
       h('h3', null, S.isAdmin ? 'Tempahan Diluluskan' : 'Tempahan Dikunci & Dihantar'),
       h('p', null, S.isAdmin
         ? 'Slot telah dikunci dan diluluskan secara automatik kerana anda log masuk sebagai Admin.'
-        : `Slot anda telah dikunci mengikut giliran masa. Pengesahan daripada Admin akan dimaklumkan melalui ${Sh.contactType === 'phone' ? 'No. Telefon' : 'Emel'} (${contactValue}).`),
+        : `Slot anda telah dikunci secara atomik mengikut giliran masa. Pengesahan daripada Admin akan dimaklumkan melalui ${Sh.contactType === 'phone' ? 'No. Telefon' : 'Emel'} (${contactValue}).`),
       h('div', { class:'recap' }, `#${rec.ref} · ${Sh.room.name} · ${dShort(rec.date)} · ${fm(rec.start)}–${fm(rec.end)}`)
     ));
     foot.replaceChildren(
@@ -1798,18 +2130,19 @@ async function submitBooking() {
   } catch (e) {
     if (e && e.code === 'SLOT_TAKEN') {
       toast('Maaf, slot ini baru sahaja diambil oleh guru lain. Sila pilih masa lain.', 'bad');
-      Sh.start = null; Sh.end = null; renderSheetSlots();
+      Sh.start = null; Sh.end = null;
+      if (S.mode === 'cloud') await syncFromSupabase();
+      renderSheetSlots();
     } else {
-      toast('Tidak dapat menghantar tempahan. Semak sambungan internet anda.', 'bad');
+      toast('Tidak dapat menghantar tempahan. Pastikan skrip SQL Supabase telah dijalankan.', 'bad');
     }
   } finally {
     Sh.submitting = false; if (!Sh.done) renderSheetFoot();
   }
 }
 
-/* ================= 13. INISIALISASI & PENDENGAR MASA NYATA ================= */
+/* ================= 13. INISIALISASI & PENDENGAR SUPABASE REALTIME ================= */
 async function boot() {
-  // Tema & sesi admin
   try {
     S.theme = localStorage.getItem(LS.theme) || 'dark';
     S.isAdmin = localStorage.getItem(LS.adminSess) === '1';
@@ -1819,36 +2152,26 @@ async function boot() {
   const defaultHash = await sha256('BookFirst2026');
   S.adminCreds = { username:'admin', passwordHash:defaultHash };
 
-  const { cfg, source } = getActiveFirebaseConfig();
+  const { cfg, source } = getActiveSupabaseConfig();
   if (cfg) {
     try {
-      const app = initializeApp(cfg);
-      S.db = getFirestore(app);
+      S.sb = createClient(cfg.url, cfg.anonKey, { auth: { persistSession: false } });
       S.mode = 'cloud';
-      S.projectId = cfg.projectId;
+      S.sbHost = new URL(cfg.url).hostname.split('.')[0];
       S.configSource = source;
 
-      // Pendengar masa nyata onSnapshot untuk semua koleksi
-      onSnapshot(collection(S.db, 'bookings'), snap => {
-        S.bookings = snap.docs.map(d => ({ id:d.id, ...d.data() }));
-        renderAll();
-      });
-      onSnapshot(collection(S.db, 'holidays'), snap => {
-        S.holidays = snap.docs.map(d => ({ id:d.id, ...d.data() }));
-        renderAll();
-      });
-      onSnapshot(collection(S.db, 'blocks'), snap => {
-        S.blocks = snap.docs.map(d => ({ id:d.id, ...d.data() }));
-        renderAll();
-      });
-      onSnapshot(doc(S.db, 'settings', 'admin'), snap => {
-        if (snap.exists() && snap.data().passwordHash) {
-          S.adminCreds = snap.data();
-        }
-      });
+      await syncFromSupabase();
+
+      // Langganan Supabase Realtime untuk kemas kini merentas semua peranti
+      S.sb.channel('bookfirst-live')
+        .on('postgres_changes', { event:'*', schema:'public', table:'bf_bookings' }, () => syncFromSupabase())
+        .on('postgres_changes', { event:'*', schema:'public', table:'bf_holidays' }, () => syncFromSupabase())
+        .on('postgres_changes', { event:'*', schema:'public', table:'bf_blocks' }, () => syncFromSupabase())
+        .on('postgres_changes', { event:'*', schema:'public', table:'bf_settings' }, () => syncFromSupabase())
+        .subscribe();
     } catch (e) {
       S.mode = 'local';
-      toast('Sambungan Firebase gagal. Beralih ke Mod Tempatan.', 'bad');
+      toast('Sambungan Supabase gagal. Beralih ke Mod Tempatan.', 'bad');
       loadLocalFallback(defaultHash);
     }
   } else {
