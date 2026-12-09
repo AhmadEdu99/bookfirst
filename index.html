@@ -543,8 +543,8 @@ dialog.sheet.in::backdrop{opacity:1}
    atau menggunakan kunci ujian yang disimpan melalui tab "Tetapan & Awan" Admin.
    ========================================================================= */
 const SUPABASE_CONFIG = {
-  url: "",      // Contoh: "https://abcdefghijklmno.supabase.co"
-  anonKey: ""   // Contoh: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+  url: "https://svfqoneztonavgkvcowg.supabase.co",
+  anonKey: "sb_publishable_7UFzKrG75WcFfsAdM8MgBA_O4eWJWe3"
 };
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -708,6 +708,7 @@ declare
   tbl text;
 begin
   foreach tbl in array array['bf_bookings','bf_holidays','bf_blocks','bf_settings'] loop
+    execute format('alter table public.%I replica identity full', tbl);
     if not exists (
       select 1 from pg_publication_tables
       where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = tbl
@@ -734,6 +735,7 @@ const LS = {
   adminSess: 'bf_v4_admin_sess',
   theme: 'bf_v4_theme',
   lastUser: 'bf_v4_last_user',
+  myRefs: 'bf_v4_my_refs',
   sbOverride: 'bf_supabase_override'
 };
 
@@ -927,6 +929,9 @@ const S = {
   sbHost: '',
   configSource: '', // 'code' | 'override' | ''
   schemaWarning: '',
+  realtimeStatus: 'idle', // 'idle' | 'live' | 'reconnecting'
+  lastSyncAt: 0,
+  hasLoadedOnce: false,
   theme: 'dark',
   isAdmin: false,
   adminCreds: { username: 'admin', passwordHash: '' },
@@ -937,6 +942,7 @@ const S = {
   blocks: [],
   ui: {
     todayFilter: 'all',
+    schedDate: '',
     admTab: 'queue', // 'queue' | 'all' | 'schedule' | 'settings'
     fRoom: 'all', fStatus: 'all',
     rejecting: null, rejNote: {}, confirmId: null, busy: {},
@@ -1016,6 +1022,14 @@ function saveLocal() {
 
 function getLastUser() { try { return JSON.parse(localStorage.getItem(LS.lastUser)) || {}; } catch (e) { return {}; } }
 function setLastUser(u) { try { localStorage.setItem(LS.lastUser, JSON.stringify(u)); } catch (e) {} }
+function getMyRefs() { try { return JSON.parse(localStorage.getItem(LS.myRefs)) || []; } catch (e) { return []; } }
+function rememberMyRef(id) {
+  try {
+    const list = getMyRefs().filter(x => x !== id);
+    list.unshift(id);
+    localStorage.setItem(LS.myRefs, JSON.stringify(list.slice(0, 15)));
+  } catch (e) {}
+}
 
 function nextLocalRefCode() {
   let max = 100;
@@ -1027,9 +1041,10 @@ function nextLocalRefCode() {
 }
 
 /* --- Muat Semua Jadual dari Supabase --- */
-async function syncFromSupabase() {
+async function syncFromSupabase(isLiveUpdate = false) {
   if (S.mode !== 'cloud' || !S.sb) return;
   try {
+    const prevMap = new Map(S.bookings.map(b => [b.id, b]));
     const [bRes, hRes, kRes, sRes] = await Promise.all([
       S.sb.from('bf_bookings').select('*').order('created_at', { ascending: false }),
       S.sb.from('bf_holidays').select('*').order('start_date', { ascending: true }),
@@ -1050,13 +1065,50 @@ async function syncFromSupabase() {
       return;
     }
 
+    const nextBookings = (bRes.data || []).map(mapBookingFromDb);
+
+    // Pemberitahuan langsung (live) apabila ada perubahan daripada peranti lain
+    if (isLiveUpdate && S.hasLoadedOnce) {
+      const myIds = new Set(getMyRefs());
+      nextBookings.forEach(nb => {
+        const old = prevMap.get(nb.id);
+        if (S.isAdmin && !old && nb.status === 'pending') {
+          toast(`Tempahan baharu #${nb.ref} daripada ${nb.name} (${ROOM_BY[nb.room]?.name || nb.room}).`);
+        } else if (!S.isAdmin && myIds.has(nb.id) && old && old.status !== nb.status) {
+          if (nb.status === 'approved') {
+            toast(`Tempahan anda #${nb.ref} telah DILULUSKAN oleh Admin!`);
+          } else if (nb.status === 'rejected') {
+            toast(`Tempahan #${nb.ref} ditolak${nb.note ? ': ' + nb.note : '.'}`, 'bad');
+          } else if (nb.status === 'cancelled') {
+            toast(`Tempahan #${nb.ref} telah dibatalkan oleh Admin.`, 'bad');
+          }
+        }
+      });
+    }
+
     S.schemaWarning = '';
-    S.bookings = (bRes.data || []).map(mapBookingFromDb);
+    S.bookings = nextBookings;
     S.holidays = (hRes.data || []).map(mapHolidayFromDb);
     S.blocks = (kRes.data || []).map(mapBlockFromDb);
     if (sRes.data && sRes.data.value && sRes.data.value.passwordHash) {
       S.adminCreds = sRes.data.value;
     }
+    S.lastSyncAt = Date.now();
+    S.hasLoadedOnce = true;
+
+    // Jika guru sedang membuka borang tempahan dan slot yang dipilih baru diambil orang lain
+    if ($('#sheet').open && !Sh.done && Sh.room && Sh.start != null) {
+      const liveMap = slotMapFor(Sh.room.id, Sh.date);
+      let conflict = false;
+      for (let t = Sh.start; t < Sh.end; t += STEP) {
+        if (liveMap.has(t)) { conflict = true; break; }
+      }
+      if (conflict) {
+        Sh.start = null; Sh.end = null;
+        toast('Slot yang dipilih baru sahaja diambil secara langsung. Sila pilih masa lain.', 'bad');
+      }
+    }
+
     renderAll();
   } catch (e) {
     S.schemaWarning = 'Tidak dapat mencapai pelayan Supabase. Semak URL dan sambungan internet.';
@@ -1409,32 +1461,54 @@ function viewRooms() {
 
 /* ================= 9. PAPARAN 2: TAB JADUAL HARI INI (GURU) ================= */
 function viewToday() {
-  const root = h('div', null), t = todayStr(), holAll = getAnyHolidayToday(t), wk = isWeekend(t), nm = nowMin();
+  const root = h('div', null), today = todayStr(), t = S.ui.schedDate || today, isToday = t === today;
+  const holAll = getAnyHolidayToday(t), wk = isWeekend(t), nm = nowMin();
   const clockStr = `${pad(new Date().getHours())}:${pad(new Date().getMinutes())}`;
   const dayLabel = holAll ? `Hari Cuti Rasmi — ${holAll.title}` : (wk ? 'Hujung Minggu' : 'Hari Persekolahan • 07:30 – 17:00');
+  const syncClock = S.lastSyncAt ? `${pad(new Date(S.lastSyncAt).getHours())}:${pad(new Date(S.lastSyncAt).getMinutes())}:${pad(new Date(S.lastSyncAt).getSeconds())}` : clockStr;
+  const tomorrow = ymd(addDays(new Date(), 1));
 
   root.append(riseEl(h('div', { class:'page-h' },
-    h('div', null, h('h2', null, 'Jadual Hari Ini'), h('p', null, `${dLong(t)} · ${dayLabel}`)),
-    h('span', { class:'lv tabular' }, ic('clock', 16), `Sekarang: ${clockStr}`)
+    h('div', null,
+      h('h2', null, isToday ? 'Jadual Hari Ini' : `Jadual ${dShort(t)}`),
+      h('p', null, `${dLong(t)} · ${dayLabel}`)),
+    h('div', { style:{ display:'flex', flexWrap:'wrap', gap:'8px', alignItems:'center' } },
+      h('div', { class:'seg', role:'group', 'aria-label':'Pilih tarikh jadual' },
+        h('button', { type:'button', 'aria-pressed':String(t === today), onClick:() => { S.ui.schedDate = today; renderAll(); } }, 'Hari Ini'),
+        h('button', { type:'button', 'aria-pressed':String(t === tomorrow), onClick:() => { S.ui.schedDate = tomorrow; renderAll(); } }, 'Esok')
+      ),
+      h('input', {
+        class:'inp', type:'date', value:t, 'aria-label':'Pilih tarikh lain',
+        style:{ width:'auto', minHeight:'40px', padding:'6px 12px', fontSize:'.84rem' },
+        onChange() { if (this.value) { S.ui.schedDate = this.value; renderAll(); } }
+      }),
+      S.mode === 'cloud' && !S.schemaWarning
+        ? h('button', {
+            type:'button', class:'lv tabular', style:{ cursor:'pointer' },
+            title:`Disegerak secara langsung (${syncClock}). Klik untuk muat semula.`,
+            onClick: async () => { await syncFromSupabase(false); toast('Jadual terkini disegerakkan.'); }
+          }, h('span', { class:'gd' }), `Live · ${syncClock}`)
+        : h('span', { class:'lv tabular' }, ic('clock', 16), `Sekarang: ${clockStr}`)
+    )
   ), 0));
 
   if (holAll) {
-    root.append(h('div', { class:'hol-banner' }, ic('calendar', 20), `Hari Cuti Rasmi Sekolah: ${holAll.title}. Semua bilik ditutup hari ini.`));
+    root.append(h('div', { class:'hol-banner' }, ic('calendar', 20), `Hari Cuti Rasmi Sekolah: ${holAll.title}. Semua bilik ditutup pada tarikh ini.`));
   }
 
   const freeNow = ROOMS.filter(r => roomStatusNow(r).cls === 'free').length;
-  const appToday = S.bookings.filter(b => b.date === t && b.status === 'approved').length;
-  const blkToday = ROOMS.reduce((acc, r) => acc + (getHolidayOn(r.id, t) ? 1 : getBlocksOn(r.id, t).length), 0);
+  const appOnDate = S.bookings.filter(b => b.date === t && b.status === 'approved').length;
+  const blkOnDate = ROOMS.reduce((acc, r) => acc + (getHolidayOn(r.id, t) ? 1 : getBlocksOn(r.id, t).length), 0);
 
   root.append(riseEl(h('div', { class:'stats' },
     h('div', { class:'stat' }, h('b', null, String(freeNow)), h('span', null, 'Bilik kosong sekarang')),
-    h('div', { class:'stat' }, h('b', null, String(appToday)), h('span', null, 'Sesi diluluskan hari ini')),
-    h('div', { class:'stat' }, h('b', null, String(blkToday)), h('span', null, 'Sekatan / Cuti hari ini'))
+    h('div', { class:'stat' }, h('b', null, String(appOnDate)), h('span', null, isToday ? 'Sesi diluluskan hari ini' : 'Sesi diluluskan tarikh ini')),
+    h('div', { class:'stat' }, h('b', null, String(blkOnDate)), h('span', null, isToday ? 'Sekatan / Cuti hari ini' : 'Sekatan / Cuti tarikh ini'))
   ), 1));
 
   // Garis Masa Visual (07:30 - 17:00)
   const span = DAY_END - DAY_START;
-  const showNeedle = !wk && nm >= DAY_START && nm <= DAY_END;
+  const showNeedle = isToday && !wk && nm >= DAY_START && nm <= DAY_END;
   const needlePct = ((nm - DAY_START) / span) * 100;
 
   const rows = ROOMS.map(r => {
@@ -1461,8 +1535,8 @@ function viewToday() {
   });
 
   root.append(riseEl(h('section', { class:'panel' },
-    h('h3', null, 'Garis Masa Penggunaan Hari Ini'),
-    h('p', null, 'Memaparkan sesi yang telah diluluskan oleh Admin serta masa yang dikosongkan.'),
+    h('h3', null, isToday ? 'Garis Masa Penggunaan Hari Ini' : `Garis Masa Penggunaan (${dShort(t)})`),
+    h('p', null, 'Dikemas kini secara langsung sebaik sahaja Admin meluluskan tempahan atau menetapkan masa dikosongkan.'),
     h('div', { class:'tline-grid' }, rows),
     h('div', { class:'tline-axis' }, h('span', null, '07:30'), h('span', null, '10:00'), h('span', null, '12:00'), h('span', null, '14:30'), h('span', null, '17:00'))
   ), 2));
@@ -2121,6 +2195,7 @@ async function submitBooking() {
       status: S.isAdmin ? 'approved' : 'pending'
     });
     setLastUser({ name, unit, contactType:Sh.contactType, contactValue });
+    rememberMyRef(rec.id);
     Sh.done = rec;
     renderAll();
 
@@ -2174,11 +2249,13 @@ async function boot() {
 
       // Langganan Supabase Realtime untuk kemas kini merentas semua peranti
       S.sb.channel('bookfirst-live')
-        .on('postgres_changes', { event:'*', schema:'public', table:'bf_bookings' }, () => syncFromSupabase())
-        .on('postgres_changes', { event:'*', schema:'public', table:'bf_holidays' }, () => syncFromSupabase())
-        .on('postgres_changes', { event:'*', schema:'public', table:'bf_blocks' }, () => syncFromSupabase())
-        .on('postgres_changes', { event:'*', schema:'public', table:'bf_settings' }, () => syncFromSupabase())
-        .subscribe();
+        .on('postgres_changes', { event:'*', schema:'public', table:'bf_bookings' }, () => syncFromSupabase(true))
+        .on('postgres_changes', { event:'*', schema:'public', table:'bf_holidays' }, () => syncFromSupabase(true))
+        .on('postgres_changes', { event:'*', schema:'public', table:'bf_blocks' }, () => syncFromSupabase(true))
+        .on('postgres_changes', { event:'*', schema:'public', table:'bf_settings' }, () => syncFromSupabase(true))
+        .subscribe(status => {
+          S.realtimeStatus = status === 'SUBSCRIBED' ? 'live' : 'reconnecting';
+        });
     } catch (e) {
       S.mode = 'local';
       toast('Sambungan Supabase gagal. Beralih ke Mod Tempatan.', 'bad');
@@ -2214,7 +2291,16 @@ $('#brand').addEventListener('click', () => go('rooms'));
 });
 window.addEventListener('resize', placeInd);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInd);
-setInterval(() => { if (!$('#sheet').open && !$('#loginSheet').open) renderAll(); }, 30000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && S.mode === 'cloud') syncFromSupabase(true);
+});
+window.addEventListener('online', () => {
+  if (S.mode === 'cloud') syncFromSupabase(true);
+});
+setInterval(() => {
+  if (S.mode === 'cloud' && !document.hidden) syncFromSupabase(true);
+  else if (!$('#sheet').open && !$('#loginSheet').open) renderAll();
+}, 15000);
 
 boot();
 </script>
