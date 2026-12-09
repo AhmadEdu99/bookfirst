@@ -179,62 +179,153 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes dotFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .sc-arrows{display:flex;gap:8px}
 
-/* Tab Semakan: Kad Kod Tempahan Ringkas & Premium */
-.check-bar{
-  display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:16px;border-radius:26px;
+/* Pemilih Tarikh Gaya Apple pada Tab Jadual */
+.sched-date-bar{
+  display:inline-flex;align-items:center;gap:6px;padding:5px;border-radius:999px;
   background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-1);
-  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);margin-bottom:20px;
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);flex-wrap:wrap;
+}
+.sched-date-bar .icon-btn{width:36px;height:36px;border-color:transparent;background:var(--fill)}
+.sched-date-bar .sched-date-inp{
+  width:auto;min-width:146px;min-height:36px;padding:6px 12px;border-radius:999px;
+  font-size:15px;font-weight:700;text-align:center;background:var(--bg-2);color:var(--fg);
+  box-shadow:none;cursor:pointer;
+}
+
+/* Tab Semakan: Carian Spotlight & Kad Hasil Gaya Premium Apple (Tanpa Kod Tempahan) */
+.check-bar{
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px;border-radius:28px;
+  background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-1);
+  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);margin-bottom:20px;
   transition:transform .42s var(--spring),box-shadow .38s var(--ease),border-color .3s;
 }
-.check-bar .inp{flex:1 1 210px;font-weight:600}
-.check-bar .inp-date{flex:0 1 185px}
-.check-active{
-  display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;
-  background:var(--fill);font-size:.82rem;font-weight:600;color:var(--fg-2);margin-bottom:16px;
-}
-.pass-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.pass{
-  position:relative;padding:22px;border-radius:28px;border:1.5px solid var(--line);
-  background:var(--glass-strong);box-shadow:var(--shadow-1);
+.check-in-wrap{position:relative;display:flex;align-items:center;flex:1 1 220px;min-width:0}
+.check-in-wrap.is-date{flex:0 1 195px}
+.check-in-wrap .ic{position:absolute;left:14px;color:var(--fg-3);pointer-events:none;z-index:1}
+.check-in-wrap .inp{padding-left:40px;font-weight:600}
+.check-summary{
+  display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;
+  padding:14px 18px;border-radius:24px;margin-bottom:18px;
+  background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-1);
   -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
-  display:flex;flex-direction:column;gap:14px;overflow:hidden;
-  transition:transform .4s var(--ease),box-shadow .4s var(--ease);
 }
-.pass:hover{transform:translateY(-4px);box-shadow:var(--shadow-2)}
-.pass.is-green{
-  border-color:color-mix(in srgb,var(--green) 55%,transparent);
-  background:linear-gradient(145deg,color-mix(in srgb,var(--green) 16%,var(--bg-2)),var(--glass-strong));
+.check-sum-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.86rem;color:var(--fg-2)}
+.check-sum-meta strong{color:var(--fg);font-weight:700}
+.check-sum-count{
+  display:inline-flex;align-items:center;justify-content:center;padding:3px 10px;border-radius:999px;
+  background:var(--brand-soft);color:var(--fg);font-size:.76rem;font-weight:800;font-variant-numeric:tabular-nums;
 }
-.pass.is-red{
-  border-color:color-mix(in srgb,var(--red) 55%,transparent);
-  background:linear-gradient(145deg,color-mix(in srgb,var(--red) 15%,var(--bg-2)),var(--glass-strong));
+.check-sum-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.res-card{
+  position:relative;display:flex;flex-direction:column;gap:16px;padding:22px;border-radius:30px;
+  background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-1);
+  -webkit-backdrop-filter:saturate(160%) blur(24px);backdrop-filter:saturate(160%) blur(24px);
+  overflow:hidden;isolation:isolate;
+  transition:transform .48s var(--ease),box-shadow .48s var(--ease),border-color .35s;
 }
-.pass.is-amber{
-  border-color:color-mix(in srgb,var(--orange) 45%,transparent);
-  background:linear-gradient(145deg,color-mix(in srgb,var(--orange) 12%,var(--bg-2)),var(--glass-strong));
+.res-card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:4px;z-index:2;
+  background:var(--brand);opacity:.85;
 }
-.pass-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pass-code{
-  display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:12px;
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.05rem;font-weight:800;
-  letter-spacing:.03em;border:0;cursor:pointer;
-  background:var(--fill);color:var(--fg);transition:transform .25s var(--spring);
+.res-card::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .45s;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),var(--card-glow,rgba(10,132,255,.18)),transparent 62%);
 }
-.pass-code:active{transform:scale(.95)}
-.pass.is-green .pass-code{background:var(--green-bg);color:var(--green)}
-.pass.is-red .pass-code{background:var(--red-bg);color:var(--red)}
-.pass.is-amber .pass-code{background:var(--amber-bg);color:var(--amber)}
-.pass-st{
-  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
-  font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;
+.res-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-2)}
+.res-card:hover::after{opacity:1}
+.res-card > *{position:relative;z-index:1}
+
+.res-card.is-green{
+  --card-glow:rgba(48,209,88,.22);
+  border-color:color-mix(in srgb,var(--green) 42%,var(--line));
+  background:linear-gradient(155deg,color-mix(in srgb,var(--green) 11%,var(--bg-2)) 0%,var(--glass-strong) 56%);
 }
-.pass.is-green .pass-st{background:var(--green);color:#fff}
-.pass.is-red .pass-st{background:var(--red);color:#fff}
-.pass.is-amber .pass-st{background:var(--amber-bg);color:var(--amber)}
-.pass-room{font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
-.pass-time{font-size:.9rem;font-weight:700;color:var(--fg-2);font-variant-numeric:tabular-nums}
-.pass-purp{font-size:.86rem;color:var(--fg-2)}
-.pass-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--line);font-size:.78rem;color:var(--fg-3)}
+.res-card.is-green::before{background:linear-gradient(90deg,#30d158,#0d9e86)}
+.res-card.is-amber{
+  --card-glow:rgba(255,159,10,.22);
+  border-color:color-mix(in srgb,var(--orange) 42%,var(--line));
+  background:linear-gradient(155deg,color-mix(in srgb,var(--orange) 10%,var(--bg-2)) 0%,var(--glass-strong) 56%);
+}
+.res-card.is-amber::before{background:linear-gradient(90deg,#ff9f0a,#ffd60a)}
+.res-card.is-red{
+  --card-glow:rgba(255,69,58,.20);
+  border-color:color-mix(in srgb,var(--red) 42%,var(--line));
+  background:linear-gradient(155deg,color-mix(in srgb,var(--red) 10%,var(--bg-2)) 0%,var(--glass-strong) 56%);
+}
+.res-card.is-red::before{background:linear-gradient(90deg,#ff453a,#ff375f)}
+.res-card.is-done{
+  --card-glow:rgba(142,142,147,.16);
+  border-color:var(--line);
+}
+.res-card.is-done::before{background:linear-gradient(90deg,#8e8e93,#aeaeb2)}
+
+.res-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.res-room-wrap{display:flex;align-items:center;gap:12px;min-width:0}
+.res-icon{
+  width:46px;height:46px;border-radius:16px;flex:none;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--fg);border:1px solid var(--line);
+}
+.res-card.is-green .res-icon{background:var(--green-bg);color:var(--green);border-color:color-mix(in srgb,var(--green) 26%,transparent)}
+.res-card.is-amber .res-icon{background:var(--amber-bg);color:var(--amber);border-color:color-mix(in srgb,var(--orange) 26%,transparent)}
+.res-card.is-red .res-icon{background:var(--red-bg);color:var(--red);border-color:color-mix(in srgb,var(--red) 26%,transparent)}
+.res-card.is-done .res-icon{background:var(--fill);color:var(--fg-2)}
+.res-title-grp{min-width:0}
+.res-room{margin:0;font-size:1.12rem;font-weight:800;letter-spacing:-.025em;line-height:1.18}
+.res-rel{
+  display:inline-flex;align-items:center;gap:6px;margin-top:4px;
+  font-size:.74rem;font-weight:700;color:var(--fg-3);
+}
+.res-rel.is-live{color:var(--green)}
+.res-rel.is-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);color:var(--green);animation:pulse 2s infinite}
+
+.res-st{
+  flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;
+  font-size:.74rem;font-weight:800;letter-spacing:.02em;white-space:nowrap;
+}
+.res-card.is-green .res-st{background:var(--green);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--green) 36%,transparent)}
+.res-card.is-amber .res-st{background:var(--amber-bg);color:var(--amber);border:1px solid color-mix(in srgb,var(--orange) 32%,transparent)}
+.res-card.is-red .res-st{background:var(--red);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--red) 34%,transparent)}
+.res-card.is-done .res-st{background:var(--fill);color:var(--fg-2)}
+
+.res-bento{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;
+  padding:14px 16px;border-radius:20px;background:var(--fill);border:1px solid var(--line);
+}
+.res-date-lbl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-3)}
+.res-date-val{font-size:.98rem;font-weight:800;letter-spacing:-.015em;color:var(--fg);margin-top:2px}
+.res-time-box{text-align:right}
+.res-time-val{font-size:1.05rem;font-weight:800;letter-spacing:-.02em;color:var(--fg);font-variant-numeric:tabular-nums}
+.res-dur-chip{
+  display:inline-block;margin-top:3px;padding:2px 9px;border-radius:999px;
+  background:var(--bg-2);border:1px solid var(--line);font-size:.7rem;font-weight:700;color:var(--fg-2);
+}
+
+/* Penunjuk Kemajuan Status 3-Langkah */
+.res-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:2px 0}
+.res-step{display:flex;flex-direction:column;gap:5px}
+.res-step-bar{height:4px;border-radius:999px;background:var(--line);overflow:hidden;position:relative}
+.res-step.done .res-step-bar{background:var(--green)}
+.res-step.active .res-step-bar{background:var(--orange)}
+.res-step.fail .res-step-bar{background:var(--red)}
+.res-step.muted .res-step-bar{background:var(--fg-3)}
+.res-step span{font-size:.69rem;font-weight:700;color:var(--fg-3);line-height:1.15}
+.res-step.done span,.res-step.active span,.res-step.fail span{color:var(--fg-2)}
+
+.res-details{display:grid;gap:6px}
+.res-who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.9rem;font-weight:700;color:var(--fg)}
+.res-unit{padding:2px 9px;border-radius:999px;background:var(--fill);font-size:.74rem;font-weight:600;color:var(--fg-2)}
+.res-purp{font-size:.88rem;color:var(--fg-2);line-height:1.45;overflow-wrap:anywhere}
+.res-note{
+  display:flex;align-items:flex-start;gap:8px;padding:10px 13px;border-radius:16px;
+  background:var(--red-bg);border:1px solid color-mix(in srgb,var(--red) 28%,transparent);
+  color:var(--red);font-size:.82rem;font-weight:600;line-height:1.4;
+}
+.res-foot{
+  margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding-top:12px;border-top:1px solid var(--line);font-size:.76rem;color:var(--fg-3);
+}
 
 /* Buttons (44px min touch target) */
 .btn{
@@ -648,7 +739,10 @@ body.kb-open .kb-blur{opacity:1;pointer-events:auto}
   .home-head{padding-top:22px}
   .notice-badge{padding:12px 13px;font-size:.7rem}
   .notice-item{padding:0 20px}
-  .check-bar .inp-date{flex:1 1 160px}
+  .check-in-wrap,.check-in-wrap.is-date{flex:1 1 100%}
+  .res-grid{grid-template-columns:minmax(0,1fr)}
+  .res-bento{grid-template-columns:minmax(0,1fr);gap:8px}
+  .res-time-box{text-align:left;display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid var(--line)}
   .sc-info{padding:20px 18px 22px}
   .sc-bar{padding:12px 18px}
   .item{grid-template-columns:auto minmax(0,1fr)}
@@ -978,6 +1072,7 @@ const S = {
     checkQuery: '',
     checkDate: '',
     checkContact: '',
+    checkStatusFilter: 'all',
     checkSearched: false,
     checkErr: '',
     admTab: 'queue', // 'queue' | 'all' | 'schedule' | 'settings'
@@ -1567,13 +1662,21 @@ function go(v) {
   S.ui.rejecting = null; S.ui.confirmId = null; S.ui.deleteId = null; S.ui.bulkClearConfirm = false;
   if (v === 'check') {
     S.ui.checkSearched = false;
+    S.ui.checkStatusFilter = 'all';
     S.ui.checkErr = '';
   }
   clearFocusOverlay();
   renderAll();
   window.scrollTo({ top:0, behavior:'smooth' });
 }
-const riseEl = (el, n) => { if (Date.now() < S.animUntil) { el.classList.add('rise'); el.style.setProperty('--d', `${n * 60}ms`); } return el; };
+const riseEl = (el, n) => {
+  if (Date.now() < S.animUntil) {
+    el.classList.add('rise');
+    el.style.setProperty('--d', `${n * 60}ms`);
+    el.addEventListener('animationend', () => el.classList.remove('rise'), { once:true });
+  }
+  return el;
+};
 
 function renderAll() {
   renderChrome();
@@ -1584,6 +1687,9 @@ function renderAll() {
     : (S.view === 'check' ? viewCheck()
     : (S.view === 'admin' && S.isAdmin ? viewAdmin() : viewHome()))));
   view.replaceChildren(node);
+  if (document.body.classList.contains('kb-open') && !document.querySelector('.kb-host')) {
+    clearFocusOverlay();
+  }
   if (S.view === 'home') startAutoSlide(); else stopAutoSlide();
   if ($('#sheet').open && !Sh.done) {
     renderSheetCal(); renderSheetSlots(); renderSheetSched(); renderSheetFoot();
@@ -1741,14 +1847,33 @@ function viewToday() {
   const clockStr = `${pad(new Date().getHours())}:${pad(new Date().getMinutes())}`;
   const dayLabel = holAll ? `Hari Cuti Rasmi — ${holAll.title}` : (wk ? 'Hujung Minggu' : '07:00 – 17:00');
 
+  const shiftSchedDate = delta => {
+    clearFocusOverlay();
+    S.ui.schedDate = ymd(addDays(parseD(S.ui.schedDate), delta));
+    renderAll();
+  };
+
   root.append(riseEl(h('div', { class:'page-h' },
     h('div', null, h('h2', null, 'Jadual'), h('p', null, `${dLong(t)} · ${dayLabel}`)),
     h('div', { style:{ display:'flex', flexWrap:'wrap', gap:'8px', alignItems:'center' } },
-      h('input', {
-        class:'inp', type:'date', style:{ width:'auto', minHeight:'40px', padding:'6px 12px' },
-        value:t, 'aria-label':'Pilih tarikh jadual',
-        onChange() { if (this.value) { S.ui.schedDate = this.value; renderAll(); } }
-      }),
+      h('div', { class:'sched-date-bar', role:'group', 'aria-label':'Navigasi tarikh jadual' },
+        h('button', { type:'button', class:'icon-btn', 'aria-label':'Hari sebelumnya', title:'Hari sebelumnya', onClick:() => shiftSchedDate(-1) }, ic('left', 17)),
+        h('input', {
+          class:'inp sched-date-inp', type:'date',
+          value:t, 'aria-label':'Pilih tarikh jadual',
+          onChange() {
+            clearFocusOverlay();
+            if (!this.value) { this.value = S.ui.schedDate; return; }
+            S.ui.schedDate = this.value;
+            renderAll();
+          }
+        }),
+        h('button', { type:'button', class:'icon-btn', 'aria-label':'Hari seterusnya', title:'Hari seterusnya', onClick:() => shiftSchedDate(1) }, ic('right', 17)),
+        !isToday ? h('button', {
+          type:'button', class:'btn ghost sm', style:{ minHeight:'36px', padding:'4px 12px', fontSize:'.78rem' },
+          onClick:() => { clearFocusOverlay(); S.ui.schedDate = todayStr(); renderAll(); }
+        }, 'Hari Ini') : null
+      ),
       isToday ? h('span', { class:'lv tabular', style:{ display:'inline-flex', alignItems:'center', gap:'6px', padding:'8px 14px', borderRadius:'999px', background:'var(--glass-strong)', border:'1px solid var(--line)', fontSize:'.82rem', fontWeight:700 } }, ic('clock', 15), clockStr) : null
     )
   ), 0));
@@ -1757,78 +1882,86 @@ function viewToday() {
     root.append(h('div', { class:'hol-banner' }, ic('calendar', 20), `Hari Cuti Rasmi Sekolah: ${holAll.title}. Semua bilik ditutup pada tarikh ini.`));
   }
 
-  const freeNow = isToday ? ROOMS.filter(r => roomStatusNow(r).cls === 'free').length : ROOMS.filter(r => !wk && !getHolidayOn(r.id, t)).length;
-  const appOnDate = S.bookings.filter(b => b.date === t && b.status === 'approved').length;
-  const blkOnDate = ROOMS.reduce((acc, r) => acc + (getHolidayOn(r.id, t) ? 1 : getBlocksOn(r.id, t).length), 0);
+  const freeCount = isToday
+    ? ROOMS.filter(r => roomStatusNow(r).cls === 'free').length
+    : ROOMS.filter(r => !wk && !getHolidayOn(r.id, t)).length;
+  const appCount = S.bookings.filter(b => b.date === t && b.status === 'approved').length;
+  const blkCount = ROOMS.reduce((acc, r) => acc + (getHolidayOn(r.id, t) ? 1 : getBlocksOn(r.id, t).length), 0);
 
   root.append(riseEl(h('div', { class:'stats' },
-    h('div', { class:'stat' }, h('b', null, String(freeNow)), h('span', null, isToday ? 'Bilik kosong sekarang' : 'Bilik beroperasi')),
-    h('div', { class:'stat' }, h('b', null, String(appOnDate)), h('span', null, 'Sesi diluluskan')),
-    h('div', { class:'stat' }, h('b', null, String(blkOnDate)), h('span', null, 'Sekatan / Cuti'))
+    h('div', { class:'stat' }, h('b', null, String(freeCount)), h('span', null, isToday ? 'Bilik kosong sekarang' : 'Bilik dibuka')),
+    h('div', { class:'stat' }, h('b', null, String(appCount)), h('span', null, 'Sesi diluluskan')),
+    h('div', { class:'stat' }, h('b', null, String(blkCount)), h('span', null, 'Sekatan / Cuti'))
   ), 1));
 
-  // Jadual Garis Masa Terperinci Mengikut Selang 30 Minit (07:00 - 17:00 = 20 slot)
+  // Garis Masa Terperinci Selang 30 Minit (07:00 - 17:00)
   const slots = [];
   for (let m = DAY_START; m < DAY_END; m += STEP) slots.push(m);
 
   const headRow = h('div', { class:'tl-row head' },
-    h('div', { class:'tl-sticky' }, h('strong', null, 'Bilik / Masa'), h('small', null, 'Selang 30 minit')),
+    h('div', { class:'tl-sticky' }, h('strong', null, 'Bilik'), h('small', null, '07:00 – 17:00')),
     slots.map(m => {
-      const isNowCol = isToday && !wk && nm >= m && nm < m + STEP;
-      return h('div', { class:`tl-th${isNowCol ? ' now-col' : ''}` }, fm(m), h('br'), fm(m + STEP));
+      const isNow = isToday && !wk && nm >= m && nm < m + STEP;
+      return h('div', { class:`tl-th${isNow ? ' now-col' : ''}` }, fm(m));
     })
   );
 
-  const rows = ROOMS.map(r => {
+  const roomRows = ROOMS.map(r => {
     const hol = getHolidayOn(r.id, t);
     const blks = getBlocksOn(r.id, t);
     const apps = getApprovedBookingsOn(r.id, t);
-    const subTxt = isToday ? roomStatusNow(r).txt : (hol ? 'Cuti' : (wk ? 'Hujung minggu' : `${apps.length} sesi`));
+    const stTxt = isToday ? roomStatusNow(r).txt : (hol ? 'Cuti / Ditutup' : (wk ? 'Hujung minggu' : 'Dibuka'));
 
     const cells = slots.map(m => {
-      const isNowCol = isToday && !wk && nm >= m && nm < m + STEP;
-      const past = isPastSlot(t, m);
+      const isNow = isToday && !wk && nm >= m && nm < m + STEP;
+      const nowCls = isNow ? ' now-col' : '';
       if (hol) {
-        return h('div', { class:'tl-cell hol', title:`Cuti: ${hol.title}` }, h('span', null, 'Cuti'));
-      }
-      const blk = blks.find(b => m >= b.start && m < b.end);
-      if (blk) {
-        return h('div', { class:`tl-cell blk${isNowCol ? ' now-col' : ''}`, title:`Dikosongkan (${fm(blk.start)}–${fm(blk.end)}): ${blk.reason}` },
-          h('span', null, blk.reason || 'Sekat'));
+        return h('div', { class:`tl-cell hol${nowCls}`, title:`Cuti: ${hol.title}` }, h('span', null, 'Cuti'));
       }
       const app = apps.find(b => m >= b.start && m < b.end);
       if (app) {
-        return h('div', { class:`tl-cell app${isNowCol ? ' now-col' : ''}`, title:`${app.name}${app.unit ? ' (' + app.unit + ')' : ''} • ${fm(app.start)}–${fm(app.end)} — ${app.purpose}` },
-          h('span', null, app.name.replace(/^(Cikgu|En\.|Pn\.|Ustaz|Ustazah)\s+/i, '')));
+        return h('div', {
+          class:`tl-cell app${nowCls}`,
+          title:`${app.name}${app.unit ? ' (' + app.unit + ')' : ''} • ${app.purpose} (${fm(app.start)}–${fm(app.end)})`
+        }, h('span', null, app.name));
       }
-      const canBook = !wk && !past;
-      return h('div', {
-        class:`tl-cell free${past ? ' past' : ''}${isNowCol ? ' now-col' : ''}`,
-        title: canBook ? `Kosong (${fm(m)}–${fm(m + STEP)}). Klik untuk tempah.` : `${fm(m)}–${fm(m + STEP)}`,
-        onClick: canBook ? () => openBookingSheet(r.id, t, m) : null
-      }, canBook ? h('span', { style:{ opacity:'.35' } }, '+') : null);
+      const blk = blks.find(b => m >= b.start && m < b.end);
+      if (blk) {
+        return h('div', {
+          class:`tl-cell blk${nowCls}`,
+          title:`Dikosongkan: ${blk.reason} (${fm(blk.start)}–${fm(blk.end)})`
+        }, h('span', null, blk.reason || 'Sekatan'));
+      }
+      const past = wk || isPastSlot(t, m);
+      return h('button', {
+        type:'button',
+        class:`tl-cell free${past ? ' past' : ''}${nowCls}`,
+        disabled:past ? true : null,
+        title: past ? `${fm(m)}–${fm(m + STEP)}` : `Tempah ${r.name} (${fm(m)}–${fm(m + STEP)})`,
+        onClick: past ? null : () => openBookingSheet(r.id, t, m)
+      });
     });
 
     return h('div', { class:'tl-row' },
-      h('div', { class:'tl-sticky' }, h('strong', null, r.name), h('small', null, subTxt)),
+      h('div', { class:'tl-sticky' }, h('strong', null, r.name), h('small', null, stTxt)),
       cells
     );
   });
 
   root.append(riseEl(h('section', { class:'panel' },
-    h('h3', { style:{ marginBottom:'14px' } }, isToday ? 'Garis Masa' : `Garis Masa · ${dShort(t)}`),
-    h('div', { class:'tl-scroll' }, h('div', { class:'tl-board' }, headRow, rows)),
+    h('h3', { style:{ marginBottom:'14px' } }, 'Garis Masa'),
+    h('div', { class:'tl-scroll' }, h('div', { class:'tl-board' }, headRow, roomRows)),
     h('div', { class:'tl-legend' },
-      h('span', null, h('i'), 'Kosong (Klik untuk tempah)'),
+      h('span', null, h('i'), 'Kosong'),
       h('span', null, h('i', { class:'app' }), 'Diluluskan'),
-      h('span', null, h('i', { class:'blk' }), 'Dikosongkan Admin'),
+      h('span', null, h('i', { class:'blk' }), 'Dikosongkan'),
       h('span', null, h('i', { class:'hol' }), 'Cuti'))
   ), 2));
 
   // Penapis & Senarai Kronologi
   const f = S.ui.todayFilter;
   root.append(h('div', { style:{ display:'flex', justifyContent:'space-between', alignItems:'center', flexWrap:'wrap', gap:'12px', marginBottom:'14px' } },
-    h('h3', { style:{ margin:0, fontSize:'1.1rem' } }, 'Senarai Sesi Diluluskan & Masa Dikosongkan'),
+    h('h3', { style:{ margin:0, fontSize:'1.06rem' } }, 'Senarai Sesi Diluluskan'),
     h('div', { class:'seg', role:'group', 'aria-label':'Tapis bilik' },
       [['all','Semua'], ['makmal','Makmal Komputer'], ['pusat','Pusat Sumber'], ['mesyuarat','Bilik Mesyuarat']].map(([val, lbl]) =>
         h('button', { type:'button', 'aria-pressed':String(f === val), onClick:() => { S.ui.todayFilter = val; renderAll(); } }, lbl)))
@@ -1848,16 +1981,13 @@ function viewToday() {
   events.sort((a, b) => a.start - b.start);
 
   if (!events.length) {
-    root.append(riseEl(h('div', { class:'empty' },
+    root.append(h('div', { class:'empty' },
       h('div', { class:'orb' }, ic('calendar', 30)),
       h('h3', null, 'Tiada sesi disahkan'),
-      h('p', null, isToday
-        ? 'Belum ada tempahan diluluskan atau sekatan masa untuk hari ini. Semua slot kosong sedia ditempah.'
-        : `Belum ada tempahan diluluskan pada ${dShort(t)}.`),
-      h('button', { type:'button', class:'btn primary', onClick:() => go('rooms') }, ic('rooms', 16), 'Tempah')
-    ), 3));
+      h('p', null, 'Semua slot bilik pada tarikh ini masih terbuka untuk tempahan.'),
+      h('button', { type:'button', class:'btn primary', onClick:() => go('rooms') }, 'Tempah')));
   } else {
-    root.append(riseEl(h('div', { class:'list' }, events.map(ev => {
+    root.append(h('div', { class:'list' }, events.map(ev => {
       const pCls = ev.kind === 'approved' ? 'approved' : (ev.kind === 'block' ? 'block' : 'hol');
       const pTxt = ev.kind === 'approved' ? 'Diluluskan' : (ev.kind === 'block' ? 'Dikosongkan Admin' : 'Cuti');
       return h('article', { class:'item' },
@@ -1867,12 +1997,29 @@ function viewToday() {
           h('div', { class:'isub' }, ev.title),
           h('div', { class:'imeta' }, ev.sub)),
         h('div', { class:'iact' }));
-    })), 3));
+    })));
   }
   return root;
 }
 
-/* ================= 9B. PAPARAN 4: TAB SEMAKAN (KOSONG SEHINGGA CARIAN DITEKAN + CARIAN TARIKH) ================= */
+/* ================= 9B. PAPARAN 4: TAB SEMAKAN (GAYA PREMIUM APPLE, TANPA KOD TEMPAHAN) ================= */
+function roomIconName(roomId) {
+  return roomId === 'makmal' ? 'laptop' : (roomId === 'pusat' ? 'desktop' : 'tv');
+}
+
+function relativeDateBadge(b) {
+  const t = todayStr(), tmr = ymd(addDays(new Date(), 1));
+  if (b.status === 'approved' && isPastBooking(b)) return { text:'Sesi telah tamat', live:false };
+  if (b.date === t) {
+    const nm = nowMin();
+    if (b.status === 'approved' && nm >= b.start && nm < b.end) return { text:'Sedang berlangsung sekarang', live:true };
+    return { text:'Hari ini', live:b.status === 'approved' };
+  }
+  if (b.date === tmr) return { text:'Esok', live:false };
+  if (b.date > t) return { text:'Akan datang', live:false };
+  return { text:'Tarikh lepas', live:false };
+}
+
 function viewCheck() {
   const root = h('div', null);
 
@@ -1890,7 +2037,7 @@ function viewCheck() {
   });
 
   const dateIn = h('input', {
-    class:'inp inp-date', type:'date',
+    class:'inp', type:'date',
     'aria-label':'Tarikh tempahan',
     value:S.ui.checkDate || '',
     onChange() { S.ui.checkDate = this.value; S.ui.checkErr = ''; }
@@ -1919,6 +2066,7 @@ function viewCheck() {
       S.ui.checkQuery = rawContact;
       S.ui.checkContact = rawContact;
       S.ui.checkDate = rawDate;
+      S.ui.checkStatusFilter = 'all';
       S.ui.checkErr = '';
       if (S.mode === 'cloud') await syncFromSupabase(false);
       S.ui.checkSearched = true;
@@ -1926,8 +2074,8 @@ function viewCheck() {
       renderAll();
     }
   },
-    contactIn,
-    dateIn,
+    h('div', { class:'check-in-wrap' }, ic('search', 16), contactIn),
+    h('div', { class:'check-in-wrap is-date' }, ic('calendar', 16), dateIn),
     h('button', { type:'submit', class:'btn primary' }, ic('search', 16), 'Cari')
   ), 1));
 
@@ -1942,7 +2090,7 @@ function viewCheck() {
 
   const key = normContactKey(S.ui.checkContact);
   const dateFilter = S.ui.checkDate;
-  const results = S.bookings.filter(b => {
+  const allResults = S.bookings.filter(b => {
     const okContact = !key || normContactKey(b.contactValue) === key;
     const okDate = !dateFilter || b.date === dateFilter;
     return okContact && okDate;
@@ -1952,22 +2100,43 @@ function viewCheck() {
   if (S.ui.checkContact) summaryParts.push(S.ui.checkContact);
   if (dateFilter) summaryParts.push(dShort(dateFilter));
 
-  root.append(h('div', { class:'check-active' },
-    h('span', null, `${results.length} hasil carian: `, h('strong', null, summaryParts.join(' · '))),
-    h('button', {
-      type:'button', class:'btn ghost sm', style:{ minHeight:'34px', padding:'4px 12px', fontSize:'.76rem' },
-      onClick: () => {
-        S.ui.checkSearched = false;
-        S.ui.checkQuery = '';
-        S.ui.checkContact = '';
-        S.ui.checkDate = '';
-        S.ui.checkErr = '';
-        renderAll();
-      }
-    }, 'Kosongkan')
-  ));
+  const cntApp = allResults.filter(b => b.status === 'approved').length;
+  const cntPen = allResults.filter(b => b.status === 'pending').length;
+  const cntRej = allResults.filter(b => b.status === 'rejected' || b.status === 'cancelled').length;
+  const sf = S.ui.checkStatusFilter || 'all';
 
-  if (!results.length) {
+  root.append(riseEl(h('div', { class:'check-summary' },
+    h('div', { class:'check-sum-meta' },
+      h('span', { class:'check-sum-count' }, `${allResults.length} Rekod`),
+      h('span', null, 'Carian: ', h('strong', null, summaryParts.join(' · ')))),
+    h('div', { class:'check-sum-tools' },
+      allResults.length > 1 ? h('div', { class:'seg', role:'group', 'aria-label':'Tapis status hasil' },
+        [
+          ['all', `Semua (${allResults.length})`],
+          ...(cntApp ? [['approved', `Diluluskan (${cntApp})`]] : []),
+          ...(cntPen ? [['pending', `Menunggu (${cntPen})`]] : []),
+          ...(cntRej ? [['rejected', `Ditolak/Batal (${cntRej})`]] : [])
+        ].map(([val, lbl]) =>
+          h('button', {
+            type:'button', 'aria-pressed':String(sf === val),
+            onClick:() => { S.ui.checkStatusFilter = val; renderAll(); }
+          }, lbl))) : null,
+      h('button', {
+        type:'button', class:'btn ghost sm',
+        onClick: () => {
+          S.ui.checkSearched = false;
+          S.ui.checkQuery = '';
+          S.ui.checkContact = '';
+          S.ui.checkDate = '';
+          S.ui.checkStatusFilter = 'all';
+          S.ui.checkErr = '';
+          renderAll();
+        }
+      }, 'Kosongkan')
+    )
+  ), 1));
+
+  if (!allResults.length) {
     root.append(riseEl(h('div', { class:'empty' },
       h('div', { class:'orb' }, ic('search', 28)),
       h('h3', null, 'Tiada rekod tempahan ditemui'),
@@ -1977,35 +2146,95 @@ function viewCheck() {
     return root;
   }
 
-  // Paparan Kad Kod Tempahan (Hijau = Diluluskan, Merah = Ditolak/Dibatalkan, Amber = Menunggu)
-  root.append(riseEl(h('div', { class:'pass-grid' }, results.map(b => {
-    const r = ROOM_BY[b.room];
-    const isGreen = b.status === 'approved';
-    const isRed = b.status === 'rejected' || b.status === 'cancelled';
-    const tone = isGreen ? 'is-green' : (isRed ? 'is-red' : 'is-amber');
-    const stIcon = isGreen ? 'check' : (isRed ? 'x' : 'clock');
-    const stLabel = isGreen ? (isPastBooking(b) ? 'Diluluskan · Selesai' : 'Diluluskan') : (b.status === 'rejected' ? 'Ditolak' : (b.status === 'cancelled' ? 'Dibatalkan' : 'Menunggu'));
+  const results = allResults.filter(b => {
+    if (sf === 'all') return true;
+    if (sf === 'rejected') return b.status === 'rejected' || b.status === 'cancelled';
+    return b.status === sf;
+  });
 
-    return h('article', { class:`pass ${tone}` },
-      h('div', { class:'pass-top' },
-        h('button', {
-          type:'button', class:'pass-code', title:'Salin kod tempahan',
-          onClick: () => { if (copyText(b.ref)) toast(`Kod ${b.ref} disalin.`); }
-        }, `#${b.ref}`, ic('copy', 14)),
-        h('span', { class:'pass-st' }, ic(stIcon, 14), stLabel)
+  // Paparan Kad Hasil Semakan Gaya Premium Apple (Tanpa Kod Tempahan)
+  root.append(h('div', { class:'res-grid' }, results.map((b, idx) => {
+    const r = ROOM_BY[b.room];
+    const isApproved = b.status === 'approved';
+    const isPastDone = isApproved && isPastBooking(b);
+    const isRed = b.status === 'rejected' || b.status === 'cancelled';
+    const isPending = b.status === 'pending';
+
+    const tone = isPastDone ? 'is-done' : (isApproved ? 'is-green' : (isRed ? 'is-red' : 'is-amber'));
+    const stIcon = isApproved ? 'check' : (isRed ? 'x' : 'clock');
+    const stLabel = isPastDone ? 'Selesai'
+      : (isApproved ? 'Diluluskan'
+      : (b.status === 'rejected' ? 'Ditolak'
+      : (b.status === 'cancelled' ? 'Dibatalkan' : 'Menunggu')));
+
+    const rel = relativeDateBadge(b);
+
+    // Langkah Kemajuan 3-Peringkat
+    const s1 = 'done';
+    const s2 = isPending ? 'active' : (isPastDone ? 'muted' : (isApproved ? 'done' : 'fail'));
+    const s3 = isPending ? '' : (isPastDone ? 'muted' : (isApproved ? 'done' : 'fail'));
+    const s3Label = isRed ? (b.status === 'cancelled' ? 'Dibatalkan' : 'Ditolak') : 'Disahkan';
+
+    const card = h('article', {
+      class:`res-card ${tone}`,
+      onPointermove(e) {
+        const rect = this.getBoundingClientRect();
+        this.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        this.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      }
+    },
+      h('div', { class:'res-head' },
+        h('div', { class:'res-room-wrap' },
+          h('div', { class:'res-icon' }, ic(roomIconName(b.room), 22)),
+          h('div', { class:'res-title-grp' },
+            h('h3', { class:'res-room' }, r ? r.name : b.room),
+            h('span', { class:`res-rel${rel.live ? ' is-live' : ''}` }, rel.text))
+        ),
+        h('span', { class:'res-st' }, ic(stIcon, 14), stLabel)
       ),
-      h('div', null,
-        h('div', { class:'pass-room' }, r ? r.name : b.room),
-        h('div', { class:'pass-time' }, `${dShort(b.date)} · ${fm(b.start)} – ${fm(b.end)}`),
-        h('div', { class:'pass-purp' }, `${b.name}${b.unit ? ' · ' + b.unit : ''} — ${b.purpose}`),
-        isRed && b.note ? h('div', { class:'inote' }, b.note) : null
+
+      h('div', { class:'res-bento' },
+        h('div', null,
+          h('div', { class:'res-date-lbl' }, 'Tarikh Penggunaan'),
+          h('div', { class:'res-date-val' }, dLong(b.date))),
+        h('div', { class:'res-time-box' },
+          h('div', { class:'res-time-val' }, `${fm(b.start)} – ${fm(b.end)}`),
+          h('span', { class:'res-dur-chip' }, dur(b.end - b.start)))
       ),
-      h('div', { class:'pass-foot' },
-        h('span', { class:'tabular' }, b.contactValue),
-        h('span', { class:'tabular' }, fmtExactTime(b.createdAt))
+
+      h('div', { class:'res-steps', 'aria-label':'Kemajuan status tempahan' },
+        h('div', { class:`res-step ${s1}` }, h('div', { class:'res-step-bar' }), h('span', null, 'Dihantar')),
+        h('div', { class:`res-step ${s2}` }, h('div', { class:'res-step-bar' }), h('span', null, isPending ? 'Semakan Admin' : 'Disemak')),
+        h('div', { class:`res-step ${s3}` }, h('div', { class:'res-step-bar' }), h('span', null, s3Label))
+      ),
+
+      h('div', { class:'res-details' },
+        h('div', { class:'res-who' },
+          h('span', null, b.name),
+          b.unit ? h('span', { class:'res-unit' }, b.unit) : null),
+        h('div', { class:'res-purp' }, b.purpose),
+        isRed && b.note ? h('div', { class:'res-note' }, ic('x', 15), h('span', null, b.note)) : null
+      ),
+
+      h('div', { class:'res-foot' },
+        h('span', { class:'tabular' }, `Dihantar ${fmtExactTime(b.createdAt)}`),
+        isApproved && !isPastDone
+          ? h('button', {
+              type:'button', class:'btn ghost sm', style:{ minHeight:'36px', padding:'5px 13px', fontSize:'.78rem' },
+              onClick: () => { S.ui.schedDate = b.date; go('today'); }
+            }, ic('calendar', 14), 'Lihat Jadual')
+          : (isRed
+            ? h('button', {
+                type:'button', class:'btn ghost sm', style:{ minHeight:'36px', padding:'5px 13px', fontSize:'.78rem' },
+                onClick: () => openBookingSheet(b.room)
+              }, ic('refresh', 14), 'Tempah Semula')
+            : (isPending
+              ? h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'5px', fontWeight:700, color:'var(--amber)' } }, ic('lock', 13), 'Slot Dikunci')
+              : null))
       )
     );
-  })), 2));
+    return riseEl(card, 2 + Math.min(idx, 6));
+  })));
 
   return root;
 }
@@ -2717,11 +2946,9 @@ async function submitBooking() {
         ? 'Slot telah dikunci dan diluluskan secara automatik.'
         : 'Gunakan No. Telefon atau Emel anda pada tab Semakan untuk melihat status kelulusan.'),
       h('div', { class:'recap-box' },
-        h('button', {
-          type:'button', class:'recap-code', title:'Salin kod tempahan',
-          onClick: () => { if (copyText(rec.ref)) toast(`Kod ${rec.ref} disalin.`); }
-        }, `#${rec.ref}`, ic('copy', 15)),
-        h('span', { class:'tabular', style:{ fontSize:'.86rem', color:'var(--fg-2)', fontWeight:600 } }, `${Sh.room.name} · ${dShort(rec.date)} · ${fm(rec.start)}–${fm(rec.end)}`)
+        h('strong', { style:{ fontSize:'1.02rem', letterSpacing:'-.015em' } }, Sh.room.name),
+        h('span', { class:'tabular', style:{ fontSize:'.9rem', color:'var(--fg-2)', fontWeight:700 } }, `${dLong(rec.date)}`),
+        h('span', { class:'pill ' + (S.isAdmin ? 'approved' : 'pending') }, `${fm(rec.start)} – ${fm(rec.end)} · ${dur(rec.end - rec.start)}`)
       )
     ));
     foot.replaceChildren(
@@ -2850,7 +3077,7 @@ function isKeyboardInput(el) {
   if (el.tagName === 'TEXTAREA') return true;
   if (el.tagName === 'INPUT') {
     const t = (el.type || 'text').toLowerCase();
-    return ['text', 'tel', 'email', 'password', 'search', 'number', 'date'].includes(t);
+    return ['text', 'tel', 'email', 'password', 'search', 'number'].includes(t);
   }
   return false;
 }
