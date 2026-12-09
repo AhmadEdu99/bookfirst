@@ -230,22 +230,58 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .panel{padding:22px;border-radius:28px;background:var(--glass-strong);border:1px solid var(--line);margin-bottom:20px;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
 .panel h3{margin:0 0 4px;font-size:1.08rem;letter-spacing:-.015em}
 .panel > p{margin:0 0 16px;color:var(--fg-2);font-size:.88rem}
-.tline-grid{display:grid;gap:14px}
-.tline-row{display:grid;grid-template-columns:175px minmax(0,1fr);gap:14px;align-items:center}
-.tline-lbl{font-weight:700;font-size:.88rem;line-height:1.25}
-.tline-lbl small{display:block;font-weight:500;font-size:.74rem;color:var(--fg-3);margin-top:2px}
-.tline-track{position:relative;height:36px;border-radius:12px;background:var(--fill);overflow:hidden;border:1px solid var(--line)}
-.tline-block{
-  position:absolute;top:3px;bottom:3px;border-radius:8px;
-  display:flex;align-items:center;padding:0 8px;font-size:.7rem;font-weight:700;color:#fff;
-  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+.tl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;margin:0 -4px;padding-inline:4px}
+.tl-board{min-width:1180px;display:grid;gap:10px}
+.tl-row-30{display:grid;grid-template-columns:178px minmax(0,1fr);align-items:stretch}
+.tl-sticky{
+  position:sticky;left:0;z-index:5;background:var(--sheet-bg);
+  padding:8px 14px 8px 4px;display:flex;flex-direction:column;justify-content:center;
+  border-right:1px solid var(--line);
 }
-.tline-block.app{background:var(--brand-btn)}
-.tline-block.blk{background:linear-gradient(135deg,#ff9f0a,#e07800);color:#1d1d1f}
-.tline-block.hol{left:0;right:0;background:var(--red-bg);color:var(--red);justify-content:center}
-.tline-needle{position:absolute;top:0;bottom:0;width:2px;background:#ff375f;z-index:4;box-shadow:0 0 8px #ff375f}
+.tline-lbl{font-weight:700;font-size:.86rem;line-height:1.25}
+.tline-lbl small{display:block;font-weight:500;font-size:.72rem;color:var(--fg-3);margin-top:2px}
+.tl-head-grid{display:grid;grid-template-columns:repeat(20,minmax(50px,1fr));padding-left:6px}
+.tl-head-cell{
+  font-size:.69rem;font-weight:700;color:var(--fg-2);font-variant-numeric:tabular-nums;
+  padding:4px 3px 6px;border-left:1px solid var(--line);line-height:1.15;
+}
+.tl-head-cell.half{border-left-style:dashed;color:var(--fg-3);font-weight:600}
+.tl-head-cell span{display:block;font-size:.58rem;opacity:.72;font-weight:500;margin-top:1px}
+.tl-track-wrap{padding-left:6px}
+.tl-track-30{
+  position:relative;display:grid;grid-template-columns:repeat(20,minmax(50px,1fr));
+  min-height:56px;border-radius:14px;background:var(--fill);overflow:hidden;border:1px solid var(--line);
+}
+.tl-cell{
+  border:0;border-left:1px solid var(--line);background:transparent;color:var(--fg-3);
+  font-size:.62rem;font-weight:600;padding:0;cursor:pointer;display:grid;place-items:center;
+  transition:background-color .2s,color .2s;
+}
+.tl-cell:first-child{border-left:0}
+.tl-cell.half{border-left-style:dashed}
+.tl-cell:hover:not(:disabled){background:color-mix(in srgb,var(--blue-2) 16%,transparent);color:var(--blue)}
+.tl-cell.past{background:color-mix(in srgb,var(--fg) 4%,transparent);opacity:.45;cursor:default}
+.tl-cell:disabled{cursor:default}
+.tl-ev{
+  position:absolute;top:4px;bottom:4px;z-index:2;border-radius:10px;
+  display:flex;flex-direction:column;justify-content:center;padding:3px 9px;
+  font-size:.72rem;line-height:1.2;color:#fff;overflow:hidden;
+  box-shadow:0 4px 12px rgba(0,0,0,.16);pointer-events:auto;
+}
+.tl-ev b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.tl-ev small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.63rem;opacity:.9;font-variant-numeric:tabular-nums}
+.tl-ev.app{background:var(--brand-btn)}
+.tl-ev.blk{background:linear-gradient(135deg,#ff9f0a,#e07800);color:#1d1d1f}
+.tl-ev.hol{left:4px;right:4px;background:var(--red-bg);color:var(--red);align-items:center;box-shadow:none}
+.tline-needle{position:absolute;top:0;bottom:0;width:2px;background:#ff375f;z-index:4;box-shadow:0 0 8px #ff375f;pointer-events:none}
 .tline-needle::before{content:"";position:absolute;top:-2px;left:-3px;width:8px;height:8px;border-radius:50%;background:#ff375f}
-.tline-axis{display:flex;justify-content:space-between;margin-left:189px;margin-top:6px;font-size:.7rem;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.tl-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:.74rem;color:var(--fg-2)}
+.tl-legend span{display:inline-flex;align-items:center;gap:6px}
+.tl-legend i{width:12px;height:12px;border-radius:4px;background:var(--fill);border:1px solid var(--line)}
+.tl-legend i.app{background:var(--brand-btn);border-color:transparent}
+.tl-legend i.blk{background:#ff9f0a;border-color:transparent}
+.tl-legend i.hol{background:var(--red-bg);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.tl-legend i.now{width:3px;border-radius:99px;background:#ff375f;border-color:transparent}
 
 /* Banners */
 .hol-banner{
@@ -467,8 +503,7 @@ dialog.sheet.in::backdrop{opacity:1}
 }
 @media (max-width:860px){
   .sh-body{grid-template-columns:minmax(0,1fr);gap:22px}
-  .tline-row{grid-template-columns:minmax(0,1fr);gap:6px}
-  .tline-axis{margin-left:0}
+  .tl-row-30{grid-template-columns:138px minmax(0,1fr)}
 }
 @media (max-width:720px){
   .bar{height:58px}
@@ -719,7 +754,7 @@ begin
 end $$;`;
 
 /* ================= 1. KONSTANTA & PEMBANTU ================= */
-const DAY_START = 450, DAY_END = 1020, STEP = 30, WEEKS = 4; // 07:30 - 17:00
+const DAY_START = 420, DAY_END = 1020, STEP = 30, WEEKS = 4; // 07:00 - 17:00
 const DOW = ['Isn','Sel','Rab','Kha','Jum','Sab','Ahd'];
 const DOW_G = ['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'];
 const DOW_FULL = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
@@ -1055,9 +1090,9 @@ async function syncFromSupabase(isLiveUpdate = false) {
     const firstErr = bRes.error || hRes.error || kRes.error || sRes.error;
     if (firstErr) {
       if (firstErr.code === '42P01' || /relation .* does not exist/i.test(firstErr.message || '')) {
-        S.schemaWarning = 'Jadual Supabase belum dibina. Sila salin & jalankan Kod SQL di tab Tetapan & Awan.';
+        S.schemaWarning = 'Jadual Supabase belum dibina. Sila pastikan skrip SQL telah dijalankan di Supabase SQL Editor.';
       } else if (firstErr.code === '42501' || /permission denied/i.test(firstErr.message || '')) {
-        S.schemaWarning = 'Kebenaran jadual Supabase belum diaktifkan. Sila salin & jalankan semula Kod SQL terkini di Supabase SQL Editor.';
+        S.schemaWarning = 'Kebenaran jadual Supabase belum diaktifkan. Sila semak polisi RLS & GRANT di Supabase.';
       } else {
         S.schemaWarning = `Ralat Supabase: ${firstErr.message}`;
       }
@@ -1096,12 +1131,16 @@ async function syncFromSupabase(isLiveUpdate = false) {
     S.lastSyncAt = Date.now();
     S.hasLoadedOnce = true;
 
-    // Jika guru sedang membuka borang tempahan dan slot yang dipilih baru diambil orang lain
-    if ($('#sheet').open && !Sh.done && Sh.room && Sh.start != null) {
+    // Jika guru sedang memilih slot (bukan sedang menghantar atau sudah selesai) dan slot baru diambil orang lain
+    if ($('#sheet').open && !Sh.done && !Sh.submitting && Sh.room && Sh.start != null) {
       const liveMap = slotMapFor(Sh.room.id, Sh.date);
       let conflict = false;
       for (let t = Sh.start; t < Sh.end; t += STEP) {
-        if (liveMap.has(t)) { conflict = true; break; }
+        const entry = liveMap.get(t);
+        if (entry && (!Sh.pendingId || entry.data?.id !== Sh.pendingId)) {
+          conflict = true;
+          break;
+        }
       }
       if (conflict) {
         Sh.start = null; Sh.end = null;
@@ -1118,7 +1157,7 @@ async function syncFromSupabase(isLiveUpdate = false) {
 
 /* --- Operasi Data (Supabase Atomik / LocalStorage) --- */
 async function dbCreateBooking(payload) {
-  const id = newUid('bk');
+  const id = payload.id || newUid('bk');
   const createdAt = Date.now();
 
   if (S.mode === 'cloud' && S.sb) {
@@ -1145,7 +1184,7 @@ async function dbCreateBooking(payload) {
       throw error;
     }
     const mapped = mapBookingFromDb(data);
-    await syncFromSupabase();
+    S.bookings = [mapped, ...S.bookings.filter(x => x.id !== mapped.id)];
     return mapped;
   } else {
     const map = slotMapFor(payload.room, payload.date);
@@ -1321,7 +1360,7 @@ function toast(msg, kind = 'ok') {
 /* ================= 7. HEADER & NAVIGASI ================= */
 function renderChrome() {
   const tabs = $('#tabs'), ind = $('#ind');
-  const items = [['rooms', 'Bilik', 'rooms'], ['today', 'Jadual Hari Ini', 'calendar']];
+  const items = [['rooms', 'Bilik', 'rooms'], ['today', 'Jadual', 'calendar']];
   if (S.isAdmin) items.push(['admin', 'Admin', 'shield']);
   const pendCount = getPendingQueue().length;
 
@@ -1390,7 +1429,7 @@ function renderAll() {
   const view = $('#view');
   const node = S.view === 'today' ? viewToday() : (S.view === 'admin' && S.isAdmin ? viewAdmin() : viewRooms());
   view.replaceChildren(node);
-  if ($('#sheet').open && !Sh.done) {
+  if ($('#sheet').open && !Sh.done && !Sh.submitting) {
     renderSheetCal(); renderSheetSlots(); renderSheetSched(); renderSheetFoot();
   }
 }
@@ -1432,7 +1471,7 @@ function viewRooms() {
       holAll
         ? h('span', { class:'lv' }, h('span', { class:'rd' }), `Hari Cuti: ${holAll.title}`)
         : (closed
-            ? h('span', { class:'lv' }, ic('clock', 16), 'Waktu tempahan 07:30 hingga 17:00, Isnin hingga Jumaat')
+            ? h('span', { class:'lv' }, ic('clock', 16), 'Waktu tempahan 07:00 hingga 17:00, Isnin hingga Jumaat')
             : h('span', { class:'lv' }, h('span', { class:'gd' }), `${freeCount} daripada 3 bilik kosong sekarang`))
     ), 3)
   ));
@@ -1451,7 +1490,7 @@ function viewRooms() {
         h('div', { class:'tl' },
           h('div', { class:'tl-h' }, h('span', null, 'Jadual hari ini'), h('span', null, tl.cap)),
           h('div', { class:'tbar' }, tl.segs),
-          h('div', { class:'tl-x' }, h('span', null, '07:30'), h('span', null, '12:00'), h('span', null, '17:00'))),
+          h('div', { class:'tl-x' }, h('span', null, '07:00'), h('span', null, '12:00'), h('span', null, '17:00'))),
         h('div', { class:'rfoot' },
           h('button', { type:'button', class:'btn primary', onClick:() => openBookingSheet(r.id) }, ic('calendar', 17), 'Tempah Bilik'))));
     return riseEl(card, 4 + idx);
@@ -1459,18 +1498,18 @@ function viewRooms() {
   return root;
 }
 
-/* ================= 9. PAPARAN 2: TAB JADUAL HARI INI (GURU) ================= */
+/* ================= 9. PAPARAN 2: TAB JADUAL (SELANJUTNYA SELANG 30 MINIT) ================= */
 function viewToday() {
   const root = h('div', null), today = todayStr(), t = S.ui.schedDate || today, isToday = t === today;
   const holAll = getAnyHolidayToday(t), wk = isWeekend(t), nm = nowMin();
   const clockStr = `${pad(new Date().getHours())}:${pad(new Date().getMinutes())}`;
-  const dayLabel = holAll ? `Hari Cuti Rasmi — ${holAll.title}` : (wk ? 'Hujung Minggu' : 'Hari Persekolahan • 07:30 – 17:00');
+  const dayLabel = holAll ? `Hari Cuti Rasmi — ${holAll.title}` : (wk ? 'Hujung Minggu' : 'Hari Persekolahan • 07:00 – 17:00');
   const syncClock = S.lastSyncAt ? `${pad(new Date(S.lastSyncAt).getHours())}:${pad(new Date(S.lastSyncAt).getMinutes())}:${pad(new Date(S.lastSyncAt).getSeconds())}` : clockStr;
   const tomorrow = ymd(addDays(new Date(), 1));
 
   root.append(riseEl(h('div', { class:'page-h' },
     h('div', null,
-      h('h2', null, isToday ? 'Jadual Hari Ini' : `Jadual ${dShort(t)}`),
+      h('h2', null, isToday ? 'Jadual' : `Jadual · ${dShort(t)}`),
       h('p', null, `${dLong(t)} · ${dayLabel}`)),
     h('div', { style:{ display:'flex', flexWrap:'wrap', gap:'8px', alignItems:'center' } },
       h('div', { class:'seg', role:'group', 'aria-label':'Pilih tarikh jadual' },
@@ -1506,86 +1545,150 @@ function viewToday() {
     h('div', { class:'stat' }, h('b', null, String(blkOnDate)), h('span', null, isToday ? 'Sekatan / Cuti hari ini' : 'Sekatan / Cuti tarikh ini'))
   ), 1));
 
-  // Garis Masa Visual (07:30 - 17:00)
+  // Garis Masa Terperinci Mengikut Selang 30 Minit (07:00 - 17:00)
   const span = DAY_END - DAY_START;
   const showNeedle = isToday && !wk && nm >= DAY_START && nm <= DAY_END;
   const needlePct = ((nm - DAY_START) / span) * 100;
+  const slotMins = [];
+  for (let m = DAY_START; m < DAY_END; m += STEP) slotMins.push(m);
+
+  const headRow = h('div', { class:'tl-row-30' },
+    h('div', { class:'tl-sticky', style:{ fontSize:'.75rem', fontWeight:700, color:'var(--fg-3)', textTransform:'uppercase', letterSpacing:'.04em' } }, 'Bilik / Masa'),
+    h('div', { class:'tl-head-grid' }, slotMins.map(m =>
+      h('div', { class:`tl-head-cell${m % 60 === 30 ? ' half' : ''}` }, fm(m), h('span', null, fm(m + STEP)))
+    ))
+  );
 
   const rows = ROOMS.map(r => {
     const hol = getHolidayOn(r.id, t);
-    const track = h('div', { class:'tline-track' });
+    const blks = getBlocksOn(r.id, t);
+    const apps = getApprovedBookingsOn(r.id, t);
+    const track = h('div', { class:'tl-track-30' });
+
+    // Sel latar belakang setiap 30 minit (boleh diklik untuk terus menempah jika kosong)
+    slotMins.forEach(m => {
+      const past = isPastSlot(t, m);
+      const isOccupied = !!hol || wk || blks.some(b => m >= b.start && m < b.end) || apps.some(b => m >= b.start && m < b.end);
+      const canClick = !past && !isOccupied;
+      track.append(h('button', {
+        type:'button',
+        class:`tl-cell${m % 60 === 30 ? ' half' : ''}${past ? ' past' : ''}`,
+        disabled: canClick ? null : true,
+        title: canClick ? `Kosong (${fm(m)}–${fm(m + STEP)}) · Klik untuk tempah ${r.name}` : `${fm(m)}–${fm(m + STEP)}`,
+        onClick: canClick ? () => openBookingSheet(r.id, t, m) : null
+      }));
+    });
+
     if (hol) {
-      track.append(h('div', { class:'tline-block hol' }, `Cuti: ${hol.title}`));
+      track.append(h('div', { class:'tl-ev hol', title:`Cuti: ${hol.title}` }, h('b', null, `Cuti: ${hol.title}`), h('small', null, '07:00 – 17:00')));
     } else {
-      getBlocksOn(r.id, t).forEach(blk => {
-        const l = ((Math.max(DAY_START, blk.start) - DAY_START) / span) * 100;
-        const w = ((Math.min(DAY_END, blk.end) - Math.max(DAY_START, blk.start)) / span) * 100;
-        if (w > 0) track.append(h('div', { class:'tline-block blk', style:{ left:`${l}%`, width:`${w}%` }, title:`Dikosongkan: ${blk.reason} (${fm(blk.start)}–${fm(blk.end)})` }, blk.reason || 'Dikosongkan'));
+      blks.forEach(blk => {
+        const s = Math.max(DAY_START, blk.start), e = Math.min(DAY_END, blk.end);
+        const l = ((s - DAY_START) / span) * 100, w = ((e - s) / span) * 100;
+        if (w > 0) {
+          track.append(h('div', {
+            class:'tl-ev blk',
+            style:{ left:`calc(${l}% + 2px)`, width:`calc(${w}% - 4px)` },
+            title:`Dikosongkan Admin: ${blk.reason || 'Dikosongkan'} (${fm(blk.start)}–${fm(blk.end)})`
+          }, h('b', null, blk.reason || 'Dikosongkan'), h('small', null, `${fm(blk.start)}–${fm(blk.end)}`)));
+        }
       });
-      getApprovedBookingsOn(r.id, t).forEach(bk => {
-        const l = ((Math.max(DAY_START, bk.start) - DAY_START) / span) * 100;
-        const w = ((Math.min(DAY_END, bk.end) - Math.max(DAY_START, bk.start)) / span) * 100;
-        if (w > 0) track.append(h('div', { class:'tline-block app', style:{ left:`${l}%`, width:`${w}%` }, title:`${bk.name} • ${bk.purpose} (${fm(bk.start)}–${fm(bk.end)})` }, bk.name));
+      apps.forEach(bk => {
+        const s = Math.max(DAY_START, bk.start), e = Math.min(DAY_END, bk.end);
+        const l = ((s - DAY_START) / span) * 100, w = ((e - s) / span) * 100;
+        if (w > 0) {
+          track.append(h('div', {
+            class:'tl-ev app',
+            style:{ left:`calc(${l}% + 2px)`, width:`calc(${w}% - 4px)` },
+            title:`${bk.name}${bk.unit ? ' · ' + bk.unit : ''} — ${bk.purpose} (${fm(bk.start)}–${fm(bk.end)})`
+          }, h('b', null, bk.name), h('small', null, `${fm(bk.start)}–${fm(bk.end)}`)));
+        }
       });
       if (showNeedle) track.append(h('div', { class:'tline-needle', style:{ left:`${needlePct}%` }, title:`Sekarang: ${clockStr}` }));
     }
-    return h('div', { class:'tline-row' },
-      h('div', { class:'tline-lbl' }, r.name, h('small', null, roomStatusNow(r).txt)),
-      track);
+
+    return h('div', { class:'tl-row-30' },
+      h('div', { class:'tl-sticky' }, h('div', { class:'tline-lbl' }, r.name, h('small', null, roomStatusNow(r).txt))),
+      h('div', { class:'tl-track-wrap' }, track));
   });
 
   root.append(riseEl(h('section', { class:'panel' },
-    h('h3', null, isToday ? 'Garis Masa Penggunaan Hari Ini' : `Garis Masa Penggunaan (${dShort(t)})`),
-    h('p', null, 'Dikemas kini secara langsung sebaik sahaja Admin meluluskan tempahan atau menetapkan masa dikosongkan.'),
-    h('div', { class:'tline-grid' }, rows),
-    h('div', { class:'tline-axis' }, h('span', null, '07:30'), h('span', null, '10:00'), h('span', null, '12:00'), h('span', null, '14:30'), h('span', null, '17:00'))
+    h('h3', null, isToday ? 'Garis Masa Terperinci (Selang 30 Minit)' : `Garis Masa Terperinci · ${dShort(t)}`),
+    h('p', null, 'Paparan slot setiap 30 minit bermula 07:00 hingga 17:00. Ketik mana-mana kotak kosong untuk terus menempah slot tersebut.'),
+    h('div', { class:'tl-scroll' }, h('div', { class:'tl-board' }, headRow, rows)),
+    h('div', { class:'tl-legend' },
+      h('span', null, h('i'), 'Kosong (klik untuk tempah)'),
+      h('span', null, h('i', { class:'app' }), 'Diluluskan'),
+      h('span', null, h('i', { class:'blk' }), 'Dikosongkan Admin'),
+      h('span', null, h('i', { class:'hol' }), 'Cuti'),
+      showNeedle ? h('span', null, h('i', { class:'now' }), `Sekarang (${clockStr})`) : null)
   ), 2));
 
-  // Penapis & Senarai Kronologi Hari Ini (TIADA status giliran/pending dipaparkan)
-  const f = S.ui.todayFilter;
-  root.append(h('div', { style:{ display:'flex', justifyContent:'space-between', alignItems:'center', flexWrap:'wrap', gap:'12px', marginBottom:'14px' } },
-    h('h3', { style:{ margin:0, fontSize:'1.1rem' } }, 'Senarai Sesi Diluluskan & Masa Dikosongkan'),
-    h('div', { class:'seg', role:'group', 'aria-label':'Tapis bilik' },
-      [['all','Semua'], ['makmal','Makmal Komputer'], ['pusat','Pusat Sumber'], ['mesyuarat','Bilik Mesyuarat']].map(([val, lbl]) =>
-        h('button', { type:'button', 'aria-pressed':String(f === val), onClick:() => { S.ui.todayFilter = val; renderAll(); } }, lbl)))
-  ));
+  // Penapis & Senarai Kronologi (TIADA status giliran/pending dipaparkan)
+  const filt = S.ui.todayFilter || 'all';
+  root.append(riseEl(h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'10px', marginBottom:'14px' } },
+    h('h3', { style:{ margin:0, fontSize:'1.05rem', letterSpacing:'-.015em' } }, isToday ? 'Senarai Sesi Hari Ini' : `Senarai Sesi · ${dShort(t)}`),
+    h('div', { class:'seg', role:'group', 'aria-label':'Tapis mengikut bilik' },
+      [['all', 'Semua Bilik'], ...ROOMS.map(r => [r.id, r.name])].map(([val, lbl]) =>
+        h('button', { type:'button', 'aria-pressed':String(filt === val), onClick:() => { S.ui.todayFilter = val; renderAll(); } }, lbl)))
+  ), 3));
 
-  const targetRooms = f === 'all' ? ROOMS : ROOMS.filter(r => r.id === f);
+  const targetRooms = filt === 'all' ? ROOMS : ROOMS.filter(r => r.id === filt);
   const events = [];
   targetRooms.forEach(r => {
     const hol = getHolidayOn(r.id, t);
     if (hol) {
-      events.push({ kind:'hol', room:r.name, start:DAY_START, end:DAY_END, title:'Cuti / Ditutup', sub:hol.title });
+      events.push({ kind:'hol', room:r, start:DAY_START, end:DAY_END, title:`Cuti: ${hol.title}`, sub:'Bilik ditutup sepanjang hari' });
       return;
     }
-    getBlocksOn(r.id, t).forEach(b => events.push({ kind:'block', room:r.name, start:b.start, end:b.end, title:'Masa Dikosongkan Admin', sub:b.reason || 'Dikosongkan oleh pentadbir' }));
-    getApprovedBookingsOn(r.id, t).forEach(b => events.push({ kind:'approved', room:r.name, start:b.start, end:b.end, title:b.name + (b.unit ? ` · ${b.unit}` : ''), sub:b.purpose }));
+    getBlocksOn(r.id, t).forEach(blk => {
+      events.push({ kind:'block', room:r, start:blk.start, end:blk.end, title:'Dikosongkan Admin', sub:blk.reason || 'Sekatan masa oleh Admin' });
+    });
+    getApprovedBookingsOn(r.id, t).forEach(bk => {
+      events.push({ kind:'approved', room:r, start:bk.start, end:bk.end, bk });
+    });
   });
-  events.sort((a, b) => a.start - b.start);
+  events.sort((a, b) => a.start - b.start || a.room.id.localeCompare(b.room.id));
 
   if (!events.length) {
-    root.append(h('div', { class:'empty' },
+    root.append(riseEl(h('div', { class:'empty' },
       h('div', { class:'orb' }, ic('calendar', 30)),
-      h('h3', null, 'Tiada sesi disahkan hari ini'),
-      h('p', null, 'Semua slot bilik yang dipilih masih terbuka untuk tempahan.'),
-      h('button', { type:'button', class:'btn primary', onClick:() => go('rooms') }, 'Tempah Bilik')));
+      h('h3', null, 'Tiada sesi disahkan'),
+      h('p', null, isToday
+        ? 'Belum ada tempahan diluluskan atau sekatan masa untuk hari ini. Semua slot kosong sedia ditempah.'
+        : `Belum ada tempahan diluluskan pada ${dShort(t)}.`),
+      h('button', { type:'button', class:'btn primary', onClick:() => go('rooms') }, ic('rooms', 16), 'Tempah Bilik')
+    ), 4));
   } else {
-    root.append(h('div', { class:'list' }, events.map(ev => {
-      const pCls = ev.kind === 'approved' ? 'approved' : (ev.kind === 'block' ? 'block' : 'hol');
-      const pTxt = ev.kind === 'approved' ? 'Diluluskan' : (ev.kind === 'block' ? 'Dikosongkan Admin' : 'Cuti');
+    const d = parseD(t);
+    root.append(riseEl(h('div', { class:'list' }, events.map(ev => {
+      if (ev.kind === 'approved') {
+        const b = ev.bk, st = isPastBooking(b) ? 'done' : 'approved';
+        return h('article', { class:'item' },
+          h('div', { class:'dbox' }, h('b', null, String(d.getDate())), h('span', null, MON[d.getMonth()])),
+          h('div', { class:'imain' },
+            h('div', { class:'itop' },
+              h('strong', null, ev.room.name),
+              h('span', { class:'tm' }, `${fm(b.start)} – ${fm(b.end)}`),
+              h('span', { class:`pill ${st}` }, STATUS_TXT[st])),
+            h('div', { class:'isub' }, h('strong', null, b.name), b.unit ? ` · ${b.unit}` : '', ' — ', b.purpose)),
+          h('div', { class:'iact' }, h('span', { class:'refcode' }, `#${b.ref}`)));
+      }
       return h('article', { class:'item' },
-        h('div', { class:'dbox' }, h('b', null, fm(ev.start)), h('span', null, fm(ev.end))),
+        h('div', { class:'dbox' }, h('b', null, String(d.getDate())), h('span', null, MON[d.getMonth()])),
         h('div', { class:'imain' },
-          h('div', { class:'itop' }, h('strong', null, ev.room), h('span', { class:`pill ${pCls}` }, pTxt)),
-          h('div', { class:'isub' }, ev.title),
-          h('div', { class:'imeta' }, ev.sub)),
+          h('div', { class:'itop' },
+            h('strong', null, ev.room.name),
+            h('span', { class:'tm' }, `${fm(ev.start)} – ${fm(ev.end)}`),
+            h('span', { class:`pill ${ev.kind}` }, ev.kind === 'hol' ? 'Cuti' : 'Dikosongkan')),
+          h('div', { class:'isub' }, h('strong', null, ev.title), ' — ', ev.sub)),
         h('div', { class:'iact' }));
-    })));
+    })), 4));
   }
   return root;
 }
 
-/* ================= 10. PAPARAN 3: PORTAL ADMIN (4 SUB-TAB) ================= */
+/* ================= 10. PAPARAN 3: PORTAL ADMIN ================= */
 function timeOpts(from, to, sel) {
   const a = [];
   for (let m = from; m <= to; m += STEP) a.push(h('option', { value:String(m), selected:m === sel ? true : null }, fm(m)));
@@ -1658,9 +1761,9 @@ function viewAdmin() {
   const root = h('div', null), tab = S.ui.admTab, queue = getPendingQueue();
 
   root.append(riseEl(h('div', { class:'page-h' },
-    h('div', null, h('h2', null, 'Portal Admin'), h('p', null, 'Urus giliran tempahan (First Come, First Serve), rekod, cuti dan sambungan Supabase.')),
+    h('div', null, h('h2', null, 'Portal Admin'), h('p', null, 'Urus giliran tempahan (First Come, First Serve), rekod, cuti dan tetapan.')),
     h('div', { class:'seg', role:'group', 'aria-label':'Sub-tab Admin' },
-      [['queue', `Status Giliran (${queue.length})`], ['all', 'Semua Rekod'], ['schedule', 'Cuti & Masa Dikosongkan'], ['settings', 'Tetapan & Awan']].map(([val, lbl]) =>
+      [['queue', `Status Giliran (${queue.length})`], ['all', 'Semua Rekod'], ['schedule', 'Cuti & Masa Dikosongkan'], ['settings', 'Tetapan']].map(([val, lbl]) =>
         h('button', { type:'button', 'aria-pressed':String(tab === val), onClick:() => { S.ui.admTab = val; renderAll(); } }, lbl)))
   ), 0));
 
@@ -1807,96 +1910,31 @@ function viewAdmin() {
     ));
   }
 
-  /* --- SUB-TAB 4: TETAPAN & AWAN (SUPABASE + SQL 1-KLIK) --- */
+  /* --- SUB-TAB 4: TETAPAN (RINGKAS & SAMBUNGAN SUPABASE KEKAL AKTIF) --- */
   else if (tab === 'settings') {
-    const sbErr = h('div', { class:'err' });
-    let savedCfg = { url:'', anonKey:'' };
-    try {
-      const raw = localStorage.getItem(LS.sbOverride);
-      if (raw) savedCfg = JSON.parse(raw);
-    } catch (e) {}
-
-    const urlIn = h('input', {
-      class:'inp', type:'url', placeholder:'https://xxxxxxxxxxxx.supabase.co',
-      value: savedCfg.url || SUPABASE_CONFIG.url || ''
-    });
-    const keyIn = h('input', {
-      class:'inp', type:'text', placeholder:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
-      value: savedCfg.anonKey || SUPABASE_CONFIG.anonKey || ''
-    });
-
     const isCloudLive = S.mode === 'cloud' && !S.schemaWarning;
 
-    // 1. Status & Sambungan Supabase
-    root.append(h('section', { class:'panel' },
-      h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'10px', marginBottom:'8px' } },
-        h('h3', { style:{ margin:0 } }, 'Sambungan Awan Langsung (Supabase)'),
+    // 1. Status Ringkas Sambungan Awan Supabase (tetapan disimpan dalam sistem)
+    root.append(h('section', { class:'panel', style:{ maxWidth:'540px' } },
+      h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'10px' } },
+        h('div', null,
+          h('h3', { style:{ margin:0 } }, 'Status Sistem'),
+          h('p', { style:{ margin:'4px 0 0', color:'var(--fg-2)', fontSize:'.84rem' } },
+            isCloudLive
+              ? 'Semua tempahan & jadual disegerakkan secara langsung dengan pangkalan data awan.'
+              : 'Berjalan dalam mod tempatan atau menunggu pengesahan pangkalan data.')),
         h('span', { class:`sync-pill ${isCloudLive ? 'cloud' : 'local'}` }, h('i'),
-          isCloudLive ? `Awan Langsung (${S.sbHost})` : (S.mode === 'cloud' ? 'Tersambung • Perlu Jalankan SQL' : 'Mod Tempatan (localStorage)'))
+          isCloudLive ? 'Awan Langsung' : 'Mod Tempatan')
       ),
-      h('p', null, isCloudLive
-        ? `Disambungkan melalui ${S.configSource === 'code' ? 'SUPABASE_CONFIG dalam index.html (Mod Produksi)' : 'tetapan sambungan tempatan'}. Kunci slot atomik FCFS & Supabase Realtime sedang aktif.`
-        : 'Log masuk Supabase guna akaun GitHub, salin Project URL & anon public key (Project Settings > API), dan tampal di bawah untuk sambungan awan masa nyata.'),
-      h('div', { class:'grid2' },
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Supabase Project URL'), urlIn),
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Supabase Anon Public Key'), keyIn)
-      ),
-      sbErr,
-      h('div', { style:{ display:'flex', gap:'10px', marginTop:'12px', flexWrap:'wrap' } },
+      S.mode === 'cloud' ? h('div', { style:{ marginTop:'14px' } },
         h('button', {
-          type:'button', class:'btn primary sm',
-          onClick: () => {
-            const url = urlIn.value.trim().replace(/\/+$/, '');
-            const anonKey = keyIn.value.trim();
-            if (!/^https:\/\/.+\.supabase\.co$/i.test(url)) {
-              sbErr.textContent = 'Project URL tidak sah. Pastikan bermula dengan https:// dan berakhir .supabase.co';
-              return;
-            }
-            if (anonKey.length < 20) {
-              sbErr.textContent = 'Anon Public Key terlalu pendek atau tidak sah.';
-              return;
-            }
-            sbErr.textContent = '';
-            try { localStorage.setItem(LS.sbOverride, JSON.stringify({ url, anonKey })); } catch (e) {}
-            location.reload();
-          }
-        }, ic('cloud', 15), 'Simpan & Sambung Awan'),
-        S.mode === 'cloud' ? h('button', {
           type:'button', class:'btn ghost sm',
-          onClick: async () => { await syncFromSupabase(); toast('Data Supabase disegerakkan.'); }
-        }, ic('refresh', 15), 'Segerak Semula') : null,
-        savedCfg.url ? h('button', {
-          type:'button', class:'btn bad sm',
-          onClick: () => { try { localStorage.removeItem(LS.sbOverride); } catch (e) {} location.reload(); }
-        }, 'Putuskan & Guna Mod Tempatan') : null
-      )
+          onClick: async () => { await syncFromSupabase(false); toast('Data terkini telah disegerakkan.'); }
+        }, ic('refresh', 15), 'Segerak Semula Sekarang')
+      ) : null
     ));
 
-    // 2. Panduan Persediaan SQL Satu Klik (Supabase) + Deploy Vercel
-    root.append(h('section', { class:'panel' },
-      h('h3', null, 'Panduan Persediaan SQL Satu Klik & Deploy Vercel'),
-      h('p', null, 'Cipta jadual pangkalan data, fungsi kunci slot atomik First Come, First Serve dan kemas kini masa nyata dalam 3 langkah:'),
-      h('ol', { class:'guide-list', style:{ marginBottom:'16px' } },
-        h('li', null, 'Buka ', h('b', null, 'supabase.com'), ', log masuk guna ', h('b', null, 'GitHub'), ', dan cipta projek baharu (pilih rantau ', h('code', null, 'Singapore'), ').'),
-        h('li', null, 'Klik butang ', h('b', null, 'Salin Kod SQL'), ' di bawah, buka ', h('b', null, 'SQL Editor > New query'), ' di Supabase, tampal dan klik ', h('b', null, 'Run'), '.'),
-        h('li', null, 'Salin ', h('code', null, 'Project URL'), ' & ', h('code', null, 'anon public key'), ' ke dalam ', h('code', null, 'SUPABASE_CONFIG'), ' di bahagian atas ', h('code', null, 'index.html'), ', kemudian muat naik ke GitHub & ', h('b', null, 'Deploy di Vercel'), '.')
-      ),
-      h('div', { class:'sql-box' },
-        h('div', { class:'sql-head' },
-          h('span', null, 'bookfirst_supabase_setup.sql (PostgreSQL + Atomic FCFS + Realtime)'),
-          h('button', {
-            type:'button', class:'btn primary sm',
-            onClick: () => {
-              if (copyText(SUPABASE_SQL)) toast('Kod SQL berjaya disalin! Tampal di Supabase SQL Editor dan klik Run.');
-              else toast('Gagal menyalin secara automatik. Sila pilih dan salin teks secara manual.', 'bad');
-            }
-          }, ic('copy', 15), 'Salin Kod SQL')
-        ),
-        h('pre', { class:'sql-pre' }, SUPABASE_SQL)
-      )
-    ));
-
-    // 3. Tukar Kata Laluan Admin & Log Keluar
+    // 2. Tukar Kata Laluan Admin & Log Keluar
     const pErr = h('div', { class:'err' });
     const oldIn = h('input', { class:'inp', type:'password', placeholder:'Kata laluan semasa', required:true });
     const newIn = h('input', { class:'inp', type:'password', placeholder:'Kata laluan baharu (min 6 aksara)', required:true });
@@ -1919,7 +1957,7 @@ function viewAdmin() {
       }
     },
       h('h3', null, 'Tukar Kata Laluan Admin'),
-      h('p', null, 'Kata laluan disulitkan dengan SHA-256 dan disimpan ke Supabase / storan tempatan.'),
+      h('p', null, 'Kata laluan disulitkan dengan SHA-256 dan disimpan dengan selamat.'),
       h('div', { style:{ display:'grid', gap:'12px' } },
         h('div', { class:'field' }, h('label', { class:'lbl' }, 'Kata Laluan Semasa'), oldIn),
         h('div', { class:'field' }, h('label', { class:'lbl' }, 'Kata Laluan Baharu'), newIn),
@@ -1987,7 +2025,7 @@ function doLogout() {
 }
 
 /* ================= 12. SHEET TEMPAHAN GURU (iOS BOTTOM SHEET) ================= */
-let Sh = { room:null, date:null, start:null, end:null, contactType:'phone', submitting:false, done:null };
+let Sh = { room:null, date:null, start:null, end:null, contactType:'phone', submitting:false, pendingId:null, done:null };
 
 function openDialog(dlg) {
   document.documentElement.style.overflow = 'hidden';
@@ -2003,9 +2041,16 @@ function closeDialog(dlg) {
   }, 340);
 }
 
-function openBookingSheet(roomId) {
+function openBookingSheet(roomId, presetDate = null, presetStart = null) {
   const last = getLastUser();
-  Sh = { room:ROOM_BY[roomId], date:firstBookableDate(roomId), start:null, end:null, contactType:last.contactType || 'phone', submitting:false, done:null };
+  const validPresetDate = presetDate && presetDate >= todayStr() && !isWeekend(presetDate) && !getHolidayOn(roomId, presetDate) ? presetDate : null;
+  const targetDate = validPresetDate || firstBookableDate(roomId);
+  let initStart = null, initEnd = null;
+  if (presetStart != null && presetStart >= DAY_START && presetStart < DAY_END && !isPastSlot(targetDate, presetStart) && !slotMapFor(roomId, targetDate).has(presetStart)) {
+    initStart = presetStart;
+    initEnd = presetStart + STEP;
+  }
+  Sh = { room:ROOM_BY[roomId], date:targetDate, start:initStart, end:initEnd, contactType:last.contactType || 'phone', submitting:false, pendingId:null, done:null };
   const dlg = $('#sheet'); dlg.replaceChildren();
 
   const hero = h('div', { class:'sh-hero' },
@@ -2187,17 +2232,23 @@ async function submitBooking() {
     return;
   }
 
-  Sh.submitting = true; renderSheetFoot();
+  const bookingId = newUid('bk');
+  Sh.submitting = true;
+  Sh.pendingId = bookingId;
+  renderSheetFoot();
   try {
     const rec = await dbCreateBooking({
+      id:bookingId,
       room:Sh.room.id, date:Sh.date, start:Sh.start, end:Sh.end,
       name, unit, contactType:Sh.contactType, contactValue, purpose,
       status: S.isAdmin ? 'approved' : 'pending'
     });
+    Sh.done = rec;
+    Sh.submitting = false;
     setLastUser({ name, unit, contactType:Sh.contactType, contactValue });
     rememberMyRef(rec.id);
-    Sh.done = rec;
     renderAll();
+    if (S.mode === 'cloud') syncFromSupabase(false);
 
     const body = $('#shBody'), foot = $('#shFoot');
     body.replaceChildren(h('div', { class:'done' },
@@ -2210,19 +2261,23 @@ async function submitBooking() {
     ));
     foot.replaceChildren(
       h('button', { type:'button', class:'btn ghost', onClick:() => closeDialog($('#sheet')) }, 'Tutup'),
-      h('button', { type:'button', class:'btn primary', onClick:() => { closeDialog($('#sheet')); go('today'); } }, 'Lihat Jadual Hari Ini')
+      h('button', { type:'button', class:'btn primary', onClick:() => { closeDialog($('#sheet')); go('today'); } }, 'Lihat Jadual')
     );
   } catch (e) {
     if (e && e.code === 'SLOT_TAKEN') {
       toast('Maaf, slot ini baru sahaja diambil oleh guru lain. Sila pilih masa lain.', 'bad');
       Sh.start = null; Sh.end = null;
-      if (S.mode === 'cloud') await syncFromSupabase();
+      if (S.mode === 'cloud') await syncFromSupabase(false);
       renderSheetSlots();
     } else {
-      toast('Tidak dapat menghantar tempahan. Pastikan skrip SQL Supabase telah dijalankan.', 'bad');
+      toast('Tidak dapat menghantar tempahan. Pastikan sambungan pangkalan data aktif.', 'bad');
     }
   } finally {
-    Sh.submitting = false; if (!Sh.done) renderSheetFoot();
+    Sh.submitting = false;
+    if (!Sh.done) {
+      Sh.pendingId = null;
+      renderSheetFoot();
+    }
   }
 }
 
