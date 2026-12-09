@@ -1061,9 +1061,12 @@ const mapBlock = r => ({
   start: Number(r.start_min), end: Number(r.end_min),
   room: r.room, reason: r.reason || '', createdAt: Number(r.created_at)
 });
-const mapAnnouncement = r => ({
-  id: r.id, tag: r.tag || 'Makluman', title: r.title || '',
-  body: r.body || '', sortOrder: Number(r.sort_order || 0)
+const mapAnnouncement = (r, idx = 0) => ({
+  id: r.id || newUid('ann'),
+  tag: r.tag || 'Makluman',
+  title: r.title || '',
+  body: r.body || '',
+  sortOrder: Number(r.sortOrder ?? r.sort_order ?? (idx + 1))
 });
 
 /* --- Penyegerakan Data dari Supabase --- */
@@ -1077,7 +1080,7 @@ async function syncFromSupabase(silent = true) {
       S.sb.from('bf_bookings').select('*').order('created_at', { ascending: true }),
       S.sb.from('bf_holidays').select('*').order('start_date', { ascending: true }),
       S.sb.from('bf_blocks').select('*').order('created_at', { ascending: true }),
-      S.sb.from('bf_settings').select('*').eq('key', 'admin').maybeSingle()
+      S.sb.from('bf_settings').select('*').in('key', ['admin', 'announcements'])
     ]);
 
     const firstErr = bkRes.error || holRes.error || blkRes.error;
@@ -1107,28 +1110,30 @@ async function syncFromSupabase(silent = true) {
     S.bookings = freshBookings;
     S.holidays = (holRes.data || []).map(mapHoliday);
     S.blocks = (blkRes.data || []).map(mapBlock);
-    if (setRes.data && setRes.data.value && setRes.data.value.passwordHash) {
-      S.adminCreds = setRes.data.value;
+
+    const settingsRows = Array.isArray(setRes.data) ? setRes.data : [];
+    const adminRow = settingsRows.find(r => r.key === 'admin');
+    if (adminRow && adminRow.value && adminRow.value.passwordHash) {
+      S.adminCreds = adminRow.value;
     }
 
-    try {
-      const annRes = await S.sb.from('bf_announcements').select('*').order('sort_order', { ascending: true });
-      if (!annRes.error) {
-        S.schemaWarning = '';
-        if (annRes.data && annRes.data.length) {
-          S.announcements = annRes.data.map(mapAnnouncement);
-        } else {
-          S.announcements = [...DEFAULT_ANNOUNCEMENTS];
-        }
-      } else {
-        S.schemaWarning = 'Jadual makluman (bf_announcements) belum wujud. Makluman disimpan dalam peranti ini.';
-        try {
-          const localAnns = JSON.parse(localStorage.getItem(LS.announcements));
-          S.announcements = (localAnns && localAnns.length) ? localAnns : [...DEFAULT_ANNOUNCEMENTS];
-        } catch (e) { S.announcements = [...DEFAULT_ANNOUNCEMENTS]; }
-      }
-    } catch (e) {}
+    const annRow = settingsRows.find(r => r.key === 'announcements');
+    const cloudAnns = annRow && Array.isArray(annRow.value)
+      ? annRow.value
+      : (annRow && annRow.value && Array.isArray(annRow.value.items) ? annRow.value.items : null);
 
+    if (cloudAnns && cloudAnns.length) {
+      S.announcements = cloudAnns.map((a, idx) => mapAnnouncement(a, idx));
+    } else if (!S.announcements.length) {
+      try {
+        const localAnns = JSON.parse(localStorage.getItem(LS.announcements));
+        S.announcements = (localAnns && localAnns.length) ? localAnns : [...DEFAULT_ANNOUNCEMENTS];
+      } catch (e) {
+        S.announcements = [...DEFAULT_ANNOUNCEMENTS];
+      }
+    }
+
+    S.schemaWarning = '';
     S.cloudState = 'live';
     S.cloudError = '';
     saveLocal();
@@ -1281,24 +1286,22 @@ async function dbDeleteBlock(id) {
 }
 
 async function dbSaveAnnouncements(list) {
-  S.announcements = list;
+  const cleaned = list.map((a, idx) => ({
+    id: a.id || newUid('ann'),
+    tag: a.tag || 'Makluman',
+    title: a.title || '',
+    body: a.body || '',
+    sortOrder: idx + 1
+  }));
+  S.announcements = cleaned;
   saveLocal();
   if (S.mode === 'cloud' && S.sb) {
-    try {
-      await S.sb.from('bf_announcements').delete().neq('id', '_none_');
-      if (list.length) {
-        const rows = list.map((a, idx) => ({
-          id: a.id || newUid('ann'),
-          tag: a.tag || 'Makluman',
-          title: a.title,
-          body: a.body,
-          sort_order: idx + 1
-        }));
-        const { error } = await S.sb.from('bf_announcements').insert(rows);
-        if (error) S.schemaWarning = 'Makluman disimpan secara tempatan (jadual bf_announcements belum wujud).';
-        else S.schemaWarning = '';
-      }
-    } catch (e) {}
+    const { error } = await S.sb.from('bf_settings').upsert({
+      key: 'announcements',
+      value: cleaned
+    });
+    if (error) throw error;
+    S.schemaWarning = '';
   }
 }
 
@@ -2203,49 +2206,68 @@ function viewAdmin() {
         } else {
           next = [...anns, { id: newUid('ann'), tag: annForm.tag, title, body }];
         }
-        await dbSaveAnnouncements(next);
-        S.ui.editingAnnId = null;
-        S.ui.annForm = { tag:'Makluman', title:'', body:'' };
-        renderAll();
-        toast('Makluman berjaya disimpan ke Tab Utama.');
+        try {
+          await dbSaveAnnouncements(next);
+          S.ui.editingAnnId = null;
+          S.ui.annForm = { tag:'Makluman', title:'', body:'' };
+          renderAll();
+          toast('Makluman berjaya disimpan ke Tab Utama.');
+        } catch (err) {
+          renderAll();
+          toast('Makluman disimpan secara tempatan (gagal segerak ke awan).', 'bad');
+        }
       }
     },
-      h('h3', null, 'Makluman Tab Utama (Bergerak)'),
-      h('p', null, 'Kemas kini info atau pengumuman yang bergerak secara langsung pada halaman Utama SK Dato Sharif Hamid.'),
-      h('div', { class:'grid3' },
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Label'),
+      h('h3', null, S.ui.editingAnnId ? 'Edit Makluman Tab Utama' : 'Makluman Tab Utama'),
+      h('p', null, 'Urus teks makluman bergerak yang dipaparkan pada Tab Utama.'),
+      h('div', { class:'grid2' },
+        h('div', { class:'field' },
+          h('label', { class:'lbl' }, 'Label'),
           h('select', { class:'inp', onChange() { annForm.tag = this.value; } },
-            ['Makluman', 'Penting', 'Jadual', 'Info Sekolah'].map(t =>
+            ['Makluman', 'Penting', 'Jadual'].map(t =>
               h('option', { value:t, selected:annForm.tag === t ? true : null }, t)))),
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tajuk Makluman'),
-          h('input', { class:'inp', type:'text', maxlength:'90', placeholder:'cth. Taklimat Guru Bilik Mesyuarat', value:annForm.title, onInput() { annForm.title = this.value; } })),
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Kandungan'),
-          h('input', { class:'inp', type:'text', maxlength:'220', placeholder:'cth. Sila tempah sekurang-kurangnya 1 hari awal.', value:annForm.body, onInput() { annForm.body = this.value; } }))
+        h('div', { class:'field' },
+          h('label', { class:'lbl' }, 'Tajuk Ringkas'),
+          h('input', {
+            class:'inp', type:'text', maxlength:'90', placeholder:'cth. Makluman Penyelenggaraan',
+            value:annForm.title, required:true, onInput() { annForm.title = this.value; }
+          }))
       ),
-      annErr,
-      h('div', { style:{ display:'flex', gap:'10px', marginTop:'12px', flexWrap:'wrap' } },
-        h('button', { type:'submit', class:'btn primary' }, ic('check', 16), S.ui.editingAnnId ? 'Kemas Kini Makluman' : 'Tambah Makluman'),
+      h('div', { class:'field', style:{ marginTop:'12px' } },
+        h('label', { class:'lbl' }, 'Kandungan Makluman'),
+        h('textarea', {
+          class:'inp', maxlength:'220', rows:'2', placeholder:'Tulis makluman untuk guru di sini...',
+          required:true, onInput() { annForm.body = this.value; }
+        }, annForm.body)
+      ),
+      h('div', { style:{ display:'flex', gap:'10px', alignItems:'center', marginTop:'14px', flexWrap:'wrap' } },
+        h('button', { type:'submit', class:'btn primary' }, S.ui.editingAnnId ? 'Kemaskini Makluman' : 'Tambah Makluman'),
         S.ui.editingAnnId ? h('button', {
           type:'button', class:'btn ghost',
           onClick: () => { S.ui.editingAnnId = null; S.ui.annForm = { tag:'Makluman', title:'', body:'' }; renderAll(); }
-        }, 'Batal Edit') : null
+        }, 'Batal Edit') : null,
+        annErr
       ),
       h('div', { class:'list', style:{ marginTop:'16px' } }, anns.map(a =>
         h('div', { class:'sc' },
-          h('span', { class:'pill block' }, a.tag || 'Makluman'),
+          h('span', { class:'pill ' + (String(a.tag || '').toLowerCase().includes('penting') ? 'rejected' : 'approved') }, a.tag || 'Makluman'),
           h('div', { class:'w' }, h('b', null, a.title), ` — ${a.body}`),
           h('div', { style:{ display:'flex', gap:'6px', flexWrap:'wrap' } },
             h('button', {
               type:'button', class:'btn ghost sm',
-              onClick: () => { S.ui.editingAnnId = a.id; S.ui.annForm = { tag: a.tag || 'Makluman', title: a.title, body: a.body }; renderAll(); }
+              onClick: () => { S.ui.editingAnnId = a.id; S.ui.annForm = { tag:a.tag || 'Makluman', title:a.title || '', body:a.body || '' }; renderAll(); }
             }, 'Edit'),
             anns.length > 1 ? h('button', {
               type:'button', class:'btn bad sm',
               onClick: async () => {
                 const next = anns.filter(x => x.id !== a.id);
-                await dbSaveAnnouncements(next);
+                try {
+                  await dbSaveAnnouncements(next);
+                  toast('Makluman dipadam.');
+                } catch (err) {
+                  toast('Makluman dipadam secara tempatan.', 'bad');
+                }
                 renderAll();
-                toast('Makluman dipadam.');
               }
             }, 'Padam') : null
           )
@@ -2253,15 +2275,24 @@ function viewAdmin() {
       ))
     ));
 
-    // Status Sistem Ringkas
+    // Status Sistem & Penyegerakan Ringkas
     const isLive = S.mode === 'cloud' && S.cloudState === 'live';
     root.append(h('section', { class:'panel' },
-      h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'12px' } },
+      h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'10px' } },
         h('div', null,
           h('h3', { style:{ margin:0 } }, 'Status Sistem'),
-          h('p', { style:{ margin:'4px 0 0', color:'var(--fg-2)', fontSize:'.88rem' } },
-            isLive ? 'Pangkalan data awan aktif dan disegerakkan.' : (S.cloudError || 'Mod tempatan aktif.'))),
-        h('button', { type:'button', class:'btn ghost sm', onClick:() => syncFromSupabase(false) }, ic('refresh', 15), 'Segerak Semula')
+          h('p', { style:{ margin:'4px 0 0', color:'var(--fg-2)', fontSize:'.86rem' } },
+            isLive
+              ? 'Pangkalan data awan aktif dan disegerakkan secara automatik.'
+              : (S.cloudError ? `Ralat sambungan: ${S.cloudError}` : 'Berjalan dalam mod tempatan.'))
+        ),
+        h('div', { style:{ display:'flex', gap:'8px', alignItems:'center', flexWrap:'wrap' } },
+          h('span', { class:`pill ${isLive ? 'approved' : 'pending'}` }, isLive ? 'Awan Aktif' : 'Mod Tempatan'),
+          S.mode === 'cloud' ? h('button', {
+            type:'button', class:'btn ghost sm',
+            onClick: async () => { await syncFromSupabase(false); if (S.cloudState === 'live') toast('Data berjaya disegerakkan.'); }
+          }, ic('refresh', 15), 'Segerak Semula') : null
+        )
       )
     ));
 
@@ -2285,7 +2316,7 @@ function viewAdmin() {
           oldIn.value = ''; newIn.value = ''; cfmIn.value = '';
           toast('Kata laluan Admin berjaya dikemas kini.');
         } catch (err) {
-          pErr.textContent = 'Gagal menyimpan kata laluan baharu.';
+          toast('Gagal mengemas kini kata laluan.', 'bad');
         }
       }
     },
@@ -2659,7 +2690,6 @@ async function boot() {
             .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_bookings' }, () => syncFromSupabase(true))
             .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_holidays' }, () => syncFromSupabase(true))
             .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_blocks' }, () => syncFromSupabase(true))
-            .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_announcements' }, () => syncFromSupabase(true))
             .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_settings' }, () => syncFromSupabase(true))
             .subscribe();
         } catch (rtErr) {}
