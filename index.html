@@ -8,13 +8,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
-/* =========================================================================
-   BookFirst — Estetika Apple Aurora, Glassmorphism & iOS Mobile-First UX
-   ========================================================================= */
 :root{
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,sans-serif;
-  --bg:#f5f5f7; --bg-2:#ffffff; --sheet-bg:rgba(255,255,255,.94);
-  --glass:rgba(255,255,255,.70); --glass-strong:rgba(255,255,255,.88);
+  --bg:#f5f5f7; --bg-2:#ffffff; --sheet-bg:rgba(255,255,255,.95);
+  --glass:rgba(255,255,255,.72); --glass-strong:rgba(255,255,255,.88);
   --fg:#1d1d1f; --fg-2:#515154; --fg-3:#86868b;
   --line:rgba(60,60,67,.16); --fill:rgba(120,120,128,.12);
   --blue:#0071e3; --blue-2:#0a84ff; --orange:#ff9f0a;
@@ -31,8 +28,8 @@
   color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --bg:#090A0F; --bg-2:#161720; --sheet-bg:rgba(20,21,30,.95);
-  --glass:rgba(24,25,36,.64); --glass-strong:rgba(24,25,36,.84);
+  --bg:#090A0F; --bg-2:#161720; --sheet-bg:rgba(20,21,30,.96);
+  --glass:rgba(24,25,36,.66); --glass-strong:rgba(24,25,36,.86);
   --fg:#f5f5f7; --fg-2:#c7c7cc; --fg-3:#8e8e93;
   --line:rgba(235,235,245,.15); --fill:rgba(140,140,160,.20);
   --blue:#4da3ff; --blue-2:#0a84ff; --orange:#ff9f0a;
@@ -83,39 +80,29 @@ a:hover{text-decoration:underline}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--glass-strong);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
 .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;border-bottom:1px solid var(--line)}
 .topbar::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px)}
-.bar{display:flex;align-items:center;gap:10px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--fg);text-align:left;cursor:pointer;padding:4px 4px 4px 0;border-radius:12px;min-height:44px;min-width:0}
-.brand-txt{display:flex;flex-direction:column;min-width:0;line-height:1.12}
-.brand-txt b{font-weight:800;font-size:1.06rem;letter-spacing:-.025em;white-space:nowrap}
-.brand-txt small{font-size:.69rem;font-weight:600;color:var(--fg-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
-.mark{width:34px;height:34px;flex:none;border-radius:10px;background:var(--brand);display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px rgba(94,92,230,.38);transition:transform .5s var(--spring)}
+.bar{display:flex;align-items:center;gap:8px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--fg);font-weight:800;font-size:1.08rem;letter-spacing:-.025em;cursor:pointer;padding:6px 4px 6px 0;border-radius:12px;min-height:44px;text-align:left;min-width:0}
+.brand-txt{display:flex;flex-direction:column;line-height:1.12;min-width:0}
+.brand-txt small{font-size:.66rem;font-weight:600;color:var(--fg-3);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mark{width:34px;height:34px;flex:none;border-radius:11px;background:var(--brand);display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px rgba(94,92,230,.38);transition:transform .5s var(--spring)}
 .brand:hover .mark{transform:rotate(-8deg) scale(1.08)}
 
 .tabs{position:relative;display:flex;gap:2px;padding:3px;background:var(--fill);border-radius:999px;margin-inline:auto}
-.tab{position:relative;z-index:1;display:flex;align-items:center;gap:7px;border:0;background:none;color:var(--fg-2);font-weight:600;font-size:.88rem;padding:8px 16px;min-height:38px;border-radius:999px;cursor:pointer;transition:color .25s;white-space:nowrap}
+.tab{position:relative;z-index:1;display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--fg-2);font-weight:600;font-size:.84rem;padding:8px 13px;min-height:38px;border-radius:999px;cursor:pointer;transition:color .25s;white-space:nowrap}
 .tab:hover{color:var(--fg)}
 .tab[aria-current="page"]{color:var(--fg)}
-.tab .bdg{min-width:19px;height:19px;padding:0 6px;border-radius:999px;background:var(--brand);color:#fff;font-size:.7rem;font-weight:800;display:grid;place-items:center;animation:pop .5s var(--spring)}
+.tab .bdg{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--brand);color:#fff;font-size:.68rem;font-weight:800;display:grid;place-items:center;animation:pop .5s var(--spring)}
 .ind{position:absolute;z-index:0;top:3px;bottom:3px;left:0;width:0;border-radius:999px;background:var(--bg-2);box-shadow:var(--shadow-1);transition:transform .5s var(--spring),width .5s var(--spring)}
 .ind.still{transition:none}
 
-.tools{display:flex;align-items:center;gap:8px;margin-left:auto}
-.sync-pill{
-  display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
-  font-size:.74rem;font-weight:700;border:1px solid var(--line);white-space:nowrap;
-}
-.sync-pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
-.sync-pill.cloud{background:var(--green-bg);color:var(--green);border-color:color-mix(in srgb,var(--green) 30%,transparent)}
-.sync-pill.cloud i{animation:pulse 2s infinite}
-.sync-pill.local{background:var(--amber-bg);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 30%,transparent)}
-
-.icon-btn{width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--fill);color:var(--fg);display:grid;place-items:center;cursor:pointer;transition:transform .35s var(--spring),background-color .25s}
+.tools{display:flex;align-items:center;gap:6px;margin-left:auto;flex:none}
+.icon-btn{width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--fill);color:var(--fg);display:grid;place-items:center;cursor:pointer;transition:transform .35s var(--spring),background-color .25s;flex:none}
 .icon-btn:hover{background:var(--line);transform:scale(1.05)}
 .icon-btn:active{transform:scale(.94)}
 .adm-pill{display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 5px;border-radius:999px;background:var(--fill);border:1px solid var(--line);font-size:.8rem;font-weight:700;color:var(--fg)}
 .adm-pill .av{width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:.75rem;font-weight:800}
 
-.page{position:relative;z-index:1;padding-bottom:76px}
+.page{position:relative;padding-bottom:76px}
 
 /* Animations */
 .rise{animation:rise .7s var(--ease) both;animation-delay:var(--d,0ms)}
@@ -127,18 +114,127 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes spin{to{transform:rotate(360deg)}}
 .spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
 
-/* Hero */
-.hero{padding:46px 0 26px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:.8rem;font-weight:600;color:var(--fg-2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.eyebrow .ic{color:var(--orange)}
-.hero h1{font-size:clamp(2.35rem,7vw,4.5rem);line-height:1.03;letter-spacing:-.045em;font-weight:800;margin:18px 0 14px;text-wrap:balance}
+/* Tab Utama: Apple / iOS Ecosystem Sliding Showcase & Makluman */
+.home-head{padding:30px 0 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
+.home-head h1{margin:0;font-size:clamp(1.95rem,5.4vw,3.4rem);line-height:1.04;letter-spacing:-.045em;font-weight:800}
+.home-head .sub-date{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--glass-strong);border:1px solid var(--line);font-size:.82rem;font-weight:600;color:var(--fg-2)}
 .grad{background:var(--brand);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:sheen 9s ease-in-out infinite alternate}
-.lead{font-size:clamp(1rem,2.1vw,1.16rem);color:var(--fg-2);max-width:56ch;margin:0 0 20px}
-.live{display:flex;flex-wrap:wrap;gap:10px}
-.lv{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--glass-strong);border:1px solid var(--line);font-weight:600;font-size:.84rem}
-.lv .ic{color:var(--fg-3)}
-.lv .gd{width:8px;height:8px;border-radius:50%;background:#30d158;color:#30d158;animation:pulse 2s infinite}
-.lv .rd{width:8px;height:8px;border-radius:50%;background:#ff453a}
+
+/* Apple iOS Continuous Infinite Sliding Makluman */
+.notice-wrap{
+  position:relative;border-radius:26px;overflow:hidden;margin-bottom:18px;
+  background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-1);
+  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  display:flex;align-items:center;min-height:58px;
+}
+.notice-badge{
+  position:relative;z-index:3;flex:none;display:inline-flex;align-items:center;gap:8px;
+  padding:16px 18px;background:var(--brand-soft);border-right:1px solid var(--line);
+  font-size:.76rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--fg);
+  align-self:stretch;
+}
+.notice-badge .pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--blue-2);color:var(--blue-2);animation:pulse 2s infinite}
+.notice-marquee{
+  flex:1;min-width:0;overflow:hidden;position:relative;padding:12px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%);
+}
+.notice-belt{
+  display:flex;width:max-content;align-items:center;will-change:transform;
+  animation:bfMarquee var(--marquee-dur,26s) linear infinite;
+}
+.notice-wrap:hover .notice-belt,.notice-wrap:active .notice-belt{animation-play-state:paused}
+.notice-item{
+  display:inline-flex;align-items:center;gap:10px;padding:0 28px;white-space:nowrap;
+  border-right:1px solid var(--line);
+}
+.notice-tag{
+  display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;
+  font-size:.7rem;font-weight:800;background:var(--fill);color:var(--blue);flex:none;
+}
+.notice-tag.imp{background:var(--red-bg);color:var(--red)}
+.notice-tag.sch{background:var(--amber-bg);color:var(--amber)}
+.notice-title{font-size:.9rem;font-weight:800;letter-spacing:-.015em;color:var(--fg)}
+.notice-sep{color:var(--fg-3);opacity:.6}
+.notice-body{font-size:.86rem;color:var(--fg-2);font-weight:500}
+@keyframes bfMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+.showcase{position:relative;border-radius:34px;overflow:hidden;background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-2);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
+.sc-viewport{overflow:hidden;touch-action:pan-y}
+.sc-track{display:flex;transition:transform .78s cubic-bezier(.22,1,.36,1);will-change:transform}
+.sc-slide{flex:0 0 100%;width:100%;display:grid;grid-template-columns:1.15fr 1fr;min-height:390px}
+.sc-media{position:relative;overflow:hidden;background:var(--fill);min-height:320px}
+.sc-media img,.sc-media svg.art{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.sc-slide.is-active .sc-media img,.sc-slide.is-active .sc-media svg.art{transform:scale(1.03)}
+.sc-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.35),transparent 45%);pointer-events:none}
+.sc-info{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:34px 36px;min-width:0}
+.sc-info h2{margin:0;font-size:clamp(1.6rem,3.4vw,2.4rem);letter-spacing:-.035em;font-weight:800;line-height:1.08}
+.sc-info p{margin:0;color:var(--fg-2);font-size:.95rem}
+.sc-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.sc-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;border-top:1px solid var(--line);background:var(--glass)}
+.sc-dots{display:flex;align-items:center;gap:8px}
+.sc-dot{position:relative;width:10px;height:10px;padding:0;border:0;border-radius:999px;background:var(--line);cursor:pointer;overflow:hidden;transition:width .45s var(--spring),background-color .3s}
+.sc-dot[aria-selected="true"]{width:42px;background:var(--fill)}
+.sc-dot[aria-selected="true"]::after{content:"";position:absolute;inset:0;border-radius:999px;background:var(--brand);transform-origin:left;animation:dotFill 6s linear forwards}
+@keyframes dotFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sc-arrows{display:flex;gap:8px}
+
+/* Tab Semakan: Kad Kod Tempahan Ringkas & Premium */
+.check-bar{
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:16px;border-radius:26px;
+  background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-1);
+  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);margin-bottom:20px;
+  transition:transform .42s var(--spring),box-shadow .38s var(--ease),border-color .3s;
+}
+.check-bar .inp{flex:1 1 210px;font-weight:600}
+.check-bar .inp-date{flex:0 1 185px}
+.check-active{
+  display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;
+  background:var(--fill);font-size:.82rem;font-weight:600;color:var(--fg-2);margin-bottom:16px;
+}
+.pass-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.pass{
+  position:relative;padding:22px;border-radius:28px;border:1.5px solid var(--line);
+  background:var(--glass-strong);box-shadow:var(--shadow-1);
+  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+  display:flex;flex-direction:column;gap:14px;overflow:hidden;
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease);
+}
+.pass:hover{transform:translateY(-4px);box-shadow:var(--shadow-2)}
+.pass.is-green{
+  border-color:color-mix(in srgb,var(--green) 55%,transparent);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--green) 16%,var(--bg-2)),var(--glass-strong));
+}
+.pass.is-red{
+  border-color:color-mix(in srgb,var(--red) 55%,transparent);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--red) 15%,var(--bg-2)),var(--glass-strong));
+}
+.pass.is-amber{
+  border-color:color-mix(in srgb,var(--orange) 45%,transparent);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--orange) 12%,var(--bg-2)),var(--glass-strong));
+}
+.pass-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pass-code{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:12px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.05rem;font-weight:800;
+  letter-spacing:.03em;border:0;cursor:pointer;
+  background:var(--fill);color:var(--fg);transition:transform .25s var(--spring);
+}
+.pass-code:active{transform:scale(.95)}
+.pass.is-green .pass-code{background:var(--green-bg);color:var(--green)}
+.pass.is-red .pass-code{background:var(--red-bg);color:var(--red)}
+.pass.is-amber .pass-code{background:var(--amber-bg);color:var(--amber)}
+.pass-st{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
+  font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;
+}
+.pass.is-green .pass-st{background:var(--green);color:#fff}
+.pass.is-red .pass-st{background:var(--red);color:#fff}
+.pass.is-amber .pass-st{background:var(--amber-bg);color:var(--amber)}
+.pass-room{font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
+.pass-time{font-size:.9rem;font-weight:700;color:var(--fg-2);font-variant-numeric:tabular-nums}
+.pass-purp{font-size:.86rem;color:var(--fg-2)}
+.pass-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--line);font-size:.78rem;color:var(--fg-3)}
 
 /* Buttons (44px min touch target) */
 .btn{
@@ -177,13 +273,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .room:hover{transform:translateY(-6px);box-shadow:var(--shadow-2)}
 .room:hover::after{opacity:1}
 .pic{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--fill);flex:none}
-.pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
-.room:hover .pic img{transform:scale(1.06)}
+.pic img,.pic svg.art{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.room:hover .pic img,.room:hover .pic svg.art{transform:scale(1.06)}
 .pic::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(to top,rgba(0,0,0,.22),transparent);pointer-events:none}
 .st{
   position:absolute;left:14px;top:14px;z-index:2;display:inline-flex;align-items:center;gap:7px;
   padding:5px 12px 5px 10px;border-radius:999px;font-size:.76rem;font-weight:700;
-  background:rgba(255,255,255,.88);color:#1d1d1f;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  background:rgba(255,255,255,.90);color:#1d1d1f;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
 }
 .st i{width:8px;height:8px;border-radius:50%;background:#8e8e93}
 .st.free i{background:#30d158;color:#30d158;animation:pulse 2s infinite}
@@ -197,7 +293,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 9px;border-radius:999px;background:var(--fill);font-size:.78rem;font-weight:600;color:var(--fg-2)}
 .chip b{color:var(--fg);font-weight:700}
 
-/* Mini Timeline on Cards */
+/* Mini Timeline on Cards (07:00 - 17:00) */
 .tl{margin-top:auto}
 .tl-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.78rem;color:var(--fg-2);font-weight:600;margin-bottom:7px}
 .tl-h span:last-child{color:var(--fg-3);font-weight:500}
@@ -214,156 +310,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 .foot{padding:36px 0 8px;text-align:center;color:var(--fg-3);font-size:.8rem}
 
-/* Tab Utama: Apple / iOS Ecosystem Sliding Showcase & Makluman */
-.home-head{padding:30px 0 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
-.home-school{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:var(--brand-soft);border:1px solid var(--line);font-size:.76rem;font-weight:700;color:var(--fg);margin-bottom:10px}
-.home-head h1{margin:0;font-size:clamp(1.95rem,5.4vw,3.4rem);line-height:1.04;letter-spacing:-.045em;font-weight:800}
-.home-head .sub-date{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--glass-strong);border:1px solid var(--line);font-size:.82rem;font-weight:600;color:var(--fg-2)}
-
-/* Apple iOS Sliding Makluman Card */
-.notice-wrap{
-  position:relative;border-radius:26px;overflow:hidden;margin-bottom:18px;
-  background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-1);
-  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
-}
-.notice-top{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:11px 16px;border-bottom:1px solid var(--line);background:var(--brand-soft);
-}
-.notice-lbl{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--fg)}
-.notice-lbl .pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--blue-2);color:var(--blue-2);animation:pulse 2s infinite}
-.notice-ctrl{display:flex;align-items:center;gap:6px}
-.notice-dots{display:flex;align-items:center;gap:5px}
-.notice-dot{
-  border:0;height:6px;width:18px;border-radius:999px;background:color-mix(in srgb,var(--fg) 22%,transparent);
-  padding:0;cursor:pointer;position:relative;overflow:hidden;transition:width .45s var(--spring),background-color .3s;
-}
-.notice-dot[aria-selected="true"]{width:38px;background:color-mix(in srgb,var(--fg) 24%,transparent)}
-.notice-dot[aria-selected="true"]::after{
-  content:"";position:absolute;inset:0;border-radius:999px;background:var(--brand);
-  transform-origin:left;animation:dotFill 5.5s linear forwards;
-}
-.notice-nav{
-  width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--glass);
-  color:var(--fg);display:grid;place-items:center;cursor:pointer;transition:transform .3s var(--spring);
-}
-.notice-nav:hover{transform:scale(1.08)}
-.notice-nav:active{transform:scale(.92)}
-.notice-viewport{overflow:hidden;touch-action:pan-y;cursor:grab}
-.notice-viewport:active{cursor:grabbing}
-.notice-track{display:flex;transition:transform .78s cubic-bezier(.22,1,.36,1);will-change:transform}
-.notice-slide{
-  flex:0 0 100%;min-width:100%;padding:16px 20px;
-  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
-}
-.notice-main{min-width:0;flex:1 1 260px}
-.notice-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
-.notice-tag{
-  display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;
-  font-size:.7rem;font-weight:800;background:var(--fill);color:var(--blue);
-}
-.notice-tag.imp{background:var(--red-bg);color:var(--red)}
-.notice-tag.sch{background:var(--amber-bg);color:var(--amber)}
-.notice-date{font-size:.74rem;color:var(--fg-3);font-variant-numeric:tabular-nums}
-.notice-title{
-  margin:0 0 3px;font-size:1.02rem;font-weight:800;letter-spacing:-.02em;color:var(--fg);
-  opacity:.4;transform:translateY(8px);transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .5s var(--ease);
-}
-.notice-body{
-  margin:0;font-size:.88rem;color:var(--fg-2);line-height:1.45;
-  opacity:.4;transform:translateY(10px);transition:transform .72s cubic-bezier(.22,1,.36,1) .04s,opacity .55s var(--ease) .04s;
-}
-.notice-slide.is-active .notice-title,.notice-slide.is-active .notice-body{opacity:1;transform:none}
-
-.showcase{position:relative;border-radius:34px;overflow:hidden;background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-2);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
-.sc-viewport{overflow:hidden;touch-action:pan-y;cursor:grab}
-.sc-viewport:active{cursor:grabbing}
-.sc-track{display:flex;transition:transform .82s cubic-bezier(.22,1,.36,1);will-change:transform}
-.sc-slide{flex:0 0 100%;min-width:100%;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:stretch}
-.sc-media{position:relative;min-height:360px;overflow:hidden;background:var(--fill)}
-.sc-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.15s cubic-bezier(.22,1,.36,1),filter .8s var(--ease)}
-.sc-slide.is-active .sc-media img{transform:scale(1)}
-.sc-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.35),transparent 45%);pointer-events:none}
-.sc-info{padding:32px 34px;display:flex;flex-direction:column;justify-content:center;gap:16px;min-width:0}
-.sc-tag{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
-.sc-info h2{margin:0;font-size:clamp(1.6rem,3.4vw,2.35rem);line-height:1.08;letter-spacing:-.035em;font-weight:800;opacity:.35;transform:translateY(14px);transition:transform .72s cubic-bezier(.22,1,.36,1),opacity .6s var(--ease)}
-.sc-info p{margin:0;color:var(--fg-2);font-size:.94rem;line-height:1.55;opacity:.35;transform:translateY(16px);transition:transform .78s cubic-bezier(.22,1,.36,1) .05s,opacity .6s var(--ease) .05s}
-.sc-slide.is-active .sc-info h2,.sc-slide.is-active .sc-info p{opacity:1;transform:none}
-.sc-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.sc-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 24px;border-top:1px solid var(--line);background:var(--glass)}
-.sc-dots{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.sc-dot{
-  border:0;height:8px;width:28px;border-radius:999px;background:var(--fill);padding:0;cursor:pointer;
-  position:relative;overflow:hidden;transition:width .48s var(--spring),background-color .3s;
-}
-.sc-dot[aria-selected="true"]{width:56px;background:color-mix(in srgb,var(--fg) 18%,transparent)}
-.sc-dot[aria-selected="true"]::after{
-  content:"";position:absolute;inset:0;border-radius:999px;background:var(--brand);
-  transform-origin:left;animation:dotFill 6s linear forwards;
-}
-@keyframes dotFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.sc-arrows{display:flex;gap:8px}
-.sc-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.sc-mini{
-  border:1px solid var(--line);background:var(--glass-strong);color:var(--fg);border-radius:22px;
-  padding:14px 16px;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;
-  transition:transform .4s var(--spring),border-color .3s,box-shadow .3s;
-}
-.sc-mini:hover{transform:translateY(-2px);box-shadow:var(--shadow-1)}
-.sc-mini.on{border-color:color-mix(in srgb,var(--blue-2) 65%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue-2) 18%,transparent)}
-.sc-mini b{display:block;font-size:.9rem;letter-spacing:-.015em}
-.sc-mini span{display:block;font-size:.76rem;color:var(--fg-3);margin-top:2px}
-
-/* Tab Semakan: Kad Kod Tempahan Ringkas & Premium */
-.check-bar{
-  display:flex;gap:10px;flex-wrap:wrap;padding:16px;border-radius:26px;
-  background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-1);
-  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);margin-bottom:20px;
-}
-.check-bar .inp{flex:1 1 220px;font-weight:600}
-.check-active{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  padding:10px 16px;border-radius:18px;background:var(--fill);margin-bottom:16px;font-size:.84rem;color:var(--fg-2);
-}
-.pass-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
-.pass{
-  position:relative;display:flex;flex-direction:column;gap:14px;padding:20px 22px;
-  border-radius:28px;background:var(--glass-strong);border:1px solid var(--line);
-  box-shadow:var(--shadow-1);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
-  overflow:hidden;transition:transform .4s var(--spring),box-shadow .4s var(--ease);
-}
-.pass:hover{transform:translateY(-3px);box-shadow:var(--shadow-2)}
-.pass::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--amber)}
-.pass.is-green{border-color:color-mix(in srgb,var(--green) 42%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--green) 14%,var(--bg-2)),var(--glass-strong) 58%)}
-.pass.is-green::before{background:linear-gradient(90deg,#1fb85a,#30d158)}
-.pass.is-red{border-color:color-mix(in srgb,var(--red) 42%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--red) 13%,var(--bg-2)),var(--glass-strong) 58%)}
-.pass.is-red::before{background:linear-gradient(90deg,#ff375f,#ff453a)}
-.pass-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pass-code{
-  display:inline-flex;align-items:center;gap:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  font-size:1.18rem;font-weight:800;letter-spacing:.03em;padding:6px 12px;border-radius:14px;
-  background:var(--fill);color:var(--fg);border:0;cursor:pointer;transition:transform .25s var(--spring),background-color .25s;
-}
-.pass-code:hover{background:var(--line);transform:scale(1.02)}
-.pass.is-green .pass-code{background:var(--green-bg);color:var(--green)}
-.pass.is-red .pass-code{background:var(--red-bg);color:var(--red)}
-.pass-st{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:800}
-.pass.is-green .pass-st{background:var(--green-bg);color:var(--green)}
-.pass.is-red .pass-st{background:var(--red-bg);color:var(--red)}
-.pass.is-amber .pass-st{background:var(--amber-bg);color:var(--amber)}
-.pass-room{font-size:1.1rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
-.pass-time{font-size:.88rem;font-weight:700;color:var(--fg-2);font-variant-numeric:tabular-nums;margin-top:2px}
-.pass-purp{font-size:.86rem;color:var(--fg-2);margin-top:4px}
-.pass-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line);font-size:.78rem;color:var(--fg-3)}
-.code-pill-lg{
-  display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:18px;
-  background:var(--brand-soft);border:1px solid var(--line);
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.25rem;font-weight:800;letter-spacing:.04em;
-  color:var(--fg);cursor:pointer;
-}
-
 /* Dashboard & Admin Headers */
-.page-h{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;padding:38px 0 20px}
+.page-h{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;padding:34px 0 20px}
 .page-h h2{margin:0;font-size:clamp(1.8rem,4.8vw,2.6rem);letter-spacing:-.035em;font-weight:800;line-height:1.06}
 .page-h p{margin:6px 0 0;color:var(--fg-2);font-size:.94rem}
 .seg{display:inline-flex;flex-wrap:wrap;gap:3px;padding:4px;background:var(--fill);border-radius:999px}
@@ -377,62 +325,46 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .stat b{display:block;font-size:clamp(1.6rem,4.5vw,2.2rem);letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
 .stat span{font-size:.8rem;color:var(--fg-2);font-weight:600}
 
-/* Today Visual Timeline Dashboard */
+/* Detailed 30-Minute Timeline Grid (Jadual) */
 .panel{padding:22px;border-radius:28px;background:var(--glass-strong);border:1px solid var(--line);margin-bottom:20px;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
 .panel h3{margin:0 0 4px;font-size:1.08rem;letter-spacing:-.015em}
 .panel > p{margin:0 0 16px;color:var(--fg-2);font-size:.88rem}
-.tl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;margin:0 -4px;padding-inline:4px}
-.tl-board{min-width:1180px;display:grid;gap:10px}
-.tl-row-30{display:grid;grid-template-columns:178px minmax(0,1fr);align-items:stretch}
+.tl-scroll{overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.tl-board{min-width:960px;position:relative}
+.tl-row{display:grid;grid-template-columns:168px repeat(20,minmax(0,1fr));gap:3px;align-items:stretch;margin-bottom:6px}
+.tl-row.head{margin-bottom:8px}
 .tl-sticky{
-  position:sticky;left:0;z-index:5;background:var(--sheet-bg);
-  padding:8px 14px 8px 4px;display:flex;flex-direction:column;justify-content:center;
-  border-right:1px solid var(--line);
+  position:sticky;left:0;z-index:4;background:var(--bg-2);
+  padding:8px 12px;border-radius:12px;border:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:center;
 }
-.tline-lbl{font-weight:700;font-size:.86rem;line-height:1.25}
-.tline-lbl small{display:block;font-weight:500;font-size:.72rem;color:var(--fg-3);margin-top:2px}
-.tl-head-grid{display:grid;grid-template-columns:repeat(20,minmax(50px,1fr));padding-left:6px}
-.tl-head-cell{
-  font-size:.69rem;font-weight:700;color:var(--fg-2);font-variant-numeric:tabular-nums;
-  padding:4px 3px 6px;border-left:1px solid var(--line);line-height:1.15;
+.tl-sticky strong{font-size:.84rem;line-height:1.2}
+.tl-sticky small{font-size:.7rem;color:var(--fg-3);margin-top:2px}
+.tl-th{
+  text-align:center;font-size:.66rem;font-weight:700;color:var(--fg-3);
+  font-variant-numeric:tabular-nums;padding:4px 0;line-height:1.15;
 }
-.tl-head-cell.half{border-left-style:dashed;color:var(--fg-3);font-weight:600}
-.tl-head-cell span{display:block;font-size:.58rem;opacity:.72;font-weight:500;margin-top:1px}
-.tl-track-wrap{padding-left:6px}
-.tl-track-30{
-  position:relative;display:grid;grid-template-columns:repeat(20,minmax(50px,1fr));
-  min-height:56px;border-radius:14px;background:var(--fill);overflow:hidden;border:1px solid var(--line);
-}
+.tl-th.now-col{color:var(--red);font-weight:800}
 .tl-cell{
-  border:0;border-left:1px solid var(--line);background:transparent;color:var(--fg-3);
-  font-size:.62rem;font-weight:600;padding:0;cursor:pointer;display:grid;place-items:center;
-  transition:background-color .2s,color .2s;
+  position:relative;min-height:46px;border-radius:10px;border:1px solid var(--line);
+  background:var(--fill);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:3px;font-size:.64rem;font-weight:700;text-align:center;line-height:1.1;overflow:hidden;
+  transition:transform .25s var(--spring),border-color .25s;
 }
-.tl-cell:first-child{border-left:0}
-.tl-cell.half{border-left-style:dashed}
-.tl-cell:hover:not(:disabled){background:color-mix(in srgb,var(--blue-2) 16%,transparent);color:var(--blue)}
-.tl-cell.past{background:color-mix(in srgb,var(--fg) 4%,transparent);opacity:.45;cursor:default}
-.tl-cell:disabled{cursor:default}
-.tl-ev{
-  position:absolute;top:4px;bottom:4px;z-index:2;border-radius:10px;
-  display:flex;flex-direction:column;justify-content:center;padding:3px 9px;
-  font-size:.72rem;line-height:1.2;color:#fff;overflow:hidden;
-  box-shadow:0 4px 12px rgba(0,0,0,.16);pointer-events:auto;
-}
-.tl-ev b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
-.tl-ev small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.63rem;opacity:.9;font-variant-numeric:tabular-nums}
-.tl-ev.app{background:var(--brand-btn)}
-.tl-ev.blk{background:linear-gradient(135deg,#ff9f0a,#e07800);color:#1d1d1f}
-.tl-ev.hol{left:4px;right:4px;background:var(--red-bg);color:var(--red);align-items:center;box-shadow:none}
-.tline-needle{position:absolute;top:0;bottom:0;width:2px;background:#ff375f;z-index:4;box-shadow:0 0 8px #ff375f;pointer-events:none}
-.tline-needle::before{content:"";position:absolute;top:-2px;left:-3px;width:8px;height:8px;border-radius:50%;background:#ff375f}
-.tl-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:.74rem;color:var(--fg-2)}
+.tl-cell.free{cursor:pointer;background:var(--bg-2)}
+.tl-cell.free:hover{border-color:var(--blue-2);transform:scale(1.06);z-index:2}
+.tl-cell.free.past{opacity:.42;cursor:default;transform:none!important}
+.tl-cell.app{background:var(--brand-btn);border-color:transparent;color:#fff}
+.tl-cell.blk{background:var(--amber-bg);border-color:transparent;color:var(--amber)}
+.tl-cell.hol{background:var(--red-bg);border-color:transparent;color:var(--red)}
+.tl-cell.now-col{box-shadow:inset 0 0 0 1.5px #ff375f}
+.tl-cell span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.tl-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:.76rem;color:var(--fg-2)}
 .tl-legend span{display:inline-flex;align-items:center;gap:6px}
-.tl-legend i{width:12px;height:12px;border-radius:4px;background:var(--fill);border:1px solid var(--line)}
+.tl-legend i{width:12px;height:12px;border-radius:4px;border:1px solid var(--line);background:var(--bg-2)}
 .tl-legend i.app{background:var(--brand-btn);border-color:transparent}
-.tl-legend i.blk{background:#ff9f0a;border-color:transparent}
-.tl-legend i.hol{background:var(--red-bg);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
-.tl-legend i.now{width:3px;border-radius:99px;background:#ff375f;border-color:transparent}
+.tl-legend i.blk{background:var(--amber-bg);border-color:transparent}
+.tl-legend i.hol{background:var(--red-bg);border-color:transparent}
 
 /* Banners */
 .hol-banner{
@@ -440,8 +372,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   background:var(--red-bg);border:1px solid color-mix(in srgb,var(--red) 30%,transparent);color:var(--red);font-weight:600;font-size:.9rem;
 }
 .warn-banner{
-  display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:20px;margin-bottom:18px;
-  background:var(--amber-bg);border:1px solid color-mix(in srgb,var(--amber) 30%,transparent);color:var(--amber);font-weight:600;font-size:.88rem;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 18px;border-radius:20px;margin-bottom:18px;
+  background:var(--amber-bg);border:1px solid color-mix(in srgb,var(--orange) 35%,transparent);color:var(--amber);font-weight:600;font-size:.86rem;
 }
 
 /* List Items */
@@ -465,7 +397,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .inote{margin-top:8px;padding:8px 12px;border-radius:12px;background:var(--red-bg);color:var(--red);font-size:.82rem;font-weight:600;overflow-wrap:anywhere}
 .iact{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center}
 .ask{display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:100%}
-.ask .inp{flex:1 1 200px;min-width:0;padding:8px 12px;border-radius:12px;font-size:.86rem}
+.ask .inp{flex:1 1 200px;min-width:0;padding:8px 12px;border-radius:12px;font-size:16px}
 
 .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:999px;font-size:.73rem;font-weight:700;white-space:nowrap}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
@@ -483,7 +415,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .empty h3{margin:0;font-size:1.15rem;letter-spacing:-.02em}
 .empty p{margin:0 0 10px;color:var(--fg-2);max-width:42ch;font-size:.9rem}
 
-/* Forms & SQL Code Box */
+/* Forms & Inputs (16px prevents mobile auto-zoom) */
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -492,9 +424,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .lbl{font-size:.78rem;font-weight:600;color:var(--fg-2)}
 .lbl em{font-style:normal;color:var(--fg-3);font-weight:500}
 .inp{
-  width:100%;min-width:0;min-height:44px;border:1px solid var(--line);background:var(--bg-2);
-  color:var(--fg);font:inherit;font-size:.92rem;border-radius:14px;padding:10px 14px;
-  transition:border-color .25s,box-shadow .25s;
+  width:100%;min-width:0;min-height:46px;border:1px solid var(--line);background:var(--bg-2);
+  color:var(--fg);font:inherit;font-size:16px;border-radius:14px;padding:10px 14px;
+  transition:border-color .25s,box-shadow .25s,transform .38s var(--spring);
 }
 .inp:focus{outline:none;border-color:var(--blue-2);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue-2) 22%,transparent)}
 select.inp{
@@ -503,28 +435,11 @@ select.inp{
   background-repeat:no-repeat;background-position:right 13px center;
 }
 textarea.inp{resize:vertical;min-height:74px}
-.sql-box{
-  position:relative;border-radius:18px;border:1px solid var(--line);
-  background:color-mix(in srgb,var(--bg) 75%,var(--bg-2));overflow:hidden;
-}
-.sql-head{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:10px 14px;border-bottom:1px solid var(--line);background:var(--fill);
-  font-size:.78rem;font-weight:700;color:var(--fg-2);
-}
-.sql-pre{
-  margin:0;padding:14px;max-height:220px;overflow:auto;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:.76rem;line-height:1.5;color:var(--fg-2);white-space:pre;
-}
 .err{color:var(--red);font-size:.82rem;font-weight:600;min-height:1.1em}
 .pwd-wrap{position:relative;display:flex;align-items:center}
 .pwd-wrap .inp{padding-right:46px}
 .pwd-eye{position:absolute;right:6px;width:36px;height:36px;border:0;background:none;color:var(--fg-3);cursor:pointer;display:grid;place-items:center;border-radius:10px}
 .pwd-eye:hover{color:var(--fg)}
-.guide-list{margin:0;padding-left:18px;display:grid;gap:7px;font-size:.86rem;color:var(--fg-2)}
-.guide-list b{color:var(--fg)}
-.guide-list code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;padding:2px 6px;border-radius:6px;background:var(--fill);color:var(--fg)}
 
 /* Modal / iOS Bottom Sheet */
 dialog.sheet{
@@ -548,7 +463,7 @@ dialog.sheet.in::backdrop{opacity:1}
 .sheet.in .sh{opacity:1;transform:none}
 .drag-pill{display:none;width:42px;height:5px;border-radius:999px;background:var(--line);margin:10px auto 4px;flex:none}
 .sh-hero{position:relative;flex:none;height:164px;overflow:hidden;background:var(--fill)}
-.sh-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.sh-hero img,.sh-hero svg.art{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
 .sh-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,30,.88) 0%,rgba(10,8,30,.58) 50%,rgba(10,8,30,.14) 100%)}
 .sh-cap{position:absolute;z-index:2;left:24px;right:68px;bottom:16px;color:#fff}
 .sh-cap small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.85}
@@ -624,12 +539,20 @@ dialog.sheet.in::backdrop{opacity:1}
 .sum b{display:block;font-size:.98rem;letter-spacing:-.015em}
 .sum span{color:var(--fg-2);font-variant-numeric:tabular-nums}
 
-.done{grid-column:1/-1;display:grid;justify-items:center;text-align:center;gap:10px;padding:28px 12px 14px}
+.done{grid-column:1/-1;display:grid;justify-items:center;text-align:center;gap:10px;padding:24px 12px 14px}
 .ring{width:88px;height:88px;border-radius:50%;background:var(--brand-btn);display:grid;place-items:center;box-shadow:0 18px 40px rgba(94,92,230,.4);animation:pop .8s var(--spring)}
 .ring svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .6s .3s var(--ease) forwards}
 .done h3{margin:6px 0 0;font-size:1.45rem;letter-spacing:-.03em}
 .done p{margin:0;color:var(--fg-2);max-width:44ch;font-size:.92rem}
-.recap{margin-top:4px;padding:12px 18px;border-radius:18px;background:var(--fill);font-weight:700;font-variant-numeric:tabular-nums;font-size:.9rem}
+.recap-box{
+  margin-top:6px;padding:14px 18px;border-radius:20px;background:var(--fill);
+  display:flex;flex-direction:column;align-items:center;gap:8px;width:min(420px,100%);
+}
+.recap-code{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:12px;
+  background:var(--bg-2);border:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:1.1rem;font-weight:800;color:var(--fg);cursor:pointer;
+}
 
 /* Dynamic Island Style Toasts */
 .toasts{position:fixed;left:0;right:0;top:calc(16px + env(safe-area-inset-top,0px));z-index:120;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 16px}
@@ -644,6 +567,40 @@ dialog.sheet.in::backdrop{opacity:1}
 .toast.bad{background:rgba(190,24,40,.96)}
 .toast.out{opacity:0;transform:translateY(-10px) scale(.95)}
 
+/* Apple Premium Focus Pop-Up & Blur Background (Keyboard UX) */
+.kb-blur{
+  position:fixed;inset:0;z-index:85;opacity:0;pointer-events:none;
+  background:rgba(8,10,20,.46);
+  -webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(18px) saturate(165%);
+  transition:opacity .32s var(--ease);
+}
+:root:not([data-theme="dark"]) .kb-blur{background:rgba(235,238,248,.52)}
+body.kb-open .kb-blur{opacity:1;pointer-events:auto}
+.kb-host{
+  position:relative!important;z-index:95!important;animation:none!important;
+  transform:scale(1.025)!important;
+  box-shadow:0 28px 80px rgba(0,0,0,.46),0 0 0 1.5px color-mix(in srgb,var(--blue-2) 58%,transparent)!important;
+  transition:transform .44s var(--spring),box-shadow .36s var(--ease)!important;
+}
+.field.kb-host{
+  padding:14px 16px;margin:-14px -16px;border-radius:22px;background:var(--sheet-bg);
+}
+.sh-kb-blur{
+  position:absolute;inset:0;z-index:20;opacity:0;pointer-events:none;
+  background:rgba(8,10,20,.48);
+  -webkit-backdrop-filter:blur(14px) saturate(155%);backdrop-filter:blur(14px) saturate(155%);
+  transition:opacity .3s var(--ease);
+}
+:root:not([data-theme="dark"]) .sh-kb-blur{background:rgba(240,242,250,.56)}
+.sh.kb-sheet-on .sh-kb-blur{opacity:1;pointer-events:auto}
+.field.kb-field-on{
+  position:relative;z-index:30;padding:12px 14px;margin:-12px -14px;border-radius:20px;
+  background:var(--sheet-bg);
+  transform:scale(1.03);
+  box-shadow:0 24px 60px rgba(0,0,0,.44),0 0 0 1.5px color-mix(in srgb,var(--blue-2) 60%,transparent);
+  transition:transform .42s var(--spring),box-shadow .34s var(--ease);
+}
+
 /* Responsive Mobile-First */
 @media (max-width:980px){
   .rooms{grid-template-columns:minmax(0,1fr)}
@@ -654,11 +611,9 @@ dialog.sheet.in::backdrop{opacity:1}
 }
 @media (max-width:860px){
   .sh-body{grid-template-columns:minmax(0,1fr);gap:22px}
-  .tl-row-30{grid-template-columns:138px minmax(0,1fr)}
   .sc-slide{grid-template-columns:minmax(0,1fr)}
   .sc-media{min-height:230px;aspect-ratio:16/10}
   .sc-info{padding:22px 22px 24px}
-  .sc-pills{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:720px){
   .bar{height:58px}
@@ -668,15 +623,16 @@ dialog.sheet.in::backdrop{opacity:1}
     background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-2);
     -webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);
   }
-  .tab{flex:1;flex-direction:column;gap:3px;font-size:.68rem;padding:7px 2px;min-height:48px}
+  .tab{flex:1;flex-direction:column;gap:3px;font-size:.66rem;padding:7px 2px;min-height:48px}
   .tab .bdg{position:absolute;top:3px;right:calc(50% - 20px)}
   .ind{top:5px;bottom:5px;background:var(--fill);box-shadow:none}
   .page{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
-  .hero{padding-top:30px}
   .home-head{padding-top:22px}
-  .notice-slide{padding:14px 16px}
+  .notice-badge{padding:12px 13px;font-size:.7rem}
+  .notice-item{padding:0 20px}
+  .check-bar .inp-date{flex:1 1 160px}
   .sc-info{padding:20px 18px 22px}
-  .sc-bar{padding:12px 16px}
+  .sc-bar{padding:12px 18px}
   .item{grid-template-columns:auto minmax(0,1fr)}
   .item .iact{grid-column:1/-1;justify-content:flex-start}
   dialog.sheet[open]{align-items:flex-end;padding:0}
@@ -688,21 +644,18 @@ dialog.sheet.in::backdrop{opacity:1}
   .sh-foot{padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px))}
   .sh-foot .btn{flex:1}
   .grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sync-pill .txt,.adm-pill .txt,.hide-sm{display:none}
-  .sync-pill{padding:7px}
+  .adm-pill .txt,.hide-sm{display:none}
   .adm-pill{padding:4px}
 }
 @media (max-width:520px){
-  .brand-txt small{max-width:128px;font-size:.64rem}
   .stats{gap:8px}
   .stat{padding:12px 14px}
-  .tl-row-30{grid-template-columns:116px minmax(0,1fr)}
-  .tline-lbl{font-size:.78rem}
   .grid2,.grid3,.grid4{grid-template-columns:minmax(0,1fr)}
+  .brand-txt small{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
-  .blob{animation:none!important}
+  .blob,.notice-belt{animation:none!important}
 }
 </style>
 </head>
@@ -712,9 +665,9 @@ dialog.sheet.in::backdrop{opacity:1}
 
 <header class="topbar">
   <div class="wrap bar">
-    <button class="brand" type="button" id="brand" aria-label="BookFirst SK Dato Sharif Hamid, kembali ke utama">
+    <button class="brand" type="button" id="brand" aria-label="BookFirst SK Dato Sharif Hamid">
       <span class="mark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v15.2a.4.4 0 0 1-.64.32L12 16l-5.86 4.52a.4.4 0 0 1-.64-.32V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M10.4 8.6 12 7.5v6"/></svg></span>
-      <span class="brand-txt"><b>BookFirst</b><small>SK Dato Sharif Hamid</small></span>
+      <span class="brand-txt"><span>BookFirst</span><small>SK Dato Sharif Hamid</small></span>
     </button>
     <nav class="tabs" id="tabs" aria-label="Menu utama"><span class="ind still" id="ind"></span></nav>
     <div class="tools" id="tools"></div>
@@ -723,197 +676,21 @@ dialog.sheet.in::backdrop{opacity:1}
 
 <main class="page">
   <div class="wrap" id="view"></div>
-  <div class="wrap"><div class="foot">BookFirst &middot; SK Dato Sharif Hamid &middot; Sistem Tempahan Tempat Khas Sekolah</div></div>
+  <div class="wrap"><div class="foot">BookFirst &middot; SK Dato Sharif Hamid &middot; Sistem Tempahan Bilik Khas</div></div>
 </main>
 
 <dialog class="sheet" id="sheet" aria-label="Tempah bilik"></dialog>
 <dialog class="sheet" id="loginSheet" aria-label="Log Masuk Admin"></dialog>
+<div class="kb-blur" id="kbBlur" aria-hidden="true"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script type="module">
-/* =========================================================================
-   KONFIGURASI SUPABASE (UNTUK DEPLOY RASMI KE VERCEL)
-   -------------------------------------------------------------------------
-   Tampal Project URL & Anon Public Key daripada Supabase Project Settings > API
-   di bawah sebelum muat naik ke GitHub & Vercel.
-   Jika dibiarkan kosong, BookFirst berjalan dalam "Mod Tempatan" (localStorage)
-   atau menggunakan kunci ujian yang disimpan melalui tab "Tetapan & Awan" Admin.
-   ========================================================================= */
 const SUPABASE_CONFIG = {
   url: "https://svfqoneztonavgkvcowg.supabase.co",
   anonKey: "sb_publishable_7UFzKrG75WcFfsAdM8MgBA_O4eWJWe3"
 };
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
-/* ================= 0. SKRIP SQL PERSEDIAAN SUPABASE (1 KLIK) ================= */
-const SUPABASE_SQL = `-- BookFirst: Skrip Persediaan Supabase (Jalankan sekali di SQL Editor)
-create sequence if not exists public.bf_ref_seq start 101;
-
-create table if not exists public.bf_bookings (
-  id text primary key,
-  ref text not null,
-  room text not null,
-  date text not null,
-  start_min integer not null,
-  end_min integer not null,
-  name text not null,
-  unit text default '',
-  contact_type text not null,
-  contact_value text not null,
-  purpose text not null,
-  status text not null default 'pending',
-  note text default '',
-  created_at bigint not null
-);
-
-create table if not exists public.bf_slots (
-  slot_key text primary key,
-  booking_id text not null references public.bf_bookings(id) on delete cascade,
-  created_at bigint not null
-);
-
-create table if not exists public.bf_holidays (
-  id text primary key,
-  start_date text not null,
-  end_date text not null,
-  room text not null default 'all',
-  title text not null,
-  created_at bigint not null
-);
-
-create table if not exists public.bf_blocks (
-  id text primary key,
-  mode text not null default 'date',
-  date text default '',
-  weekday integer,
-  start_min integer not null,
-  end_min integer not null,
-  room text not null default 'all',
-  reason text default '',
-  created_at bigint not null
-);
-
-create table if not exists public.bf_settings (
-  key text primary key,
-  value jsonb not null,
-  updated_at bigint not null
-);
-
--- Fungsi Atomik First Come, First Serve (Kunci slot dalam 1 transaksi PostgreSQL)
-create or replace function public.bf_create_booking(
-  p_id text,
-  p_room text,
-  p_date text,
-  p_start integer,
-  p_end integer,
-  p_name text,
-  p_unit text,
-  p_contact_type text,
-  p_contact_value text,
-  p_purpose text,
-  p_status text,
-  p_created_at bigint
-) returns public.bf_bookings
-language plpgsql
-security definer
-as $$
-declare
-  v_ref text;
-  v_t integer;
-  v_key text;
-  v_row public.bf_bookings;
-begin
-  v_ref := 'BF-' || nextval('public.bf_ref_seq');
-
-  insert into public.bf_bookings (
-    id, ref, room, date, start_min, end_min, name, unit,
-    contact_type, contact_value, purpose, status, note, created_at
-  ) values (
-    p_id, v_ref, p_room, p_date, p_start, p_end, p_name, coalesce(p_unit, ''),
-    p_contact_type, p_contact_value, p_purpose, p_status, '', p_created_at
-  ) returning * into v_row;
-
-  v_t := p_start;
-  while v_t < p_end loop
-    v_key := p_room || '_' || p_date || '_' || lpad((v_t / 60)::text, 2, '0') || lpad((v_t % 60)::text, 2, '0');
-    insert into public.bf_slots (slot_key, booking_id, created_at)
-    values (v_key, p_id, p_created_at);
-    v_t := v_t + 30;
-  end loop;
-
-  return v_row;
-end;
-$$;
-
--- Fungsi Kemas Kini Status & Lepaskan Kunci Slot (Jika Ditolak / Dibatalkan)
-create or replace function public.bf_update_booking_status(
-  p_id text,
-  p_status text,
-  p_note text default ''
-) returns void
-language plpgsql
-security definer
-as $$
-begin
-  update public.bf_bookings
-  set status = p_status, note = coalesce(p_note, '')
-  where id = p_id;
-
-  if p_status in ('rejected', 'cancelled') then
-    delete from public.bf_slots where booking_id = p_id;
-  end if;
-end;
-$$;
-
--- Polisi Akses Awam (RLS) untuk Guru & Portal Admin BookFirst
-alter table public.bf_bookings enable row level security;
-alter table public.bf_slots enable row level security;
-alter table public.bf_holidays enable row level security;
-alter table public.bf_blocks enable row level security;
-alter table public.bf_settings enable row level security;
-
-drop policy if exists "bf_all_bookings" on public.bf_bookings;
-create policy "bf_all_bookings" on public.bf_bookings for all using (true) with check (true);
-
-drop policy if exists "bf_all_slots" on public.bf_slots;
-create policy "bf_all_slots" on public.bf_slots for all using (true) with check (true);
-
-drop policy if exists "bf_all_holidays" on public.bf_holidays;
-create policy "bf_all_holidays" on public.bf_holidays for all using (true) with check (true);
-
-drop policy if exists "bf_all_blocks" on public.bf_blocks;
-create policy "bf_all_blocks" on public.bf_blocks for all using (true) with check (true);
-
-drop policy if exists "bf_all_settings" on public.bf_settings;
-create policy "bf_all_settings" on public.bf_settings for all using (true) with check (true);
-
--- Kebenaran akses jadual & jujukan untuk peranan anon / authenticated
-grant usage on schema public to anon, authenticated;
-grant all on table public.bf_bookings to anon, authenticated;
-grant all on table public.bf_slots to anon, authenticated;
-grant all on table public.bf_holidays to anon, authenticated;
-grant all on table public.bf_blocks to anon, authenticated;
-grant all on table public.bf_settings to anon, authenticated;
-grant usage, select on sequence public.bf_ref_seq to anon, authenticated;
-grant execute on function public.bf_create_booking to anon, authenticated;
-grant execute on function public.bf_update_booking_status to anon, authenticated;
-
--- Aktifkan kemas kini Masa Nyata (Supabase Realtime)
-do $$
-declare
-  tbl text;
-begin
-  foreach tbl in array array['bf_bookings','bf_holidays','bf_blocks','bf_settings'] loop
-    execute format('alter table public.%I replica identity full', tbl);
-    if not exists (
-      select 1 from pg_publication_tables
-      where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = tbl
-    ) then
-      execute format('alter publication supabase_realtime add table public.%I', tbl);
-    end if;
-  end loop;
-end $$;`;
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 /* ================= 1. KONSTANTA & PEMBANTU ================= */
 const DAY_START = 420, DAY_END = 1020, STEP = 30, WEEKS = 4; // 07:00 - 17:00
@@ -934,33 +711,9 @@ const LS = {
   theme: 'bf_v4_theme',
   lastUser: 'bf_v4_last_user',
   myRefs: 'bf_v4_my_refs',
-  myContacts: 'bf_v4_my_contacts',
+  myContact: 'bf_v4_my_contact',
   sbOverride: 'bf_supabase_override'
 };
-
-const DEFAULT_ANNOUNCEMENTS = [
-  {
-    id: 'ann_1',
-    tag: 'Makluman',
-    title: 'Selamat Datang ke Sistem Tempahan SK Dato Sharif Hamid',
-    body: 'Tempahan Makmal Komputer, Pusat Sumber dan Bilik Mesyuarat dibuka dari jam 07:00 pagi hingga 05:00 petang (Isnin – Jumaat).',
-    updatedAt: Date.now()
-  },
-  {
-    id: 'ann_2',
-    tag: 'Penting',
-    title: 'Polisi First Come, First Serve (FCFS)',
-    body: 'Slot yang dipilih akan dikunci serta-merta mengikut giliran masa. Sila semak status kelulusan menggunakan No. Telefon atau Emel anda di tab Semakan.',
-    updatedAt: Date.now()
-  },
-  {
-    id: 'ann_3',
-    tag: 'Jadual',
-    title: 'Penjagaan Kebersihan & Peralatan Bilik Khas',
-    body: 'Guru yang menggunakan bilik khas dimohon memastikan semua komputer, projektor LCD dan suis elektrik ditutup selepas tamat sesi.',
-    updatedAt: Date.now()
-  }
-];
 
 const $ = (s, r = document) => r.querySelector(s);
 const pad = n => String(n).padStart(2, '0');
@@ -974,34 +727,51 @@ const nowMin = () => { const n = new Date(); return n.getHours() * 60 + n.getMin
 const dur = m => { const h = Math.floor(m / 60), r = m % 60; return `${h ? h + ' j' : ''}${h && r ? ' ' : ''}${r ? r + ' min' : ''}`; };
 const dShort = s => { const d = parseD(s); return `${DOW_G[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`; };
 const dLong = s => { const d = parseD(s); return `${DOW_FULL[d.getDay()]}, ${d.getDate()} ${MON_FULL[d.getMonth()]} ${d.getFullYear()}`; };
-const fmtExactTime = ts => { const d = new Date(Number(ts)); return `${pad(d.getDate())}/${pad(d.getMonth()+1)} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; };
+const fmtExactTime = ts => { const d = new Date(ts); return `${pad(d.getDate())}/${pad(d.getMonth()+1)} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; };
 const endDT = b => { const d = parseD(b.date); d.setHours(Math.floor(b.end / 60), b.end % 60, 0, 0); return d; };
 const isPastSlot = (date, m) => { const t = todayStr(); return date < t || (date === t && m + STEP <= nowMin()); };
 const isPastBooking = b => endDT(b) < new Date();
 const clamp = (s, n) => { s = String(s || '').trim(); return s.length > n ? s.slice(0, n) : s; };
 const newUid = p => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
 
+function normContactKey(v) {
+  const s = String(v || '').trim().toLowerCase();
+  if (!s) return '';
+  if (s.includes('@')) return s;
+  let digits = s.replace(/\D/g, '');
+  if (digits.startsWith('60') && digits.length >= 10) digits = '0' + digits.slice(2);
+  return digits;
+}
+
+function getMyRefs() { try { return JSON.parse(localStorage.getItem(LS.myRefs)) || []; } catch (e) { return []; } }
+function rememberMyRef(code) {
+  if (!code) return;
+  const list = getMyRefs().filter(x => x !== code);
+  list.unshift(code);
+  try { localStorage.setItem(LS.myRefs, JSON.stringify(list.slice(0, 40))); } catch (e) {}
+}
+function removeMyRef(id, ref) {
+  const list = getMyRefs().filter(x => x !== id && x !== ref);
+  try { localStorage.setItem(LS.myRefs, JSON.stringify(list)); } catch (e) {}
+}
+function getMyContact() { try { return localStorage.getItem(LS.myContact) || ''; } catch (e) { return ''; } }
+function rememberMyContact(val) { try { localStorage.setItem(LS.myContact, String(val || '').trim()); } catch (e) {} }
+
+function copyText(txt) {
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+  return ok;
+}
+
 async function sha256(str) {
   const buf = new TextEncoder().encode(str);
   const hash = await crypto.subtle.digest('SHA-256', buf);
   return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
-}
-
-function copyText(text) {
-  try {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.left = '-9999px';
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand('copy');
-    document.body.removeChild(ta);
-    return ok;
-  } catch (e) {
-    return false;
-  }
 }
 
 function h(tag, attrs, ...kids) {
@@ -1051,12 +821,13 @@ const P = {
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
   logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',
   cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
-  copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
-  refresh:'<path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  refresh:'<path d="M21 12a9 9 0 0 0-15-6.7L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"/><path d="M16 16h5v5"/>',
   home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   left:'<path d="m15 18-6-6 6-6"/>',
-  right:'<path d="m9 6 6 6-6 6"/>'
+  right:'<path d="m9 6 6 6-6 6"/>',
+  trash:'<path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>'
 };
 const ic = (name, size = 18) => h('span', { class:'ic', html:`<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name]}</svg>` });
 
@@ -1071,23 +842,28 @@ const ROOMS = [
 ];
 const ROOM_BY = Object.fromEntries(ROOMS.map(r => [r.id, r]));
 
+const DEFAULT_ANNOUNCEMENTS = [
+  { id:'ann_1', tag:'Makluman', title:'Selamat Datang ke BookFirst SK Dato Sharif Hamid', body:'Tempah bilik khas seawal 07:00 pagi. Gunakan No. Telefon atau Emel anda di tab Semakan untuk menyemak status kelulusan.' },
+  { id:'ann_2', tag:'Penting', title:'Polisi First Come, First Serve', body:'Slot dikunci secara automatik mengikut giliran masa penghantaran dan disahkan oleh pentadbir.' },
+  { id:'ann_3', tag:'Jadual', title:'Waktu Penggunaan Bilik Khas', body:'Isnin hingga Jumaat, jam 07:00 pagi hingga 05:00 petang.' }
+];
+
 function rng(seed){let s=seed>>>0;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
 const R = (x,y,w,hh,f,rx=0,ex='') => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" rx="${rx.toFixed(1)}" fill="${f}" ${ex}/>`;
-const svgUri = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
-const HEAD = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">';
+const svgHead = (alt = '') => `<svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice"${alt ? ` role="img" aria-label="${alt.replace(/"/g, '&quot;')}"` : ' aria-hidden="true"'}>`;
 const grad = (id,a,b,x2=1,y2=1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
-const SCREEN = '<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset=".55" stop-color="#bf5af2"/><stop offset="1" stop-color="#ff375f"/></linearGradient>';
+const screenGrad = id => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset=".55" stop-color="#bf5af2"/><stop offset="1" stop-color="#ff375f"/></linearGradient>`;
 
-function sceneMakmal(){
-  let o = HEAD+'<defs>'+grad('w','#dbe8ff','#eee2ff')+grad('f','#cdd8f0','#a3b3d8',0,1)+SCREEN+grad('l','#64d2ff','#5e5ce6')+'</defs>';
-  o += R(0,0,640,236,'url(#w)')+R(0,236,640,164,'url(#f)')+R(0,232,640,6,'#fff',0,'opacity=".65"');
+function sceneMakmal(p, alt){
+  let o = svgHead(alt)+'<defs>'+grad(p+'w','#dbe8ff','#eee2ff')+grad(p+'f','#cdd8f0','#a3b3d8',0,1)+screenGrad(p+'s')+grad(p+'l','#64d2ff','#5e5ce6')+'</defs>';
+  o += R(0,0,640,236,`url(#${p}w)`)+R(0,236,640,164,`url(#${p}f)`)+R(0,232,640,6,'#fff',0,'opacity=".65"');
   o += '<polygon points="314,16 326,16 438,158 202,158" fill="#fff" opacity=".28"/>';
-  o += R(196,22,248,8,'#8e8e93',4)+R(204,30,232,128,'url(#s)',8);
+  o += R(196,22,248,8,'#8e8e93',4)+R(204,30,232,128,`url(#${p}s)`,8);
   o += R(228,58,120,10,'#fff',5,'opacity=".9"')+R(228,78,168,8,'#fff',4,'opacity=".55"')+R(228,94,138,8,'#fff',4,'opacity=".55"');
   o += '<circle cx="396" cy="126" r="17" fill="none" stroke="#fff" stroke-width="6" opacity=".85"/>';
   o += R(296,0,48,16,'#3a3a3c',6)+'<circle cx="320" cy="16" r="5" fill="#ffd60a"/>';
   o += R(34,56,122,84,'#fff',8,'opacity=".92"')+'<path d="M50 78h62M50 95h86M50 112h46" stroke="#0a84ff" stroke-width="4" stroke-linecap="round" opacity=".7"/>';
-  o += R(486,52,112,86,'#fff',10,'opacity=".6"')+R(494,60,96,70,'url(#s)',6,'opacity=".28"');
+  o += R(486,52,112,86,'#fff',10,'opacity=".6"')+R(494,60,96,70,`url(#${p}s)`,6,'opacity=".28"');
   o += R(486,176,116,10,'#fff',4)+R(492,186,6,40,'#c7c7cc')+R(590,186,6,40,'#c7c7cc');
   o += R(520,172,40,4,'#8e8e93',2)+R(524,148,32,24,'#ff9f0a',3)+'<circle cx="540" cy="160" r="3.2" fill="#fff" opacity=".9"/>';
   for(let r=0;r<5;r++){
@@ -1096,16 +872,16 @@ function sceneMakmal(){
       const x=320+(c-1.5)*128*sc;
       o += `<ellipse cx="${x.toFixed(1)}" cy="${(y+14*sc).toFixed(1)}" rx="${(52*sc).toFixed(1)}" ry="${(4*sc).toFixed(1)}" fill="#1d1d1f" opacity=".08"/>`;
       o += R(x-50*sc,y,100*sc,9*sc,'#fff',3*sc)+R(x-17*sc,y+13*sc,34*sc,11*sc,'#5e5ce6',5*sc,'opacity=".7"');
-      o += R(x-21*sc,y-3*sc,42*sc,4*sc,'#8e8e93',2*sc)+R(x-18*sc,y-25*sc,36*sc,22*sc,'url(#l)',3*sc);
+      o += R(x-21*sc,y-3*sc,42*sc,4*sc,'#8e8e93',2*sc)+R(x-18*sc,y-25*sc,36*sc,22*sc,`url(#${p}l)`,3*sc);
       o += `<circle cx="${x.toFixed(1)}" cy="${(y-14*sc).toFixed(1)}" r="${(3*sc).toFixed(1)}" fill="#fff" opacity=".9"/>`;
     }
   }
-  return svgUri(o+'</svg>');
+  return o+'</svg>';
 }
-function scenePusat(){
+function scenePusat(p, alt){
   const rnd=rng(11), cols=['#0a84ff','#5e5ce6','#bf5af2','#ff375f','#ff9f0a','#30d158','#64d2ff','#ffd60a'];
-  let o = HEAD+'<defs>'+grad('w','#ffe9dc','#ffe0ee')+grad('f','#f2dfcf','#e0c1ac',0,1)+grad('m','#64d2ff','#0a84ff')+'</defs>';
-  o += R(0,0,640,250,'url(#w)')+R(0,250,640,150,'url(#f)')+R(0,246,640,6,'#fff',0,'opacity=".6"');
+  let o = svgHead(alt)+'<defs>'+grad(p+'w','#ffe9dc','#ffe0ee')+grad(p+'f','#f2dfcf','#e0c1ac',0,1)+grad(p+'m','#64d2ff','#0a84ff')+'</defs>';
+  o += R(0,0,640,250,`url(#${p}w)`)+R(0,250,640,150,`url(#${p}f)`)+R(0,246,640,6,'#fff',0,'opacity=".6"');
   for(let i=0;i<3;i++){
     const x=28+i*196,y=26,w=180,hh=196;
     o += R(x,y,w,hh,'#d7a96f',10)+R(x+8,y+8,w-16,hh-16,'#f4dcb8',6);
@@ -1124,41 +900,50 @@ function scenePusat(){
   for(let k=0;k<4;k++){
     const cx=130+k*127;
     o += R(cx-26,330,52,24,'#5e5ce6',12,'opacity=".8"');
-    o += R(cx-42,236,84,54,'#1c1c1e',7)+R(cx-37,241,74,44,'url(#m)',4)+R(cx-4,290,8,10,'#8e8e93')+R(cx-16,298,32,4,'#8e8e93',2);
+    o += R(cx-42,236,84,54,'#1c1c1e',7)+R(cx-37,241,74,44,`url(#${p}m)`,4)+R(cx-4,290,8,10,'#8e8e93')+R(cx-16,298,32,4,'#8e8e93',2);
     o += R(cx-24,246,34,4,'#fff',2,'opacity=".8"')+R(cx-24,255,48,4,'#fff',2,'opacity=".45"')+R(cx-24,264,26,4,'#fff',2,'opacity=".45"');
     o += R(cx-27,305,54,6,'#e5e5ea',3);
   }
   o += R(220,0,60,8,'#fff',4,'opacity=".9"')+R(380,0,60,8,'#fff',4,'opacity=".9"');
-  return svgUri(o+'</svg>');
+  return o+'</svg>';
 }
-function sceneMesyuarat(){
-  let o = HEAD+'<defs>'+grad('w','#e6eeff','#f1e6ff')+grad('f','#d3dbed','#aebad8',0,1)+SCREEN+grad('sky','#9ad0ff','#ffd1b0',0,1)+grad('t','#f7efe4','#e2cfb8',0,1)+'</defs>';
-  o += R(0,0,640,250,'url(#w)')+R(0,250,640,150,'url(#f)')+R(0,246,640,6,'#fff',0,'opacity=".6"');
-  o += R(40,38,130,114,'#fff',10)+R(48,46,114,98,'url(#sky)',6)+R(103,46,4,98,'#fff')+R(48,93,114,4,'#fff');
+function sceneMesyuarat(p, alt){
+  let o = svgHead(alt)+'<defs>'+grad(p+'w','#e6eeff','#f1e6ff')+grad(p+'f','#d3dbed','#aebad8',0,1)+screenGrad(p+'s')+grad(p+'sky','#9ad0ff','#ffd1b0',0,1)+grad(p+'t','#f7efe4','#e2cfb8',0,1)+'</defs>';
+  o += R(0,0,640,250,`url(#${p}w)`)+R(0,250,640,150,`url(#${p}f)`)+R(0,246,640,6,'#fff',0,'opacity=".6"');
+  o += R(40,38,130,114,'#fff',10)+R(48,46,114,98,`url(#${p}sky)`,6)+R(103,46,4,98,'#fff')+R(48,93,114,4,'#fff');
   o += '<ellipse cx="362" cy="170" rx="150" ry="14" fill="#bf5af2" opacity=".18"/>';
-  o += R(262,36,200,118,'#1c1c1e',9)+R(268,42,188,106,'url(#s)',5);
+  o += R(262,36,200,118,'#1c1c1e',9)+R(268,42,188,106,`url(#${p}s)`,5);
   o += '<circle cx="320" cy="96" r="22" fill="none" stroke="#fff" stroke-width="7" opacity=".85"/>'+R(356,82,70,9,'#fff',4,'opacity=".9"')+R(356,100,50,7,'#fff',3,'opacity=".55"');
   o += R(298,160,128,8,'#d1d1d6',4);
   for(let i=0;i<5;i++) o += R(150+i*75,196,52,28,'#5e5ce6',13,'opacity=".85"');
-  o += R(118,222,404,106,'url(#t)',48)+R(136,232,368,44,'#fff',34,'opacity=".28"');
+  o += R(118,222,404,106,`url(#${p}t)`,48)+R(136,232,368,44,'#fff',34,'opacity=".28"');
   o += R(200,262,36,26,'#fff',3)+R(262,266,36,26,'#fff',3,'opacity=".9"')+R(400,258,40,28,'#fff',3);
   o += '<circle cx="338" cy="278" r="9" fill="#ff9f0a"/><circle cx="470" cy="280" r="7" fill="#30d158"/>';
   for(let j=0;j<5;j++) o += R(150+j*75,322,52,28,'#5e5ce6',13);
   o += R(80,252,30,44,'#5e5ce6',14)+R(530,252,30,44,'#5e5ce6',14);
-  return svgUri(o+'</svg>');
+  return o+'</svg>';
 }
-const IMG = { makmal:sceneMakmal(), pusat:scenePusat(), mesyuarat:sceneMesyuarat() };
+
+let artSeq = 0;
+function roomArt(roomId, alt = '') {
+  const p = `${roomId}_${++artSeq}_`;
+  const markup = roomId === 'makmal'
+    ? sceneMakmal(p, alt)
+    : (roomId === 'pusat' ? scenePusat(p, alt) : sceneMesyuarat(p, alt));
+  const holder = document.createElement('div');
+  holder.innerHTML = markup;
+  return holder.firstElementChild;
+}
 
 /* ================= 4. STATE & DATA LAYER (SUPABASE + LOCAL FALLBACK) ================= */
 const S = {
   mode: 'local', // 'cloud' | 'local'
-  sb: null,
-  sbHost: '',
-  configSource: '', // 'code' | 'override' | ''
+  cloudState: 'local', // 'local' | 'connecting' | 'live' | 'needs_sql' | 'error'
+  cloudError: '',
   schemaWarning: '',
-  realtimeStatus: 'idle', // 'idle' | 'live' | 'reconnecting'
-  lastSyncAt: 0,
-  hasLoadedOnce: false,
+  sb: null,
+  sbChannel: null,
+  projectRef: '',
   theme: 'dark',
   isAdmin: false,
   adminCreds: { username: 'admin', passwordHash: '' },
@@ -1170,15 +955,16 @@ const S = {
   announcements: [],
   ui: {
     heroSlide: 0,
-    noticeSlide: 0,
     todayFilter: 'all',
     schedDate: '',
     checkQuery: '',
+    checkDate: '',
     checkContact: '',
+    checkSearched: false,
     checkErr: '',
     admTab: 'queue', // 'queue' | 'all' | 'schedule' | 'settings'
     fRoom: 'all', fStatus: 'all',
-    rejecting: null, rejNote: {}, confirmId: null, busy: {},
+    rejecting: null, rejNote: {}, confirmId: null, deleteId: null, bulkClearConfirm: false, busy: {},
     hol: { startDate:'', endDate:'', room:'all', title:'' },
     blk: { mode:'date', date:'', weekday:5, start:750, end:870, room:'all', reason:'' },
     annForm: { tag:'Makluman', title:'', body:'' },
@@ -1186,45 +972,33 @@ const S = {
   }
 };
 
+function canUseRealtime() {
+  try {
+    if (typeof WebSocket === 'undefined') return false;
+    if (window.location.protocol === 'about:' || window.location.protocol === 'file:') return false;
+    if (window.self !== window.top) return false;
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
 function getActiveSupabaseConfig() {
   if (SUPABASE_CONFIG && SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey) {
-    return { cfg: { url: SUPABASE_CONFIG.url.trim(), anonKey: SUPABASE_CONFIG.anonKey.trim() }, source: 'code' };
+    return { cfg: SUPABASE_CONFIG, source: 'code' };
   }
   try {
     const raw = localStorage.getItem(LS.sbOverride);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && parsed.url && parsed.anonKey) {
-        return { cfg: { url: parsed.url.trim(), anonKey: parsed.anonKey.trim() }, source: 'override' };
-      }
+      if (parsed && parsed.url && parsed.anonKey) return { cfg: parsed, source: 'override' };
     }
   } catch (e) {}
   return { cfg: null, source: '' };
 }
 
-function mapBookingFromDb(row) {
-  return {
-    id: row.id, ref: row.ref, room: row.room, date: row.date,
-    start: Number(row.start_min), end: Number(row.end_min),
-    name: row.name, unit: row.unit || '',
-    contactType: row.contact_type, contactValue: row.contact_value,
-    purpose: row.purpose, status: row.status, note: row.note || '',
-    createdAt: Number(row.created_at)
-  };
-}
-function mapHolidayFromDb(row) {
-  return {
-    id: row.id, startDate: row.start_date, endDate: row.end_date,
-    room: row.room, title: row.title, createdAt: Number(row.created_at)
-  };
-}
-function mapBlockFromDb(row) {
-  return {
-    id: row.id, mode: row.mode, date: row.date || '',
-    weekday: row.weekday == null ? null : Number(row.weekday),
-    start: Number(row.start_min), end: Number(row.end_min),
-    room: row.room, reason: row.reason || '', createdAt: Number(row.created_at)
-  };
+function parseProjectRef(url) {
+  try { return new URL(url).hostname.split('.')[0]; } catch (e) { return 'supabase'; }
 }
 
 function seedLocalData() {
@@ -1242,7 +1016,8 @@ function seedLocalData() {
     blocks: [
       { id:'blk_1', mode:'weekly', date:'', weekday:5, start:735, end:885, room:'all', reason:'Rehat & Solat Jumaat', createdAt:now - 1000*60*300 },
       { id:'blk_2', mode:'date', date:t, weekday:null, start:750, end:810, room:'makmal', reason:'Penyelenggaraan Berkala Laptop', createdAt:now - 1000*60*200 }
-    ]
+    ],
+    announcements: DEFAULT_ANNOUNCEMENTS
   };
 }
 
@@ -1258,65 +1033,8 @@ function saveLocal() {
 
 function getLastUser() { try { return JSON.parse(localStorage.getItem(LS.lastUser)) || {}; } catch (e) { return {}; } }
 function setLastUser(u) { try { localStorage.setItem(LS.lastUser, JSON.stringify(u)); } catch (e) {} }
-function getMyRefs() { try { return JSON.parse(localStorage.getItem(LS.myRefs)) || []; } catch (e) { return []; } }
-function rememberMyRef(key) {
-  try {
-    const val = String(key || '').trim();
-    if (!val) return;
-    const list = getMyRefs().filter(x => x !== val);
-    list.unshift(val);
-    localStorage.setItem(LS.myRefs, JSON.stringify(list.slice(0, 25)));
-  } catch (e) {}
-}
-function removeMyRef(id, ref) {
-  try {
-    const normRef = String(ref || '').toUpperCase();
-    const list = getMyRefs().filter(x => x !== id && String(x).toUpperCase() !== normRef);
-    localStorage.setItem(LS.myRefs, JSON.stringify(list));
-  } catch (e) {}
-}
 
-function normContactKey(val) {
-  const s = String(val || '').trim();
-  if (!s) return '';
-  if (s.includes('@')) return s.toLowerCase();
-  let digits = s.replace(/[\s\-().]/g, '');
-  if (digits.startsWith('+60')) digits = '0' + digits.slice(3);
-  else if (digits.startsWith('60') && digits.length >= 11) digits = '0' + digits.slice(2);
-  return digits;
-}
-function getMyContacts() { try { return JSON.parse(localStorage.getItem(LS.myContacts)) || []; } catch (e) { return []; } }
-function rememberMyContact(val) {
-  try {
-    const k = normContactKey(val);
-    if (!k) return;
-    const list = getMyContacts().filter(x => x !== k);
-    list.unshift(k);
-    localStorage.setItem(LS.myContacts, JSON.stringify(list.slice(0, 10)));
-  } catch (e) {}
-}
-function isMyBooking(b) {
-  const savedRefs = new Set(getMyRefs().map(x => String(x).toUpperCase()));
-  if (savedRefs.has(String(b.id).toUpperCase()) || savedRefs.has(String(b.ref).toUpperCase())) return true;
-  const savedContacts = new Set(getMyContacts());
-  const activeKey = normContactKey(S.ui.checkContact);
-  if (activeKey) savedContacts.add(activeKey);
-  const bKey = normContactKey(b.contactValue);
-  return !!(bKey && savedContacts.has(bKey));
-}
-function getMyBookings() {
-  const activeKey = normContactKey(S.ui.checkContact);
-  if (activeKey) {
-    return S.bookings
-      .filter(b => normContactKey(b.contactValue) === activeKey)
-      .sort((a, b) => b.createdAt - a.createdAt);
-  }
-  return S.bookings
-    .filter(b => isMyBooking(b))
-    .sort((a, b) => b.createdAt - a.createdAt);
-}
-
-function nextLocalRefCode() {
+function nextRefCode() {
   let max = 100;
   S.bookings.forEach(b => {
     const m = String(b.ref || '').match(/BF-(\d+)/);
@@ -1325,101 +1043,114 @@ function nextLocalRefCode() {
   return `BF-${max + 1}`;
 }
 
-/* --- Muat Semua Jadual dari Supabase --- */
-async function syncFromSupabase(isLiveUpdate = false) {
+const mapBooking = r => ({
+  id: r.id, ref: r.ref, room: r.room, date: r.date,
+  start: Number(r.start_min), end: Number(r.end_min),
+  name: r.name, unit: r.unit || '',
+  contactType: r.contact_type, contactValue: r.contact_value,
+  purpose: r.purpose, status: r.status, note: r.note || '',
+  createdAt: Number(r.created_at)
+});
+const mapHoliday = r => ({
+  id: r.id, startDate: r.start_date, endDate: r.end_date,
+  room: r.room, title: r.title, createdAt: Number(r.created_at)
+});
+const mapBlock = r => ({
+  id: r.id, mode: r.mode, date: r.date || '',
+  weekday: r.weekday != null ? Number(r.weekday) : null,
+  start: Number(r.start_min), end: Number(r.end_min),
+  room: r.room, reason: r.reason || '', createdAt: Number(r.created_at)
+});
+const mapAnnouncement = r => ({
+  id: r.id, tag: r.tag || 'Makluman', title: r.title || '',
+  body: r.body || '', sortOrder: Number(r.sort_order || 0)
+});
+
+/* --- Penyegerakan Data dari Supabase --- */
+async function syncFromSupabase(silent = true) {
   if (S.mode !== 'cloud' || !S.sb) return;
   try {
-    const prevMap = new Map(S.bookings.map(b => [b.id, b]));
-    const [bRes, hRes, kRes, sRes] = await Promise.all([
-      S.sb.from('bf_bookings').select('*').order('created_at', { ascending: false }),
+    const prevPendingIds = new Set(S.bookings.filter(b => b.status === 'pending').map(b => b.id));
+    const hadLoaded = S.cloudState === 'live';
+
+    const [bkRes, holRes, blkRes, setRes] = await Promise.all([
+      S.sb.from('bf_bookings').select('*').order('created_at', { ascending: true }),
       S.sb.from('bf_holidays').select('*').order('start_date', { ascending: true }),
-      S.sb.from('bf_blocks').select('*').order('created_at', { ascending: false }),
-      S.sb.from('bf_settings').select('*').in('key', ['admin', 'announcements'])
+      S.sb.from('bf_blocks').select('*').order('created_at', { ascending: true }),
+      S.sb.from('bf_settings').select('*').eq('key', 'admin').maybeSingle()
     ]);
 
-    const firstErr = bRes.error || hRes.error || kRes.error || sRes.error;
+    const firstErr = bkRes.error || holRes.error || blkRes.error;
     if (firstErr) {
-      if (firstErr.code === '42P01' || /relation .* does not exist/i.test(firstErr.message || '')) {
-        S.schemaWarning = 'Jadual Supabase belum dibina. Sila pastikan skrip SQL telah dijalankan di Supabase SQL Editor.';
-      } else if (firstErr.code === '42501' || /permission denied/i.test(firstErr.message || '')) {
-        S.schemaWarning = 'Kebenaran jadual Supabase belum diaktifkan. Sila semak polisi RLS & GRANT di Supabase.';
+      const msg = String(firstErr.message || '');
+      if (msg.includes('does not exist') || msg.includes('schema cache') || firstErr.code === '42P01' || firstErr.code === 'PGRST205') {
+        S.cloudState = 'needs_sql';
+        S.cloudError = 'Jadual Supabase belum dicipta.';
       } else {
-        S.schemaWarning = `Ralat Supabase: ${firstErr.message}`;
+        S.cloudState = 'error';
+        S.cloudError = msg;
       }
+      if (!silent) toast('Ralat Supabase: ' + S.cloudError, 'bad');
       renderAll();
       return;
     }
 
-    const nextBookings = (bRes.data || []).map(mapBookingFromDb);
+    const freshBookings = (bkRes.data || []).map(mapBooking);
+    if (hadLoaded && S.isAdmin) {
+      const newPending = freshBookings.filter(b => b.status === 'pending' && !prevPendingIds.has(b.id));
+      if (newPending.length) {
+        const latest = newPending[newPending.length - 1];
+        toast(`Tempahan baharu #${latest.ref} daripada ${latest.name}.`);
+      }
+    }
 
-    // Pemberitahuan langsung (live) apabila ada perubahan daripada peranti lain
-    if (isLiveUpdate && S.hasLoadedOnce) {
-      nextBookings.forEach(nb => {
-        const old = prevMap.get(nb.id);
-        const isMine = isMyBooking(nb);
-        if (S.isAdmin && !old && nb.status === 'pending') {
-          toast(`Tempahan baharu #${nb.ref} daripada ${nb.name} (${ROOM_BY[nb.room]?.name || nb.room}).`);
-        } else if (!S.isAdmin && isMine && old && old.status !== nb.status) {
-          if (nb.status === 'approved') {
-            toast(`Tempahan anda #${nb.ref} telah DILULUSKAN oleh Admin!`);
-          } else if (nb.status === 'rejected') {
-            toast(`Tempahan #${nb.ref} ditolak${nb.note ? ': ' + nb.note : '.'}`, 'bad');
-          } else if (nb.status === 'cancelled') {
-            toast(`Tempahan #${nb.ref} telah dibatalkan oleh Admin.`, 'bad');
-          }
+    S.bookings = freshBookings;
+    S.holidays = (holRes.data || []).map(mapHoliday);
+    S.blocks = (blkRes.data || []).map(mapBlock);
+    if (setRes.data && setRes.data.value && setRes.data.value.passwordHash) {
+      S.adminCreds = setRes.data.value;
+    }
+
+    try {
+      const annRes = await S.sb.from('bf_announcements').select('*').order('sort_order', { ascending: true });
+      if (!annRes.error) {
+        S.schemaWarning = '';
+        if (annRes.data && annRes.data.length) {
+          S.announcements = annRes.data.map(mapAnnouncement);
+        } else {
+          S.announcements = [...DEFAULT_ANNOUNCEMENTS];
         }
-      });
-    }
+      } else {
+        S.schemaWarning = 'Jadual makluman (bf_announcements) belum wujud. Makluman disimpan dalam peranti ini.';
+        try {
+          const localAnns = JSON.parse(localStorage.getItem(LS.announcements));
+          S.announcements = (localAnns && localAnns.length) ? localAnns : [...DEFAULT_ANNOUNCEMENTS];
+        } catch (e) { S.announcements = [...DEFAULT_ANNOUNCEMENTS]; }
+      }
+    } catch (e) {}
 
-    S.schemaWarning = '';
-    S.bookings = nextBookings;
-    S.holidays = (hRes.data || []).map(mapHolidayFromDb);
-    S.blocks = (kRes.data || []).map(mapBlockFromDb);
-    if (Array.isArray(sRes.data)) {
-      const admRow = sRes.data.find(r => r.key === 'admin');
-      if (admRow && admRow.value && admRow.value.passwordHash) {
-        S.adminCreds = admRow.value;
-      }
-      const annRow = sRes.data.find(r => r.key === 'announcements');
-      if (annRow && annRow.value && Array.isArray(annRow.value.items)) {
-        S.announcements = annRow.value.items;
-      }
-    }
-    S.lastSyncAt = Date.now();
-    S.hasLoadedOnce = true;
-
-    // Jika guru sedang memilih slot (bukan sedang menghantar atau sudah selesai) dan slot baru diambil orang lain
-    if ($('#sheet').open && !Sh.done && !Sh.submitting && Sh.room && Sh.start != null) {
-      const liveMap = slotMapFor(Sh.room.id, Sh.date);
-      let conflict = false;
-      for (let t = Sh.start; t < Sh.end; t += STEP) {
-        const entry = liveMap.get(t);
-        if (entry && (!Sh.pendingId || entry.data?.id !== Sh.pendingId)) {
-          conflict = true;
-          break;
-        }
-      }
-      if (conflict) {
-        Sh.start = null; Sh.end = null;
-        toast('Slot yang dipilih baru sahaja diambil secara langsung. Sila pilih masa lain.', 'bad');
-      }
-    }
-
+    S.cloudState = 'live';
+    S.cloudError = '';
+    saveLocal();
     renderAll();
   } catch (e) {
-    S.schemaWarning = 'Tidak dapat mencapai pelayan Supabase. Semak URL dan sambungan internet.';
+    S.cloudState = 'error';
+    S.cloudError = e.message || 'Gagal berhubung dengan Supabase';
+    if (!silent) toast('Gagal menyegerak dengan Supabase.', 'bad');
     renderAll();
   }
 }
 
-/* --- Operasi Data (Supabase Atomik / LocalStorage) --- */
+/* --- Operasi Tulis (Supabase RPC / LocalStorage) --- */
 async function dbCreateBooking(payload) {
-  const id = payload.id || newUid('bk');
+  const id = newUid('bk');
+  const fallbackRef = nextRefCode();
   const createdAt = Date.now();
 
   if (S.mode === 'cloud' && S.sb) {
     const { data, error } = await S.sb.rpc('bf_create_booking', {
       p_id: id,
+      p_fallback_ref: fallbackRef,
       p_room: payload.room,
       p_date: payload.date,
       p_start: payload.start,
@@ -1433,31 +1164,24 @@ async function dbCreateBooking(payload) {
       p_created_at: createdAt
     });
     if (error) {
-      if (error.code === '23505' || /duplicate key/i.test(error.message || '')) {
-        const err = new Error('SLOT_TAKEN');
-        err.code = 'SLOT_TAKEN';
-        throw err;
+      if (String(error.message || '').includes('SLOT_TAKEN')) {
+        const err = new Error('SLOT_TAKEN'); err.code = 'SLOT_TAKEN'; throw err;
       }
       throw error;
     }
-    const mapped = mapBookingFromDb(data);
-    S.bookings = [mapped, ...S.bookings.filter(x => x.id !== mapped.id)];
-    return mapped;
+    const row = Array.isArray(data) ? data[0] : data;
+    const rec = row ? mapBooking(row) : { id, ref: fallbackRef, ...payload, note:'', createdAt };
+    if (!S.bookings.some(x => x.id === rec.id)) S.bookings.push(rec);
+    saveLocal();
+    return rec;
   } else {
     const map = slotMapFor(payload.room, payload.date);
     for (let t = payload.start; t < payload.end; t += STEP) {
       if (map.has(t)) {
-        const err = new Error('SLOT_TAKEN');
-        err.code = 'SLOT_TAKEN';
-        throw err;
+        const err = new Error('SLOT_TAKEN'); err.code = 'SLOT_TAKEN'; throw err;
       }
     }
-    const full = {
-      id, ref: nextLocalRefCode(), room: payload.room, date: payload.date,
-      start: payload.start, end: payload.end, name: payload.name, unit: payload.unit,
-      contactType: payload.contactType, contactValue: payload.contactValue,
-      purpose: payload.purpose, status: payload.status, note: '', createdAt
-    };
+    const full = { id, ref: fallbackRef, ...payload, note:'', createdAt };
     S.bookings.push(full);
     saveLocal();
     return full;
@@ -1473,6 +1197,30 @@ async function dbUpdateBookingStatus(b, status, note = '') {
     await syncFromSupabase();
   } else {
     S.bookings = S.bookings.map(x => x.id === b.id ? { ...x, status, note } : x);
+    saveLocal();
+  }
+}
+
+async function dbDeleteBooking(id) {
+  if (S.mode === 'cloud' && S.sb) {
+    const { error } = await S.sb.from('bf_bookings').delete().eq('id', id);
+    if (error) throw error;
+    await syncFromSupabase();
+  } else {
+    S.bookings = S.bookings.filter(x => x.id !== id);
+    saveLocal();
+  }
+}
+
+async function dbBulkDeleteBookings(ids) {
+  if (!ids.length) return;
+  if (S.mode === 'cloud' && S.sb) {
+    const { error } = await S.sb.from('bf_bookings').delete().in('id', ids);
+    if (error) throw error;
+    await syncFromSupabase();
+  } else {
+    const drop = new Set(ids);
+    S.bookings = S.bookings.filter(x => !drop.has(x.id));
     saveLocal();
   }
 }
@@ -1511,7 +1259,7 @@ async function dbAddBlock(blk) {
     const { error } = await S.sb.from('bf_blocks').insert({
       id, mode: blk.mode, date: blk.date || '', weekday: blk.weekday,
       start_min: blk.start, end_min: blk.end, room: blk.room,
-      reason: blk.reason || '', created_at: createdAt
+      reason: blk.reason, created_at: createdAt
     });
     if (error) throw error;
     await syncFromSupabase();
@@ -1532,27 +1280,36 @@ async function dbDeleteBlock(id) {
   }
 }
 
+async function dbSaveAnnouncements(list) {
+  S.announcements = list;
+  saveLocal();
+  if (S.mode === 'cloud' && S.sb) {
+    try {
+      await S.sb.from('bf_announcements').delete().neq('id', '_none_');
+      if (list.length) {
+        const rows = list.map((a, idx) => ({
+          id: a.id || newUid('ann'),
+          tag: a.tag || 'Makluman',
+          title: a.title,
+          body: a.body,
+          sort_order: idx + 1
+        }));
+        const { error } = await S.sb.from('bf_announcements').insert(rows);
+        if (error) S.schemaWarning = 'Makluman disimpan secara tempatan (jadual bf_announcements belum wujud).';
+        else S.schemaWarning = '';
+      }
+    } catch (e) {}
+  }
+}
+
 async function dbUpdateAdminPassword(newPwd) {
   const passwordHash = await sha256(newPwd);
   const creds = { username: S.adminCreds.username || 'admin', passwordHash };
   if (S.mode === 'cloud' && S.sb) {
-    const { error } = await S.sb.from('bf_settings').upsert({
-      key: 'admin', value: creds, updated_at: Date.now()
-    });
+    const { error } = await S.sb.from('bf_settings').upsert({ key: 'admin', value: creds });
     if (error) throw error;
   }
   S.adminCreds = creds;
-  saveLocal();
-}
-
-async function dbSaveAnnouncements(items) {
-  if (S.mode === 'cloud' && S.sb) {
-    const { error } = await S.sb.from('bf_settings').upsert({
-      key: 'announcements', value: { items }, updated_at: Date.now()
-    });
-    if (error) throw error;
-  }
-  S.announcements = items;
   saveLocal();
 }
 
@@ -1562,7 +1319,7 @@ function getHolidayOn(roomId, dateStr) {
     dateStr >= x.startDate && dateStr <= x.endDate && (x.room === 'all' || x.room === roomId)
   ) || null;
 }
-function getAnyHolidayToday(dateStr) {
+function getAnyHolidayOn(dateStr) {
   return S.holidays.find(x => dateStr >= x.startDate && dateStr <= x.endDate && x.room === 'all') || null;
 }
 function getBlocksOn(roomId, dateStr) {
@@ -1622,7 +1379,7 @@ function toast(msg, kind = 'ok') {
   if (openDlg) host = openDlg.querySelector('.toasts') || host;
   const t = h('div', { class:'toast' + (kind === 'bad' ? ' bad' : ''), role:'status' }, kind === 'bad' ? ic('x', 16) : ic('check', 16), msg);
   host.append(t);
-  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 360); }, 3600);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 360); }, 3500);
 }
 
 /* ================= 7. HEADER & NAVIGASI ================= */
@@ -1642,13 +1399,12 @@ function renderChrome() {
     tabs.append(h('button', {
       type:'button', class:'tab', 'aria-current': S.view === id ? 'page' : null,
       onClick: () => go(id)
-    }, ic(icon, 18), label, (id === 'admin' && pendCount) ? h('span', { class:'bdg' }, String(pendCount)) : null));
+    }, ic(icon, 17), label, (id === 'admin' && pendCount) ? h('span', { class:'bdg' }, String(pendCount)) : null));
   });
   placeInd();
 
   const tools = $('#tools'); tools.replaceChildren();
 
-  // Butang Tukar Tema Gelap/Cerah
   tools.append(h('button', {
     type:'button', class:'icon-btn',
     'aria-label': S.theme === 'dark' ? 'Tukar ke Mod Cerah' : 'Tukar ke Mod Gelap',
@@ -1661,7 +1417,6 @@ function renderChrome() {
     }
   }, ic(S.theme === 'dark' ? 'sun' : 'moon', 18)));
 
-  // Butang Admin / Log Keluar
   if (S.isAdmin) {
     tools.append(
       h('span', { class:'adm-pill' }, h('span', { class:'av' }, 'A'), h('span', { class:'txt' }, 'Admin')),
@@ -1683,10 +1438,8 @@ function placeInd() {
 }
 
 let slideTimer = null;
-let noticeTimer = null;
 function stopAutoSlide() {
   if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
-  if (noticeTimer) { clearInterval(noticeTimer); noticeTimer = null; }
 }
 function startAutoSlide() {
   stopAutoSlide();
@@ -1695,35 +1448,6 @@ function startAutoSlide() {
     if (S.view !== 'home' || document.hidden || $('#sheet').open || $('#loginSheet').open) return;
     setHeroSlide((S.ui.heroSlide + 1) % ROOMS.length);
   }, 6000);
-  const annCount = (S.announcements.length ? S.announcements : DEFAULT_ANNOUNCEMENTS).length;
-  if (annCount > 1) {
-    noticeTimer = setInterval(() => {
-      if (S.view !== 'home' || document.hidden || $('#sheet').open || $('#loginSheet').open) return;
-      setNoticeSlide((S.ui.noticeSlide + 1) % annCount);
-    }, 5500);
-  }
-}
-function setNoticeSlide(idx) {
-  const list = S.announcements.length ? S.announcements : DEFAULT_ANNOUNCEMENTS;
-  if (!list.length) return;
-  S.ui.noticeSlide = (idx + list.length) % list.length;
-  const track = $('#noticeTrack');
-  if (track) {
-    track.style.transform = `translate3d(-${S.ui.noticeSlide * 100}%,0,0)`;
-    Array.from(track.children).forEach((el, i) => el.classList.toggle('is-active', i === S.ui.noticeSlide));
-    document.querySelectorAll('.notice-dot').forEach((d, i) => {
-      const on = i === S.ui.noticeSlide;
-      d.setAttribute('aria-selected', String(on));
-      if (on) { d.style.animation = 'none'; void d.offsetWidth; d.style.animation = ''; }
-    });
-  }
-  if (noticeTimer) clearInterval(noticeTimer);
-  if (S.view === 'home' && list.length > 1) {
-    noticeTimer = setInterval(() => {
-      if (S.view !== 'home' || document.hidden || $('#sheet').open || $('#loginSheet').open) return;
-      setNoticeSlide((S.ui.noticeSlide + 1) % list.length);
-    }, 5500);
-  }
 }
 function setHeroSlide(idx) {
   S.ui.heroSlide = (idx + ROOMS.length) % ROOMS.length;
@@ -1736,7 +1460,6 @@ function setHeroSlide(idx) {
       d.setAttribute('aria-selected', String(on));
       if (on) { d.style.animation = 'none'; void d.offsetWidth; d.style.animation = ''; }
     });
-    document.querySelectorAll('.sc-mini').forEach((m, i) => m.classList.toggle('on', i === S.ui.heroSlide));
   }
   if (slideTimer) clearInterval(slideTimer);
   if (S.view === 'home') {
@@ -1749,7 +1472,13 @@ function setHeroSlide(idx) {
 
 function go(v) {
   if (v === 'admin' && !S.isAdmin) v = 'home';
-  S.view = v; S.animUntil = Date.now() + 900; S.ui.rejecting = null; S.ui.confirmId = null;
+  S.view = v; S.animUntil = Date.now() + 900;
+  S.ui.rejecting = null; S.ui.confirmId = null; S.ui.deleteId = null; S.ui.bulkClearConfirm = false;
+  if (v === 'check') {
+    S.ui.checkSearched = false;
+    S.ui.checkErr = '';
+  }
+  clearFocusOverlay();
   renderAll();
   window.scrollTo({ top:0, behavior:'smooth' });
 }
@@ -1757,18 +1486,15 @@ const riseEl = (el, n) => { if (Date.now() < S.animUntil) { el.classList.add('ri
 
 function renderAll() {
   renderChrome();
-  stopAutoSlide();
   const view = $('#view');
-  let node;
-  if (S.view === 'home') node = viewHome();
-  else if (S.view === 'rooms') node = viewRooms();
-  else if (S.view === 'today') node = viewToday();
-  else if (S.view === 'check') node = viewCheck();
-  else if (S.view === 'admin' && S.isAdmin) node = viewAdmin();
-  else node = viewHome();
+  const node = S.view === 'home' ? viewHome()
+    : (S.view === 'rooms' ? viewRooms()
+    : (S.view === 'today' ? viewToday()
+    : (S.view === 'check' ? viewCheck()
+    : (S.view === 'admin' && S.isAdmin ? viewAdmin() : viewHome()))));
   view.replaceChildren(node);
-  if (S.view === 'home') startAutoSlide();
-  if ($('#sheet').open && !Sh.done && !Sh.submitting) {
+  if (S.view === 'home') startAutoSlide(); else stopAutoSlide();
+  if ($('#sheet').open && !Sh.done) {
     renderSheetCal(); renderSheetSlots(); renderSheetSched(); renderSheetFoot();
   }
 }
@@ -1777,7 +1503,6 @@ function renderAll() {
 function viewHome() {
   const root = h('div', null), t = todayStr(), activeIdx = S.ui.heroSlide % ROOMS.length;
   const notices = S.announcements.length ? S.announcements : DEFAULT_ANNOUNCEMENTS;
-  const nIdx = S.ui.noticeSlide % notices.length;
 
   if (S.schemaWarning && S.isAdmin) {
     root.append(h('div', { class:'warn-banner', style:{ marginTop:'16px' } }, ic('cloud', 18), S.schemaWarning));
@@ -1785,54 +1510,32 @@ function viewHome() {
 
   root.append(riseEl(h('section', { class:'home-head' },
     h('div', null,
-      h('span', { class:'home-school' }, ic('shield', 14), 'SK Dato Sharif Hamid'),
       h('h1', null, 'Tempah dulu. ', h('span', { class:'grad' }, 'Siapa cepat, dia dapat.'))),
     h('span', { class:'sub-date' }, ic('calendar', 15), dLong(t))
   ), 0));
 
-  // Kad Makluman Bergerak (Sliding Apple iOS Style)
+  // Makluman Bergerak Sliding Forever (Infinite Seamless Marquee)
   if (notices.length) {
-    let nTouchX = 0;
-    const nSlides = notices.map((item, i) => {
+    const base = [...notices];
+    while (base.length < 3) base.push(...notices);
+    const loopItems = [...base, ...base];
+    const durSec = Math.max(22, base.length * 11);
+
+    const makeNoticeItem = item => {
       const tLow = String(item.tag || '').toLowerCase();
       const tCls = tLow.includes('penting') ? 'imp' : (tLow.includes('jadual') ? 'sch' : '');
-      return h('div', { class:`notice-slide${i === nIdx ? ' is-active' : ''}` },
-        h('div', { class:'notice-main' },
-          h('div', { class:'notice-meta' },
-            h('span', { class:`notice-tag ${tCls}` }, item.tag || 'Makluman'),
-            item.updatedAt ? h('span', { class:'notice-date' }, dShort(ymd(new Date(Number(item.updatedAt))))) : null),
-          h('h3', { class:'notice-title' }, item.title),
-          h('p', { class:'notice-body' }, item.body))
+      return h('div', { class:'notice-item' },
+        h('span', { class:`notice-tag ${tCls}` }, item.tag || 'Makluman'),
+        h('span', { class:'notice-title' }, item.title),
+        h('span', { class:'notice-sep', 'aria-hidden':'true' }, '•'),
+        h('span', { class:'notice-body' }, item.body)
       );
-    });
+    };
 
-    const nViewport = h('div', {
-      class:'notice-viewport',
-      onTouchstart(e) { nTouchX = e.touches[0].clientX; if (noticeTimer) clearInterval(noticeTimer); },
-      onTouchend(e) {
-        const dx = e.changedTouches[0].clientX - nTouchX;
-        if (Math.abs(dx) > 36) setNoticeSlide(dx < 0 ? S.ui.noticeSlide + 1 : S.ui.noticeSlide - 1);
-        else startAutoSlide();
-      }
-    }, h('div', { class:'notice-track', id:'noticeTrack', style:{ transform:`translate3d(-${nIdx * 100}%,0,0)` } }, nSlides));
-
-    const nCtrl = notices.length > 1
-      ? h('div', { class:'notice-ctrl' },
-          h('div', { class:'notice-dots', role:'tablist', 'aria-label':'Pilih makluman' }, notices.map((_, i) =>
-            h('button', {
-              type:'button', class:'notice-dot', role:'tab',
-              'aria-label':`Makluman ${i + 1}`, 'aria-selected':String(i === nIdx),
-              onClick:() => setNoticeSlide(i)
-            }))),
-          h('button', { type:'button', class:'notice-nav', 'aria-label':'Makluman sebelumnya', onClick:() => setNoticeSlide(S.ui.noticeSlide - 1) }, ic('left', 14)),
-          h('button', { type:'button', class:'notice-nav', 'aria-label':'Makluman seterusnya', onClick:() => setNoticeSlide(S.ui.noticeSlide + 1) }, ic('right', 14)))
-      : null;
-
-    root.append(riseEl(h('section', { class:'notice-wrap', 'aria-label':'Makluman Sekolah' },
-      h('div', { class:'notice-top' },
-        h('span', { class:'notice-lbl' }, h('span', { class:'pulse-dot' }), 'Makluman'),
-        nCtrl),
-      nViewport
+    root.append(riseEl(h('section', { class:'notice-wrap', 'aria-label':'Makluman' },
+      h('div', { class:'notice-badge' }, h('span', { class:'pulse-dot' }), 'Makluman'),
+      h('div', { class:'notice-marquee' },
+        h('div', { class:'notice-belt', style:{ '--marquee-dur':`${durSec}s` } }, loopItems.map(makeNoticeItem)))
     ), 1));
   }
 
@@ -1840,16 +1543,14 @@ function viewHome() {
     const st = roomStatusNow(r), tl = cardMiniTimeline(r);
     return h('article', { class:`sc-slide${i === activeIdx ? ' is-active' : ''}` },
       h('div', { class:'sc-media' },
-        h('img', { src:IMG[r.id], alt:r.name, width:640, height:400 }),
+        roomArt(r.id, r.name),
         h('span', { class:`st ${st.cls}` }, h('i'), st.txt)),
       h('div', { class:'sc-info' },
-        h('span', { class:'sc-tag' }, `Fasiliti 0${i + 1} / 0${ROOMS.length}`),
         h('h2', null, r.name),
         h('p', null, tl.cap),
         h('div', { class:'gear' }, r.gear.map(g => h('span', { class:'chip' }, ic(g.i, 15), h('b', null, String(g.n)), g.t))),
         h('div', { class:'sc-act' },
-          h('button', { type:'button', class:'btn primary', onClick:() => openBookingSheet(r.id) }, ic('calendar', 17), 'Tempah Sekarang'),
-          h('button', { type:'button', class:'btn ghost', onClick:() => go('today') }, ic('clock', 16), 'Lihat Jadual'))));
+          h('button', { type:'button', class:'btn primary', onClick:() => openBookingSheet(r.id) }, ic('calendar', 17), 'Tempah'))));
   });
 
   let touchStartX = 0;
@@ -1865,7 +1566,7 @@ function viewHome() {
     h('div', { class:'sc-track', id:'scTrack', style:{ transform:`translate3d(-${activeIdx * 100}%,0,0)` } }, slides)
   );
 
-  const dots = h('div', { class:'sc-dots', role:'tablist', 'aria-label':'Pilih fasiliti' }, ROOMS.map((r, i) =>
+  const dots = h('div', { class:'sc-dots', role:'tablist', 'aria-label':'Pilih bilik' }, ROOMS.map((r, i) =>
     h('button', {
       type:'button', class:'sc-dot', role:'tab',
       'aria-label':r.name, 'aria-selected':String(i === activeIdx),
@@ -1874,25 +1575,14 @@ function viewHome() {
   ));
 
   const arrows = h('div', { class:'sc-arrows' },
-    h('button', { type:'button', class:'icon-btn', 'aria-label':'Fasiliti sebelumnya', onClick:() => setHeroSlide(S.ui.heroSlide - 1) }, ic('left', 18)),
-    h('button', { type:'button', class:'icon-btn', 'aria-label':'Fasiliti seterusnya', onClick:() => setHeroSlide(S.ui.heroSlide + 1) }, ic('right', 18))
+    h('button', { type:'button', class:'icon-btn', 'aria-label':'Bilik sebelumnya', onClick:() => setHeroSlide(S.ui.heroSlide - 1) }, ic('left', 18)),
+    h('button', { type:'button', class:'icon-btn', 'aria-label':'Bilik seterusnya', onClick:() => setHeroSlide(S.ui.heroSlide + 1) }, ic('right', 18))
   );
 
   root.append(riseEl(h('section', { class:'showcase' },
     viewport,
     h('div', { class:'sc-bar' }, dots, arrows)
   ), 2));
-
-  // Kad pemilih pantas 3 fasiliti di bawah showcase
-  root.append(riseEl(h('div', { class:'sc-pills' }, ROOMS.map((r, i) => {
-    const st = roomStatusNow(r);
-    return h('button', {
-      type:'button', class:`sc-mini${i === activeIdx ? ' on' : ''}`,
-      onClick:() => setHeroSlide(i)
-    },
-      h('div', null, h('b', null, r.name), h('span', null, st.txt)),
-      ic('right', 16));
-  })), 3));
 
   return root;
 }
@@ -1917,15 +1607,16 @@ function cardMiniTimeline(r) {
 }
 
 function viewRooms() {
-  const root = h('div', null), t = todayStr(), holAll = getAnyHolidayToday(t);
+  const root = h('div', null), t = todayStr();
 
-  if (S.schemaWarning && S.isAdmin) {
-    root.append(h('div', { class:'warn-banner', style:{ marginTop:'16px' } }, ic('cloud', 18), S.schemaWarning));
+  if (S.isAdmin && S.mode === 'cloud' && S.cloudState === 'needs_sql') {
+    root.append(h('div', { class:'warn-banner', style:{ marginTop:'16px' } },
+      h('span', null, 'Jadual Supabase belum dicipta.'),
+      h('button', { type:'button', class:'btn primary sm', onClick:() => { S.view = 'admin'; S.ui.admTab = 'settings'; renderAll(); } }, 'Buka Tetapan')));
   }
 
   root.append(riseEl(h('div', { class:'page-h' },
-    h('div', null, h('h2', null, 'Tempah Bilik')),
-    holAll ? h('span', { class:'lv' }, h('span', { class:'rd' }), `Cuti: ${holAll.title}`) : null
+    h('div', null, h('h2', null, 'Tempah Bilik'), h('p', null, dLong(t)))
   ), 0));
 
   root.append(h('div', { class:'rooms' }, ROOMS.map((r, idx) => {
@@ -1935,38 +1626,39 @@ function viewRooms() {
       class:'room',
       onPointermove(e) { const b = this.getBoundingClientRect(); this.style.setProperty('--mx', `${e.clientX - b.left}px`); this.style.setProperty('--my', `${e.clientY - b.top}px`); }
     },
-      h('div', { class:'pic' }, h('img', { src:IMG[r.id], alt:`Ilustrasi ${r.name}`, width:640, height:400 }), h('span', { class:`st ${st.cls}` }, h('i'), st.txt)),
+      h('div', { class:'pic' }, roomArt(r.id, r.name), h('span', { class:`st ${st.cls}` }, h('i'), st.txt)),
       h('div', { class:'rbody' },
-        h('div', null, h('h2', null, r.name)),
+        h('div', null, h('h2', null, r.name), h('p', null, r.blurb)),
         gear,
         h('div', { class:'tl' },
           h('div', { class:'tl-h' }, h('span', null, 'Jadual hari ini'), h('span', null, tl.cap)),
           h('div', { class:'tbar' }, tl.segs),
           h('div', { class:'tl-x' }, h('span', null, '07:00'), h('span', null, '12:00'), h('span', null, '17:00'))),
         h('div', { class:'rfoot' },
-          h('button', { type:'button', class:'btn primary', onClick:() => openBookingSheet(r.id) }, ic('calendar', 17), 'Tempah Bilik'))));
+          h('button', { type:'button', class:'btn primary', onClick:() => openBookingSheet(r.id) }, ic('calendar', 17), 'Tempah'))));
     return riseEl(card, 1 + idx);
   })));
   return root;
 }
 
-/* ================= 9. PAPARAN 3: TAB JADUAL (SELANG 30 MINIT) ================= */
+/* ================= 9A. PAPARAN 3: TAB JADUAL (GARIS MASA SELANG 30 MINIT) ================= */
 function viewToday() {
-  const root = h('div', null), today = todayStr(), t = S.ui.schedDate || today, isToday = t === today;
-  const holAll = getAnyHolidayToday(t), wk = isWeekend(t), nm = nowMin();
+  const root = h('div', null);
+  if (!S.ui.schedDate) S.ui.schedDate = todayStr();
+  const t = S.ui.schedDate, isToday = t === todayStr();
+  const holAll = getAnyHolidayOn(t), wk = isWeekend(t), nm = nowMin();
   const clockStr = `${pad(new Date().getHours())}:${pad(new Date().getMinutes())}`;
   const dayLabel = holAll ? `Hari Cuti Rasmi — ${holAll.title}` : (wk ? 'Hujung Minggu' : '07:00 – 17:00');
 
   root.append(riseEl(h('div', { class:'page-h' },
-    h('div', null,
-      h('h2', null, isToday ? 'Jadual' : `Jadual · ${dShort(t)}`),
-      h('p', null, `${dLong(t)} · ${dayLabel}`)),
+    h('div', null, h('h2', null, 'Jadual'), h('p', null, `${dLong(t)} · ${dayLabel}`)),
     h('div', { style:{ display:'flex', flexWrap:'wrap', gap:'8px', alignItems:'center' } },
       h('input', {
-        class:'inp', type:'date', value:t, 'aria-label':'Pilih tarikh jadual',
-        style:{ width:'auto', minHeight:'42px', padding:'6px 14px', fontSize:'.86rem' },
+        class:'inp', type:'date', style:{ width:'auto', minHeight:'40px', padding:'6px 12px' },
+        value:t, 'aria-label':'Pilih tarikh jadual',
         onChange() { if (this.value) { S.ui.schedDate = this.value; renderAll(); } }
-      })
+      }),
+      isToday ? h('span', { class:'lv tabular', style:{ display:'inline-flex', alignItems:'center', gap:'6px', padding:'8px 14px', borderRadius:'999px', background:'var(--glass-strong)', border:'1px solid var(--line)', fontSize:'.82rem', fontWeight:700 } }, ic('clock', 15), clockStr) : null
     )
   ), 0));
 
@@ -1974,120 +1666,95 @@ function viewToday() {
     root.append(h('div', { class:'hol-banner' }, ic('calendar', 20), `Hari Cuti Rasmi Sekolah: ${holAll.title}. Semua bilik ditutup pada tarikh ini.`));
   }
 
-  const freeNow = ROOMS.filter(r => roomStatusNow(r).cls === 'free').length;
+  const freeNow = isToday ? ROOMS.filter(r => roomStatusNow(r).cls === 'free').length : ROOMS.filter(r => !wk && !getHolidayOn(r.id, t)).length;
   const appOnDate = S.bookings.filter(b => b.date === t && b.status === 'approved').length;
   const blkOnDate = ROOMS.reduce((acc, r) => acc + (getHolidayOn(r.id, t) ? 1 : getBlocksOn(r.id, t).length), 0);
 
   root.append(riseEl(h('div', { class:'stats' },
-    h('div', { class:'stat' }, h('b', null, String(freeNow)), h('span', null, 'Bilik kosong sekarang')),
-    h('div', { class:'stat' }, h('b', null, String(appOnDate)), h('span', null, isToday ? 'Sesi diluluskan hari ini' : 'Sesi diluluskan tarikh ini')),
-    h('div', { class:'stat' }, h('b', null, String(blkOnDate)), h('span', null, isToday ? 'Sekatan / Cuti hari ini' : 'Sekatan / Cuti tarikh ini'))
+    h('div', { class:'stat' }, h('b', null, String(freeNow)), h('span', null, isToday ? 'Bilik kosong sekarang' : 'Bilik beroperasi')),
+    h('div', { class:'stat' }, h('b', null, String(appOnDate)), h('span', null, 'Sesi diluluskan')),
+    h('div', { class:'stat' }, h('b', null, String(blkOnDate)), h('span', null, 'Sekatan / Cuti'))
   ), 1));
 
-  // Garis Masa Terperinci Mengikut Selang 30 Minit (07:00 - 17:00)
-  const span = DAY_END - DAY_START;
-  const showNeedle = isToday && !wk && nm >= DAY_START && nm <= DAY_END;
-  const needlePct = ((nm - DAY_START) / span) * 100;
-  const slotMins = [];
-  for (let m = DAY_START; m < DAY_END; m += STEP) slotMins.push(m);
+  // Jadual Garis Masa Terperinci Mengikut Selang 30 Minit (07:00 - 17:00 = 20 slot)
+  const slots = [];
+  for (let m = DAY_START; m < DAY_END; m += STEP) slots.push(m);
 
-  const headRow = h('div', { class:'tl-row-30' },
-    h('div', { class:'tl-sticky', style:{ fontSize:'.75rem', fontWeight:700, color:'var(--fg-3)', textTransform:'uppercase', letterSpacing:'.04em' } }, 'Bilik / Masa'),
-    h('div', { class:'tl-head-grid' }, slotMins.map(m =>
-      h('div', { class:`tl-head-cell${m % 60 === 30 ? ' half' : ''}` }, fm(m), h('span', null, fm(m + STEP)))
-    ))
+  const headRow = h('div', { class:'tl-row head' },
+    h('div', { class:'tl-sticky' }, h('strong', null, 'Bilik / Masa'), h('small', null, 'Selang 30 minit')),
+    slots.map(m => {
+      const isNowCol = isToday && !wk && nm >= m && nm < m + STEP;
+      return h('div', { class:`tl-th${isNowCol ? ' now-col' : ''}` }, fm(m), h('br'), fm(m + STEP));
+    })
   );
 
   const rows = ROOMS.map(r => {
     const hol = getHolidayOn(r.id, t);
     const blks = getBlocksOn(r.id, t);
     const apps = getApprovedBookingsOn(r.id, t);
-    const track = h('div', { class:'tl-track-30' });
+    const subTxt = isToday ? roomStatusNow(r).txt : (hol ? 'Cuti' : (wk ? 'Hujung minggu' : `${apps.length} sesi`));
 
-    // Sel latar belakang setiap 30 minit (boleh diklik untuk terus menempah jika kosong)
-    slotMins.forEach(m => {
+    const cells = slots.map(m => {
+      const isNowCol = isToday && !wk && nm >= m && nm < m + STEP;
       const past = isPastSlot(t, m);
-      const isOccupied = !!hol || wk || blks.some(b => m >= b.start && m < b.end) || apps.some(b => m >= b.start && m < b.end);
-      const canClick = !past && !isOccupied;
-      track.append(h('button', {
-        type:'button',
-        class:`tl-cell${m % 60 === 30 ? ' half' : ''}${past ? ' past' : ''}`,
-        disabled: canClick ? null : true,
-        title: canClick ? `Kosong (${fm(m)}–${fm(m + STEP)}) · Klik untuk tempah ${r.name}` : `${fm(m)}–${fm(m + STEP)}`,
-        onClick: canClick ? () => openBookingSheet(r.id, t, m) : null
-      }));
+      if (hol) {
+        return h('div', { class:'tl-cell hol', title:`Cuti: ${hol.title}` }, h('span', null, 'Cuti'));
+      }
+      const blk = blks.find(b => m >= b.start && m < b.end);
+      if (blk) {
+        return h('div', { class:`tl-cell blk${isNowCol ? ' now-col' : ''}`, title:`Dikosongkan (${fm(blk.start)}–${fm(blk.end)}): ${blk.reason}` },
+          h('span', null, blk.reason || 'Sekat'));
+      }
+      const app = apps.find(b => m >= b.start && m < b.end);
+      if (app) {
+        return h('div', { class:`tl-cell app${isNowCol ? ' now-col' : ''}`, title:`${app.name}${app.unit ? ' (' + app.unit + ')' : ''} • ${fm(app.start)}–${fm(app.end)} — ${app.purpose}` },
+          h('span', null, app.name.replace(/^(Cikgu|En\.|Pn\.|Ustaz|Ustazah)\s+/i, '')));
+      }
+      const canBook = !wk && !past;
+      return h('div', {
+        class:`tl-cell free${past ? ' past' : ''}${isNowCol ? ' now-col' : ''}`,
+        title: canBook ? `Kosong (${fm(m)}–${fm(m + STEP)}). Klik untuk tempah.` : `${fm(m)}–${fm(m + STEP)}`,
+        onClick: canBook ? () => openBookingSheet(r.id, t, m) : null
+      }, canBook ? h('span', { style:{ opacity:'.35' } }, '+') : null);
     });
 
-    if (hol) {
-      track.append(h('div', { class:'tl-ev hol', title:`Cuti: ${hol.title}` }, h('b', null, `Cuti: ${hol.title}`), h('small', null, '07:00 – 17:00')));
-    } else {
-      blks.forEach(blk => {
-        const s = Math.max(DAY_START, blk.start), e = Math.min(DAY_END, blk.end);
-        const l = ((s - DAY_START) / span) * 100, w = ((e - s) / span) * 100;
-        if (w > 0) {
-          track.append(h('div', {
-            class:'tl-ev blk',
-            style:{ left:`calc(${l}% + 2px)`, width:`calc(${w}% - 4px)` },
-            title:`Dikosongkan Admin: ${blk.reason || 'Dikosongkan'} (${fm(blk.start)}–${fm(blk.end)})`
-          }, h('b', null, blk.reason || 'Dikosongkan'), h('small', null, `${fm(blk.start)}–${fm(blk.end)}`)));
-        }
-      });
-      apps.forEach(bk => {
-        const s = Math.max(DAY_START, bk.start), e = Math.min(DAY_END, bk.end);
-        const l = ((s - DAY_START) / span) * 100, w = ((e - s) / span) * 100;
-        if (w > 0) {
-          track.append(h('div', {
-            class:'tl-ev app',
-            style:{ left:`calc(${l}% + 2px)`, width:`calc(${w}% - 4px)` },
-            title:`${bk.name}${bk.unit ? ' · ' + bk.unit : ''} — ${bk.purpose} (${fm(bk.start)}–${fm(bk.end)})`
-          }, h('b', null, bk.name), h('small', null, `${fm(bk.start)}–${fm(bk.end)}`)));
-        }
-      });
-      if (showNeedle) track.append(h('div', { class:'tline-needle', style:{ left:`${needlePct}%` }, title:`Sekarang: ${clockStr}` }));
-    }
-
-    return h('div', { class:'tl-row-30' },
-      h('div', { class:'tl-sticky' }, h('div', { class:'tline-lbl' }, r.name, h('small', null, roomStatusNow(r).txt))),
-      h('div', { class:'tl-track-wrap' }, track));
+    return h('div', { class:'tl-row' },
+      h('div', { class:'tl-sticky' }, h('strong', null, r.name), h('small', null, subTxt)),
+      cells
+    );
   });
 
   root.append(riseEl(h('section', { class:'panel' },
-    h('h3', null, isToday ? 'Garis Masa Terperinci (Selang 30 Minit)' : `Garis Masa Terperinci · ${dShort(t)}`),
-    h('p', null, 'Paparan slot setiap 30 minit bermula 07:00 hingga 17:00. Ketik mana-mana kotak kosong untuk terus menempah slot tersebut.'),
+    h('h3', { style:{ marginBottom:'14px' } }, isToday ? 'Garis Masa' : `Garis Masa · ${dShort(t)}`),
     h('div', { class:'tl-scroll' }, h('div', { class:'tl-board' }, headRow, rows)),
     h('div', { class:'tl-legend' },
-      h('span', null, h('i'), 'Kosong (klik untuk tempah)'),
+      h('span', null, h('i'), 'Kosong (Klik untuk tempah)'),
       h('span', null, h('i', { class:'app' }), 'Diluluskan'),
       h('span', null, h('i', { class:'blk' }), 'Dikosongkan Admin'),
-      h('span', null, h('i', { class:'hol' }), 'Cuti'),
-      showNeedle ? h('span', null, h('i', { class:'now' }), `Sekarang (${clockStr})`) : null)
+      h('span', null, h('i', { class:'hol' }), 'Cuti'))
   ), 2));
 
-  // Penapis & Senarai Kronologi (TIADA status giliran/pending dipaparkan)
-  const filt = S.ui.todayFilter || 'all';
-  root.append(riseEl(h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'10px', marginBottom:'14px' } },
-    h('h3', { style:{ margin:0, fontSize:'1.05rem', letterSpacing:'-.015em' } }, isToday ? 'Senarai Sesi Hari Ini' : `Senarai Sesi · ${dShort(t)}`),
-    h('div', { class:'seg', role:'group', 'aria-label':'Tapis mengikut bilik' },
-      [['all', 'Semua Bilik'], ...ROOMS.map(r => [r.id, r.name])].map(([val, lbl]) =>
-        h('button', { type:'button', 'aria-pressed':String(filt === val), onClick:() => { S.ui.todayFilter = val; renderAll(); } }, lbl)))
-  ), 3));
+  // Penapis & Senarai Kronologi
+  const f = S.ui.todayFilter;
+  root.append(h('div', { style:{ display:'flex', justifyContent:'space-between', alignItems:'center', flexWrap:'wrap', gap:'12px', marginBottom:'14px' } },
+    h('h3', { style:{ margin:0, fontSize:'1.1rem' } }, 'Senarai Sesi Diluluskan & Masa Dikosongkan'),
+    h('div', { class:'seg', role:'group', 'aria-label':'Tapis bilik' },
+      [['all','Semua'], ['makmal','Makmal Komputer'], ['pusat','Pusat Sumber'], ['mesyuarat','Bilik Mesyuarat']].map(([val, lbl]) =>
+        h('button', { type:'button', 'aria-pressed':String(f === val), onClick:() => { S.ui.todayFilter = val; renderAll(); } }, lbl)))
+  ));
 
-  const targetRooms = filt === 'all' ? ROOMS : ROOMS.filter(r => r.id === filt);
+  const targetRooms = f === 'all' ? ROOMS : ROOMS.filter(r => r.id === f);
   const events = [];
   targetRooms.forEach(r => {
     const hol = getHolidayOn(r.id, t);
     if (hol) {
-      events.push({ kind:'hol', room:r, start:DAY_START, end:DAY_END, title:`Cuti: ${hol.title}`, sub:'Bilik ditutup sepanjang hari' });
+      events.push({ kind:'hol', room:r.name, start:DAY_START, end:DAY_END, title:'Cuti / Ditutup', sub:hol.title });
       return;
     }
-    getBlocksOn(r.id, t).forEach(blk => {
-      events.push({ kind:'block', room:r, start:blk.start, end:blk.end, title:'Dikosongkan Admin', sub:blk.reason || 'Sekatan masa oleh Admin' });
-    });
-    getApprovedBookingsOn(r.id, t).forEach(bk => {
-      events.push({ kind:'approved', room:r, start:bk.start, end:bk.end, bk });
-    });
+    getBlocksOn(r.id, t).forEach(b => events.push({ kind:'block', room:r.name, start:b.start, end:b.end, title:'Masa Dikosongkan Admin', sub:b.reason || 'Dikosongkan oleh pentadbir' }));
+    getApprovedBookingsOn(r.id, t).forEach(b => events.push({ kind:'approved', room:r.name, start:b.start, end:b.end, title:b.name + (b.unit ? ` · ${b.unit}` : ''), sub:b.purpose }));
   });
-  events.sort((a, b) => a.start - b.start || a.room.id.localeCompare(b.room.id));
+  events.sort((a, b) => a.start - b.start);
 
   if (!events.length) {
     root.append(riseEl(h('div', { class:'empty' },
@@ -2096,111 +1763,131 @@ function viewToday() {
       h('p', null, isToday
         ? 'Belum ada tempahan diluluskan atau sekatan masa untuk hari ini. Semua slot kosong sedia ditempah.'
         : `Belum ada tempahan diluluskan pada ${dShort(t)}.`),
-      h('button', { type:'button', class:'btn primary', onClick:() => go('rooms') }, ic('rooms', 16), 'Tempah Bilik')
-    ), 4));
+      h('button', { type:'button', class:'btn primary', onClick:() => go('rooms') }, ic('rooms', 16), 'Tempah')
+    ), 3));
   } else {
-    const d = parseD(t);
     root.append(riseEl(h('div', { class:'list' }, events.map(ev => {
-      if (ev.kind === 'approved') {
-        const b = ev.bk, st = isPastBooking(b) ? 'done' : 'approved';
-        return h('article', { class:'item' },
-          h('div', { class:'dbox' }, h('b', null, String(d.getDate())), h('span', null, MON[d.getMonth()])),
-          h('div', { class:'imain' },
-            h('div', { class:'itop' },
-              h('strong', null, ev.room.name),
-              h('span', { class:'tm' }, `${fm(b.start)} – ${fm(b.end)}`),
-              h('span', { class:`pill ${st}` }, STATUS_TXT[st])),
-            h('div', { class:'isub' }, h('strong', null, b.name), b.unit ? ` · ${b.unit}` : '', ' — ', b.purpose)),
-          h('div', { class:'iact' }, h('span', { class:'refcode' }, `#${b.ref}`)));
-      }
+      const pCls = ev.kind === 'approved' ? 'approved' : (ev.kind === 'block' ? 'block' : 'hol');
+      const pTxt = ev.kind === 'approved' ? 'Diluluskan' : (ev.kind === 'block' ? 'Dikosongkan Admin' : 'Cuti');
       return h('article', { class:'item' },
-        h('div', { class:'dbox' }, h('b', null, String(d.getDate())), h('span', null, MON[d.getMonth()])),
+        h('div', { class:'dbox' }, h('b', null, fm(ev.start)), h('span', null, fm(ev.end))),
         h('div', { class:'imain' },
-          h('div', { class:'itop' },
-            h('strong', null, ev.room.name),
-            h('span', { class:'tm' }, `${fm(ev.start)} – ${fm(ev.end)}`),
-            h('span', { class:`pill ${ev.kind === 'hol' ? 'hol' : 'block'}` }, ev.kind === 'hol' ? 'Cuti' : 'Dikosongkan')),
+          h('div', { class:'itop' }, h('strong', null, ev.room), h('span', { class:`pill ${pCls}` }, pTxt)),
           h('div', { class:'isub' }, ev.title),
           h('div', { class:'imeta' }, ev.sub)),
         h('div', { class:'iact' }));
-    })), 4));
+    })), 3));
   }
   return root;
 }
 
-/* ================= 9B. PAPARAN 4: TAB SEMAKAN (NO TELEFON / EMEL PENGGUNA SAHAJA) ================= */
+/* ================= 9B. PAPARAN 4: TAB SEMAKAN (KOSONG SEHINGGA CARIAN DITEKAN + CARIAN TARIKH) ================= */
 function viewCheck() {
   const root = h('div', null);
-  const myList = getMyBookings();
 
   root.append(riseEl(h('div', { class:'page-h' },
     h('div', null,
       h('h2', null, 'Semakan Status'),
-      h('p', null, 'Masukkan No. Telefon atau Emel yang digunakan semasa menempah.'))
+      h('p', null, 'Cari tempahan mengikut No. Telefon, Emel atau Tarikh.'))
   ), 0));
 
-  // Bar Semakan Menggunakan No. Telefon atau Emel
   const contactIn = h('input', {
     class:'inp', type:'text', maxlength:'80',
-    placeholder:'cth. 012-7845210 atau cikgu@moe-dl.edu.my',
-    value:S.ui.checkQuery || S.ui.checkContact || '',
+    placeholder:'No. Telefon atau Emel',
+    value:S.ui.checkQuery || '',
     onInput() { S.ui.checkQuery = this.value; S.ui.checkErr = ''; }
+  });
+
+  const dateIn = h('input', {
+    class:'inp inp-date', type:'date',
+    'aria-label':'Tarikh tempahan',
+    value:S.ui.checkDate || '',
+    onChange() { S.ui.checkDate = this.value; S.ui.checkErr = ''; }
   });
 
   root.append(riseEl(h('form', {
     class:'check-bar',
     onSubmit: async (e) => {
       e.preventDefault();
-      const raw = String(contactIn.value || '').trim();
-      if (!raw) { S.ui.checkErr = 'Sila masukkan No. Telefon atau Emel anda.'; renderAll(); return; }
-      const key = normContactKey(raw);
-      if (key.length < 5) { S.ui.checkErr = 'Sila masukkan No. Telefon atau Emel yang sah.'; renderAll(); return; }
-      if (S.mode === 'cloud') await syncFromSupabase(false);
-      const matches = S.bookings.filter(b => normContactKey(b.contactValue) === key);
-      if (!matches.length) {
-        S.ui.checkErr = `Tiada rekod tempahan ditemui untuk "${raw}".`;
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      clearFocusOverlay();
+      const rawContact = String(contactIn.value || '').trim();
+      const rawDate = String(dateIn.value || '').trim();
+      if (!rawContact && !rawDate) {
+        S.ui.checkErr = 'Sila masukkan No. Telefon / Emel atau pilih Tarikh.';
+        S.ui.checkSearched = false;
         renderAll();
         return;
       }
-      S.ui.checkContact = raw;
-      S.ui.checkQuery = raw;
+      if (rawContact && normContactKey(rawContact).length < 5) {
+        S.ui.checkErr = 'Sila masukkan No. Telefon atau Emel yang sah.';
+        S.ui.checkSearched = false;
+        renderAll();
+        return;
+      }
+      S.ui.checkQuery = rawContact;
+      S.ui.checkContact = rawContact;
+      S.ui.checkDate = rawDate;
       S.ui.checkErr = '';
-      rememberMyContact(raw);
-      matches.forEach(m => rememberMyRef(m.ref));
+      if (S.mode === 'cloud') await syncFromSupabase(false);
+      S.ui.checkSearched = true;
+      if (rawContact) rememberMyContact(rawContact);
       renderAll();
-      toast(`${matches.length} tempahan ditemui.`);
     }
   },
     contactIn,
-    h('button', { type:'submit', class:'btn primary' }, ic('search', 16), 'Semak Status')
+    dateIn,
+    h('button', { type:'submit', class:'btn primary' }, ic('search', 16), 'Cari')
   ), 1));
 
   if (S.ui.checkErr) {
     root.append(h('div', { class:'err', style:{ marginTop:'-10px', marginBottom:'14px', paddingLeft:'6px' } }, S.ui.checkErr));
   }
 
-  if (S.ui.checkContact) {
-    root.append(h('div', { class:'check-active' },
-      h('span', null, 'Menunjukkan tempahan bagi: ', h('strong', null, S.ui.checkContact)),
-      h('button', {
-        type:'button', class:'btn ghost sm', style:{ minHeight:'34px', padding:'4px 12px', fontSize:'.76rem' },
-        onClick: () => { S.ui.checkContact = ''; S.ui.checkQuery = ''; renderAll(); }
-      }, 'Tukar / Papar Semua Milik Saya')
-    ));
+  // Kosongkan semua paparan tempahan sehingga butang Cari ditekan
+  if (!S.ui.checkSearched) {
+    return root;
   }
 
-  if (!myList.length) {
+  const key = normContactKey(S.ui.checkContact);
+  const dateFilter = S.ui.checkDate;
+  const results = S.bookings.filter(b => {
+    const okContact = !key || normContactKey(b.contactValue) === key;
+    const okDate = !dateFilter || b.date === dateFilter;
+    return okContact && okDate;
+  }).sort((a, b) => b.createdAt - a.createdAt);
+
+  const summaryParts = [];
+  if (S.ui.checkContact) summaryParts.push(S.ui.checkContact);
+  if (dateFilter) summaryParts.push(dShort(dateFilter));
+
+  root.append(h('div', { class:'check-active' },
+    h('span', null, `${results.length} hasil carian: `, h('strong', null, summaryParts.join(' · '))),
+    h('button', {
+      type:'button', class:'btn ghost sm', style:{ minHeight:'34px', padding:'4px 12px', fontSize:'.76rem' },
+      onClick: () => {
+        S.ui.checkSearched = false;
+        S.ui.checkQuery = '';
+        S.ui.checkContact = '';
+        S.ui.checkDate = '';
+        S.ui.checkErr = '';
+        renderAll();
+      }
+    }, 'Kosongkan')
+  ));
+
+  if (!results.length) {
     root.append(riseEl(h('div', { class:'empty' },
       h('div', { class:'orb' }, ic('search', 28)),
       h('h3', null, 'Tiada rekod tempahan ditemui'),
-      h('p', null, 'Masukkan No. Telefon atau Emel yang anda gunakan semasa menempah untuk menyemak status kelulusan.'),
-      h('button', { type:'button', class:'btn primary', onClick:() => go('rooms') }, ic('calendar', 16), 'Tempah Bilik')
+      h('p', null, 'Semak semula No. Telefon, Emel atau Tarikh yang dimasukkan.'),
+      h('button', { type:'button', class:'btn primary', onClick:() => go('rooms') }, ic('calendar', 16), 'Tempah')
     ), 2));
     return root;
   }
 
   // Paparan Kad Kod Tempahan (Hijau = Diluluskan, Merah = Ditolak/Dibatalkan, Amber = Menunggu)
-  root.append(riseEl(h('div', { class:'pass-grid' }, myList.map(b => {
+  root.append(riseEl(h('div', { class:'pass-grid' }, results.map(b => {
     const r = ROOM_BY[b.room];
     const isGreen = b.status === 'approved';
     const isRed = b.status === 'rejected' || b.status === 'cancelled';
@@ -2274,14 +1961,23 @@ function adminBookingCard(b, queuePos) {
       h('span', { class:'imeta' }, 'Batalkan & buka semula slot?'),
       h('button', { type:'button', class:'btn bad sm', disabled:busy, onClick:() => handleAdminDecide(b, 'cancelled', 'Dibatalkan oleh admin') }, 'Ya, Batalkan'),
       h('button', { type:'button', class:'btn ghost sm', onClick:() => { S.ui.confirmId = null; renderAll(); } }, 'Kembali'));
+  } else if (S.ui.deleteId === b.id) {
+    act.append(
+      h('span', { class:'imeta' }, 'Padam rekod ini secara kekal?'),
+      h('button', { type:'button', class:'btn bad sm', disabled:busy, onClick:() => handleAdminDelete(b) }, ic('trash', 14), 'Ya, Padam'),
+      h('button', { type:'button', class:'btn ghost sm', onClick:() => { S.ui.deleteId = null; renderAll(); } }, 'Kembali'));
   } else {
     if (b.status === 'pending') {
       act.append(
         h('button', { type:'button', class:'btn good sm', disabled:busy, onClick:() => handleAdminDecide(b, 'approved', '') }, ic('check', 15), 'Lulus'),
-        h('button', { type:'button', class:'btn bad sm', disabled:busy, onClick:() => { S.ui.rejecting = b.id; S.ui.confirmId = null; renderAll(); } }, ic('x', 15), 'Tolak'));
+        h('button', { type:'button', class:'btn bad sm', disabled:busy, onClick:() => { S.ui.rejecting = b.id; S.ui.confirmId = null; S.ui.deleteId = null; renderAll(); } }, ic('x', 15), 'Tolak'));
     } else if (b.status === 'approved' && !isPastBooking(b)) {
-      act.append(h('button', { type:'button', class:'btn ghost sm', disabled:busy, onClick:() => { S.ui.confirmId = b.id; S.ui.rejecting = null; renderAll(); } }, 'Batalkan'));
+      act.append(h('button', { type:'button', class:'btn ghost sm', disabled:busy, onClick:() => { S.ui.confirmId = b.id; S.ui.rejecting = null; S.ui.deleteId = null; renderAll(); } }, 'Batalkan'));
     }
+    act.append(h('button', {
+      type:'button', class:'btn bad sm', disabled:busy, title:'Padam tempahan ini',
+      onClick:() => { S.ui.deleteId = b.id; S.ui.rejecting = null; S.ui.confirmId = null; renderAll(); }
+    }, ic('trash', 14), 'Padam'));
   }
   return h('article', { class:'item' },
     h('div', { class:'dbox' }, h('b', null, String(d.getDate())), h('span', null, MON[d.getMonth()])),
@@ -2292,7 +1988,7 @@ async function handleAdminDecide(b, status, note) {
   S.ui.busy[b.id] = true; renderAll();
   try {
     await dbUpdateBookingStatus(b, status, clamp(note, 140));
-    S.ui.rejecting = null; S.ui.confirmId = null;
+    S.ui.rejecting = null; S.ui.confirmId = null; S.ui.deleteId = null;
     toast(status === 'approved' ? `Tempahan #${b.ref} diluluskan.` : (status === 'rejected' ? `Tempahan #${b.ref} ditolak. Slot dibuka semula.` : `Tempahan #${b.ref} dibatalkan.`));
   } catch (e) {
     toast('Gagal mengemas kini status. Sila cuba lagi.', 'bad');
@@ -2301,11 +1997,38 @@ async function handleAdminDecide(b, status, note) {
   }
 }
 
+async function handleAdminDelete(b) {
+  S.ui.busy[b.id] = true; renderAll();
+  try {
+    await dbDeleteBooking(b.id);
+    removeMyRef(b.id, b.ref);
+    S.ui.deleteId = null;
+    toast(`Tempahan #${b.ref} telah dipadam.`);
+  } catch (e) {
+    toast('Gagal memadam tempahan. Sila cuba lagi.', 'bad');
+  } finally {
+    delete S.ui.busy[b.id]; renderAll();
+  }
+}
+
+async function handleAdminBulkClear(ids) {
+  if (!ids.length) return;
+  try {
+    await dbBulkDeleteBookings(ids);
+    S.ui.bulkClearConfirm = false;
+    toast(`${ids.length} rekod lama/ditolak telah dibersihkan.`);
+  } catch (e) {
+    toast('Gagal membersihkan rekod.', 'bad');
+  } finally {
+    renderAll();
+  }
+}
+
 function viewAdmin() {
   const root = h('div', null), tab = S.ui.admTab, queue = getPendingQueue();
 
   root.append(riseEl(h('div', { class:'page-h' },
-    h('div', null, h('h2', null, 'Portal Admin'), h('p', null, 'Urus giliran tempahan (First Come, First Serve), rekod, cuti dan tetapan sistem.')),
+    h('div', null, h('h2', null, 'Portal Admin'), h('p', null, 'Urus giliran tempahan (First Come, First Serve), cuti dan tetapan.')),
     h('div', { class:'seg', role:'group', 'aria-label':'Sub-tab Admin' },
       [['queue', `Status Giliran (${queue.length})`], ['all', 'Semua Rekod'], ['schedule', 'Cuti & Masa Dikosongkan'], ['settings', 'Tetapan']].map(([val, lbl]) =>
         h('button', { type:'button', 'aria-pressed':String(tab === val), onClick:() => { S.ui.admTab = val; renderAll(); } }, lbl)))
@@ -2326,13 +2049,28 @@ function viewAdmin() {
   /* --- SUB-TAB 2: SEMUA REKOD --- */
   else if (tab === 'all') {
     const f = S.ui;
-    root.append(h('div', { class:'filters' },
+    const clearableIds = S.bookings
+      .filter(b => b.status === 'rejected' || b.status === 'cancelled' || isPastBooking(b))
+      .map(b => b.id);
+
+    root.append(h('div', { class:'filters', style:{ alignItems:'center' } },
       h('select', { class:'inp', style:{ maxWidth:'240px' }, onChange() { f.fRoom = this.value; renderAll(); } },
         h('option', { value:'all', selected:f.fRoom === 'all' ? true : null }, 'Semua bilik'),
         ROOMS.map(r => h('option', { value:r.id, selected:f.fRoom === r.id ? true : null }, r.name))),
       h('select', { class:'inp', style:{ maxWidth:'210px' }, onChange() { f.fStatus = this.value; renderAll(); } },
         [['all','Semua status'], ['pending','Menunggu'], ['approved','Diluluskan'], ['rejected','Ditolak'], ['cancelled','Dibatalkan']].map(([v, l]) =>
-          h('option', { value:v, selected:f.fStatus === v ? true : null }, l)))
+          h('option', { value:v, selected:f.fStatus === v ? true : null }, l))),
+      clearableIds.length ? (
+        S.ui.bulkClearConfirm
+          ? h('div', { style:{ display:'flex', gap:'8px', alignItems:'center', marginLeft:'auto', flexWrap:'wrap' } },
+              h('span', { class:'imeta', style:{ margin:0 } }, `Padam ${clearableIds.length} rekod lama/batal?`),
+              h('button', { type:'button', class:'btn bad sm', onClick:() => handleAdminBulkClear(clearableIds) }, ic('trash', 14), 'Ya, Bersihkan'),
+              h('button', { type:'button', class:'btn ghost sm', onClick:() => { S.ui.bulkClearConfirm = false; renderAll(); } }, 'Batal'))
+          : h('button', {
+              type:'button', class:'btn bad sm', style:{ marginLeft:'auto' },
+              onClick:() => { S.ui.bulkClearConfirm = true; renderAll(); }
+            }, ic('trash', 14), `Bersihkan Rekod Lama/Batal (${clearableIds.length})`)
+      ) : null
     ));
     const rows = S.bookings.filter(b => (f.fRoom === 'all' || b.room === f.fRoom) && (f.fStatus === 'all' || b.status === f.fStatus))
       .sort((a, b) => b.createdAt - a.createdAt);
@@ -2353,7 +2091,6 @@ function viewAdmin() {
     if (!hol.endDate) hol.endDate = hol.startDate;
     if (!blk.date) blk.date = todayStr();
 
-    // Borang Hari Cuti
     const holErr = h('div', { class:'err' });
     root.append(h('form', {
       class:'panel',
@@ -2365,10 +2102,8 @@ function viewAdmin() {
         const title = clamp(hol.title, 100);
         if (!title) { holErr.textContent = 'Sila masukkan nama cuti.'; return; }
         holErr.textContent = '';
-        try {
-          await dbAddHoliday({ startDate:hol.startDate, endDate:endD, room:hol.room, title });
-          hol.title = ''; renderAll(); toast('Hari cuti berjaya disimpan.');
-        } catch (err) { toast('Gagal menyimpan hari cuti.', 'bad'); }
+        await dbAddHoliday({ startDate:hol.startDate, endDate:endD, room:hol.room, title });
+        hol.title = ''; renderAll(); toast('Hari cuti berjaya disimpan.');
       }
     },
       h('h3', null, 'Tetapkan Hari Cuti'),
@@ -2390,11 +2125,10 @@ function viewAdmin() {
         return h('div', { class:'sc' },
           h('span', { class:'pill hol' }, 'Cuti'),
           h('div', { class:'w' }, h('b', null, `${rangeTxt} · ${rName}`), ` — ${x.title}`),
-          h('button', { type:'button', class:'btn bad sm', onClick:async () => { try { await dbDeleteHoliday(x.id); renderAll(); toast('Hari cuti dipadam.'); } catch (e) { toast('Gagal memadam.', 'bad'); } } }, 'Padam'));
+          h('button', { type:'button', class:'btn bad sm', onClick:async () => { await dbDeleteHoliday(x.id); renderAll(); toast('Hari cuti dipadam.'); } }, 'Padam'));
       })) : null
     ));
 
-    // Borang Masa Dikosongkan
     const blkErr = h('div', { class:'err' });
     root.append(h('form', {
       class:'panel',
@@ -2403,15 +2137,13 @@ function viewAdmin() {
         if (blk.end <= blk.start) { blkErr.textContent = 'Masa tamat mesti selepas masa mula.'; return; }
         if (blk.mode === 'date' && !blk.date) { blkErr.textContent = 'Sila pilih tarikh.'; return; }
         blkErr.textContent = '';
-        try {
-          await dbAddBlock({
-            mode:blk.mode, date:blk.mode === 'date' ? blk.date : '',
-            weekday:blk.mode === 'weekly' ? Number(blk.weekday) : null,
-            start:blk.start, end:blk.end, room:blk.room,
-            reason:clamp(blk.reason, 100) || 'Dikosongkan oleh Admin'
-          });
-          blk.reason = ''; renderAll(); toast('Masa dikosongkan berjaya disimpan.');
-        } catch (err) { toast('Gagal menyimpan sekatan masa.', 'bad'); }
+        await dbAddBlock({
+          mode:blk.mode, date:blk.mode === 'date' ? blk.date : '',
+          weekday:blk.mode === 'weekly' ? Number(blk.weekday) : null,
+          start:blk.start, end:blk.end, room:blk.room,
+          reason:clamp(blk.reason, 100) || 'Dikosongkan oleh Admin'
+        });
+        blk.reason = ''; renderAll(); toast('Masa dikosongkan berjaya disimpan.');
       }
     },
       h('h3', null, 'Tetapkan Masa Dikosongkan'),
@@ -2445,117 +2177,102 @@ function viewAdmin() {
         return h('div', { class:'sc' },
           h('span', { class:'pill block' }, `${fm(x.start)}–${fm(x.end)}`),
           h('div', { class:'w' }, h('b', null, `${when} · ${rName}`), ` — ${x.reason}`),
-          h('button', { type:'button', class:'btn bad sm', onClick:async () => { try { await dbDeleteBlock(x.id); renderAll(); toast('Sekatan masa dipadam.'); } catch (e) { toast('Gagal memadam.', 'bad'); } } }, 'Padam'));
+          h('button', { type:'button', class:'btn bad sm', onClick:async () => { await dbDeleteBlock(x.id); renderAll(); toast('Sekatan masa dipadam.'); } }, 'Padam'));
       })) : null
     ));
   }
 
-  /* --- SUB-TAB 4: TETAPAN (MAKLUMAN UTAMA, STATUS SISTEM & KATA LALUAN ADMIN) --- */
+  /* --- SUB-TAB 4: TETAPAN (MAKLUMAN TAB UTAMA + STATUS RINGKAS + KATA LALUAN) --- */
   else if (tab === 'settings') {
-    const isCloudLive = S.mode === 'cloud' && !S.schemaWarning;
-
-    // 1. Pengurusan Makluman pada Tab Utama
-    const annList = S.announcements.length ? [...S.announcements] : [...DEFAULT_ANNOUNCEMENTS];
-    const af = S.ui.annForm;
+    const annForm = S.ui.annForm;
     const annErr = h('div', { class:'err' });
+    const anns = S.announcements.length ? S.announcements : DEFAULT_ANNOUNCEMENTS;
 
     root.append(h('form', {
-      class:'panel', style:{ maxWidth:'680px' },
+      class:'panel',
       onSubmit: async (e) => {
         e.preventDefault();
-        const title = clamp(af.title, 90);
-        const body = clamp(af.body, 220);
+        const title = clamp(annForm.title, 90);
+        const body = clamp(annForm.body, 220);
         if (!title || !body) { annErr.textContent = 'Sila lengkapkan tajuk dan kandungan makluman.'; return; }
         annErr.textContent = '';
-        let nextList;
+
+        let next;
         if (S.ui.editingAnnId) {
-          nextList = annList.map(x => x.id === S.ui.editingAnnId
-            ? { ...x, tag: af.tag || 'Makluman', title, body, updatedAt: Date.now() }
-            : x);
+          next = anns.map(a => a.id === S.ui.editingAnnId ? { ...a, tag: annForm.tag, title, body } : a);
         } else {
-          nextList = [{ id: newUid('ann'), tag: af.tag || 'Makluman', title, body, updatedAt: Date.now() }, ...annList];
+          next = [...anns, { id: newUid('ann'), tag: annForm.tag, title, body }];
         }
-        try {
-          await dbSaveAnnouncements(nextList);
-          S.ui.editingAnnId = null;
-          S.ui.annForm = { tag:'Makluman', title:'', body:'' };
-          S.ui.noticeSlide = 0;
-          renderAll();
-          toast('Makluman berjaya disimpan ke Tab Utama.');
-        } catch (err) { toast('Gagal menyimpan makluman.', 'bad'); }
+        await dbSaveAnnouncements(next);
+        S.ui.editingAnnId = null;
+        S.ui.annForm = { tag:'Makluman', title:'', body:'' };
+        renderAll();
+        toast('Makluman berjaya disimpan ke Tab Utama.');
       }
     },
-      h('h3', null, S.ui.editingAnnId ? 'Edit Makluman Tab Utama' : 'Makluman Tab Utama'),
-      h('p', null, 'Paparan bergerak (sliding) pada halaman Utama SK Dato Sharif Hamid.'),
-      h('div', { class:'grid2' },
+      h('h3', null, 'Makluman Tab Utama (Bergerak)'),
+      h('p', null, 'Kemas kini info atau pengumuman yang bergerak secara langsung pada halaman Utama SK Dato Sharif Hamid.'),
+      h('div', { class:'grid3' },
         h('div', { class:'field' }, h('label', { class:'lbl' }, 'Label'),
-          h('select', { class:'inp', onChange() { af.tag = this.value; } },
-            ['Makluman', 'Penting', 'Jadual'].map(v => h('option', { value:v, selected:af.tag === v ? true : null }, v)))),
+          h('select', { class:'inp', onChange() { annForm.tag = this.value; } },
+            ['Makluman', 'Penting', 'Jadual', 'Info Sekolah'].map(t =>
+              h('option', { value:t, selected:annForm.tag === t ? true : null }, t)))),
         h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tajuk Makluman'),
-          h('input', { class:'inp', type:'text', maxlength:'90', placeholder:'cth. Penyelenggaraan Makmal Komputer', value:af.title, required:true, onInput() { af.title = this.value; } }))
+          h('input', { class:'inp', type:'text', maxlength:'90', placeholder:'cth. Taklimat Guru Bilik Mesyuarat', value:annForm.title, onInput() { annForm.title = this.value; } })),
+        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Kandungan'),
+          h('input', { class:'inp', type:'text', maxlength:'220', placeholder:'cth. Sila tempah sekurang-kurangnya 1 hari awal.', value:annForm.body, onInput() { annForm.body = this.value; } }))
       ),
-      h('div', { class:'field', style:{ marginTop:'12px' } },
-        h('label', { class:'lbl' }, 'Kandungan Ringkas'),
-        h('textarea', { class:'inp', rows:'2', maxlength:'220', placeholder:'Tulis makluman untuk guru-guru...', value:af.body, required:true, onInput() { af.body = this.value; } })),
       annErr,
       h('div', { style:{ display:'flex', gap:'10px', marginTop:'12px', flexWrap:'wrap' } },
-        h('button', { type:'submit', class:'btn primary sm' }, ic('check', 15), S.ui.editingAnnId ? 'Simpan Perubahan' : 'Tambah Makluman'),
+        h('button', { type:'submit', class:'btn primary' }, ic('check', 16), S.ui.editingAnnId ? 'Kemas Kini Makluman' : 'Tambah Makluman'),
         S.ui.editingAnnId ? h('button', {
-          type:'button', class:'btn ghost sm',
+          type:'button', class:'btn ghost',
           onClick: () => { S.ui.editingAnnId = null; S.ui.annForm = { tag:'Makluman', title:'', body:'' }; renderAll(); }
-        }, 'Batal Edit') : null),
-      annList.length ? h('div', { class:'list', style:{ marginTop:'16px' } }, annList.map(item =>
+        }, 'Batal Edit') : null
+      ),
+      h('div', { class:'list', style:{ marginTop:'16px' } }, anns.map(a =>
         h('div', { class:'sc' },
-          h('span', { class:'pill block' }, item.tag || 'Makluman'),
-          h('div', { class:'w' }, h('b', null, item.title), ` — ${item.body}`),
+          h('span', { class:'pill block' }, a.tag || 'Makluman'),
+          h('div', { class:'w' }, h('b', null, a.title), ` — ${a.body}`),
           h('div', { style:{ display:'flex', gap:'6px', flexWrap:'wrap' } },
             h('button', {
-              type:'button', class:'btn ghost sm', style:{ minHeight:'34px', padding:'4px 10px', fontSize:'.76rem' },
-              onClick: () => { S.ui.editingAnnId = item.id; S.ui.annForm = { tag:item.tag || 'Makluman', title:item.title, body:item.body }; renderAll(); }
+              type:'button', class:'btn ghost sm',
+              onClick: () => { S.ui.editingAnnId = a.id; S.ui.annForm = { tag: a.tag || 'Makluman', title: a.title, body: a.body }; renderAll(); }
             }, 'Edit'),
-            annList.length > 1 ? h('button', {
-              type:'button', class:'btn bad sm', style:{ minHeight:'34px', padding:'4px 10px', fontSize:'.76rem' },
+            anns.length > 1 ? h('button', {
+              type:'button', class:'btn bad sm',
               onClick: async () => {
-                try {
-                  const next = annList.filter(x => x.id !== item.id);
-                  await dbSaveAnnouncements(next);
-                  S.ui.noticeSlide = 0;
-                  renderAll();
-                  toast('Makluman dipadam.');
-                } catch (e) { toast('Gagal memadam makluman.', 'bad'); }
+                const next = anns.filter(x => x.id !== a.id);
+                await dbSaveAnnouncements(next);
+                renderAll();
+                toast('Makluman dipadam.');
               }
-            }, 'Padam') : null))
-      )) : null
+            }, 'Padam') : null
+          )
+        )
+      ))
     ));
 
-    // 2. Status Ringkas Sambungan Awan Supabase
-    root.append(h('section', { class:'panel', style:{ maxWidth:'680px' } },
-      h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'10px' } },
+    // Status Sistem Ringkas
+    const isLive = S.mode === 'cloud' && S.cloudState === 'live';
+    root.append(h('section', { class:'panel' },
+      h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'12px' } },
         h('div', null,
           h('h3', { style:{ margin:0 } }, 'Status Sistem'),
-          h('p', { style:{ margin:'4px 0 0', color:'var(--fg-2)', fontSize:'.84rem' } },
-            isCloudLive
-              ? 'Semua tempahan, makluman & jadual disegerakkan secara langsung dengan pangkalan data awan.'
-              : 'Berjalan dalam mod tempatan atau menunggu pengesahan pangkalan data.')),
-        h('span', { class:`sync-pill ${isCloudLive ? 'cloud' : 'local'}` }, h('i'),
-          isCloudLive ? 'Awan Langsung' : 'Mod Tempatan')
-      ),
-      S.mode === 'cloud' ? h('div', { style:{ marginTop:'14px' } },
-        h('button', {
-          type:'button', class:'btn ghost sm',
-          onClick: async () => { await syncFromSupabase(false); toast('Data terkini telah disegerakkan.'); }
-        }, ic('refresh', 15), 'Segerak Semula Sekarang')
-      ) : null
+          h('p', { style:{ margin:'4px 0 0', color:'var(--fg-2)', fontSize:'.88rem' } },
+            isLive ? 'Pangkalan data awan aktif dan disegerakkan.' : (S.cloudError || 'Mod tempatan aktif.'))),
+        h('button', { type:'button', class:'btn ghost sm', onClick:() => syncFromSupabase(false) }, ic('refresh', 15), 'Segerak Semula')
+      )
     ));
 
-    // 3. Tukar Kata Laluan Admin & Log Keluar
+    // Tukar Kata Laluan Admin & Log Keluar
     const pErr = h('div', { class:'err' });
     const oldIn = h('input', { class:'inp', type:'password', placeholder:'Kata laluan semasa', required:true });
     const newIn = h('input', { class:'inp', type:'password', placeholder:'Kata laluan baharu (min 6 aksara)', required:true });
     const cfmIn = h('input', { class:'inp', type:'password', placeholder:'Sahkan kata laluan baharu', required:true });
 
     root.append(h('form', {
-      class:'panel', style:{ maxWidth:'680px' },
+      class:'panel', style:{ maxWidth:'540px' },
       onSubmit: async (e) => {
         e.preventDefault();
         const oldHash = await sha256(oldIn.value);
@@ -2567,11 +2284,13 @@ function viewAdmin() {
           await dbUpdateAdminPassword(newIn.value);
           oldIn.value = ''; newIn.value = ''; cfmIn.value = '';
           toast('Kata laluan Admin berjaya dikemas kini.');
-        } catch (err) { toast('Gagal mengemas kini kata laluan.', 'bad'); }
+        } catch (err) {
+          pErr.textContent = 'Gagal menyimpan kata laluan baharu.';
+        }
       }
     },
       h('h3', null, 'Tukar Kata Laluan Admin'),
-      h('p', null, 'Kata laluan disulitkan dengan SHA-256 dan disimpan dengan selamat.'),
+      h('p', null, 'Kata laluan disulitkan dengan SHA-256.'),
       h('div', { style:{ display:'grid', gap:'12px' } },
         h('div', { class:'field' }, h('label', { class:'lbl' }, 'Kata Laluan Semasa'), oldIn),
         h('div', { class:'field' }, h('label', { class:'lbl' }, 'Kata Laluan Baharu'), newIn),
@@ -2603,6 +2322,8 @@ function openLoginSheet() {
     class:'sh-body single',
     onSubmit: async (e) => {
       e.preventDefault();
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      clearFocusOverlay();
       const inputHash = await sha256(pwdIn.value);
       if (idIn.value.trim() === (S.adminCreds.username || 'admin') && inputHash === S.adminCreds.passwordHash) {
         S.isAdmin = true;
@@ -2616,7 +2337,7 @@ function openLoginSheet() {
     }
   },
     h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'12px' } },
-      h('div', null, h('h3', { style:{ margin:0, fontSize:'1.25rem' } }, 'Log Masuk Admin'), h('p', { style:{ margin:'2px 0 0', color:'var(--fg-2)', fontSize:'.84rem' } }, 'Urus giliran FCFS, hari cuti & sambungan Supabase.')),
+      h('div', null, h('h3', { style:{ margin:0, fontSize:'1.25rem' } }, 'Log Masuk Admin'), h('p', { style:{ margin:'2px 0 0', color:'var(--fg-2)', fontSize:'.84rem' } }, 'SK Dato Sharif Hamid')),
       S.mode === 'local' ? h('button', { type:'button', class:'btn ghost sm', onClick:() => { idIn.value = 'admin'; pwdIn.value = 'BookFirst2026'; errEl.textContent = ''; } }, 'Isi Pantas') : null
     ),
     h('div', { class:'field' }, h('label', { class:'lbl' }, 'ID Admin'), idIn),
@@ -2627,7 +2348,12 @@ function openLoginSheet() {
       h('button', { type:'submit', class:'btn primary', style:{ flex:2 } }, ic('lock', 16), 'Log Masuk'))
   );
 
-  dlg.append(h('div', { class:'sh narrow', role:'document' }, h('div', { class:'drag-pill' }), form), h('div', { class:'toasts' }));
+  dlg.append(
+    h('div', { class:'sh narrow', role:'document' },
+      h('div', { class:'sh-kb-blur', 'aria-hidden':'true', onClick:() => { if (document.activeElement) document.activeElement.blur(); clearFocusOverlay(); } }),
+      h('div', { class:'drag-pill' }), form),
+    h('div', { class:'toasts' })
+  );
   openDialog(dlg);
 }
 
@@ -2648,6 +2374,7 @@ function openDialog(dlg) {
 }
 function closeDialog(dlg) {
   if (!dlg || !dlg.open) return;
+  clearFocusOverlay();
   dlg.classList.remove('in');
   setTimeout(() => {
     try { dlg.close(); } catch (e) { dlg.removeAttribute('open'); }
@@ -2657,20 +2384,16 @@ function closeDialog(dlg) {
 
 function openBookingSheet(roomId, presetDate = null, presetStart = null) {
   const last = getLastUser();
-  const validPresetDate = presetDate && presetDate >= todayStr() && !isWeekend(presetDate) && !getHolidayOn(roomId, presetDate) ? presetDate : null;
-  const targetDate = validPresetDate || firstBookableDate(roomId);
-  let initStart = null, initEnd = null;
-  if (presetStart != null && presetStart >= DAY_START && presetStart < DAY_END && !isPastSlot(targetDate, presetStart) && !slotMapFor(roomId, targetDate).has(presetStart)) {
-    initStart = presetStart;
-    initEnd = presetStart + STEP;
-  }
-  Sh = { room:ROOM_BY[roomId], date:targetDate, start:initStart, end:initEnd, contactType:last.contactType || 'phone', submitting:false, pendingId:null, done:null };
+  const initDate = presetDate || firstBookableDate(roomId);
+  const initStart = (presetDate && presetStart != null) ? presetStart : null;
+  const initEnd = initStart != null ? initStart + STEP : null;
+  Sh = { room:ROOM_BY[roomId], date:initDate, start:initStart, end:initEnd, contactType:last.contactType || 'phone', submitting:false, pendingId:null, done:null };
   const dlg = $('#sheet'); dlg.replaceChildren();
 
   const hero = h('div', { class:'sh-hero' },
-    h('img', { src:IMG[Sh.room.id], alt:'' }),
+    roomArt(Sh.room.id),
     h('div', { class:'sh-cap' },
-      h('small', null, 'Tempah bilik • First Come, First Serve'),
+      h('small', null, 'SK Dato Sharif Hamid • Tempah Bilik'),
       h('h3', null, Sh.room.name),
       h('div', { class:'gear' }, Sh.room.gear.map(g => h('span', { class:'chip' }, ic(g.i, 14), h('b', null, String(g.n)), g.t)))),
     h('button', { type:'button', class:'xbtn', 'aria-label':'Tutup', onClick:() => closeDialog(dlg) }, ic('x', 18)));
@@ -2715,6 +2438,7 @@ function openBookingSheet(roomId, presetDate = null, presetStart = null) {
 
   dlg.append(
     h('div', { class:'sh', role:'document' },
+      h('div', { class:'sh-kb-blur', 'aria-hidden':'true', onClick:() => { if (document.activeElement) document.activeElement.blur(); clearFocusOverlay(); } }),
       h('div', { class:'drag-pill' }), hero,
       h('div', { class:'sh-body', id:'shBody' }, left, right),
       h('div', { class:'sh-foot', id:'shFoot' })),
@@ -2766,15 +2490,16 @@ function renderSheetSlots() {
   const map = slotMapFor(Sh.room.id, Sh.date), cells = [];
   for (let m = DAY_START; m < DAY_END; m += STEP) {
     const entry = map.get(m), past = isPastSlot(Sh.date, m), sel = Sh.start != null && m >= Sh.start && m < Sh.end;
+    const isOwnPending = Sh.submitting && entry && entry.kind === 'booking' && entry.data.id === Sh.pendingId;
     let cls = 'slot', sm = '';
     if (past) cls += ' past';
-    else if (entry) {
+    else if (entry && !isOwnPending) {
       if (entry.kind === 'block') { cls += ' blk'; sm = 'Dikosongkan'; }
       else { cls += ' busy'; sm = 'Penuh'; }
     }
     if (sel) { cls += ' sel'; sm = 'Dipilih'; }
     cells.push(h('button', {
-      type:'button', class:cls, disabled:(past || entry) ? true : null,
+      type:'button', class:cls, disabled:(past || (entry && !isOwnPending)) ? true : null,
       'aria-pressed': String(!!sel),
       title: entry && entry.kind === 'block' ? `Dikosongkan: ${entry.data.reason}` : null,
       onClick: () => pickSlot(m)
@@ -2836,6 +2561,8 @@ function renderSheetFoot() {
 
 async function submitBooking() {
   if (Sh.submitting) return;
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  clearFocusOverlay();
   const name = clamp(($('#fName') || {}).value, 60);
   const unit = clamp(($('#fUnit') || {}).value, 40);
   const contactValue = clamp(($('#fContact') || {}).value, 80);
@@ -2846,13 +2573,9 @@ async function submitBooking() {
     return;
   }
 
-  const bookingId = newUid('bk');
-  Sh.submitting = true;
-  Sh.pendingId = bookingId;
-  renderSheetFoot();
+  Sh.submitting = true; renderSheetFoot();
   try {
     const rec = await dbCreateBooking({
-      id:bookingId,
       room:Sh.room.id, date:Sh.date, start:Sh.start, end:Sh.end,
       name, unit, contactType:Sh.contactType, contactValue, purpose,
       status: S.isAdmin ? 'approved' : 'pending'
@@ -2863,60 +2586,48 @@ async function submitBooking() {
     rememberMyContact(contactValue);
     rememberMyRef(rec.id);
     rememberMyRef(rec.ref);
-    S.ui.checkContact = contactValue;
     S.ui.checkQuery = contactValue;
+    S.ui.checkDate = rec.date;
     renderAll();
-    if (S.mode === 'cloud') syncFromSupabase(false);
 
     const body = $('#shBody'), foot = $('#shFoot');
     body.replaceChildren(h('div', { class:'done' },
       h('div', { class:'ring' }, h('span', { html:'<svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' })),
-      h('h3', null, S.isAdmin ? 'Tempahan Diluluskan' : 'Tempahan Berjaya Dihantar'),
+      h('h3', null, S.isAdmin ? 'Tempahan Diluluskan' : 'Tempahan Dikunci & Dihantar'),
       h('p', null, S.isAdmin
         ? 'Slot telah dikunci dan diluluskan secara automatik.'
-        : `Semak status kelulusan pada tab Semakan menggunakan ${Sh.contactType === 'phone' ? 'No. Telefon' : 'Emel'} anda (${contactValue}).`),
-      h('button', {
-        type:'button', class:'code-pill-lg', title:'Klik untuk salin kod tempahan',
-        onClick: () => { if (copyText(rec.ref)) toast(`Kod tempahan ${rec.ref} disalin.`); }
-      }, `#${rec.ref}`, ic('copy', 16)),
-      h('div', { class:'recap' }, `${Sh.room.name} · ${dShort(rec.date)} · ${fm(rec.start)}–${fm(rec.end)}`)
+        : 'Gunakan No. Telefon atau Emel anda pada tab Semakan untuk melihat status kelulusan.'),
+      h('div', { class:'recap-box' },
+        h('button', {
+          type:'button', class:'recap-code', title:'Salin kod tempahan',
+          onClick: () => { if (copyText(rec.ref)) toast(`Kod ${rec.ref} disalin.`); }
+        }, `#${rec.ref}`, ic('copy', 15)),
+        h('span', { class:'tabular', style:{ fontSize:'.86rem', color:'var(--fg-2)', fontWeight:600 } }, `${Sh.room.name} · ${dShort(rec.date)} · ${fm(rec.start)}–${fm(rec.end)}`)
+      )
     ));
     foot.replaceChildren(
       h('button', { type:'button', class:'btn ghost', onClick:() => closeDialog($('#sheet')) }, 'Tutup'),
-      h('button', { type:'button', class:'btn primary', onClick:() => { closeDialog($('#sheet')); go('check'); } }, 'Semak Status')
+      h('button', { type:'button', class:'btn primary', onClick:() => { closeDialog($('#sheet')); go('check'); } }, 'Pergi ke Semakan')
     );
   } catch (e) {
+    Sh.submitting = false;
     if (e && e.code === 'SLOT_TAKEN') {
       toast('Maaf, slot ini baru sahaja diambil oleh guru lain. Sila pilih masa lain.', 'bad');
-      Sh.start = null; Sh.end = null;
-      if (S.mode === 'cloud') await syncFromSupabase(false);
-      renderSheetSlots();
+      Sh.start = null; Sh.end = null; renderSheetSlots();
     } else {
-      toast('Tidak dapat menghantar tempahan. Pastikan sambungan pangkalan data aktif.', 'bad');
+      toast('Tidak dapat menghantar tempahan. Semak sambungan internet anda.', 'bad');
     }
-  } finally {
-    Sh.submitting = false;
-    if (!Sh.done) {
-      Sh.pendingId = null;
-      renderSheetFoot();
-    }
+    if (!Sh.done) renderSheetFoot();
   }
 }
 
-/* ================= 13. INISIALISASI & PENDENGAR SUPABASE REALTIME ================= */
-function canUseRealtime() {
-  try {
-    if (typeof window.WebSocket !== 'function') return false;
-    if (location.protocol !== 'https:' && location.protocol !== 'http:') return false;
-    if (!location.origin || location.origin === 'null') return false;
-    // Persekitaran pratonton Canvas / iframe sandbox menyekat sambungan WebSocket
-    if (window.self !== window.top) return false;
-    if (/(usercontent\.goog|googleusercontent\.com)/i.test(location.hostname)) return false;
-    if (!Function.prototype.toString.call(window.WebSocket).includes('[native code]')) return false;
-    return true;
-  } catch (e) {
-    return false;
-  }
+/* ================= 13. INISIALISASI & PENDENGAR MASA NYATA ================= */
+let pollTimer = null;
+function scheduleCloudPoll() {
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(() => {
+    if (!document.hidden && S.mode === 'cloud') syncFromSupabase(true);
+  }, 8000);
 }
 
 async function boot() {
@@ -2929,36 +2640,35 @@ async function boot() {
   const defaultHash = await sha256('BookFirst2026');
   S.adminCreds = { username:'admin', passwordHash:defaultHash };
 
-  const { cfg, source } = getActiveSupabaseConfig();
+  const { cfg } = getActiveSupabaseConfig();
   if (cfg) {
     try {
       S.sb = createClient(cfg.url, cfg.anonKey, { auth: { persistSession: false } });
       S.mode = 'cloud';
-      S.sbHost = new URL(cfg.url).hostname.split('.')[0];
-      S.configSource = source;
+      S.cloudState = 'connecting';
+      S.projectRef = parseProjectRef(cfg.url);
 
-      await syncFromSupabase();
+      loadLocalFallback(defaultHash);
+      renderAll();
 
-      // Langganan Supabase Realtime (WebSocket) hanya jika disokong oleh persekitaran
+      await syncFromSupabase(true);
+
       if (canUseRealtime()) {
         try {
-          S.sb.channel('bookfirst-live')
-            .on('postgres_changes', { event:'*', schema:'public', table:'bf_bookings' }, () => syncFromSupabase(true))
-            .on('postgres_changes', { event:'*', schema:'public', table:'bf_holidays' }, () => syncFromSupabase(true))
-            .on('postgres_changes', { event:'*', schema:'public', table:'bf_blocks' }, () => syncFromSupabase(true))
-            .on('postgres_changes', { event:'*', schema:'public', table:'bf_settings' }, () => syncFromSupabase(true))
-            .subscribe(status => {
-              S.realtimeStatus = status === 'SUBSCRIBED' ? 'live' : 'polling';
-            });
-        } catch (rtErr) {
-          S.realtimeStatus = 'polling';
-        }
-      } else {
-        S.realtimeStatus = 'polling';
+          S.sbChannel = S.sb.channel('bookfirst-live')
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_bookings' }, () => syncFromSupabase(true))
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_holidays' }, () => syncFromSupabase(true))
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_blocks' }, () => syncFromSupabase(true))
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_announcements' }, () => syncFromSupabase(true))
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_settings' }, () => syncFromSupabase(true))
+            .subscribe();
+        } catch (rtErr) {}
       }
+
+      scheduleCloudPoll();
     } catch (e) {
       S.mode = 'local';
-      toast('Sambungan Supabase gagal. Beralih ke Mod Tempatan.', 'bad');
+      S.cloudState = 'local';
       loadLocalFallback(defaultHash);
     }
   } else {
@@ -2967,16 +2677,6 @@ async function boot() {
 
   S.animUntil = Date.now() + 900;
   renderAll();
-  scheduleCloudPoll();
-}
-
-function scheduleCloudPoll() {
-  const delay = S.realtimeStatus === 'live' ? 15000 : 6000;
-  setTimeout(async () => {
-    if (S.mode === 'cloud' && !document.hidden) await syncFromSupabase(true);
-    else if (!$('#sheet').open && !$('#loginSheet').open) renderAll();
-    scheduleCloudPoll();
-  }, delay);
 }
 
 function loadLocalFallback(defaultHash) {
@@ -2985,12 +2685,13 @@ function loadLocalFallback(defaultHash) {
     S.bookings = JSON.parse(localStorage.getItem(LS.bookings)) || seed.bookings;
     S.holidays = JSON.parse(localStorage.getItem(LS.holidays)) || seed.holidays;
     S.blocks = JSON.parse(localStorage.getItem(LS.blocks)) || seed.blocks;
-    S.announcements = JSON.parse(localStorage.getItem(LS.announcements)) || DEFAULT_ANNOUNCEMENTS;
+    const savedAnns = JSON.parse(localStorage.getItem(LS.announcements));
+    S.announcements = (savedAnns && savedAnns.length) ? savedAnns : seed.announcements;
     const savedAdmin = JSON.parse(localStorage.getItem(LS.adminSettings));
     if (savedAdmin && savedAdmin.passwordHash) S.adminCreds = savedAdmin;
     else S.adminCreds = { username:'admin', passwordHash:defaultHash };
   } catch (e) {
-    S.bookings = seed.bookings; S.holidays = seed.holidays; S.blocks = seed.blocks; S.announcements = DEFAULT_ANNOUNCEMENTS;
+    S.bookings = seed.bookings; S.holidays = seed.holidays; S.blocks = seed.blocks; S.announcements = seed.announcements;
   }
 }
 
@@ -3000,6 +2701,79 @@ $('#brand').addEventListener('click', () => go('home'));
   d.addEventListener('cancel', e => { e.preventDefault(); closeDialog(d); });
   d.addEventListener('click', e => { if (e.target === d) closeDialog(d); });
 });
+
+/* ================= 14. APPLE FOCUS POP-UP, BLUR BACKGROUND & ZOOM RESTORE ================= */
+let kbBlurTimer = null;
+
+function restoreNormalViewportZoom() {
+  try {
+    const vp = document.querySelector('meta[name="viewport"]');
+    if (vp && window.visualViewport && window.visualViewport.scale > 1.01) {
+      const orig = vp.getAttribute('content') || 'width=device-width,initial-scale=1,viewport-fit=cover';
+      vp.setAttribute('content', 'width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover');
+      setTimeout(() => vp.setAttribute('content', orig), 160);
+    }
+  } catch (e) {}
+}
+
+function clearFocusOverlay() {
+  if (kbBlurTimer) { clearTimeout(kbBlurTimer); kbBlurTimer = null; }
+  document.body.classList.remove('kb-open');
+  document.querySelectorAll('.kb-host').forEach(el => el.classList.remove('kb-host'));
+  document.querySelectorAll('.kb-sheet-on').forEach(el => el.classList.remove('kb-sheet-on'));
+  document.querySelectorAll('.kb-field-on').forEach(el => el.classList.remove('kb-field-on'));
+  restoreNormalViewportZoom();
+}
+
+function isKeyboardInput(el) {
+  if (!el || !el.classList || !el.classList.contains('inp')) return false;
+  if (el.tagName === 'TEXTAREA') return true;
+  if (el.tagName === 'INPUT') {
+    const t = (el.type || 'text').toLowerCase();
+    return ['text', 'tel', 'email', 'password', 'search', 'number', 'date'].includes(t);
+  }
+  return false;
+}
+
+document.addEventListener('focusin', e => {
+  const el = e.target;
+  if (!isKeyboardInput(el)) return;
+  if (kbBlurTimer) { clearTimeout(kbBlurTimer); kbBlurTimer = null; }
+
+  const sh = el.closest('.sh');
+  if (sh) {
+    document.body.classList.remove('kb-open');
+    document.querySelectorAll('.kb-host').forEach(n => n.classList.remove('kb-host'));
+    document.querySelectorAll('.kb-field-on').forEach(n => n.classList.remove('kb-field-on'));
+    const fld = el.closest('.field') || el;
+    sh.classList.add('kb-sheet-on');
+    fld.classList.add('kb-field-on');
+    setTimeout(() => { try { fld.scrollIntoView({ behavior:'smooth', block:'center' }); } catch (err) {} }, 120);
+  } else {
+    document.querySelectorAll('.kb-host').forEach(n => n.classList.remove('kb-host'));
+    const host = el.closest('.check-bar, .ask, .field') || el;
+    document.body.classList.add('kb-open');
+    host.classList.add('kb-host');
+    setTimeout(() => { try { host.scrollIntoView({ behavior:'smooth', block:'center' }); } catch (err) {} }, 120);
+  }
+});
+
+document.addEventListener('focusout', e => {
+  if (!isKeyboardInput(e.target)) return;
+  if (kbBlurTimer) clearTimeout(kbBlurTimer);
+  kbBlurTimer = setTimeout(() => {
+    const active = document.activeElement;
+    if (!isKeyboardInput(active)) {
+      clearFocusOverlay();
+    }
+  }, 130);
+});
+
+$('#kbBlur').addEventListener('click', () => {
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  clearFocusOverlay();
+});
+
 window.addEventListener('resize', placeInd);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInd);
 document.addEventListener('visibilitychange', () => {
