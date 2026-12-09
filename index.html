@@ -691,6 +691,14 @@ create policy "bf_all_blocks" on public.bf_blocks for all using (true) with chec
 drop policy if exists "bf_all_settings" on public.bf_settings;
 create policy "bf_all_settings" on public.bf_settings for all using (true) with check (true);
 
+-- Kebenaran akses jadual & jujukan untuk peranan anon / authenticated
+grant usage on schema public to anon, authenticated;
+grant all on table public.bf_bookings to anon, authenticated;
+grant all on table public.bf_slots to anon, authenticated;
+grant all on table public.bf_holidays to anon, authenticated;
+grant all on table public.bf_blocks to anon, authenticated;
+grant all on table public.bf_settings to anon, authenticated;
+grant usage, select on sequence public.bf_ref_seq to anon, authenticated;
 grant execute on function public.bf_create_booking to anon, authenticated;
 grant execute on function public.bf_update_booking_status to anon, authenticated;
 
@@ -1033,6 +1041,8 @@ async function syncFromSupabase() {
     if (firstErr) {
       if (firstErr.code === '42P01' || /relation .* does not exist/i.test(firstErr.message || '')) {
         S.schemaWarning = 'Jadual Supabase belum dibina. Sila salin & jalankan Kod SQL di tab Tetapan & Awan.';
+      } else if (firstErr.code === '42501' || /permission denied/i.test(firstErr.message || '')) {
+        S.schemaWarning = 'Kebenaran jadual Supabase belum diaktifkan. Sila salin & jalankan semula Kod SQL terkini di Supabase SQL Editor.';
       } else {
         S.schemaWarning = `Ralat Supabase: ${firstErr.message}`;
       }
