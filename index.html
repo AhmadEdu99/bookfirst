@@ -1265,9 +1265,55 @@ dialog.sheet.in::backdrop{opacity:1}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
   .blob,.notice-belt{animation:none!important}
 }
+
+/* ================= PAPARAN MEMUATKAN (gaya Apple) ================= */
+#bootMsg{
+  position:fixed;inset:0;z-index:999;background:var(--bg);color:var(--fg);font-family:var(--font);
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:env(safe-area-inset-top,0px) 32px calc(36px + env(safe-area-inset-bottom,0px));
+  transition:opacity .45s var(--ease),visibility .45s;-webkit-font-smoothing:antialiased;
+}
+#bootMsg.done{opacity:0;visibility:hidden;pointer-events:none}
+#bootMsg [hidden]{display:none}
+.boot-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:bootIn .7s var(--ease) both}
+.boot-icon{width:96px;height:96px;border-radius:22.5%;background:var(--brand);display:grid;place-items:center;box-shadow:0 18px 40px -12px rgba(94,92,230,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.boot-icon svg{width:52px;height:52px}
+#bootMsg h1{margin:22px 0 0;font-size:1.75rem;font-weight:700;letter-spacing:-.022em}
+.boot-sub{margin:4px 0 0;color:var(--fg-3);font-size:.95rem}
+.boot-foot{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px}
+.boot-foot p{margin:0;color:var(--fg-3);font-size:.85rem;max-width:32ch;line-height:1.45}
+.boot-spin{position:relative;width:28px;height:28px;color:var(--fg-2)}
+.boot-spin i{position:absolute;left:12.750px;top:0;width:2.500px;height:8px;border-radius:2px;background:currentColor;transform-origin:1.250px 14px;animation:bootSpin .8s linear infinite}
+.boot-spin i:nth-child(1){transform:rotate(0deg);opacity:0.2;animation-delay:-0.7s}
+.boot-spin i:nth-child(2){transform:rotate(45deg);opacity:0.31;animation-delay:-0.6s}
+.boot-spin i:nth-child(3){transform:rotate(90deg);opacity:0.43;animation-delay:-0.5s}
+.boot-spin i:nth-child(4){transform:rotate(135deg);opacity:0.54;animation-delay:-0.4s}
+.boot-spin i:nth-child(5){transform:rotate(180deg);opacity:0.66;animation-delay:-0.3s}
+.boot-spin i:nth-child(6){transform:rotate(225deg);opacity:0.77;animation-delay:-0.2s}
+.boot-spin i:nth-child(7){transform:rotate(270deg);opacity:0.89;animation-delay:-0.1s}
+.boot-spin i:nth-child(8){transform:rotate(315deg);opacity:1.0;animation-delay:-0.0s}
+@keyframes bootSpin{0%{opacity:1}100%{opacity:.18}}
+@keyframes bootIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+#bootBtn{margin-top:8px;border:0;border-radius:999px;background:#0071e3;color:#fff;font:600 1rem var(--font);min-height:48px;padding:0 34px;cursor:pointer;transition:transform .15s var(--ease)}
+#bootBtn:active{transform:scale(.96)}
 </style>
 </head>
 <body>
+
+<div id="bootMsg" role="status" aria-live="polite">
+  <div class="boot-main">
+    <div class="boot-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10A1.5 1.5 0 0 1 18.500 5v15.200c0 .600-.150.600-.640.320L12 16l-5.860 4.520c-.490.280-.640.280-.640-.320V5A1.500 1.500 0 0 1 7 3.500Z"/><path d="M10.400 8.600 12 7.500v6"/></svg></div>
+    <h1>BookDulu</h1>
+    <p class="boot-sub">SK Dato Sharif Hamid</p>
+  </div>
+  <div class="boot-foot">
+    <div class="boot-spin" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p id="bootTitle">Memuatkan…</p>
+    <p id="bootText" hidden></p>
+    <button type="button" id="bootBtn" onclick="location.reload()" hidden>Cuba Semula</button>
+  </div>
+</div>
+<noscript><style>#bootMsg{display:none}</style></noscript>
 
 <div class="ambient" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i></div>
 
@@ -1284,11 +1330,6 @@ dialog.sheet.in::backdrop{opacity:1}
 
 <main class="page">
   <div class="wrap" id="view">
-    <div class="fatal-box" id="bootMsg">
-      <h2 id="bootTitle">Memuatkan BookDulu…</h2>
-      <p id="bootText">Sila tunggu sebentar.</p>
-      <button type="button" class="btn primary" id="bootBtn" onclick="location.reload()" hidden>Muat Semula</button>
-    </div>
     <noscript>
       <div class="fatal-box">
         <h2>JavaScript Diperlukan</h2>
@@ -1305,9 +1346,12 @@ dialog.sheet.in::backdrop{opacity:1}
 
 <script>
 setTimeout(function(){
-  if(!document.getElementById('bootMsg'))return;
+  var b=document.getElementById('bootMsg');
+  if(!b||b.classList.contains('done'))return;
+  b.querySelector('.boot-spin').hidden=true;
   document.getElementById('bootTitle').textContent='BookDulu lambat dimuatkan';
   document.getElementById('bootText').textContent='Semak sambungan internet, atau cuba buka dengan Chrome atau Safari versi terkini.';
+  document.getElementById('bootText').hidden=false;
   document.getElementById('bootBtn').hidden=false;
 },20000);
 </script>
@@ -2558,6 +2602,13 @@ function renderCloudErrorBanner() {
   );
 }
 
+function hideSplash() {
+  const el = $('#bootMsg');
+  if (!el || el.classList.contains('done')) return;
+  el.classList.add('done');
+  setTimeout(() => el.remove(), 500);
+}
+
 function renderAll() {
   renderChrome();
   const view = $('#view');
@@ -2571,6 +2622,7 @@ function renderAll() {
       S.sdkError ? h('p', { style:{ fontSize:'.8rem', color:'var(--fg-3)', fontFamily:'ui-monospace,monospace' } }, S.sdkError) : null,
       h('button', { type:'button', class:'btn primary', onClick:() => location.reload() }, ic('refresh', 16), 'Muat Semula')
     ));
+    hideSplash();
     return;
   }
 
@@ -2580,6 +2632,7 @@ function renderAll() {
     : (S.view === 'check' ? viewCheck()
     : (S.view === 'admin' && S.isAdmin ? viewAdmin() : viewHome()))));
   view.replaceChildren(node);
+  hideSplash();
   if (document.body.classList.contains('kb-open') && !document.querySelector('.kb-host')) {
     clearFocusOverlay();
   }
