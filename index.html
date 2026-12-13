@@ -820,7 +820,7 @@ dialog.sheet.in::backdrop{opacity:1}
   transition:opacity .42s cubic-bezier(.22,1,.36,1);
 }
 :root:not([data-theme="dark"]) .kb-blur{background:rgba(235,238,248,.52)}
-body.kb-open .kb-blur{opacity:1;pointer-events:auto}
+body.kb-open .kb-blur{opacity:1;pointer-events:none}
 .kb-host{
   position:relative!important;z-index:95!important;animation:none!important;
   border:0!important;outline:none!important;
@@ -839,7 +839,7 @@ body.kb-open .kb-blur{opacity:1;pointer-events:auto}
   transition:opacity .42s cubic-bezier(.22,1,.36,1);
 }
 :root:not([data-theme="dark"]) .sh-kb-blur{background:rgba(240,242,250,.56)}
-.sh.kb-sheet-on .sh-kb-blur{opacity:1;pointer-events:auto}
+.sh.kb-sheet-on .sh-kb-blur{opacity:1;pointer-events:none}
 .field.kb-field-on{
   position:relative;z-index:30;border:0!important;outline:none!important;
   background:var(--sheet-bg);
@@ -909,6 +909,94 @@ body.kb-open .kb-blur{opacity:1;pointer-events:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
   .blob,.notice-belt{animation:none!important}
 }
+
+/* === Penambahbaikan v5: Bug 1, Bug 5, Bug 11, Bug 12, Paginasi, CSV, Notifikasi & Batal Sendiri === */
+.sh-foot{position:relative;z-index:35}
+.kb-action-row{position:relative;z-index:96}
+
+/* Bug 5: Paparan slot Menunggu (Pending) sebagai terisi */
+.tbar i.pen{background:var(--amber);opacity:.85}
+.tl-cell.pen{
+  background:var(--amber-bg);
+  border:1px dashed color-mix(in srgb,var(--orange) 65%,transparent);
+  color:var(--amber);
+  cursor:not-allowed;
+}
+.tl-legend i.pen{
+  background:var(--amber-bg);
+  border:1px dashed color-mix(in srgb,var(--orange) 65%,transparent);
+}
+
+/* Bug 11: Status Luput */
+.pill.expired{background:var(--fill);color:var(--fg-3);border:1px dashed var(--line)}
+.res-card.is-expired{--card-glow:rgba(142,142,147,.16);border-color:var(--line)}
+.res-card.is-expired::before{background:linear-gradient(90deg,#8e8e93,#636366)}
+.res-card.is-expired .res-icon{background:var(--fill);color:var(--fg-3)}
+.res-card.is-expired .res-st{background:var(--fill);color:var(--fg-3);border:1px dashed var(--line)}
+
+/* Kod rujukan untuk guru */
+.ref-chip{
+  display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;
+  background:var(--fill);border:1px solid var(--line);color:var(--fg);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.74rem;font-weight:800;
+  cursor:pointer;transition:background-color .2s,transform .25s var(--spring),border-color .2s;
+}
+.ref-chip:hover{background:var(--line);border-color:var(--blue-2);transform:translateY(-1px)}
+
+/* Butang WhatsApp & tindakan pantas */
+.btn.wa{background:rgba(37,211,102,.16);color:#128c45;border:1px solid rgba(37,211,102,.32)}
+:root[data-theme="dark"] .btn.wa{background:rgba(37,211,102,.18);color:#4ee686;border-color:rgba(78,230,134,.32)}
+.btn.wa:hover{filter:brightness(1.06);transform:translateY(-1px)}
+
+/* Kotak pengesahan batal sendiri & amaran cuti */
+.cancel-box{
+  display:grid;gap:8px;padding:12px 14px;border-radius:18px;
+  background:var(--red-bg);border:1px solid color-mix(in srgb,var(--red) 30%,transparent);
+}
+.cancel-box p{margin:0;font-size:.82rem;font-weight:600;color:var(--red)}
+.cancel-box .inp{min-height:40px;padding:8px 12px;font-size:15px}
+.cancel-box-act{display:flex;gap:8px;flex-wrap:wrap}
+
+.conflict-box{
+  margin-top:14px;padding:16px 18px;border-radius:20px;
+  background:var(--amber-bg);border:1px solid color-mix(in srgb,var(--orange) 45%,transparent);
+  color:var(--fg);display:grid;gap:10px;
+}
+.conflict-box h4{margin:0;font-size:.94rem;color:var(--amber);display:flex;align-items:center;gap:8px}
+.conflict-list{display:grid;gap:6px;max-height:200px;overflow:auto;padding-right:4px}
+.conflict-item{
+  padding:8px 12px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line);
+  font-size:.8rem;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+
+/* Paginasi & bar alat Admin */
+.pager{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:16px;padding:12px 16px;border-radius:20px;
+  background:var(--glass-strong);border:1px solid var(--line);font-size:.84rem;color:var(--fg-2);
+}
+.pager-btns{display:flex;align-items:center;gap:8px}
+
+/* Banner ralat awan & Bug 12 (CDN disekat) */
+.err-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:14px 18px;border-radius:22px;margin:16px 0;
+  background:var(--red-bg);border:1px solid color-mix(in srgb,var(--red) 35%,transparent);
+  color:var(--red);font-weight:600;font-size:.88rem;
+}
+.notify-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:13px 16px;border-radius:20px;margin-bottom:16px;
+  background:var(--green-bg);border:1px solid color-mix(in srgb,var(--green) 35%,transparent);
+  color:var(--green);font-weight:600;font-size:.86rem;
+}
+.fatal-box{
+  max-width:560px;margin:56px auto;padding:30px 26px;border-radius:30px;text-align:center;
+  background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-2);
+  display:grid;gap:12px;justify-items:center;
+}
+.fatal-box h2{margin:4px 0 0;font-size:1.45rem;letter-spacing:-.03em}
+.fatal-box p{margin:0;color:var(--fg-2);font-size:.92rem;max-width:44ch}
 </style>
 </head>
 <body>
@@ -927,7 +1015,14 @@ body.kb-open .kb-blur{opacity:1;pointer-events:auto}
 </header>
 
 <main class="page">
-  <div class="wrap" id="view"></div>
+  <div class="wrap" id="view">
+    <noscript>
+      <div class="fatal-box">
+        <h2>JavaScript Diperlukan</h2>
+        <p>Sila aktifkan JavaScript pada pelayar anda untuk menggunakan sistem tempahan BookNow! SK Dato Sharif Hamid.</p>
+      </div>
+    </noscript>
+  </div>
   <div class="wrap"><div class="foot">BookNow! &middot; SK Dato Sharif Hamid &middot; Sistem Tempahan Bilik Khas</div></div>
 </main>
 
@@ -942,28 +1037,31 @@ const SUPABASE_CONFIG = {
   anonKey: "sb_publishable_7UFzKrG75WcFfsAdM8MgBA_O4eWJWe3"
 };
 
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
 /* ================= 1. KONSTANTA & PEMBANTU ================= */
-const DAY_START = 420, DAY_END = 1020, STEP = 30, WEEKS = 4; // 07:00 - 17:00
+const DAY_START = 420, DAY_END = 1020, STEP = 30; // 07:00 - 17:00
+const DEFAULT_WEEKS = 4;
+const DEFAULT_MAX_PENDING = 3;
+const ADMIN_PAGE_SIZE = 50;
 const DOW = ['Isn','Sel','Rab','Kha','Jum','Sab','Ahd'];
 const DOW_G = ['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'];
 const DOW_FULL = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
 const MON = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
 const MON_FULL = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
-const STATUS_TXT = { pending:'Menunggu', approved:'Diluluskan', rejected:'Ditolak', cancelled:'Dibatalkan', block:'Dikosongkan', done:'Selesai' };
+const STATUS_TXT = {
+  pending:'Menunggu',
+  approved:'Diluluskan',
+  rejected:'Ditolak',
+  cancelled:'Dibatalkan',
+  expired:'Luput',
+  block:'Dikosongkan',
+  done:'Selesai'
+};
 
 const LS = {
-  bookings: 'bf_v4_bookings',
-  holidays: 'bf_v4_holidays',
-  blocks: 'bf_v4_blocks',
-  announcements: 'bf_v4_announcements',
-  adminSettings: 'bf_v4_admin_settings',
-  adminSess: 'bf_v4_admin_sess',
-  theme: 'bf_v4_theme',
-  lastUser: 'bf_v4_last_user',
-  myRefs: 'bf_v4_my_refs',
-  myContact: 'bf_v4_my_contact',
+  theme: 'bf_v5_theme',
+  lastUser: 'bf_v5_last_user',
+  myRefs: 'bf_v5_my_refs',
+  myContact: 'bf_v5_my_contact',
   sbOverride: 'bf_supabase_override'
 };
 
@@ -983,8 +1081,23 @@ const fmtExactTime = ts => { const d = new Date(ts); return `${pad(d.getDate())}
 const endDT = b => { const d = parseD(b.date); d.setHours(Math.floor(b.end / 60), b.end % 60, 0, 0); return d; };
 const isPastSlot = (date, m) => { const t = todayStr(); return date < t || (date === t && m + STEP <= nowMin()); };
 const isPastBooking = b => endDT(b) < new Date();
+const isExpiredPending = b => b.status === 'pending' && isPastBooking(b);
 const clamp = (s, n) => { s = String(s || '').trim(); return s.length > n ? s.slice(0, n) : s; };
 const newUid = p => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+
+function bookingWeeksLimit() {
+  return Math.max(1, Math.min(12, Number(S.rules.bookingWeeksLimit) || DEFAULT_WEEKS));
+}
+function maxPendingLimit() {
+  return Math.max(1, Math.min(20, Number(S.rules.maxPendingPerUser) || DEFAULT_MAX_PENDING));
+}
+function maxBookableDate() {
+  const t = new Date(), dow = (t.getDay() + 6) % 7, mon = addDays(t, -dow);
+  return ymd(addDays(mon, bookingWeeksLimit() * 7 - 1));
+}
+function isBeyondBookingWindow(dateStr) {
+  return dateStr > maxBookableDate();
+}
 
 function normContactKey(v) {
   const s = String(v || '').trim().toLowerCase();
@@ -992,6 +1105,14 @@ function normContactKey(v) {
   if (s.includes('@')) return s;
   let digits = s.replace(/\D/g, '');
   if (digits.startsWith('60') && digits.length >= 10) digits = '0' + digits.slice(2);
+  return digits;
+}
+
+function toWaPhone(v) {
+  let digits = String(v || '').replace(/\D/g, '');
+  if (!digits) return '';
+  if (digits.startsWith('0')) digits = '60' + digits.slice(1);
+  else if (!digits.startsWith('60') && digits.length >= 9 && digits.length <= 10) digits = '60' + digits;
   return digits;
 }
 
@@ -1008,8 +1129,16 @@ function removeMyRef(id, ref) {
 }
 function getMyContact() { try { return localStorage.getItem(LS.myContact) || ''; } catch (e) { return ''; } }
 function rememberMyContact(val) { try { localStorage.setItem(LS.myContact, String(val || '').trim()); } catch (e) {} }
+function getLastUser() { try { return JSON.parse(localStorage.getItem(LS.lastUser)) || {}; } catch (e) { return {}; } }
+function setLastUser(u) { try { localStorage.setItem(LS.lastUser, JSON.stringify(u)); } catch (e) {} }
 
-function copyText(txt) {
+async function copyText(txt) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(txt);
+      return true;
+    }
+  } catch (e) {}
   const ta = document.createElement('textarea');
   ta.value = txt; ta.setAttribute('readonly', '');
   ta.style.position = 'fixed'; ta.style.opacity = '0';
@@ -1018,12 +1147,6 @@ function copyText(txt) {
   try { ok = document.execCommand('copy'); } catch (e) {}
   ta.remove();
   return ok;
-}
-
-async function sha256(str) {
-  const buf = new TextEncoder().encode(str);
-  const hash = await crypto.subtle.digest('SHA-256', buf);
-  return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
 function h(tag, attrs, ...kids) {
@@ -1079,7 +1202,10 @@ const P = {
   search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   left:'<path d="m15 18-6-6 6-6"/>',
   right:'<path d="m9 6 6 6-6 6"/>',
-  trash:'<path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>'
+  trash:'<path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>',
+  send:'<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>',
+  alert:'<path d="M10.3 3.9 1.8 18.2A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>'
 };
 const ic = (name, size = 18) => h('span', { class:'ic', html:`<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name]}</svg>` });
 
@@ -1095,7 +1221,7 @@ const ROOMS = [
 const ROOM_BY = Object.fromEntries(ROOMS.map(r => [r.id, r]));
 
 const DEFAULT_ANNOUNCEMENTS = [
-  { id:'ann_1', tag:'Makluman', title:'Selamat Datang ke BookNow! SK Dato Sharif Hamid', body:'Tempah bilik khas seawal 07:00 pagi. Gunakan No. Telefon atau Emel anda di tab Semakan untuk menyemak status kelulusan.' },
+  { id:'ann_1', tag:'Makluman', title:'Selamat Datang ke BookNow! SK Dato Sharif Hamid', body:'Tempah bilik khas seawal 07:00 pagi. Simpan kod rujukan #BF-xxx atau guna No. Telefon / Emel di tab Semakan.' },
   { id:'ann_2', tag:'Penting', title:'Polisi First Come, First Serve', body:'Slot dikunci secara automatik mengikut giliran masa penghantaran dan disahkan oleh pentadbir.' },
   { id:'ann_3', tag:'Jadual', title:'Waktu Penggunaan Bilik Khas', body:'Isnin hingga Jumaat, jam 07:00 pagi hingga 05:00 petang.' }
 ];
@@ -1187,24 +1313,35 @@ function roomArt(roomId, alt = '') {
   return holder.firstElementChild;
 }
 
-/* ================= 4. STATE & DATA LAYER (SUPABASE + LOCAL FALLBACK) ================= */
+/* ================= 4. STATE & DATA LAYER (SUPABASE AUTH + RLS SELAMAT) ================= */
 const S = {
-  mode: 'local', // 'cloud' | 'local'
-  cloudState: 'local', // 'local' | 'connecting' | 'live' | 'needs_sql' | 'error'
+  mode: 'cloud', // 'cloud' | 'error_sdk'
+  cloudState: 'connecting', // 'connecting' | 'live' | 'needs_sql' | 'error'
   cloudError: '',
-  schemaWarning: '',
+  sdkError: '',
   sb: null,
   sbChannel: null,
+  realtimeReady: false,
   projectRef: '',
   theme: 'dark',
   isAdmin: false,
-  adminCreds: { username: 'admin', passwordHash: '' },
+  adminEmail: '',
   view: 'home', // 'home' | 'rooms' | 'today' | 'check' | 'admin'
   animUntil: 0,
+  // Data jadual awam (tiada PII: hanya dalam tetingkap tarikh terkini)
   bookings: [],
+  loadedRange: { from: '', to: '' },
   holidays: [],
   blocks: [],
-  announcements: [],
+  announcements: DEFAULT_ANNOUNCEMENTS,
+  rules: { maxPendingPerUser: DEFAULT_MAX_PENDING, bookingWeeksLimit: DEFAULT_WEEKS, adminWhatsapp: '' },
+  // Data khusus Admin (dimuatkan hanya selepas Supabase Auth + bf_is_admin() lulus)
+  adminQueue: [],
+  adminAllRows: [],
+  adminAllTotal: 0,
+  adminAllPage: 1,
+  adminAllLoading: false,
+  adminConfig: { webhookUrl: '', notifyOnDecision: false },
   ui: {
     heroSlide: 0,
     todayFilter: 'all',
@@ -1213,18 +1350,41 @@ const S = {
     schedCalMonth: '',
     checkQuery: '',
     checkDate: '',
-    checkContact: '',
+    checkLastQuery: '',
+    checkLastDate: '',
+    checkResults: [],
     checkStatusFilter: 'all',
     checkSearched: false,
     checkLoading: false,
     checkErr: '',
+    cancelId: null,
+    cancelContactInput: '',
+    cancelBusy: false,
     admTab: 'queue', // 'queue' | 'all' | 'schedule' | 'settings'
-    fRoom: 'all', fStatus: 'all',
-    rejecting: null, rejNote: {}, confirmId: null, deleteId: null, bulkClearConfirm: false, busy: {},
+    fRoom: 'all',
+    fStatus: 'all',
+    fSearch: '',
+    rejecting: null,
+    rejNote: {},
+    confirmId: null,
+    deleteId: null,
+    bulkClearConfirm: false,
+    bulkClearMode: 'safe', // 'safe' (ditolak/batal/luput) | 'all_past' (termasuk lulus lepas)
+    bulkClearBusy: false,
+    csvBusy: false,
+    busy: {},
+    lastNotifBooking: null, // untuk butang pantas WhatsApp/Emel selepas lulus/tolak
     hol: { startDate:'', endDate:'', room:'all', title:'' },
+    holConflicts: null, // { hol, conflicts[] } jika cuti menindih tempahan
+    holBusy: false,
+    holErr: '',
     blk: { mode:'date', date:'', weekday:5, start:750, end:870, room:'all', reason:'' },
+    blkBusy: false,
+    blkErr: '',
     annForm: { tag:'Makluman', title:'', body:'' },
-    editingAnnId: null
+    editingAnnId: null,
+    rulesForm: null,
+    notifForm: null
   }
 };
 
@@ -1257,55 +1417,18 @@ function parseProjectRef(url) {
   try { return new URL(url).hostname.split('.')[0]; } catch (e) { return 'supabase'; }
 }
 
-function seedLocalData() {
-  const t = todayStr(), now = Date.now();
-  return {
-    bookings: [
-      { id:'b_101', ref:'BF-101', room:'makmal', date:t, start:480, end:600, name:'Cikgu Nurul Aina', unit:'4 Amanah', contactType:'phone', contactValue:'012-7845210', purpose:'PdPc Amali Sains Komputer: Hamparan Elektronik', status:'approved', note:'', createdAt:now - 1000*60*180 },
-      { id:'b_102', ref:'BF-102', room:'mesyuarat', date:t, start:630, end:720, name:'En. Mohd Hafiz', unit:'Unit Kokurikulum', contactType:'email', contactValue:'hafiz.ismail@moe-dl.edu.my', purpose:'Mesyuarat Penyelarasan Hari Sukan', status:'approved', note:'', createdAt:now - 1000*60*125 },
-      { id:'b_103', ref:'BF-103', room:'pusat', date:t, start:870, end:960, name:'Pn. Kavitha', unit:'3 Bestari', contactType:'phone', contactValue:'019-4512388', purpose:'Program NILAM Digital & Kajian Sejarah', status:'pending', note:'', createdAt:now - 1000*60*45 },
-      { id:'b_104', ref:'BF-104', room:'makmal', date:t, start:840, end:930, name:'Cikgu Ahmad Syafiq', unit:'5 Sains', contactType:'email', contactValue:'syafiq.roslan@moe-dl.edu.my', purpose:'Bengkel Asas Pengaturcaraan Python', status:'pending', note:'', createdAt:now - 1000*60*12 }
-    ],
-    holidays: [
-      { id:'hol_1', startDate:ymd(addDays(new Date(), 5)), endDate:ymd(addDays(new Date(), 5)), room:'all', title:'Hari Sukan Tahunan Sekolah', createdAt:now - 1000*60*300 }
-    ],
-    blocks: [
-      { id:'blk_1', mode:'weekly', date:'', weekday:5, start:735, end:885, room:'all', reason:'Rehat & Solat Jumaat', createdAt:now - 1000*60*300 },
-      { id:'blk_2', mode:'date', date:t, weekday:null, start:750, end:810, room:'makmal', reason:'Penyelenggaraan Berkala Laptop', createdAt:now - 1000*60*200 }
-    ],
-    announcements: DEFAULT_ANNOUNCEMENTS
-  };
-}
-
-function saveLocal() {
-  try {
-    localStorage.setItem(LS.bookings, JSON.stringify(S.bookings));
-    localStorage.setItem(LS.holidays, JSON.stringify(S.holidays));
-    localStorage.setItem(LS.blocks, JSON.stringify(S.blocks));
-    localStorage.setItem(LS.announcements, JSON.stringify(S.announcements));
-    localStorage.setItem(LS.adminSettings, JSON.stringify(S.adminCreds));
-  } catch (e) {}
-}
-
-function getLastUser() { try { return JSON.parse(localStorage.getItem(LS.lastUser)) || {}; } catch (e) { return {}; } }
-function setLastUser(u) { try { localStorage.setItem(LS.lastUser, JSON.stringify(u)); } catch (e) {} }
-
-function nextRefCode() {
-  let max = 100;
-  S.bookings.forEach(b => {
-    const m = String(b.ref || '').match(/BF-(\d+)/);
-    if (m && Number(m[1]) > max) max = Number(m[1]);
-  });
-  return `BF-${max + 1}`;
-}
-
-const mapBooking = r => ({
+const mapPublicBooking = r => ({
   id: r.id, ref: r.ref, room: r.room, date: r.date,
   start: Number(r.start_min), end: Number(r.end_min),
   name: r.name, unit: r.unit || '',
-  contactType: r.contact_type, contactValue: r.contact_value,
   purpose: r.purpose, status: r.status, note: r.note || '',
-  createdAt: Number(r.created_at)
+  createdAt: Number(r.created_at),
+  matchedBy: r.matched_by || ''
+});
+const mapAdminBooking = r => ({
+  ...mapPublicBooking(r),
+  contactType: r.contact_type || 'phone',
+  contactValue: r.contact_value || ''
 });
 const mapHoliday = r => ({
   id: r.id, startDate: r.start_date, endDate: r.end_date,
@@ -1325,59 +1448,157 @@ const mapAnnouncement = (r, idx = 0) => ({
   sortOrder: Number(r.sortOrder ?? r.sort_order ?? (idx + 1))
 });
 
-/* --- Penyegerakan Data dari Supabase --- */
+/* --- Muatkan Supabase SDK Secara Dinamik (Bug 12: jangan biar halaman kosong jika CDN disekat) --- */
+async function loadSupabaseSDK() {
+  const cdns = [
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm',
+    'https://esm.sh/@supabase/supabase-js@2'
+  ];
+  let lastErr = null;
+  for (const url of cdns) {
+    try {
+      const mod = await import(url);
+      if (mod && typeof mod.createClient === 'function') return mod.createClient;
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr || new Error('Semua CDN Supabase tidak dapat dicapai.');
+}
+
+/* --- Pengesahan Sesi Admin via Supabase Auth + bf_admins --- */
+async function refreshAdminSession() {
+  if (!S.sb) return false;
+  try {
+    const { data: { session }, error } = await S.sb.auth.getSession();
+    if (error || !session || !session.user) {
+      S.isAdmin = false;
+      S.adminEmail = '';
+      S.adminQueue = [];
+      S.adminAllRows = [];
+      S.adminConfig = { webhookUrl: '', notifyOnDecision: false };
+      return false;
+    }
+    const { data: isAdm, error: rpcErr } = await S.sb.rpc('bf_is_admin');
+    if (rpcErr || isAdm !== true) {
+      S.isAdmin = false;
+      S.adminEmail = '';
+      return false;
+    }
+    S.isAdmin = true;
+    S.adminEmail = session.user.email || 'Admin';
+    return true;
+  } catch (e) {
+    S.isAdmin = false;
+    S.adminEmail = '';
+    return false;
+  }
+}
+
+/* --- Penyegerakan Berjimat (Tetingkap Tarikh Terkini Sahaja, Tanpa PII Awam) --- */
 let isSyncingCloud = false;
+let lastMetaSyncAt = 0;
 let lastCloudSig = '';
 
-async function syncFromSupabase(silent = true) {
-  if (S.mode !== 'cloud' || !S.sb || isSyncingCloud) return;
+function computePublicDateWindow() {
+  const now = new Date();
+  const defaultFrom = ymd(addDays(now, -7));
+  const defaultTo = ymd(addDays(now, Math.max(45, bookingWeeksLimit() * 7 + 14)));
+  const focus = S.ui.schedDate || todayStr();
+  const focusD = parseD(focus);
+  const fFrom = ymd(addDays(focusD, -7));
+  const fTo = ymd(addDays(focusD, 14));
+  return {
+    from: fFrom < defaultFrom ? fFrom : defaultFrom,
+    to: fTo > defaultTo ? fTo : defaultTo
+  };
+}
+
+async function syncFromSupabase(silent = true, forceMeta = false) {
+  if (!S.sb || isSyncingCloud) return;
   isSyncingCloud = true;
   try {
-    const [bkRes, holRes, blkRes, setRes] = await Promise.all([
-      S.sb.from('bf_bookings').select('*'),
-      S.sb.from('bf_holidays').select('*'),
-      S.sb.from('bf_blocks').select('*'),
-      S.sb.from('bf_settings').select('*')
-    ]);
+    const win = computePublicDateWindow();
+    const needMeta = forceMeta || (Date.now() - lastMetaSyncAt > 120000) || !S.holidays.length && lastMetaSyncAt === 0;
 
-    const firstErr = bkRes.error || holRes.error || blkRes.error || setRes.error;
+    // 1. Muat jadual awam tanpa PII dalam tetingkap tarikh sahaja (jimat jalur lebar & elak had 1,000 baris)
+    const bkPromise = S.sb
+      .from('bf_bookings_public')
+      .select('id, ref, room, date, start_min, end_min, name, unit, purpose, status, note, created_at')
+      .gte('date', win.from)
+      .lte('date', win.to)
+      .in('status', ['approved', 'pending'])
+      .order('date', { ascending: true })
+      .order('start_min', { ascending: true })
+      .limit(1000);
+
+    const promises = [bkPromise];
+    if (needMeta) {
+      promises.push(
+        S.sb.from('bf_holidays').select('*').order('start_date', { ascending: true }),
+        S.sb.from('bf_blocks').select('*').order('created_at', { ascending: false }),
+        S.sb.from('bf_settings').select('key, value').in('key', ['announcements', 'public_rules'])
+      );
+    }
+
+    const results = await Promise.all(promises);
+    const bkRes = results[0];
+    const holRes = needMeta ? results[1] : null;
+    const blkRes = needMeta ? results[2] : null;
+    const setRes = needMeta ? results[3] : null;
+
+    const firstErr = bkRes.error || (holRes && holRes.error) || (blkRes && blkRes.error) || (setRes && setRes.error);
     if (firstErr) {
       const msg = String(firstErr.message || firstErr.details || 'Ralat pangkalan data');
-      const needsSql = /does not exist|relation|permission denied|42P01|42501/i.test(msg);
+      const needsSql = /does not exist|relation|permission denied|42P01|42501|bf_bookings_public/i.test(msg);
       S.cloudState = needsSql ? 'needs_sql' : 'error';
-      S.cloudError = msg;
-      if (!silent) toast('Gagal menyegerak dari awan: ' + msg, 'bad');
+      S.cloudError = needsSql
+        ? 'Skema keselamatan v5 (paparan bf_bookings_public / RLS) belum dijalankan di Supabase SQL Editor.'
+        : msg;
+      if (!silent) toast('Gagal menyegerak dari awan: ' + S.cloudError, 'bad');
       if (!isKeyboardInput(document.activeElement)) renderAll();
       return;
     }
 
-    const nextBookings = (bkRes.data || []).map(mapBooking);
-    const nextHolidays = (holRes.data || []).map(mapHoliday);
-    const nextBlocks = (blkRes.data || []).map(mapBlock);
-    let nextAdmin = S.adminCreds;
-    let nextAnns = S.announcements.length ? S.announcements : DEFAULT_ANNOUNCEMENTS;
+    const nextBookings = (bkRes.data || []).map(mapPublicBooking);
+    let nextHolidays = S.holidays;
+    let nextBlocks = S.blocks;
+    let nextAnns = S.announcements;
+    let nextRules = S.rules;
 
-    (setRes.data || []).forEach(row => {
-      if (row.key === 'admin' && row.value && row.value.passwordHash) {
-        nextAdmin = row.value;
-      } else if (row.key === 'announcements' && Array.isArray(row.value) && row.value.length) {
-        nextAnns = row.value.map(mapAnnouncement).sort((a, b) => a.sortOrder - b.sortOrder);
-      }
-    });
+    if (needMeta) {
+      lastMetaSyncAt = Date.now();
+      nextHolidays = (holRes.data || []).map(mapHoliday);
+      nextBlocks = (blkRes.data || []).map(mapBlock);
+      (setRes.data || []).forEach(row => {
+        if (row.key === 'announcements' && Array.isArray(row.value) && row.value.length) {
+          nextAnns = row.value.map(mapAnnouncement).sort((a, b) => a.sortOrder - b.sortOrder);
+        } else if (row.key === 'public_rules' && row.value && typeof row.value === 'object') {
+          nextRules = {
+            maxPendingPerUser: Number(row.value.maxPendingPerUser) || DEFAULT_MAX_PENDING,
+            bookingWeeksLimit: Number(row.value.bookingWeeksLimit) || DEFAULT_WEEKS,
+            adminWhatsapp: String(row.value.adminWhatsapp || '').trim()
+          };
+        }
+      });
+    }
 
-    const sig = JSON.stringify([nextBookings, nextHolidays, nextBlocks, nextAnns, nextAdmin.passwordHash]);
+    const sig = JSON.stringify([win, nextBookings, nextHolidays, nextBlocks, nextAnns, nextRules]);
     const changed = sig !== lastCloudSig || S.cloudState !== 'live';
     lastCloudSig = sig;
 
     S.cloudState = 'live';
     S.cloudError = '';
-    S.schemaWarning = '';
+    S.loadedRange = win;
     S.bookings = nextBookings;
     S.holidays = nextHolidays;
     S.blocks = nextBlocks;
     S.announcements = nextAnns;
-    S.adminCreds = nextAdmin;
-    saveLocal();
+    S.rules = nextRules;
+
+    if (S.isAdmin) {
+      await syncAdminData(true);
+    }
 
     if ((changed || !silent) && !isKeyboardInput(document.activeElement)) {
       renderAll();
@@ -1386,232 +1607,293 @@ async function syncFromSupabase(silent = true) {
     S.cloudState = 'error';
     S.cloudError = e && e.message ? e.message : 'Ralat rangkaian';
     if (!silent) toast('Tidak dapat menyegerak dengan pelayan awan.', 'bad');
+    if (!isKeyboardInput(document.activeElement)) renderAll();
   } finally {
     isSyncingCloud = false;
   }
 }
 
-/* --- Operasi Tulis (Supabase RPC + Direct Fallback / LocalStorage) --- */
-async function dbCreateBooking(payload) {
-  const id = newUid('bk');
-  const fallbackRef = nextRefCode();
-  const createdAt = Date.now();
-
-  if (S.mode === 'cloud' && S.sb) {
-    // 1. Cuba fungsi RPC beratomik dahulu
-    const { data, error } = await S.sb.rpc('bf_create_booking', {
-      p_id: id,
-      p_fallback_ref: fallbackRef,
-      p_room: payload.room,
-      p_date: payload.date,
-      p_start: payload.start,
-      p_end: payload.end,
-      p_name: payload.name,
-      p_unit: payload.unit || '',
-      p_contact_type: payload.contactType,
-      p_contact_value: payload.contactValue,
-      p_purpose: payload.purpose,
-      p_status: payload.status,
-      p_created_at: createdAt
-    });
-
-    if (!error) {
-      const row = Array.isArray(data) ? data[0] : data;
-      const rec = row ? mapBooking(row) : { id, ref: fallbackRef, ...payload, note:'', createdAt };
-      if (!S.bookings.some(x => x.id === rec.id)) S.bookings.push(rec);
-      saveLocal();
-      return rec;
-    }
-
-    if (String(error.message || '').includes('SLOT_TAKEN')) {
-      const err = new Error('SLOT_TAKEN'); err.code = 'SLOT_TAKEN'; throw err;
-    }
-
-    // 2. Jika RPC tiada/gagal, semak pertindihan & masukkan terus ke jadual bf_bookings
-    const { data: existingRows, error: qErr } = await S.sb
+async function syncAdminData(silent = true) {
+  if (!S.sb || !S.isAdmin) return;
+  try {
+    // 1. Giliran menunggu (termasuk yang luput supaya admin boleh bersihkan/lihat)
+    const { data: qData, error: qErr } = await S.sb
       .from('bf_bookings')
-      .select('id, ref, start_min, end_min, status')
-      .eq('room', payload.room)
-      .eq('date', payload.date);
+      .select('*')
+      .eq('status', 'pending')
+      .order('created_at', { ascending: true })
+      .limit(500);
+    if (qErr) throw qErr;
+    S.adminQueue = (qData || []).map(mapAdminBooking);
 
-    if (!qErr && Array.isArray(existingRows)) {
-      const hasClash = existingRows.some(r =>
-        (r.status === 'approved' || r.status === 'pending') &&
-        Number(r.start_min) < payload.end && Number(r.end_min) > payload.start
-      ) || getBlocksOn(payload.room, payload.date).some(b => b.start < payload.end && b.end > payload.start);
-
-      if (hasClash) {
-        const err = new Error('SLOT_TAKEN'); err.code = 'SLOT_TAKEN'; throw err;
-      }
-
-      let maxRef = 100;
-      [...S.bookings, ...existingRows].forEach(r => {
-        const m = String(r.ref || '').match(/BF-(\d+)/);
-        if (m && Number(m[1]) > maxRef) maxRef = Number(m[1]);
-      });
-      const computedRef = `BF-${maxRef + 1}`;
-
-      const { data: insData, error: insErr } = await S.sb
-        .from('bf_bookings')
-        .insert({
-          id,
-          ref: computedRef,
-          room: payload.room,
-          date: payload.date,
-          start_min: payload.start,
-          end_min: payload.end,
-          name: payload.name,
-          unit: payload.unit || '',
-          contact_type: payload.contactType,
-          contact_value: payload.contactValue,
-          purpose: payload.purpose,
-          status: payload.status,
-          note: '',
-          created_at: createdAt
-        })
-        .select()
-        .single();
-
-      if (!insErr) {
-        const rec = insData ? mapBooking(insData) : { id, ref: computedRef, ...payload, note:'', createdAt };
-        if (!S.bookings.some(x => x.id === rec.id)) S.bookings.push(rec);
-        saveLocal();
-        return rec;
+    // 2. Konfigurasi notifikasi admin (hanya bila berada di tab tetapan atau belum dimuatkan)
+    if (S.view === 'admin' && S.ui.admTab === 'settings') {
+      const { data: cfgData } = await S.sb
+        .from('bf_admin_config')
+        .select('key, value')
+        .eq('key', 'notifications')
+        .maybeSingle();
+      if (cfgData && cfgData.value) {
+        S.adminConfig = {
+          webhookUrl: String(cfgData.value.webhookUrl || ''),
+          notifyOnDecision: !!cfgData.value.notifyOnDecision
+        };
       }
     }
 
-    // 3. Jika betul-betul tiada internet, maklumkan; jika ralat skema/kebenaran awan, simpan secara tempatan agar tidak tersekat
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      const offErr = new Error('OFFLINE'); offErr.code = 'OFFLINE'; throw offErr;
+    // 3. Jika sedang melihat tab 'Semua Rekod', muatkan halaman semasa dengan paginasi
+    if (S.view === 'admin' && S.ui.admTab === 'all') {
+      await loadAdminAllPage(S.adminAllPage, silent);
     }
-
-    const map = slotMapFor(payload.room, payload.date);
-    for (let t = payload.start; t < payload.end; t += STEP) {
-      if (map.has(t)) {
-        const err = new Error('SLOT_TAKEN'); err.code = 'SLOT_TAKEN'; throw err;
-      }
-    }
-    const localRec = { id, ref: fallbackRef, ...payload, note:'', createdAt };
-    S.bookings.push(localRec);
-    saveLocal();
-    return localRec;
-  } else {
-    const map = slotMapFor(payload.room, payload.date);
-    for (let t = payload.start; t < payload.end; t += STEP) {
-      if (map.has(t)) {
-        const err = new Error('SLOT_TAKEN'); err.code = 'SLOT_TAKEN'; throw err;
-      }
-    }
-    const full = { id, ref: fallbackRef, ...payload, note:'', createdAt };
-    S.bookings.push(full);
-    saveLocal();
-    return full;
+  } catch (e) {
+    if (!silent) toast('Gagal memuatkan data Admin: ' + (e.message || 'Ralat'), 'bad');
   }
 }
 
-async function dbUpdateBookingStatus(b, status, note = '') {
-  if (S.mode === 'cloud' && S.sb) {
-    const { error } = await S.sb.rpc('bf_update_booking_status', {
-      p_id: b.id, p_status: status, p_note: note || ''
-    });
-    if (error) {
-      const { error: upErr } = await S.sb
-        .from('bf_bookings')
-        .update({ status, note: note || '' })
-        .eq('id', b.id);
-      if (upErr) {
-        S.bookings = S.bookings.map(x => x.id === b.id ? { ...x, status, note } : x);
-        saveLocal();
-        return;
-      }
+async function loadAdminAllPage(page = 1, silent = true) {
+  if (!S.sb || !S.isAdmin) return;
+  S.adminAllLoading = true;
+  if (!silent) renderAll();
+  try {
+    const safePage = Math.max(1, page);
+    const from = (safePage - 1) * ADMIN_PAGE_SIZE;
+    const to = from + ADMIN_PAGE_SIZE - 1;
+
+    let q = S.sb.from('bf_bookings').select('*', { count: 'exact' });
+    if (S.ui.fRoom !== 'all') q = q.eq('room', S.ui.fRoom);
+    if (S.ui.fStatus !== 'all') q = q.eq('status', S.ui.fStatus);
+    const term = String(S.ui.fSearch || '').trim();
+    if (term) {
+      const clean = term.replace(/[,%()]/g, '');
+      q = q.or(`ref.ilike.%${clean}%,name.ilike.%${clean}%,purpose.ilike.%${clean}%`);
     }
-    await syncFromSupabase();
-  } else {
-    S.bookings = S.bookings.map(x => x.id === b.id ? { ...x, status, note } : x);
-    saveLocal();
+    const { data, count, error } = await q
+      .order('created_at', { ascending: false })
+      .range(from, to);
+
+    if (error) throw error;
+    S.adminAllPage = safePage;
+    S.adminAllTotal = count || 0;
+    S.adminAllRows = (data || []).map(mapAdminBooking);
+  } catch (e) {
+    if (!silent) toast('Gagal memuatkan senarai rekod: ' + (e.message || 'Ralat'), 'bad');
+  } finally {
+    S.adminAllLoading = false;
+    if (!isKeyboardInput(document.activeElement)) renderAll();
+  }
+}
+
+/* --- Operasi Tulis Selamat (Bug 2, Bug 3, Bug 8, Bug 9: tiada fallback palsu!) --- */
+async function dbCreateBooking(payload) {
+  if (!S.sb) throw new Error('Sambungan pangkalan data tidak tersedia.');
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    const offErr = new Error('Tiada sambungan internet.'); offErr.code = 'OFFLINE'; throw offErr;
+  }
+
+  const id = newUid('bk');
+  const createdAt = Date.now();
+  const { data, error } = await S.sb.rpc('bf_create_booking', {
+    p_id: id,
+    p_fallback_ref: 'BF-0',
+    p_room: payload.room,
+    p_date: payload.date,
+    p_start: payload.start,
+    p_end: payload.end,
+    p_name: payload.name,
+    p_unit: payload.unit || '',
+    p_contact_type: payload.contactType,
+    p_contact_value: payload.contactValue,
+    p_purpose: payload.purpose,
+    p_status: payload.status,
+    p_created_at: createdAt
+  });
+
+  if (error) {
+    const msg = String(error.message || '');
+    const err = new Error(msg || 'Gagal menyimpan tempahan ke awan.');
+    if (msg.includes('SLOT_TAKEN')) err.code = 'SLOT_TAKEN';
+    else if (msg.includes('PAST_SLOT')) err.code = 'PAST_SLOT';
+    else if (msg.includes('BEYOND_WINDOW')) err.code = 'BEYOND_WINDOW';
+    else if (msg.includes('HOLIDAY_CLOSED')) err.code = 'HOLIDAY_CLOSED';
+    else if (msg.includes('WEEKEND_CLOSED')) err.code = 'WEEKEND_CLOSED';
+    else if (msg.includes('PENDING_LIMIT')) {
+      err.code = 'PENDING_LIMIT';
+      const m = msg.match(/PENDING_LIMIT:(\d+)/);
+      err.limit = m ? Number(m[1]) : maxPendingLimit();
+    }
+    throw err;
+  }
+
+  const row = Array.isArray(data) ? data[0] : data;
+  if (!row) throw new Error('Pelayan tidak memulangkan rekod tempahan.');
+  const rec = { ...mapPublicBooking(row), contactType: payload.contactType, contactValue: payload.contactValue };
+  await syncFromSupabase(true);
+  return rec;
+}
+
+async function dbCheckBookings(query, dateStr) {
+  if (!S.sb) throw new Error('Sambungan pangkalan data tidak tersedia.');
+  const { data, error } = await S.sb.rpc('bf_check_bookings', {
+    p_query: query,
+    p_date: dateStr || null
+  });
+  if (error) throw new Error(error.message || 'Gagal menyemak status tempahan.');
+  return (data || []).map(mapPublicBooking);
+}
+
+async function dbCancelOwnBooking(id, ref, contact) {
+  if (!S.sb) throw new Error('Sambungan pangkalan data tidak tersedia.');
+  const { error } = await S.sb.rpc('bf_cancel_own_booking', {
+    p_id: id,
+    p_ref: ref,
+    p_contact: contact
+  });
+  if (error) {
+    const msg = String(error.message || '');
+    if (msg.includes('CONTACT_MISMATCH')) throw new Error('No. Telefon atau Emel tidak sepadan dengan rekod tempahan ini.');
+    if (msg.includes('PAST_BOOKING')) throw new Error('Tempahan tarikh lepas tidak boleh dibatalkan.');
+    if (msg.includes('CANNOT_CANCEL_STATUS')) throw new Error('Tempahan ini tidak lagi aktif untuk dibatalkan.');
+    throw new Error(msg || 'Gagal membatalkan tempahan.');
+  }
+  await syncFromSupabase(true);
+}
+
+async function dbUpdateBookingStatus(b, status, note = '') {
+  if (!S.sb || !S.isAdmin) throw new Error('Akses Admin diperlukan.');
+  const { error } = await S.sb.rpc('bf_update_booking_status', {
+    p_id: b.id,
+    p_status: status,
+    p_note: note || ''
+  });
+  if (error) {
+    const msg = String(error.message || '');
+    if (msg.includes('EXPIRED_BOOKING')) throw new Error('Permohonan tarikh/masa lepas sudah luput dan tidak boleh diluluskan.');
+    if (msg.includes('SLOT_CONFLICT')) throw new Error('Slot ini bertindih dengan tempahan lain yang telah diluluskan.');
+    if (msg.includes('UNAUTHORIZED')) throw new Error('Sesi Admin tidak sah. Sila log masuk semula.');
+    throw new Error(msg || 'Gagal mengemas kini status.');
+  }
+  await syncFromSupabase(true);
+  // Hantar webhook notifikasi jika dikonfigurasi oleh Admin
+  if (S.adminConfig.notifyOnDecision && S.adminConfig.webhookUrl) {
+    fireAdminWebhook('booking_status_changed', {
+      id: b.id, ref: b.ref, room: ROOM_BY[b.room]?.name || b.room,
+      date: b.date, time: `${fm(b.start)} - ${fm(b.end)}`,
+      name: b.name, unit: b.unit, contactType: b.contactType, contactValue: b.contactValue,
+      status, note: note || ''
+    });
   }
 }
 
 async function dbDeleteBooking(id) {
-  if (S.mode === 'cloud' && S.sb) {
-    const { error } = await S.sb.from('bf_bookings').delete().eq('id', id);
-    if (error) throw error;
-    await syncFromSupabase();
-  } else {
-    S.bookings = S.bookings.filter(x => x.id !== id);
-    saveLocal();
-  }
+  if (!S.sb || !S.isAdmin) throw new Error('Akses Admin diperlukan.');
+  const { error } = await S.sb.from('bf_bookings').delete().eq('id', id);
+  if (error) throw new Error(error.message || 'Gagal memadam rekod.');
+  await syncFromSupabase(true);
 }
 
-async function dbBulkDeleteBookings(ids) {
-  if (!ids.length) return;
-  if (S.mode === 'cloud' && S.sb) {
-    const { error } = await S.sb.from('bf_bookings').delete().in('id', ids);
-    if (error) throw error;
-    await syncFromSupabase();
-  } else {
-    const drop = new Set(ids);
-    S.bookings = S.bookings.filter(x => !drop.has(x.id));
-    saveLocal();
+async function dbBulkClearBookings(mode) {
+  if (!S.sb || !S.isAdmin) throw new Error('Akses Admin diperlukan.');
+  // Ambil semua calon untuk dipadam (mengikut kelompok agar melepasi had 1,000 baris)
+  const ids = [];
+  let offset = 0;
+  const pageSize = 1000;
+  while (true) {
+    const { data, error } = await S.sb
+      .from('bf_bookings')
+      .select('id, date, end_min, status')
+      .range(offset, offset + pageSize - 1);
+    if (error) throw new Error(error.message || 'Gagal membaca rekod untuk dibersihkan.');
+    const batch = data || [];
+    batch.forEach(r => {
+      const b = { date: r.date, end: Number(r.end_min), status: r.status };
+      const past = isPastBooking(b);
+      if (mode === 'safe') {
+        if (b.status === 'rejected' || b.status === 'cancelled' || (b.status === 'pending' && past)) {
+          ids.push(r.id);
+        }
+      } else {
+        if (b.status === 'rejected' || b.status === 'cancelled' || past) {
+          ids.push(r.id);
+        }
+      }
+    });
+    if (batch.length < pageSize) break;
+    offset += pageSize;
   }
+  if (!ids.length) return 0;
+
+  // Padam dalam kelompok 200 id setiap permintaan
+  for (let i = 0; i < ids.length; i += 200) {
+    const chunk = ids.slice(i, i + 200);
+    const { error } = await S.sb.from('bf_bookings').delete().in('id', chunk);
+    if (error) throw new Error(error.message || 'Gagal membersihkan sebahagian rekod.');
+  }
+  await syncFromSupabase(true);
+  return ids.length;
 }
 
-async function dbAddHoliday(hol) {
+async function dbFindHolidayConflicts(startDate, endDate, room) {
+  if (!S.sb || !S.isAdmin) throw new Error('Akses Admin diperlukan.');
+  let q = S.sb
+    .from('bf_bookings')
+    .select('*')
+    .in('status', ['approved', 'pending'])
+    .gte('date', startDate)
+    .lte('date', endDate)
+    .order('date', { ascending: true })
+    .order('start_min', { ascending: true });
+  if (room !== 'all') q = q.eq('room', room);
+  const { data, error } = await q;
+  if (error) throw new Error(error.message || 'Gagal menyemak tempahan bertindih.');
+  return (data || []).map(mapAdminBooking);
+}
+
+async function dbAddHolidayWithCancellations(hol) {
+  if (!S.sb || !S.isAdmin) throw new Error('Akses Admin diperlukan.');
   const id = newUid('hol');
   const createdAt = Date.now();
-  if (S.mode === 'cloud' && S.sb) {
-    const { error } = await S.sb.from('bf_holidays').insert({
-      id, start_date: hol.startDate, end_date: hol.endDate,
-      room: hol.room, title: hol.title, created_at: createdAt
-    });
-    if (error) throw error;
-    await syncFromSupabase();
-  } else {
-    S.holidays.push({ id, ...hol, createdAt });
-    saveLocal();
-  }
+  const { data, error } = await S.sb.rpc('bf_add_holiday_with_cancellations', {
+    p_id: id,
+    p_start_date: hol.startDate,
+    p_end_date: hol.endDate,
+    p_room: hol.room,
+    p_title: hol.title,
+    p_created_at: createdAt
+  });
+  if (error) throw new Error(error.message || 'Gagal menyimpan hari cuti.');
+  await syncFromSupabase(true, true);
+  return Number(data || 0);
 }
 
 async function dbDeleteHoliday(id) {
-  if (S.mode === 'cloud' && S.sb) {
-    const { error } = await S.sb.from('bf_holidays').delete().eq('id', id);
-    if (error) throw error;
-    await syncFromSupabase();
-  } else {
-    S.holidays = S.holidays.filter(x => x.id !== id);
-    saveLocal();
-  }
+  if (!S.sb || !S.isAdmin) throw new Error('Akses Admin diperlukan.');
+  const { error } = await S.sb.from('bf_holidays').delete().eq('id', id);
+  if (error) throw new Error(error.message || 'Gagal memadam hari cuti.');
+  await syncFromSupabase(true, true);
 }
 
 async function dbAddBlock(blk) {
+  if (!S.sb || !S.isAdmin) throw new Error('Akses Admin diperlukan.');
   const id = newUid('blk');
   const createdAt = Date.now();
-  if (S.mode === 'cloud' && S.sb) {
-    const { error } = await S.sb.from('bf_blocks').insert({
-      id, mode: blk.mode, date: blk.date || '', weekday: blk.weekday,
-      start_min: blk.start, end_min: blk.end, room: blk.room,
-      reason: blk.reason, created_at: createdAt
-    });
-    if (error) throw error;
-    await syncFromSupabase();
-  } else {
-    S.blocks.push({ id, ...blk, createdAt });
-    saveLocal();
-  }
+  const { error } = await S.sb.from('bf_blocks').insert({
+    id, mode: blk.mode, date: blk.date || '', weekday: blk.weekday,
+    start_min: blk.start, end_min: blk.end, room: blk.room,
+    reason: blk.reason, created_at: createdAt
+  });
+  if (error) throw new Error(error.message || 'Gagal menyimpan masa dikosongkan.');
+  await syncFromSupabase(true, true);
 }
 
 async function dbDeleteBlock(id) {
-  if (S.mode === 'cloud' && S.sb) {
-    const { error } = await S.sb.from('bf_blocks').delete().eq('id', id);
-    if (error) throw error;
-    await syncFromSupabase();
-  } else {
-    S.blocks = S.blocks.filter(x => x.id !== id);
-    saveLocal();
-  }
+  if (!S.sb || !S.isAdmin) throw new Error('Akses Admin diperlukan.');
+  const { error } = await S.sb.from('bf_blocks').delete().eq('id', id);
+  if (error) throw new Error(error.message || 'Gagal memadam sekatan masa.');
+  await syncFromSupabase(true, true);
 }
 
 async function dbSaveAnnouncements(list) {
+  if (!S.sb || !S.isAdmin) throw new Error('Akses Admin diperlukan.');
   const cleaned = list.map((a, idx) => ({
     id: a.id || newUid('ann'),
     tag: a.tag || 'Makluman',
@@ -1619,27 +1901,166 @@ async function dbSaveAnnouncements(list) {
     body: a.body || '',
     sortOrder: idx + 1
   }));
+  const { error } = await S.sb.from('bf_settings').upsert({ key: 'announcements', value: cleaned });
+  if (error) throw new Error(error.message || 'Gagal menyimpan makluman ke awan.');
   S.announcements = cleaned;
-  saveLocal();
-  if (S.mode === 'cloud' && S.sb) {
-    const { error } = await S.sb.from('bf_settings').upsert({
-      key: 'announcements',
-      value: cleaned
+  await syncFromSupabase(true, true);
+}
+
+async function dbSavePublicRules(rules) {
+  if (!S.sb || !S.isAdmin) throw new Error('Akses Admin diperlukan.');
+  const payload = {
+    maxPendingPerUser: Math.max(1, Math.min(20, Number(rules.maxPendingPerUser) || DEFAULT_MAX_PENDING)),
+    bookingWeeksLimit: Math.max(1, Math.min(12, Number(rules.bookingWeeksLimit) || DEFAULT_WEEKS)),
+    adminWhatsapp: String(rules.adminWhatsapp || '').trim()
+  };
+  const { error } = await S.sb.from('bf_settings').upsert({ key: 'public_rules', value: payload });
+  if (error) throw new Error(error.message || 'Gagal menyimpan tetapan peraturan.');
+  S.rules = payload;
+  await syncFromSupabase(true, true);
+}
+
+async function dbSaveAdminNotifConfig(cfg) {
+  if (!S.sb || !S.isAdmin) throw new Error('Akses Admin diperlukan.');
+  const payload = {
+    webhookUrl: String(cfg.webhookUrl || '').trim(),
+    notifyOnDecision: !!cfg.notifyOnDecision
+  };
+  const { error } = await S.sb.from('bf_admin_config').upsert({
+    key: 'notifications',
+    value: payload,
+    updated_at: new Date().toISOString()
+  });
+  if (error) throw new Error(error.message || 'Gagal menyimpan tetapan notifikasi.');
+  S.adminConfig = payload;
+}
+
+async function fireAdminWebhook(eventName, payload) {
+  try {
+    const url = S.adminConfig.webhookUrl;
+    if (!url || !/^https:\/\//i.test(url)) return;
+    await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ event: eventName, source: 'BookNow! SK Dato Sharif Hamid', timestamp: new Date().toISOString(), booking: payload })
     });
-    if (error) throw error;
-    S.schemaWarning = '';
+  } catch (e) {
+    // Jangan ganggu aliran utama jika webhook luar gagal
   }
 }
 
-async function dbUpdateAdminPassword(newPwd) {
-  const passwordHash = await sha256(newPwd);
-  const creds = { username: S.adminCreds.username || 'admin', passwordHash };
-  if (S.mode === 'cloud' && S.sb) {
-    const { error } = await S.sb.from('bf_settings').upsert({ key: 'admin', value: creds });
-    if (error) throw error;
+/* --- Eksport CSV Semua Rekod (Berperingkat 1,000 baris setiap kelompok) --- */
+function csvCell(v) {
+  const s = String(v == null ? '' : v).replace(/\r?\n/g, ' ');
+  return /[",]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+async function exportAllBookingsCSV() {
+  if (!S.sb || !S.isAdmin || S.ui.csvBusy) return;
+  S.ui.csvBusy = true;
+  renderAll();
+  try {
+    const all = [];
+    let offset = 0;
+    const pageSize = 1000;
+    while (true) {
+      const { data, error } = await S.sb
+        .from('bf_bookings')
+        .select('*')
+        .order('date', { ascending: false })
+        .order('start_min', { ascending: true })
+        .range(offset, offset + pageSize - 1);
+      if (error) throw new Error(error.message || 'Gagal memuat turun rekod untuk eksport.');
+      const batch = data || [];
+      all.push(...batch.map(mapAdminBooking));
+      if (batch.length < pageSize) break;
+      offset += pageSize;
+    }
+
+    const header = ['Kod Rujukan','Bilik','Tarikh','Masa Mula','Masa Tamat','Nama Penempah','Kelas/Unit','Jenis Hubungan','Hubungan','Tujuan','Status','Catatan','Masa Dihantar'];
+    const lines = [header.map(csvCell).join(',')];
+    all.forEach(b => {
+      const effStatus = isExpiredPending(b) ? 'Luput' : (b.status === 'approved' && isPastBooking(b) ? 'Selesai' : (STATUS_TXT[b.status] || b.status));
+      lines.push([
+        '#' + b.ref,
+        ROOM_BY[b.room]?.name || b.room,
+        b.date,
+        fm(b.start),
+        fm(b.end),
+        b.name,
+        b.unit || '',
+        b.contactType === 'email' ? 'Emel' : 'Telefon',
+        b.contactValue || '',
+        b.purpose,
+        effStatus,
+        b.note || '',
+        fmtExactTime(b.createdAt)
+      ].map(csvCell).join(','));
+    });
+
+    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `BookNow_SKDSH_Rekod_${todayStr()}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast(`Eksport CSV berjaya (${all.length} rekod).`);
+  } catch (e) {
+    toast(e.message || 'Gagal mengeksport CSV.', 'bad');
+  } finally {
+    S.ui.csvBusy = false;
+    renderAll();
   }
-  S.adminCreds = creds;
-  saveLocal();
+}
+
+/* --- Pautan Pantas Notifikasi WhatsApp & Emel --- */
+function buildTeacherNotifLinks(b, forcedStatus = null, forcedNote = null) {
+  const st = forcedStatus || b.status;
+  const note = forcedNote != null ? forcedNote : (b.note || '');
+  const rName = ROOM_BY[b.room]?.name || b.room;
+  const stWord = st === 'approved' ? 'DILULUSKAN'
+    : (st === 'rejected' ? 'DITOLAK'
+    : (st === 'cancelled' ? 'DIBATALKAN' : 'MENUNGGU PENGESAHAN'));
+  const lines = [
+    `Salam ${b.name},`,
+    `Status tempahan bilik khas BookNow! SK Dato Sharif Hamid anda:`,
+    `• Kod Rujukan: #${b.ref}`,
+    `• Bilik: ${rName}`,
+    `• Tarikh: ${dLong(b.date)}`,
+    `• Masa: ${fm(b.start)} – ${fm(b.end)}`,
+    `• Status: ${stWord}`,
+    ...(note ? [`• Catatan: ${note}`] : []),
+    `Terima kasih.`
+  ];
+  const msg = lines.join('\n');
+  const waNum = b.contactType === 'phone' ? toWaPhone(b.contactValue) : '';
+  return {
+    waUrl: waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}` : '',
+    mailUrl: b.contactType === 'email' && b.contactValue
+      ? `mailto:${encodeURIComponent(b.contactValue)}?subject=${encodeURIComponent(`[BookNow! #${b.ref}] Status Tempahan: ${stWord}`)}&body=${encodeURIComponent(msg)}`
+      : ''
+  };
+}
+
+function buildAdminWhatsAppUrl(rec) {
+  const waNum = toWaPhone(S.rules.adminWhatsapp);
+  if (!waNum) return '';
+  const rName = ROOM_BY[rec.room]?.name || rec.room;
+  const msg = [
+    `Salam Admin BookNow! SK Dato Sharif Hamid,`,
+    `Saya telah menghantar permohonan tempahan bilik khas:`,
+    `• Kod Rujukan: #${rec.ref}`,
+    `• Bilik: ${rName}`,
+    `• Tarikh: ${dLong(rec.date)}`,
+    `• Masa: ${fm(rec.start)} – ${fm(rec.end)}`,
+    `• Nama: ${rec.name}${rec.unit ? ' (' + rec.unit + ')' : ''}`,
+    `• Tujuan: ${rec.purpose}`,
+    `Mohon semakan dan kelulusan. Terima kasih.`
+  ].join('\n');
+  return `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
 }
 
 /* ================= 5. LOGIK JADUAL, CUTI & STATUS ================= */
@@ -1660,13 +2081,22 @@ function getBlocksOn(roomId, dateStr) {
   });
 }
 function getActiveBookingsOn(roomId, dateStr) {
-  return S.bookings.filter(b => b.room === roomId && b.date === dateStr && (b.status === 'approved' || b.status === 'pending'));
+  return S.bookings.filter(b =>
+    b.room === roomId && b.date === dateStr &&
+    (b.status === 'approved' || (b.status === 'pending' && !isPastBooking(b)))
+  );
 }
 function getApprovedBookingsOn(roomId, dateStr) {
   return S.bookings.filter(b => b.room === roomId && b.date === dateStr && b.status === 'approved');
 }
-function getPendingQueue() {
-  return S.bookings.filter(b => b.status === 'pending').sort((a, b) => a.createdAt - b.createdAt || (a.id < b.id ? -1 : 1));
+function getPendingBookingsOn(roomId, dateStr) {
+  return S.bookings.filter(b => b.room === roomId && b.date === dateStr && b.status === 'pending' && !isPastBooking(b));
+}
+function getActivePendingQueue() {
+  return S.adminQueue.filter(b => !isExpiredPending(b));
+}
+function getExpiredPendingQueue() {
+  return S.adminQueue.filter(b => isExpiredPending(b));
 }
 function slotMapFor(roomId, dateStr) {
   const m = new Map();
@@ -1688,12 +2118,15 @@ function roomStatusNow(r) {
   const slot = DAY_START + Math.floor((nm - DAY_START) / STEP) * STEP;
   if (getBlocksOn(r.id, t).some(b => slot >= b.start && slot < b.end)) return { cls:'blk', txt:'Dikosongkan Admin' };
   if (getApprovedBookingsOn(r.id, t).some(b => slot >= b.start && slot < b.end)) return { cls:'busy', txt:'Sedang digunakan' };
+  if (getPendingBookingsOn(r.id, t).some(b => slot >= b.start && slot < b.end)) return { cls:'blk', txt:'Menunggu kelulusan' };
   return { cls:'free', txt:'Kosong sekarang' };
 }
 function firstBookableDate(roomId) {
   const base = new Date();
-  for (let i = 0; i < WEEKS * 7; i++) {
+  const limitDays = bookingWeeksLimit() * 7;
+  for (let i = 0; i < limitDays; i++) {
     const d = ymd(addDays(base, i));
+    if (d > maxBookableDate()) break;
     if (isWeekend(d) || getHolidayOn(roomId, d)) continue;
     if (i === 0 && nowMin() >= DAY_END - STEP) continue;
     return d;
@@ -1708,7 +2141,7 @@ function toast(msg, kind = 'ok') {
   if (openDlg) host = openDlg.querySelector('.toasts') || host;
   const t = h('div', { class:'toast' + (kind === 'bad' ? ' bad' : ''), role:'status' }, kind === 'bad' ? ic('x', 16) : ic('check', 16), msg);
   host.append(t);
-  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 360); }, 3500);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 360); }, 3800);
 }
 
 /* ================= 7. HEADER & NAVIGASI ================= */
@@ -1721,14 +2154,14 @@ function renderChrome() {
     ['check', 'Semakan', 'search']
   ];
   if (S.isAdmin) items.push(['admin', 'Admin', 'shield']);
-  const pendCount = getPendingQueue().length;
+  const activePendCount = getActivePendingQueue().length;
 
   tabs.replaceChildren(ind);
   items.forEach(([id, label, icon]) => {
     tabs.append(h('button', {
       type:'button', class:'tab', 'aria-current': S.view === id ? 'page' : null,
       onClick: () => go(id)
-    }, ic(icon, 17), label, (id === 'admin' && pendCount) ? h('span', { class:'bdg' }, String(pendCount)) : null));
+    }, ic(icon, 17), label, (id === 'admin' && activePendCount) ? h('span', { class:'bdg' }, String(activePendCount)) : null));
   });
   placeInd();
 
@@ -1750,10 +2183,10 @@ function renderChrome() {
 
   if (S.isAdmin) {
     tools.append(
-      h('span', { class:'adm-pill' }, h('span', { class:'av' }, 'A'), h('span', { class:'txt' }, 'Admin')),
+      h('span', { class:'adm-pill', title: S.adminEmail || 'Admin' }, h('span', { class:'av' }, 'A'), h('span', { class:'txt' }, 'Admin')),
       h('button', { type:'button', class:'btn ghost sm', onClick:doLogout, title:'Log Keluar' }, ic('logout', 15), h('span', { class:'hide-sm' }, 'Keluar'))
     );
-  } else {
+  } else if (S.mode === 'cloud') {
     tools.append(
       h('button', { type:'button', class:'btn ghost sm', onClick:openLoginSheet }, ic('shield', 16), 'Admin')
     );
@@ -1789,16 +2222,9 @@ function setHeroSlide(idx) {
     document.querySelectorAll('.sc-dot').forEach((d, i) => {
       const on = i === S.ui.heroSlide;
       d.setAttribute('aria-selected', String(on));
-      if (on) { d.style.animation = 'none'; void d.offsetWidth; d.style.animation = ''; }
     });
   }
-  if (slideTimer) clearInterval(slideTimer);
-  if (S.view === 'home') {
-    slideTimer = setInterval(() => {
-      if (S.view !== 'home' || document.hidden || $('#sheet').open || $('#loginSheet').open) return;
-      setHeroSlide((S.ui.heroSlide + 1) % ROOMS.length);
-    }, 6000);
-  }
+  startAutoSlide();
 }
 
 function go(v) {
@@ -1806,6 +2232,7 @@ function go(v) {
   S.view = v; S.animUntil = Date.now() + 900;
   S.ui.rejecting = null; S.ui.confirmId = null; S.ui.deleteId = null; S.ui.bulkClearConfirm = false;
   S.ui.schedCalOpen = false;
+  S.ui.cancelId = null;
   if (v === 'check') {
     S.ui.checkSearched = false;
     S.ui.checkStatusFilter = 'all';
@@ -1813,8 +2240,12 @@ function go(v) {
   }
   clearFocusOverlay();
   renderAll();
+  if (v === 'admin' && S.isAdmin) {
+    syncAdminData(false);
+  }
   window.scrollTo({ top:0, behavior:'smooth' });
 }
+
 const riseEl = (el, n) => {
   if (Date.now() < S.animUntil) {
     el.classList.add('rise');
@@ -1824,9 +2255,37 @@ const riseEl = (el, n) => {
   return el;
 };
 
+function renderCloudErrorBanner() {
+  if (S.cloudState !== 'error' && S.cloudState !== 'needs_sql') return null;
+  return h('div', { class:'err-banner' },
+    h('div', { style:{ display:'flex', alignItems:'center', gap:'10px', flex:'1 1 260px' } },
+      ic('alert', 20),
+      h('span', null, S.cloudState === 'needs_sql'
+        ? S.cloudError
+        : `Gagal menyambung ke pelayan awan (${S.cloudError || 'semak sambungan internet anda'}). Tiada data palsu dipaparkan.`)),
+    h('button', {
+      type:'button', class:'btn primary sm',
+      onClick: () => syncFromSupabase(false, true)
+    }, ic('refresh', 15), 'Cuba Sambung Semula')
+  );
+}
+
 function renderAll() {
   renderChrome();
   const view = $('#view');
+
+  // Bug 12: Jika CDN Supabase disekat atau gagal dimuatkan, papar mesej ralat jelas
+  if (S.mode === 'error_sdk') {
+    view.replaceChildren(h('div', { class:'fatal-box' },
+      h('div', { class:'orb', style:{ width:'68px', height:'68px', borderRadius:'50%', background:'var(--red-bg)', color:'var(--red)', display:'grid', placeItems:'center' } }, ic('alert', 30)),
+      h('h2', null, 'Gagal Memuatkan Pustaka Supabase'),
+      h('p', null, 'Sambungan ke CDN Supabase disekat oleh rangkaian atau internet tidak tersedia. Halaman tidak dapat memproses tempahan tanpa sambungan awan.'),
+      S.sdkError ? h('p', { style:{ fontSize:'.8rem', color:'var(--fg-3)', fontFamily:'ui-monospace,monospace' } }, S.sdkError) : null,
+      h('button', { type:'button', class:'btn primary', onClick:() => location.reload() }, ic('refresh', 16), 'Cuba Muat Semula')
+    ));
+    return;
+  }
+
   const node = S.view === 'home' ? viewHome()
     : (S.view === 'rooms' ? viewRooms()
     : (S.view === 'today' ? viewToday()
@@ -1842,14 +2301,13 @@ function renderAll() {
   }
 }
 
-/* ================= 8A. PAPARAN 1: TAB UTAMA (APPLE SLIDING SHOWCASE) ================= */
+/* ================= 8A. PAPARAN 1: TAB UTAMA ================= */
 function viewHome() {
   const root = h('div', null), t = todayStr(), activeIdx = S.ui.heroSlide % ROOMS.length;
   const notices = S.announcements.length ? S.announcements : DEFAULT_ANNOUNCEMENTS;
 
-  if (S.schemaWarning && S.isAdmin) {
-    root.append(h('div', { class:'warn-banner', style:{ marginTop:'16px' } }, ic('cloud', 18), S.schemaWarning));
-  }
+  const errBanner = renderCloudErrorBanner();
+  if (errBanner) root.append(errBanner);
 
   root.append(riseEl(h('section', { class:'home-head' },
     h('div', null,
@@ -1857,7 +2315,6 @@ function viewHome() {
     h('span', { class:'sub-date' }, ic('calendar', 15), dLong(t))
   ), 0));
 
-  // Makluman Bergerak Sliding Forever (Infinite Seamless Marquee)
   if (notices.length) {
     const base = [...notices];
     while (base.length < 3) base.push(...notices);
@@ -1933,17 +2390,20 @@ function viewHome() {
 /* ================= 8B. PAPARAN 2: TAB TEMPAH ================= */
 function cardMiniTimeline(r) {
   const t = todayStr(), hol = getHolidayOn(r.id, t), wk = isWeekend(t), nm = nowMin();
-  const blks = getBlocksOn(r.id, t), apps = getApprovedBookingsOn(r.id, t);
+  const blks = getBlocksOn(r.id, t);
+  const apps = getApprovedBookingsOn(r.id, t);
+  const pens = getPendingBookingsOn(r.id, t); // Bug 5: kira status menunggu sebagai terisi!
   const segs = []; let free = 0;
   for (let m = DAY_START; m < DAY_END; m += STEP) {
     const past = m + STEP <= nm, now = nm >= m && nm < m + STEP;
     const isBlk = blks.some(b => m >= b.start && m < b.end);
     const isApp = apps.some(b => m >= b.start && m < b.end);
-    let cls = hol ? 'hol' : (isApp ? 'busy' : (isBlk ? 'blk' : ''));
+    const isPen = pens.some(b => m >= b.start && m < b.end);
+    let cls = hol ? 'hol' : (isApp ? 'busy' : (isPen ? 'pen' : (isBlk ? 'blk' : '')));
     if (past && !hol) cls += ' past';
     if (now && !wk && !hol) cls += ' now';
-    if (!hol && !wk && !isBlk && !isApp && !past) free++;
-    segs.push(h('i', { class:cls.trim(), title:fm(m) }));
+    if (!hol && !wk && !isBlk && !isApp && !isPen && !past) free++;
+    segs.push(h('i', { class:cls.trim(), title:fm(m) + (isPen ? ' (Menunggu)' : '') }));
   }
   const cap = hol ? `Cuti: ${hol.title}` : (wk ? 'Hujung minggu' : (free ? `Hari ini: ${dur(free * STEP)} kosong` : 'Hari ini: penuh'));
   return { segs, cap };
@@ -1951,12 +2411,8 @@ function cardMiniTimeline(r) {
 
 function viewRooms() {
   const root = h('div', null), t = todayStr();
-
-  if (S.isAdmin && S.mode === 'cloud' && S.cloudState === 'needs_sql') {
-    root.append(h('div', { class:'warn-banner', style:{ marginTop:'16px' } },
-      h('span', null, 'Jadual Supabase belum dicipta.'),
-      h('button', { type:'button', class:'btn primary sm', onClick:() => { S.view = 'admin'; S.ui.admTab = 'settings'; renderAll(); } }, 'Buka Tetapan')));
-  }
+  const errBanner = renderCloudErrorBanner();
+  if (errBanner) root.append(errBanner);
 
   root.append(riseEl(h('div', { class:'page-h' },
     h('div', null, h('h2', null, 'Tempah Bilik'), h('p', null, dLong(t)))
@@ -1984,7 +2440,13 @@ function viewRooms() {
   return root;
 }
 
-/* ================= 9A. PAPARAN 3: TAB JADUAL (GARIS MASA SELANG 30 MINIT) ================= */
+/* ================= 9A. PAPARAN 3: TAB JADUAL ================= */
+function ensureDateInLoadedRange(ds) {
+  if (!S.loadedRange.from || ds < S.loadedRange.from || ds > S.loadedRange.to) {
+    syncFromSupabase(true);
+  }
+}
+
 function renderSchedCalendarPopover() {
   const selDate = S.ui.schedDate || todayStr();
   const ts = todayStr();
@@ -2029,6 +2491,7 @@ function renderSchedCalendarPopover() {
         S.ui.schedCalMonth = ds.slice(0, 7);
         S.ui.schedCalOpen = false;
         renderAll();
+        ensureDateInLoadedRange(ds);
       }
     }, String(d.getDate())));
   }
@@ -2046,6 +2509,10 @@ function renderSchedCalendarPopover() {
     h('div', { class:'cal-pop-foot' },
       h('button', {
         type:'button', class:'btn ghost sm', style:{ minHeight:'36px', padding:'5px 14px', fontSize:'.8rem' },
+        onClick: (e) => { e.stopPropagation(); S.ui.schedDate = todayStr(); S.ui.schedCalMonth = todayStr().slice(0, 7); S.ui.schedCalOpen = false; renderAll(); }
+      }, 'Hari Ini'),
+      h('button', {
+        type:'button', class:'btn ghost sm', style:{ minHeight:'36px', padding:'5px 14px', fontSize:'.8rem' },
         onClick: (e) => { e.stopPropagation(); S.ui.schedCalOpen = false; renderAll(); }
       }, 'Tutup')
     )
@@ -2054,9 +2521,13 @@ function renderSchedCalendarPopover() {
 
 function viewToday() {
   const root = h('div', null);
+  const errBanner = renderCloudErrorBanner();
+  if (errBanner) root.append(errBanner);
+
   if (!S.ui.schedDate) S.ui.schedDate = todayStr();
   const t = S.ui.schedDate, isToday = t === todayStr();
   const holAll = getAnyHolidayOn(t), wk = isWeekend(t), nm = nowMin();
+  const beyondLimit = !S.isAdmin && isBeyondBookingWindow(t);
   const dObj = parseD(t);
   const btnDateLabel = `${dObj.getDate()} ${MON[dObj.getMonth()]} ${dObj.getFullYear()}`;
   const subTxt = holAll ? `${dLong(t)} · Hari Cuti Rasmi — ${holAll.title}` : (wk ? `${dLong(t)} · Hujung Minggu` : dLong(t));
@@ -2068,6 +2539,7 @@ function viewToday() {
     S.ui.schedCalMonth = S.ui.schedDate.slice(0, 7);
     S.ui.schedCalOpen = false;
     renderAll();
+    ensureDateInLoadedRange(S.ui.schedDate);
   };
 
   root.append(riseEl(h('div', { class:'page-h' },
@@ -2095,18 +2567,20 @@ function viewToday() {
 
   if (holAll) {
     root.append(h('div', { class:'hol-banner' }, ic('calendar', 20), `Hari Cuti Rasmi Sekolah: ${holAll.title}. Semua bilik ditutup pada tarikh ini.`));
+  } else if (beyondLimit) {
+    root.append(h('div', { class:'warn-banner' }, ic('calendar', 18), `Tempahan guru dihadkan sehingga ${dLong(maxBookableDate())} (${bookingWeeksLimit()} minggu). Tarikh ini hanya boleh dilihat.`));
   }
 
   const freeCount = isToday
     ? ROOMS.filter(r => roomStatusNow(r).cls === 'free').length
     : ROOMS.filter(r => !wk && !getHolidayOn(r.id, t)).length;
   const appCount = S.bookings.filter(b => b.date === t && b.status === 'approved').length;
-  const blkCount = ROOMS.reduce((acc, r) => acc + (getHolidayOn(r.id, t) ? 1 : getBlocksOn(r.id, t).length), 0);
+  const penCount = S.bookings.filter(b => b.date === t && b.status === 'pending' && !isPastBooking(b)).length;
 
   root.append(riseEl(h('div', { class:'stats' },
     h('div', { class:'stat' }, h('b', null, String(freeCount)), h('span', null, isToday ? 'Bilik kosong sekarang' : 'Bilik dibuka')),
     h('div', { class:'stat' }, h('b', null, String(appCount)), h('span', null, 'Sesi diluluskan')),
-    h('div', { class:'stat' }, h('b', null, String(blkCount)), h('span', null, 'Sekatan / Cuti'))
+    h('div', { class:'stat' }, h('b', null, String(penCount)), h('span', null, 'Menunggu kelulusan'))
   ), 1));
 
   // Garis Masa Terperinci Selang 30 Minit (07:00 - 17:00)
@@ -2125,6 +2599,7 @@ function viewToday() {
     const hol = getHolidayOn(r.id, t);
     const blks = getBlocksOn(r.id, t);
     const apps = getApprovedBookingsOn(r.id, t);
+    const pens = getPendingBookingsOn(r.id, t); // Bug 5: paparkan status menunggu sebagai terisi!
     const stTxt = isToday ? roomStatusNow(r).txt : (hol ? 'Cuti / Ditutup' : (wk ? 'Hujung minggu' : 'Dibuka'));
 
     const cells = slots.map(m => {
@@ -2137,8 +2612,15 @@ function viewToday() {
       if (app) {
         return h('div', {
           class:`tl-cell app${nowCls}`,
-          title:`${app.name}${app.unit ? ' (' + app.unit + ')' : ''} • ${app.purpose} (${fm(app.start)}–${fm(app.end)})`
+          title:`Diluluskan: ${app.name}${app.unit ? ' (' + app.unit + ')' : ''} • ${app.purpose} (${fm(app.start)}–${fm(app.end)})`
         }, h('span', null, app.name));
+      }
+      const pen = pens.find(b => m >= b.start && m < b.end);
+      if (pen) {
+        return h('div', {
+          class:`tl-cell pen${nowCls}`,
+          title:`Menunggu Kelulusan: ${pen.name} (${fm(pen.start)}–${fm(pen.end)}) — Slot dikunci`
+        }, h('span', null, 'Menunggu'));
       }
       const blk = blks.find(b => m >= b.start && m < b.end);
       if (blk) {
@@ -2147,13 +2629,16 @@ function viewToday() {
           title:`Dikosongkan: ${blk.reason} (${fm(blk.start)}–${fm(blk.end)})`
         }, h('span', null, blk.reason || 'Sekatan'));
       }
-      const past = wk || isPastSlot(t, m);
+      // Bug 6 & Bug 7: sekat slot lepas & melebihi had 4 minggu
+      const blocked = wk || isPastSlot(t, m) || beyondLimit;
       return h('button', {
         type:'button',
-        class:`tl-cell free${past ? ' past' : ''}${nowCls}`,
-        disabled:past ? true : null,
-        title: past ? `${fm(m)}–${fm(m + STEP)}` : `Tempah ${r.name} (${fm(m)}–${fm(m + STEP)})`,
-        onClick: past ? null : () => openBookingSheet(r.id, t, m)
+        class:`tl-cell free${blocked ? ' past' : ''}${nowCls}`,
+        disabled:blocked ? true : null,
+        title: beyondLimit
+          ? `Melebihi had tempahan ${bookingWeeksLimit()} minggu`
+          : (blocked ? `${fm(m)}–${fm(m + STEP)}` : `Tempah ${r.name} (${fm(m)}–${fm(m + STEP)})`),
+        onClick: blocked ? null : () => openBookingSheet(r.id, t, m)
       });
     });
 
@@ -2169,6 +2654,7 @@ function viewToday() {
     h('div', { class:'tl-legend' },
       h('span', null, h('i'), 'Kosong'),
       h('span', null, h('i', { class:'app' }), 'Diluluskan'),
+      h('span', null, h('i', { class:'pen' }), 'Menunggu (Dikunci)'),
       h('span', null, h('i', { class:'blk' }), 'Dikosongkan'),
       h('span', null, h('i', { class:'hol' }), 'Cuti'))
   ), 2));
@@ -2176,7 +2662,7 @@ function viewToday() {
   // Penapis & Senarai Kronologi
   const f = S.ui.todayFilter;
   root.append(h('div', { style:{ display:'flex', justifyContent:'space-between', alignItems:'center', flexWrap:'wrap', gap:'12px', marginBottom:'14px' } },
-    h('h3', { style:{ margin:0, fontSize:'1.06rem' } }, 'Senarai Sesi Diluluskan'),
+    h('h3', { style:{ margin:0, fontSize:'1.06rem' } }, 'Senarai Sesi Pada Tarikh Ini'),
     h('div', { class:'seg', role:'group', 'aria-label':'Tapis bilik' },
       [['all','Semua'], ['makmal','Makmal Komputer'], ['pusat','Pusat Sumber'], ['mesyuarat','Bilik Mesyuarat']].map(([val, lbl]) =>
         h('button', { type:'button', 'aria-pressed':String(f === val), onClick:() => { S.ui.todayFilter = val; renderAll(); } }, lbl)))
@@ -2192,6 +2678,7 @@ function viewToday() {
     }
     getBlocksOn(r.id, t).forEach(b => events.push({ kind:'block', room:r.name, start:b.start, end:b.end, title:'Masa Dikosongkan Admin', sub:b.reason || 'Dikosongkan oleh pentadbir' }));
     getApprovedBookingsOn(r.id, t).forEach(b => events.push({ kind:'approved', room:r.name, start:b.start, end:b.end, title:b.name, unit:b.unit, sub:b.purpose, done:isPastBooking(b) }));
+    getPendingBookingsOn(r.id, t).forEach(b => events.push({ kind:'pending', room:r.name, start:b.start, end:b.end, title:b.name, unit:b.unit, sub:b.purpose }));
   });
   events.sort((a, b) => a.start - b.start || a.room.localeCompare(b.room));
 
@@ -2200,12 +2687,12 @@ function viewToday() {
       h('div', { class:'orb' }, ic('calendar', 28)),
       h('h3', null, 'Tiada sesi dijadualkan'),
       h('p', null, holAll ? `Cuti rasmi: ${holAll.title}` : (wk ? 'Tiada sesi pada hujung minggu.' : 'Semua slot masih terbuka untuk tempahan pada tarikh ini.')),
-      (!holAll && !wk) ? h('button', { type:'button', class:'btn primary', onClick:() => openBookingSheet(f === 'all' ? 'makmal' : f, t) }, ic('calendar', 16), 'Tempah Sekarang') : null
+      (!holAll && !wk && !beyondLimit) ? h('button', { type:'button', class:'btn primary', onClick:() => openBookingSheet(f === 'all' ? 'makmal' : f, t) }, ic('calendar', 16), 'Tempah Sekarang') : null
     ), 3));
   } else {
     root.append(h('div', { class:'list' }, events.map((ev, idx) => {
-      const stCls = ev.kind === 'hol' ? 'hol' : (ev.kind === 'block' ? 'block' : (ev.done ? 'done' : 'approved'));
-      const stTxt = ev.kind === 'hol' ? 'Cuti' : (ev.kind === 'block' ? 'Dikosongkan' : (ev.done ? 'Selesai' : 'Diluluskan'));
+      const stCls = ev.kind === 'hol' ? 'hol' : (ev.kind === 'block' ? 'block' : (ev.kind === 'pending' ? 'pending' : (ev.done ? 'done' : 'approved')));
+      const stTxt = ev.kind === 'hol' ? 'Cuti' : (ev.kind === 'block' ? 'Dikosongkan' : (ev.kind === 'pending' ? 'Menunggu' : (ev.done ? 'Selesai' : 'Diluluskan')));
       const dObj = parseD(t);
       return riseEl(h('article', { class:'item' },
         h('div', { class:'dbox' }, h('b', null, String(dObj.getDate())), h('span', null, MON[dObj.getMonth()])),
@@ -2223,13 +2710,14 @@ function viewToday() {
   return root;
 }
 
-/* ================= 9B. PAPARAN 4: TAB SEMAKAN (GAYA PREMIUM APPLE) ================= */
+/* ================= 9B. PAPARAN 4: TAB SEMAKAN (PII SELAMAT, KOD RUJUKAN & BATAL SENDIRI) ================= */
 function roomIconName(roomId) {
   return roomId === 'makmal' ? 'laptop' : (roomId === 'pusat' ? 'desktop' : 'tv');
 }
 
 function relativeDateBadge(b) {
   const t = todayStr(), tmr = ymd(addDays(new Date(), 1));
+  if (isExpiredPending(b)) return { text:'Permohonan telah luput', live:false };
   if (b.status === 'approved' && isPastBooking(b)) return { text:'Sesi telah tamat', live:false };
   if (b.date === t) {
     const nm = nowMin();
@@ -2241,13 +2729,58 @@ function relativeDateBadge(b) {
   return { text:'Tarikh lepas', live:false };
 }
 
+async function runCheckSearch(rawQuery, rawDate) {
+  if (S.ui.checkLoading) return;
+  const q = String(rawQuery || '').trim();
+  const d = String(rawDate || '').trim();
+  const isRef = /^#?bf-\d+$/i.test(q);
+
+  if (!q) {
+    S.ui.checkErr = 'Sila masukkan No. Telefon, Emel atau Kod Rujukan (#BF-xxx).';
+    S.ui.checkSearched = false;
+    renderAll();
+    return;
+  }
+  if (!isRef && normContactKey(q).length < 5) {
+    S.ui.checkErr = 'Sila masukkan No. Telefon, Emel atau Kod Rujukan (#BF-xxx) yang sah.';
+    S.ui.checkSearched = false;
+    renderAll();
+    return;
+  }
+
+  S.ui.checkQuery = q;
+  S.ui.checkDate = d;
+  S.ui.checkErr = '';
+  S.ui.checkLoading = true;
+  S.ui.cancelId = null;
+  renderAll();
+
+  try {
+    const rows = await dbCheckBookings(q, d);
+    S.ui.checkResults = rows;
+    S.ui.checkLastQuery = q;
+    S.ui.checkLastDate = d;
+    S.ui.checkStatusFilter = 'all';
+    S.ui.checkSearched = true;
+    if (!isRef) rememberMyContact(q);
+  } catch (e) {
+    S.ui.checkErr = e.message || 'Gagal menyemak status tempahan.';
+    S.ui.checkSearched = false;
+  } finally {
+    S.ui.checkLoading = false;
+    renderAll();
+  }
+}
+
 function viewCheck() {
   const root = h('div', null);
+  const errBanner = renderCloudErrorBanner();
+  if (errBanner) root.append(errBanner);
 
   root.append(riseEl(h('div', { class:'page-h' },
     h('div', null,
       h('h2', null, 'Semakan Status'),
-      h('p', null, 'Masukkan No. Telefon, Emel atau pilih Tarikh untuk menyemak status tempahan.'))
+      h('p', null, 'Masukkan No. Telefon, Emel atau Kod Rujukan (#BF-xxx) untuk menyemak atau membatalkan tempahan anda.'))
   ), 0));
 
   const clearQueryBtn = h('button', {
@@ -2264,7 +2797,7 @@ function viewCheck() {
 
   const contactIn = h('input', {
     class:'inp', type:'text', maxlength:'80',
-    placeholder:'No. Telefon atau Emel',
+    placeholder:'No. Telefon, Emel atau #BF-xxx',
     value:S.ui.checkQuery || '',
     onInput() {
       S.ui.checkQuery = this.value;
@@ -2275,40 +2808,10 @@ function viewCheck() {
 
   const dateIn = h('input', {
     class:'inp', type:'date',
-    'aria-label':'Tarikh tempahan',
+    'aria-label':'Tapis tarikh tempahan (pilihan)',
     value:S.ui.checkDate || '',
     onChange() { S.ui.checkDate = this.value; S.ui.checkErr = ''; }
   });
-
-  const runSearch = async (rawContact, rawDate) => {
-    if (S.ui.checkLoading) return;
-    if (!rawContact && !rawDate) {
-      S.ui.checkErr = 'Sila masukkan No. Telefon / Emel atau pilih Tarikh.';
-      S.ui.checkSearched = false;
-      renderAll();
-      return;
-    }
-    if (rawContact && normContactKey(rawContact).length < 5) {
-      S.ui.checkErr = 'Sila masukkan No. Telefon atau Emel yang sah.';
-      S.ui.checkSearched = false;
-      renderAll();
-      return;
-    }
-    S.ui.checkQuery = rawContact;
-    S.ui.checkContact = rawContact;
-    S.ui.checkDate = rawDate;
-    S.ui.checkStatusFilter = 'all';
-    S.ui.checkErr = '';
-    if (S.mode === 'cloud') {
-      S.ui.checkLoading = true;
-      renderAll();
-      await syncFromSupabase(false);
-      S.ui.checkLoading = false;
-    }
-    S.ui.checkSearched = true;
-    if (rawContact) rememberMyContact(rawContact);
-    renderAll();
-  };
 
   root.append(riseEl(h('form', {
     class:'check-bar',
@@ -2316,7 +2819,7 @@ function viewCheck() {
       e.preventDefault();
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
       clearFocusOverlay();
-      await runSearch(String(contactIn.value || '').trim(), String(dateIn.value || '').trim());
+      await runCheckSearch(contactIn.value, dateIn.value);
     }
   },
     h('div', { class:'check-in-wrap' }, ic('search', 16), contactIn, clearQueryBtn),
@@ -2326,15 +2829,20 @@ function viewCheck() {
       S.ui.checkLoading ? 'Mencari...' : 'Cari')
   ), 1));
 
-  // Cip carian pantas jika terdapat sejarah hubungan pada peranti ini
+  // Cip carian pantas (hubungan & kod rujukan terakhir pada peranti ini)
   const savedContact = getMyContact();
-  if (savedContact && (!S.ui.checkSearched || normContactKey(savedContact) !== normContactKey(S.ui.checkContact))) {
+  const savedRefs = getMyRefs().slice(0, 3);
+  if (savedContact || savedRefs.length) {
     root.append(riseEl(h('div', { class:'check-quick' },
       h('span', null, 'Carian pantas:'),
-      h('button', {
+      savedContact ? h('button', {
         type:'button', class:'check-quick-chip',
-        onClick: () => runSearch(savedContact, S.ui.checkDate || '')
-      }, ic(savedContact.includes('@') ? 'mail' : 'phone', 13), savedContact)
+        onClick: () => runCheckSearch(savedContact, S.ui.checkDate || '')
+      }, ic(savedContact.includes('@') ? 'mail' : 'phone', 13), savedContact) : null,
+      savedRefs.map(ref => h('button', {
+        type:'button', class:'check-quick-chip',
+        onClick: () => runCheckSearch('#' + ref, '')
+      }, '#' + ref))
     ), 1));
   }
 
@@ -2342,26 +2850,16 @@ function viewCheck() {
     root.append(h('div', { class:'err', style:{ marginTop:'-4px', marginBottom:'14px', paddingLeft:'6px' } }, S.ui.checkErr));
   }
 
-  // Kosongkan semua paparan tempahan sehingga butang Cari ditekan
-  if (!S.ui.checkSearched) {
-    return root;
-  }
+  if (!S.ui.checkSearched) return root;
 
-  const key = normContactKey(S.ui.checkContact);
-  const dateFilter = S.ui.checkDate;
-  const allResults = S.bookings.filter(b => {
-    const okContact = !key || normContactKey(b.contactValue) === key;
-    const okDate = !dateFilter || b.date === dateFilter;
-    return okContact && okDate;
-  }).sort((a, b) => b.createdAt - a.createdAt);
-
+  const allResults = S.ui.checkResults || [];
   const summaryParts = [];
-  if (S.ui.checkContact) summaryParts.push(S.ui.checkContact);
-  if (dateFilter) summaryParts.push(dShort(dateFilter));
+  if (S.ui.checkLastQuery) summaryParts.push(S.ui.checkLastQuery);
+  if (S.ui.checkLastDate) summaryParts.push(dShort(S.ui.checkLastDate));
 
   const cntApp = allResults.filter(b => b.status === 'approved').length;
-  const cntPen = allResults.filter(b => b.status === 'pending').length;
-  const cntRej = allResults.filter(b => b.status === 'rejected' || b.status === 'cancelled').length;
+  const cntPen = allResults.filter(b => b.status === 'pending' && !isExpiredPending(b)).length;
+  const cntRej = allResults.filter(b => b.status === 'rejected' || b.status === 'cancelled' || isExpiredPending(b)).length;
   const sf = S.ui.checkStatusFilter || 'all';
 
   root.append(riseEl(h('div', { class:'check-summary' },
@@ -2374,7 +2872,7 @@ function viewCheck() {
           ['all', `Semua (${allResults.length})`],
           ...(cntApp ? [['approved', `Diluluskan (${cntApp})`]] : []),
           ...(cntPen ? [['pending', `Menunggu (${cntPen})`]] : []),
-          ...(cntRej ? [['rejected', `Ditolak/Batal (${cntRej})`]] : [])
+          ...(cntRej ? [['rejected', `Ditolak/Batal/Luput (${cntRej})`]] : [])
         ].map(([val, lbl]) =>
           h('button', {
             type:'button', 'aria-pressed':String(sf === val),
@@ -2385,10 +2883,13 @@ function viewCheck() {
         onClick: () => {
           S.ui.checkSearched = false;
           S.ui.checkQuery = '';
-          S.ui.checkContact = '';
+          S.ui.checkLastQuery = '';
           S.ui.checkDate = '';
+          S.ui.checkLastDate = '';
+          S.ui.checkResults = [];
           S.ui.checkStatusFilter = 'all';
           S.ui.checkErr = '';
+          S.ui.cancelId = null;
           renderAll();
         }
       }, 'Kosongkan')
@@ -2399,7 +2900,7 @@ function viewCheck() {
     root.append(riseEl(h('div', { class:'empty' },
       h('div', { class:'orb' }, ic('search', 28)),
       h('h3', null, 'Tiada rekod tempahan ditemui'),
-      h('p', null, 'Semak semula No. Telefon, Emel atau Tarikh yang dimasukkan.'),
+      h('p', null, 'Semak semula No. Telefon, Emel, Kod Rujukan (#BF-xxx) atau Tarikh yang dimasukkan.'),
       h('button', { type:'button', class:'btn primary', onClick:() => go('rooms') }, ic('calendar', 16), 'Tempah Bilik')
     ), 2));
     return root;
@@ -2407,26 +2908,75 @@ function viewCheck() {
 
   const results = allResults.filter(b => {
     if (sf === 'all') return true;
-    if (sf === 'rejected') return b.status === 'rejected' || b.status === 'cancelled';
+    if (sf === 'pending') return b.status === 'pending' && !isExpiredPending(b);
+    if (sf === 'rejected') return b.status === 'rejected' || b.status === 'cancelled' || isExpiredPending(b);
     return b.status === sf;
   });
 
-  // Paparan Kad Hasil Semakan Gaya Premium Apple
   root.append(h('div', { class:'res-grid' }, results.map((b, idx) => {
     const r = ROOM_BY[b.room];
+    const expired = isExpiredPending(b);
     const isApproved = b.status === 'approved';
     const isPastDone = isApproved && isPastBooking(b);
     const isRed = b.status === 'rejected' || b.status === 'cancelled';
-    const isPending = b.status === 'pending';
+    const isPending = b.status === 'pending' && !expired;
+    const canSelfCancel = (isPending || (isApproved && !isPastDone)) && !isPastBooking(b);
 
-    const tone = isPastDone ? 'is-done' : (isApproved ? 'is-green' : (isRed ? 'is-red' : 'is-amber'));
+    const tone = expired ? 'is-expired' : (isPastDone ? 'is-done' : (isApproved ? 'is-green' : (isRed ? 'is-red' : 'is-amber')));
     const stIcon = isApproved ? 'check' : (isRed ? 'x' : 'clock');
-    const stLabel = isPastDone ? 'Selesai'
+    const stLabel = expired ? 'Luput'
+      : (isPastDone ? 'Selesai'
       : (isApproved ? 'Diluluskan'
       : (b.status === 'rejected' ? 'Ditolak'
-      : (b.status === 'cancelled' ? 'Dibatalkan' : 'Menunggu')));
+      : (b.status === 'cancelled' ? 'Dibatalkan' : 'Menunggu'))));
 
     const rel = relativeDateBadge(b);
+    const isCancellingThis = S.ui.cancelId === b.id;
+
+    // Kotak pengesahan pembatalan sendiri oleh guru
+    let cancelSection = null;
+    if (isCancellingThis) {
+      const needContactVerify = b.matchedBy !== 'contact';
+      cancelSection = h('div', { class:'cancel-box' },
+        h('p', null, `Batalkan tempahan #${b.ref}? Slot akan dibuka semula untuk guru lain.`),
+        needContactVerify ? h('input', {
+          class:'inp', type:'text', maxlength:'80',
+          placeholder:'Masukkan No. Telefon atau Emel berdaftar untuk pengesahan',
+          value: S.ui.cancelContactInput || getMyContact() || '',
+          onInput() { S.ui.cancelContactInput = this.value; }
+        }) : null,
+        h('div', { class:'cancel-box-act' },
+          h('button', {
+            type:'button', class:'btn bad sm', disabled: S.ui.cancelBusy ? true : null,
+            onClick: async () => {
+              const verifyContact = needContactVerify
+                ? String(S.ui.cancelContactInput || getMyContact() || '').trim()
+                : S.ui.checkLastQuery;
+              if (normContactKey(verifyContact).length < 5) {
+                toast('Sila masukkan No. Telefon atau Emel yang digunakan semasa menempah.', 'bad');
+                return;
+              }
+              S.ui.cancelBusy = true; renderAll();
+              try {
+                await dbCancelOwnBooking(b.id, b.ref, verifyContact);
+                S.ui.cancelId = null;
+                S.ui.cancelContactInput = '';
+                toast(`Tempahan #${b.ref} berjaya dibatalkan. Slot telah dibuka semula.`);
+                await runCheckSearch(S.ui.checkLastQuery, S.ui.checkLastDate);
+              } catch (err) {
+                toast(err.message || 'Gagal membatalkan tempahan.', 'bad');
+              } finally {
+                S.ui.cancelBusy = false; renderAll();
+              }
+            }
+          }, S.ui.cancelBusy ? h('span', { class:'spin' }) : ic('x', 14), S.ui.cancelBusy ? 'Membatalkan...' : 'Ya, Batalkan'),
+          h('button', {
+            type:'button', class:'btn ghost sm', disabled: S.ui.cancelBusy ? true : null,
+            onClick: () => { S.ui.cancelId = null; renderAll(); }
+          }, 'Kembali')
+        )
+      );
+    }
 
     const card = h('article', {
       class:`res-card ${tone}`,
@@ -2440,6 +2990,15 @@ function viewCheck() {
         h('div', { class:'res-room-wrap' },
           h('div', { class:'res-icon' }, ic(roomIconName(b.room), 22)),
           h('div', { class:'res-title-grp' },
+            h('div', { style:{ display:'flex', alignItems:'center', gap:'8px', flexWrap:'wrap', marginBottom:'3px' } },
+              h('button', {
+                type:'button', class:'ref-chip', title:'Salin kod rujukan',
+                onClick: async () => {
+                  const ok = await copyText('#' + b.ref);
+                  toast(ok ? `Kod rujukan #${b.ref} disalin.` : `Kod rujukan: #${b.ref}`);
+                }
+              }, `#${b.ref}`, ic('copy', 12))
+            ),
             h('h3', { class:'res-room' }, r ? r.name : b.room),
             h('span', { class:`res-rel${rel.live ? ' is-live' : ''}` }, rel.text))
         ),
@@ -2460,24 +3019,27 @@ function viewCheck() {
           h('span', null, b.name),
           b.unit ? h('span', { class:'res-unit' }, b.unit) : null),
         h('div', { class:'res-purp' }, b.purpose),
-        isRed && b.note ? h('div', { class:'res-note' }, ic('x', 15), h('span', null, b.note)) : null
+        (isRed && b.note) ? h('div', { class:'res-note' }, ic('x', 15), h('span', null, b.note)) : null,
+        cancelSection
       ),
 
       h('div', { class:'res-foot' },
         h('span', { class:'res-ts' }, ic('clock', 13), fmtExactTime(b.createdAt)),
-        isApproved && !isPastDone
-          ? h('button', {
-              type:'button', class:'btn ghost sm', style:{ minHeight:'36px', padding:'5px 13px', fontSize:'.78rem' },
-              onClick: () => { S.ui.schedDate = b.date; go('today'); }
-            }, ic('calendar', 14), 'Lihat Jadual')
-          : (isRed
-            ? h('button', {
-                type:'button', class:'btn ghost sm', style:{ minHeight:'36px', padding:'5px 13px', fontSize:'.78rem' },
-                onClick: () => openBookingSheet(b.room)
-              }, ic('refresh', 14), 'Tempah Semula')
-            : (isPending
-              ? h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'5px', fontWeight:700, color:'var(--amber)' } }, ic('lock', 13), 'Slot Dikunci')
-              : null))
+        h('div', { style:{ display:'flex', gap:'8px', flexWrap:'wrap', alignItems:'center' } },
+          isPending ? h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'5px', fontWeight:700, color:'var(--amber)' } }, ic('lock', 13), 'Slot Dikunci') : null,
+          isApproved && !isPastDone ? h('button', {
+            type:'button', class:'btn ghost sm', style:{ minHeight:'36px', padding:'5px 13px', fontSize:'.78rem' },
+            onClick: () => { S.ui.schedDate = b.date; go('today'); ensureDateInLoadedRange(b.date); }
+          }, ic('calendar', 14), 'Jadual') : null,
+          canSelfCancel && !isCancellingThis ? h('button', {
+            type:'button', class:'btn bad sm', style:{ minHeight:'36px', padding:'5px 13px', fontSize:'.78rem' },
+            onClick: () => { S.ui.cancelId = b.id; S.ui.cancelContactInput = getMyContact() || ''; renderAll(); }
+          }, ic('x', 14), 'Batalkan') : null,
+          (isRed || expired) ? h('button', {
+            type:'button', class:'btn ghost sm', style:{ minHeight:'36px', padding:'5px 13px', fontSize:'.78rem' },
+            onClick: () => openBookingSheet(b.room)
+          }, ic('refresh', 14), 'Tempah Semula') : null
+        )
       )
     );
     return riseEl(card, 2 + Math.min(idx, 6));
@@ -2486,7 +3048,7 @@ function viewCheck() {
   return root;
 }
 
-/* ================= 10. PAPARAN 5: PORTAL ADMIN ================= */
+/* ================= 10. PAPARAN 5: PORTAL ADMIN (AUTH + RLS + PAGINASI + CSV + NOTIFIKASI) ================= */
 function timeOpts(from, to, sel) {
   const a = [];
   for (let m = from; m <= to; m += STEP) a.push(h('option', { value:String(m), selected:m === sel ? true : null }, fm(m)));
@@ -2494,14 +3056,18 @@ function timeOpts(from, to, sel) {
 }
 
 function adminBookingCard(b, queuePos) {
-  const d = parseD(b.date), r = ROOM_BY[b.room], st = (b.status === 'approved' && isPastBooking(b)) ? 'done' : b.status;
+  const d = parseD(b.date), r = ROOM_BY[b.room];
+  const expired = isExpiredPending(b);
+  const st = expired ? 'expired' : ((b.status === 'approved' && isPastBooking(b)) ? 'done' : b.status);
   const busy = !!S.ui.busy[b.id];
+  const notifLinks = buildTeacherNotifLinks(b);
+
   const contactLink = b.contactType === 'phone'
     ? h('a', { href:`tel:${String(b.contactValue).replace(/[\s-]/g, '')}` }, ic('phone', 13), ' ', b.contactValue)
     : h('a', { href:`mailto:${b.contactValue}` }, ic('mail', 13), ' ', b.contactValue);
 
   const top = h('div', { class:'itop' },
-    queuePos != null ? h('span', { class:'qbadge' }, `#${queuePos + 1} dalam giliran`) : null,
+    (queuePos != null && !expired) ? h('span', { class:'qbadge' }, `#${queuePos + 1} dalam giliran`) : null,
     h('span', { class:'refcode' }, `#${b.ref}`),
     h('strong', null, r ? r.name : b.room),
     h('span', { class:'tm' }, `${fm(b.start)} – ${fm(b.end)}`),
@@ -2511,7 +3077,8 @@ function adminBookingCard(b, queuePos) {
     top,
     h('div', { class:'isub' }, h('strong', null, b.name), b.unit ? ` · ${b.unit}` : '', ' — ', b.purpose),
     h('div', { class:'imeta' }, contactLink, h('span', { class:'tabular' }, `Dihantar: ${fmtExactTime(b.createdAt)}`)),
-    b.status === 'rejected' && b.note ? h('div', { class:'inote' }, `Sebab ditolak: ${b.note}`) : null);
+    expired ? h('div', { class:'inote', style:{ background:'var(--fill)', color:'var(--fg-2)' } }, 'Tarikh/masa tempahan ini telah berlalu (Luput) dan tidak boleh diluluskan lagi.') : null,
+    (b.status === 'rejected' || b.status === 'cancelled') && b.note ? h('div', { class:'inote' }, `Catatan: ${b.note}`) : null);
 
   const act = h('div', { class:'iact' });
   if (S.ui.rejecting === b.id) {
@@ -2534,12 +3101,21 @@ function adminBookingCard(b, queuePos) {
       h('button', { type:'button', class:'btn bad sm', disabled:busy, onClick:() => handleAdminDelete(b) }, ic('trash', 14), 'Ya, Padam'),
       h('button', { type:'button', class:'btn ghost sm', onClick:() => { S.ui.deleteId = null; renderAll(); } }, 'Kembali'));
   } else {
-    if (b.status === 'pending') {
+    // Bug 11: Jangan benarkan kelulusan untuk permohonan tarikh lepas (Luput)
+    if (b.status === 'pending' && !expired) {
       act.append(
         h('button', { type:'button', class:'btn good sm', disabled:busy, onClick:() => handleAdminDecide(b, 'approved', '') }, ic('check', 15), 'Lulus'),
         h('button', { type:'button', class:'btn bad sm', disabled:busy, onClick:() => { S.ui.rejecting = b.id; S.ui.confirmId = null; S.ui.deleteId = null; renderAll(); } }, ic('x', 15), 'Tolak'));
+    } else if (expired) {
+      act.append(h('button', { type:'button', class:'btn ghost sm', disabled:busy, onClick:() => handleAdminDecide(b, 'cancelled', 'Permohonan luput tarikh') }, ic('x', 14), 'Tandakan Luput'));
     } else if (b.status === 'approved' && !isPastBooking(b)) {
       act.append(h('button', { type:'button', class:'btn ghost sm', disabled:busy, onClick:() => { S.ui.confirmId = b.id; S.ui.rejecting = null; S.ui.deleteId = null; renderAll(); } }, 'Batalkan'));
+    }
+    // Butang notifikasi pantas WhatsApp / Emel ke guru
+    if (notifLinks.waUrl) {
+      act.append(h('a', { href:notifLinks.waUrl, target:'_blank', rel:'noopener noreferrer', class:'btn wa sm', title:'Hantar notifikasi WhatsApp kepada guru' }, ic('send', 14), 'WhatsApp'));
+    } else if (notifLinks.mailUrl) {
+      act.append(h('a', { href:notifLinks.mailUrl, class:'btn ghost sm', title:'Hantar notifikasi Emel kepada guru' }, ic('mail', 14), 'Emel'));
     }
     act.append(h('button', {
       type:'button', class:'btn bad sm', disabled:busy, title:'Padam tempahan ini',
@@ -2552,13 +3128,22 @@ function adminBookingCard(b, queuePos) {
 }
 
 async function handleAdminDecide(b, status, note) {
+  if (status === 'approved' && isPastBooking(b)) {
+    toast('Permohonan tarikh/masa lepas sudah luput dan tidak boleh diluluskan.', 'bad');
+    return;
+  }
   S.ui.busy[b.id] = true; renderAll();
   try {
-    await dbUpdateBookingStatus(b, status, clamp(note, 140));
+    const cleanNote = clamp(note, 140);
+    await dbUpdateBookingStatus(b, status, cleanNote);
     S.ui.rejecting = null; S.ui.confirmId = null; S.ui.deleteId = null;
-    toast(status === 'approved' ? `Tempahan #${b.ref} diluluskan.` : (status === 'rejected' ? `Tempahan #${b.ref} ditolak. Slot dibuka semula.` : `Tempahan #${b.ref} dibatalkan.`));
+    S.ui.lastNotifBooking = { ...b, status, note: cleanNote };
+    toast(status === 'approved'
+      ? `Tempahan #${b.ref} diluluskan.`
+      : (status === 'rejected' ? `Tempahan #${b.ref} ditolak. Slot dibuka semula.` : `Tempahan #${b.ref} dikemas kini.`));
   } catch (e) {
-    toast('Gagal mengemas kini status. Sila cuba lagi.', 'bad');
+    // Bug 3: Papar ralat sebenar, JANGAN tulis diluluskan jika gagal!
+    toast(e.message || 'Gagal mengemas kini status. Sila cuba lagi.', 'bad');
   } finally {
     delete S.ui.busy[b.id]; renderAll();
   }
@@ -2572,145 +3157,307 @@ async function handleAdminDelete(b) {
     S.ui.deleteId = null;
     toast(`Tempahan #${b.ref} telah dipadam.`);
   } catch (e) {
-    toast('Gagal memadam tempahan. Sila cuba lagi.', 'bad');
+    toast(e.message || 'Gagal memadam tempahan. Sila cuba lagi.', 'bad');
   } finally {
     delete S.ui.busy[b.id]; renderAll();
   }
 }
 
-async function handleAdminBulkClear(ids) {
-  if (!ids.length) return;
+async function handleAdminBulkClear() {
+  if (S.ui.bulkClearBusy) return;
+  S.ui.bulkClearBusy = true; renderAll();
   try {
-    await dbBulkDeleteBookings(ids);
+    const count = await dbBulkClearBookings(S.ui.bulkClearMode);
     S.ui.bulkClearConfirm = false;
-    toast(`${ids.length} rekod lama/ditolak telah dibersihkan.`);
+    toast(count ? `${count} rekod berjaya dibersihkan.` : 'Tiada rekod sepadan untuk dibersihkan.');
   } catch (e) {
-    toast('Gagal membersihkan rekod.', 'bad');
+    toast(e.message || 'Gagal membersihkan rekod.', 'bad');
   } finally {
-    renderAll();
+    S.ui.bulkClearBusy = false; renderAll();
   }
 }
 
 function viewAdmin() {
-  const root = h('div', null), tab = S.ui.admTab, queue = getPendingQueue();
+  const root = h('div', null), tab = S.ui.admTab;
+  const activeQueue = getActivePendingQueue();
+  const expiredQueue = getExpiredPendingQueue();
 
   root.append(riseEl(h('div', { class:'page-h' },
-    h('div', null, h('h2', null, 'Portal Admin'), h('p', null, 'Urus giliran tempahan (First Come, First Serve), cuti dan tetapan.')),
+    h('div', null,
+      h('h2', null, 'Portal Admin'),
+      h('p', null, `Log masuk sebagai ${S.adminEmail || 'Admin'} · Urus giliran (FCFS), cuti dan tetapan.`)),
     h('div', { class:'seg', role:'group', 'aria-label':'Sub-tab Admin' },
-      [['queue', `Status Giliran (${queue.length})`], ['all', 'Semua Rekod'], ['schedule', 'Cuti & Masa Dikosongkan'], ['settings', 'Tetapan']].map(([val, lbl]) =>
-        h('button', { type:'button', 'aria-pressed':String(tab === val), onClick:() => { S.ui.admTab = val; renderAll(); } }, lbl)))
+      [
+        ['queue', `Giliran (${activeQueue.length}${expiredQueue.length ? '+' + expiredQueue.length + ' luput' : ''})`],
+        ['all', 'Semua Rekod'],
+        ['schedule', 'Cuti & Sekatan'],
+        ['settings', 'Tetapan']
+      ].map(([val, lbl]) =>
+        h('button', {
+          type:'button', 'aria-pressed':String(tab === val),
+          onClick: () => {
+            S.ui.admTab = val;
+            S.ui.holConflicts = null;
+            renderAll();
+            if (val === 'all') loadAdminAllPage(1, false);
+            else if (val === 'settings') syncAdminData(true).then(() => renderAll());
+          }
+        }, lbl)))
   ), 0));
+
+  // Banner pantas notifikasi kepada guru selepas lulus / tolak
+  if (S.ui.lastNotifBooking) {
+    const nb = S.ui.lastNotifBooking;
+    const links = buildTeacherNotifLinks(nb);
+    if (links.waUrl || links.mailUrl) {
+      root.append(h('div', { class:'notify-banner' },
+        h('span', null, `Status #${nb.ref} (${nb.name}) telah dikemas kini kepada ${STATUS_TXT[nb.status] || nb.status}. Maklumkan guru sekarang?`),
+        h('div', { style:{ display:'flex', gap:'8px', flexWrap:'wrap' } },
+          links.waUrl ? h('a', { href:links.waUrl, target:'_blank', rel:'noopener noreferrer', class:'btn wa sm' }, ic('send', 14), 'Hantar WhatsApp') : null,
+          links.mailUrl ? h('a', { href:links.mailUrl, class:'btn primary sm' }, ic('mail', 14), 'Hantar Emel') : null,
+          h('button', { type:'button', class:'btn ghost sm', onClick:() => { S.ui.lastNotifBooking = null; renderAll(); } }, 'Tutup')
+        )
+      ));
+    }
+  }
 
   /* --- SUB-TAB 1: STATUS GILIRAN (FCFS) --- */
   if (tab === 'queue') {
-    if (!queue.length) {
+    if (!activeQueue.length && !expiredQueue.length) {
       root.append(h('div', { class:'empty' },
         h('div', { class:'orb' }, ic('check', 30)),
         h('h3', null, 'Semua permohonan telah disemak'),
         h('p', null, 'Tiada tempahan berstatus Menunggu buat masa ini.')));
     } else {
-      root.append(h('div', { class:'list' }, queue.map((b, i) => adminBookingCard(b, i))));
+      if (activeQueue.length) {
+        root.append(h('div', { class:'list' }, activeQueue.map((b, i) => adminBookingCard(b, i))));
+      } else {
+        root.append(h('div', { class:'empty', style:{ marginBottom:'18px', padding:'28px 20px' } },
+          h('h3', null, 'Tiada permohonan aktif menunggu'),
+          h('p', null, 'Terdapat permohonan tarikh lepas yang telah luput di bawah.')));
+      }
+      if (expiredQueue.length) {
+        root.append(
+          h('h3', { style:{ margin:'24px 0 10px', fontSize:'1rem', color:'var(--fg-2)' } }, `Permohonan Luput (${expiredQueue.length})`),
+          h('div', { class:'list' }, expiredQueue.map(b => adminBookingCard(b, null)))
+        );
+      }
     }
   }
 
-  /* --- SUB-TAB 2: SEMUA REKOD --- */
+  /* --- SUB-TAB 2: SEMUA REKOD (PAGINASI PELAYAN + EKSPORT CSV + BERSIHKAN SELAMAT) --- */
   else if (tab === 'all') {
     const f = S.ui;
-    const clearableIds = S.bookings
-      .filter(b => b.status === 'rejected' || b.status === 'cancelled' || isPastBooking(b))
-      .map(b => b.id);
+    const totalPages = Math.max(1, Math.ceil(S.adminAllTotal / ADMIN_PAGE_SIZE));
 
     root.append(h('div', { class:'filters', style:{ alignItems:'center' } },
-      h('select', { class:'inp', style:{ maxWidth:'240px' }, onChange() { f.fRoom = this.value; renderAll(); } },
+      h('select', { class:'inp', style:{ maxWidth:'210px' }, onChange() { f.fRoom = this.value; loadAdminAllPage(1, false); } },
         h('option', { value:'all', selected:f.fRoom === 'all' ? true : null }, 'Semua bilik'),
         ROOMS.map(r => h('option', { value:r.id, selected:f.fRoom === r.id ? true : null }, r.name))),
-      h('select', { class:'inp', style:{ maxWidth:'210px' }, onChange() { f.fStatus = this.value; renderAll(); } },
+      h('select', { class:'inp', style:{ maxWidth:'190px' }, onChange() { f.fStatus = this.value; loadAdminAllPage(1, false); } },
         [['all','Semua status'], ['pending','Menunggu'], ['approved','Diluluskan'], ['rejected','Ditolak'], ['cancelled','Dibatalkan']].map(([v, l]) =>
           h('option', { value:v, selected:f.fStatus === v ? true : null }, l))),
-      clearableIds.length ? (
-        S.ui.bulkClearConfirm
-          ? h('div', { style:{ display:'flex', gap:'8px', alignItems:'center', marginLeft:'auto', flexWrap:'wrap' } },
-              h('span', { class:'imeta', style:{ margin:0 } }, `Padam ${clearableIds.length} rekod lama/batal?`),
-              h('button', { type:'button', class:'btn bad sm', onClick:() => handleAdminBulkClear(clearableIds) }, ic('trash', 14), 'Ya, Bersihkan'),
-              h('button', { type:'button', class:'btn ghost sm', onClick:() => { S.ui.bulkClearConfirm = false; renderAll(); } }, 'Batal'))
-          : h('button', {
-              type:'button', class:'btn bad sm', style:{ marginLeft:'auto' },
-              onClick:() => { S.ui.bulkClearConfirm = true; renderAll(); }
-            }, ic('trash', 14), `Bersihkan Rekod Lama/Batal (${clearableIds.length})`)
-      ) : null
+      h('input', {
+        class:'inp', type:'search', style:{ maxWidth:'220px' },
+        placeholder:'Cari #BF-xxx / nama...',
+        value: f.fSearch || '',
+        onInput() { f.fSearch = this.value; },
+        onKeydown(e) { if (e.key === 'Enter') { e.preventDefault(); loadAdminAllPage(1, false); } }
+      }),
+      h('button', { type:'button', class:'btn ghost sm', onClick:() => loadAdminAllPage(1, false) }, ic('search', 14), 'Tapis'),
+      h('div', { style:{ display:'flex', gap:'8px', marginLeft:'auto', flexWrap:'wrap' } },
+        h('button', {
+          type:'button', class:'btn ghost sm', disabled: S.ui.csvBusy ? true : null,
+          onClick: exportAllBookingsCSV
+        }, S.ui.csvBusy ? h('span', { class:'spin' }) : ic('download', 15), S.ui.csvBusy ? 'Mengeksport...' : 'Eksport CSV'),
+        !S.ui.bulkClearConfirm ? h('button', {
+          type:'button', class:'btn bad sm',
+          onClick:() => { S.ui.bulkClearConfirm = true; S.ui.bulkClearMode = 'safe'; renderAll(); }
+        }, ic('trash', 14), 'Bersihkan Rekod') : null
+      )
     ));
-    const rows = S.bookings.filter(b => (f.fRoom === 'all' || b.room === f.fRoom) && (f.fStatus === 'all' || b.status === f.fStatus))
-      .sort((a, b) => b.createdAt - a.createdAt);
-    if (!rows.length) {
+
+    // Panel pengesahan Bersihkan Rekod dengan amaran sejarah & butang Eksport CSV dahulu
+    if (S.ui.bulkClearConfirm) {
+      root.append(h('div', { class:'conflict-box', style:{ marginTop:0, marginBottom:'16px' } },
+        h('h4', null, ic('alert', 18), 'Sahkan Pembersihan Rekod'),
+        h('p', { style:{ margin:0, fontSize:'.85rem', color:'var(--fg-2)' } },
+          'Tindakan ini memadam rekod secara kekal. Disyorkan untuk mengeksport CSV terlebih dahulu sebagai sandaran sejarah.'),
+        h('div', { class:'seg', role:'group', 'aria-label':'Mod pembersihan' },
+          h('button', { type:'button', 'aria-pressed':String(S.ui.bulkClearMode === 'safe'), onClick:() => { S.ui.bulkClearMode = 'safe'; renderAll(); } }, 'Ditolak / Batal / Luput Sahaja (Kekalkan sejarah lulus)'),
+          h('button', { type:'button', 'aria-pressed':String(S.ui.bulkClearMode === 'all_past'), onClick:() => { S.ui.bulkClearMode = 'all_past'; renderAll(); } }, 'Termasuk Semua Rekod Lulus Lepas')
+        ),
+        h('div', { style:{ display:'flex', gap:'8px', flexWrap:'wrap', alignItems:'center' } },
+          h('button', { type:'button', class:'btn primary sm', disabled: S.ui.csvBusy ? true : null, onClick: exportAllBookingsCSV }, ic('download', 14), 'Eksport CSV Dahulu'),
+          h('button', { type:'button', class:'btn bad sm', disabled: S.ui.bulkClearBusy ? true : null, onClick: handleAdminBulkClear },
+            S.ui.bulkClearBusy ? h('span', { class:'spin' }) : ic('trash', 14),
+            S.ui.bulkClearBusy ? 'Membersihkan...' : 'Ya, Padam Sekarang'),
+          h('button', { type:'button', class:'btn ghost sm', onClick:() => { S.ui.bulkClearConfirm = false; renderAll(); } }, 'Batal')
+        )
+      ));
+    }
+
+    if (S.adminAllLoading) {
+      root.append(h('div', { class:'empty' }, h('h3', null, 'Memuatkan rekod...')));
+    } else if (!S.adminAllRows.length) {
       root.append(h('div', { class:'empty' }, h('div', { class:'orb' }, ic('calendar', 30)), h('h3', null, 'Tiada rekod'), h('p', null, 'Tiada tempahan sepadan dengan penapis ini.')));
     } else {
-      root.append(h('div', { class:'list' }, rows.map(b => {
-        const qIdx = queue.findIndex(q => q.id === b.id);
+      root.append(h('div', { class:'list' }, S.adminAllRows.map(b => {
+        const qIdx = activeQueue.findIndex(q => q.id === b.id);
         return adminBookingCard(b, qIdx >= 0 ? qIdx : null);
       })));
+
+      root.append(h('div', { class:'pager' },
+        h('span', null, `Menunjukkan ${(S.adminAllPage - 1) * ADMIN_PAGE_SIZE + 1}–${Math.min(S.adminAllPage * ADMIN_PAGE_SIZE, S.adminAllTotal)} daripada ${S.adminAllTotal} rekod (Halaman ${S.adminAllPage}/${totalPages})`),
+        h('div', { class:'pager-btns' },
+          h('button', { type:'button', class:'btn ghost sm', disabled: S.adminAllPage <= 1 ? true : null, onClick:() => loadAdminAllPage(S.adminAllPage - 1, false) }, ic('left', 15), 'Sebelum'),
+          h('button', { type:'button', class:'btn ghost sm', disabled: S.adminAllPage >= totalPages ? true : null, onClick:() => loadAdminAllPage(S.adminAllPage + 1, false) }, 'Seterusnya', ic('right', 15))
+        )
+      ));
     }
   }
 
-  /* --- SUB-TAB 3: CUTI & MASA DIKOSONGKAN --- */
+  /* --- SUB-TAB 3: CUTI & MASA DIKOSONGKAN (Bug 8 & Bug 9) --- */
   else if (tab === 'schedule') {
     const hol = S.ui.hol, blk = S.ui.blk;
     if (!hol.startDate) hol.startDate = todayStr();
     if (!hol.endDate) hol.endDate = hol.startDate;
     if (!blk.date) blk.date = todayStr();
 
-    const holErr = h('div', { class:'err' });
+    const saveHolidayNow = async (holPayload) => {
+      S.ui.holBusy = true; S.ui.holErr = ''; renderAll();
+      try {
+        const cancelledCnt = await dbAddHolidayWithCancellations(holPayload);
+        hol.title = '';
+        S.ui.holConflicts = null;
+        toast(cancelledCnt > 0
+          ? `Hari cuti disimpan. ${cancelledCnt} tempahan terlibat telah dibatalkan secara automatik.`
+          : 'Hari cuti berjaya disimpan.');
+      } catch (err) {
+        // Bug 9: Pengendalian ralat jelas
+        S.ui.holErr = err.message || 'Gagal menyimpan hari cuti.';
+        toast(S.ui.holErr, 'bad');
+      } finally {
+        S.ui.holBusy = false; renderAll();
+      }
+    };
+
     root.append(h('form', {
       class:'panel',
       onSubmit: async (e) => {
         e.preventDefault();
+        if (S.ui.holBusy) return;
+        clearFocusOverlay();
         const endD = hol.endDate || hol.startDate;
-        if (!hol.startDate) { holErr.textContent = 'Sila pilih tarikh mula.'; return; }
-        if (endD < hol.startDate) { holErr.textContent = 'Tarikh tamat tidak boleh sebelum tarikh mula.'; return; }
+        if (!hol.startDate) { S.ui.holErr = 'Sila pilih tarikh mula.'; renderAll(); return; }
+        if (endD < hol.startDate) { S.ui.holErr = 'Tarikh tamat tidak boleh sebelum tarikh mula.'; renderAll(); return; }
         const title = clamp(hol.title, 100);
-        if (!title) { holErr.textContent = 'Sila masukkan nama cuti.'; return; }
-        holErr.textContent = '';
-        await dbAddHoliday({ startDate:hol.startDate, endDate:endD, room:hol.room, title });
-        hol.title = ''; renderAll(); toast('Hari cuti berjaya disimpan.');
+        if (!title) { S.ui.holErr = 'Sila masukkan nama cuti.'; renderAll(); return; }
+        S.ui.holErr = '';
+
+        // Bug 8: Semak tempahan lulus/menunggu yang bertindih sebelum simpan!
+        S.ui.holBusy = true; renderAll();
+        try {
+          const conflicts = await dbFindHolidayConflicts(hol.startDate, endD, hol.room);
+          if (conflicts.length > 0) {
+            S.ui.holBusy = false;
+            S.ui.holConflicts = { hol: { startDate: hol.startDate, endDate: endD, room: hol.room, title }, conflicts };
+            renderAll();
+            return;
+          }
+          await saveHolidayNow({ startDate: hol.startDate, endDate: endD, room: hol.room, title });
+        } catch (err) {
+          S.ui.holBusy = false;
+          S.ui.holErr = err.message || 'Gagal menyemak atau menyimpan hari cuti.';
+          toast(S.ui.holErr, 'bad');
+          renderAll();
+        }
       }
     },
       h('h3', null, 'Tetapkan Hari Cuti'),
-      h('p', null, 'Tarikh cuti akan dimatikan secara automatik pada kalendar guru.'),
+      h('p', null, 'Tarikh cuti akan dimatikan secara automatik pada kalendar guru. Jika bertindih dengan tempahan sedia ada, sistem akan memberi amaran dan membatalkannya.'),
       h('div', { class:'grid4' },
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh Mula'), h('input', { class:'inp', type:'date', value:hol.startDate, min:todayStr(), required:true, onChange() { hol.startDate = this.value; if (hol.endDate < hol.startDate) hol.endDate = hol.startDate; renderAll(); } })),
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh Tamat'), h('input', { class:'inp', type:'date', value:hol.endDate, min:hol.startDate, onChange() { hol.endDate = this.value; } })),
+        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh Mula'), h('input', { class:'inp', type:'date', value:hol.startDate, min:todayStr(), required:true, onChange() { hol.startDate = this.value; if (hol.endDate < hol.startDate) hol.endDate = hol.startDate; S.ui.holConflicts = null; renderAll(); } })),
+        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh Tamat'), h('input', { class:'inp', type:'date', value:hol.endDate, min:hol.startDate, onChange() { hol.endDate = this.value; S.ui.holConflicts = null; } })),
         h('div', { class:'field' }, h('label', { class:'lbl' }, 'Bilik'),
-          h('select', { class:'inp', onChange() { hol.room = this.value; } },
+          h('select', { class:'inp', onChange() { hol.room = this.value; S.ui.holConflicts = null; } },
             h('option', { value:'all', selected:hol.room === 'all' ? true : null }, 'Semua Bilik'),
             ROOMS.map(r => h('option', { value:r.id, selected:hol.room === r.id ? true : null }, r.name)))),
         h('div', { class:'field' }, h('label', { class:'lbl' }, 'Nama Cuti'), h('input', { class:'inp', type:'text', maxlength:'100', placeholder:'cth. Hari Sukan / Cuti Penggal', value:hol.title, required:true, onInput() { hol.title = this.value; } }))
       ),
-      h('div', { style:{ display:'flex', gap:'12px', alignItems:'center', marginTop:'14px', flexWrap:'wrap' } },
-        h('button', { type:'submit', class:'btn primary' }, 'Simpan Hari Cuti'), holErr),
+      h('div', { class:'kb-action-row', style:{ display:'flex', gap:'12px', alignItems:'center', marginTop:'14px', flexWrap:'wrap' } },
+        h('button', { type:'submit', class:'btn primary', disabled: S.ui.holBusy ? true : null },
+          S.ui.holBusy ? h('span', { class:'spin' }) : null,
+          S.ui.holBusy ? 'Menyemak...' : 'Simpan Hari Cuti'),
+        S.ui.holErr ? h('div', { class:'err' }, S.ui.holErr) : null
+      ),
+
+      // Amaran pertindihan cuti dengan tempahan sedia ada (Bug 8)
+      S.ui.holConflicts ? h('div', { class:'conflict-box' },
+        h('h4', null, ic('alert', 18), `Amaran: ${S.ui.holConflicts.conflicts.length} tempahan aktif bertindih dengan cuti ini!`),
+        h('div', { class:'conflict-list' }, S.ui.holConflicts.conflicts.map(c =>
+          h('div', { class:'conflict-item' },
+            h('span', null, h('strong', null, `#${c.ref} ${c.name}`), ` · ${ROOM_BY[c.room]?.name || c.room} · ${dShort(c.date)} (${fm(c.start)}–${fm(c.end)})`),
+            h('span', { class:`pill ${c.status}` }, STATUS_TXT[c.status])
+          )
+        )),
+        h('div', { style:{ display:'flex', gap:'10px', flexWrap:'wrap' } },
+          h('button', {
+            type:'button', class:'btn bad sm', disabled: S.ui.holBusy ? true : null,
+            onClick: () => saveHolidayNow(S.ui.holConflicts.hol)
+          }, ic('check', 14), `Sahkan Cuti & Batalkan ${S.ui.holConflicts.conflicts.length} Tempahan`),
+          h('button', {
+            type:'button', class:'btn ghost sm',
+            onClick: () => { S.ui.holConflicts = null; renderAll(); }
+          }, 'Batal')
+        )
+      ) : null,
+
       S.holidays.length ? h('div', { class:'list', style:{ marginTop:'16px' } }, S.holidays.map(x => {
         const rangeTxt = x.startDate === x.endDate ? dLong(x.startDate) : `${dShort(x.startDate)} – ${dShort(x.endDate)}`;
         const rName = x.room === 'all' ? 'Semua Bilik' : (ROOM_BY[x.room]?.name || x.room);
         return h('div', { class:'sc' },
           h('span', { class:'pill hol' }, 'Cuti'),
           h('div', { class:'w' }, h('b', null, `${rangeTxt} · ${rName}`), ` — ${x.title}`),
-          h('button', { type:'button', class:'btn bad sm', onClick:async () => { await dbDeleteHoliday(x.id); renderAll(); toast('Hari cuti dipadam.'); } }, 'Padam'));
+          h('button', {
+            type:'button', class:'btn bad sm',
+            onClick: async () => {
+              try {
+                await dbDeleteHoliday(x.id);
+                renderAll(); toast('Hari cuti dipadam.');
+              } catch (err) {
+                toast(err.message || 'Gagal memadam hari cuti.', 'bad');
+              }
+            }
+          }, 'Padam'));
       })) : null
     ));
 
-    const blkErr = h('div', { class:'err' });
     root.append(h('form', {
       class:'panel',
       onSubmit: async (e) => {
         e.preventDefault();
-        if (blk.end <= blk.start) { blkErr.textContent = 'Masa tamat mesti selepas masa mula.'; return; }
-        if (blk.mode === 'date' && !blk.date) { blkErr.textContent = 'Sila pilih tarikh.'; return; }
-        blkErr.textContent = '';
-        await dbAddBlock({
-          mode:blk.mode, date:blk.mode === 'date' ? blk.date : '',
-          weekday:blk.mode === 'weekly' ? Number(blk.weekday) : null,
-          start:blk.start, end:blk.end, room:blk.room,
-          reason:clamp(blk.reason, 100) || 'Dikosongkan oleh Admin'
-        });
-        blk.reason = ''; renderAll(); toast('Masa dikosongkan berjaya disimpan.');
+        if (S.ui.blkBusy) return;
+        clearFocusOverlay();
+        if (blk.end <= blk.start) { S.ui.blkErr = 'Masa tamat mesti selepas masa mula.'; renderAll(); return; }
+        if (blk.mode === 'date' && !blk.date) { S.ui.blkErr = 'Sila pilih tarikh.'; renderAll(); return; }
+        S.ui.blkErr = '';
+        S.ui.blkBusy = true; renderAll();
+        try {
+          await dbAddBlock({
+            mode:blk.mode, date:blk.mode === 'date' ? blk.date : '',
+            weekday:blk.mode === 'weekly' ? Number(blk.weekday) : null,
+            start:blk.start, end:blk.end, room:blk.room,
+            reason:clamp(blk.reason, 100) || 'Dikosongkan oleh Admin'
+          });
+          blk.reason = '';
+          toast('Masa dikosongkan berjaya disimpan.');
+        } catch (err) {
+          S.ui.blkErr = err.message || 'Gagal menyimpan masa dikosongkan.';
+          toast(S.ui.blkErr, 'bad');
+        } finally {
+          S.ui.blkBusy = false; renderAll();
+        }
       }
     },
       h('h3', null, 'Tetapkan Masa Dikosongkan'),
@@ -2736,21 +3483,109 @@ function viewAdmin() {
         h('div', { class:'field' }, h('label', { class:'lbl' }, 'Masa Mula'), h('select', { class:'inp', onChange() { blk.start = +this.value; if (blk.end <= blk.start) blk.end = blk.start + STEP; renderAll(); } }, timeOpts(DAY_START, DAY_END - STEP, blk.start))),
         h('div', { class:'field' }, h('label', { class:'lbl' }, 'Masa Tamat'), h('select', { class:'inp', onChange() { blk.end = +this.value; } }, timeOpts(blk.start + STEP, DAY_END, blk.end)))
       ),
-      h('div', { style:{ display:'flex', gap:'12px', alignItems:'center', marginTop:'14px', flexWrap:'wrap' } },
-        h('button', { type:'submit', class:'btn primary' }, ic('lock', 15), 'Simpan Masa Dikosongkan'), blkErr),
+      h('div', { class:'kb-action-row', style:{ display:'flex', gap:'12px', alignItems:'center', marginTop:'14px', flexWrap:'wrap' } },
+        h('button', { type:'submit', class:'btn primary', disabled: S.ui.blkBusy ? true : null }, ic('lock', 15), S.ui.blkBusy ? 'Menyimpan...' : 'Simpan Masa Dikosongkan'),
+        S.ui.blkErr ? h('div', { class:'err' }, S.ui.blkErr) : null
+      ),
       S.blocks.length ? h('div', { class:'list', style:{ marginTop:'16px' } }, S.blocks.map(x => {
         const when = x.mode === 'weekly' ? `Setiap ${DOW_FULL[x.weekday]}` : dShort(x.date);
         const rName = x.room === 'all' ? 'Semua Bilik' : (ROOM_BY[x.room]?.name || x.room);
         return h('div', { class:'sc' },
           h('span', { class:'pill block' }, `${fm(x.start)}–${fm(x.end)}`),
           h('div', { class:'w' }, h('b', null, `${when} · ${rName}`), ` — ${x.reason}`),
-          h('button', { type:'button', class:'btn bad sm', onClick:async () => { await dbDeleteBlock(x.id); renderAll(); toast('Sekatan masa dipadam.'); } }, 'Padam'));
+          h('button', {
+            type:'button', class:'btn bad sm',
+            onClick: async () => {
+              try {
+                await dbDeleteBlock(x.id);
+                renderAll(); toast('Sekatan masa dipadam.');
+              } catch (err) {
+                toast(err.message || 'Gagal memadam sekatan masa.', 'bad');
+              }
+            }
+          }, 'Padam'));
       })) : null
     ));
   }
 
-  /* --- SUB-TAB 4: TETAPAN (MAKLUMAN TAB UTAMA + STATUS RINGKAS + KATA LALUAN) --- */
+  /* --- SUB-TAB 4: TETAPAN (PERATURAN, NOTIFIKASI, MAKLUMAN, KATA LALUAN SUPABASE AUTH) --- */
   else if (tab === 'settings') {
+    if (!S.ui.rulesForm) S.ui.rulesForm = { ...S.rules };
+    if (!S.ui.notifForm) S.ui.notifForm = { ...S.adminConfig };
+
+    // 1. Polisi Tempahan & Had Permohonan Menunggu + No. WhatsApp Admin
+    const rf = S.ui.rulesForm;
+    root.append(h('form', {
+      class:'panel',
+      onSubmit: async (e) => {
+        e.preventDefault();
+        clearFocusOverlay();
+        try {
+          await dbSavePublicRules(rf);
+          S.ui.rulesForm = { ...S.rules };
+          renderAll();
+          toast('Tetapan polisi & WhatsApp Admin berjaya disimpan.');
+        } catch (err) {
+          toast(err.message || 'Gagal menyimpan tetapan.', 'bad');
+        }
+      }
+    },
+      h('h3', null, 'Polisi Tempahan & Notifikasi WhatsApp'),
+      h('p', null, 'Hadkan permohonan Menunggu setiap guru supaya slot tidak dikunci sesuka hati, dan tetapkan No. WhatsApp Admin untuk makluman pantas.'),
+      h('div', { class:'grid3' },
+        h('div', { class:'field' },
+          h('label', { class:'lbl' }, 'Had Menunggu / Guru'),
+          h('input', { class:'inp', type:'number', min:'1', max:'20', value:String(rf.maxPendingPerUser), required:true, onInput() { rf.maxPendingPerUser = Number(this.value); } })),
+        h('div', { class:'field' },
+          h('label', { class:'lbl' }, 'Had Tempahan (Minggu)'),
+          h('input', { class:'inp', type:'number', min:'1', max:'12', value:String(rf.bookingWeeksLimit), required:true, onInput() { rf.bookingWeeksLimit = Number(this.value); } })),
+        h('div', { class:'field' },
+          h('label', { class:'lbl' }, 'No. WhatsApp Admin ', h('em', null, '(pilihan)')),
+          h('input', { class:'inp', type:'tel', maxlength:'20', placeholder:'cth. 0123456789', value:rf.adminWhatsapp || '', onInput() { rf.adminWhatsapp = this.value; } }))
+      ),
+      h('div', { class:'kb-action-row', style:{ marginTop:'14px' } },
+        h('button', { type:'submit', class:'btn primary' }, 'Simpan Polisi')
+      )
+    ));
+
+    // 2. Webhook Notifikasi Automatik (Telegram / Emel / n8n / Make / Edge Function)
+    const nf = S.ui.notifForm;
+    root.append(h('form', {
+      class:'panel',
+      onSubmit: async (e) => {
+        e.preventDefault();
+        clearFocusOverlay();
+        if (nf.webhookUrl && !/^https:\/\//i.test(nf.webhookUrl.trim())) {
+          toast('URL Webhook mesti bermula dengan https://', 'bad');
+          return;
+        }
+        try {
+          await dbSaveAdminNotifConfig(nf);
+          S.ui.notifForm = { ...S.adminConfig };
+          renderAll();
+          toast('Tetapan webhook notifikasi disimpan dengan selamat.');
+        } catch (err) {
+          toast(err.message || 'Gagal menyimpan konfigurasi webhook.', 'bad');
+        }
+      }
+    },
+      h('h3', null, 'Notifikasi Automatik (Telegram / Emel Webhook)'),
+      h('p', null, 'Disimpan dalam jadual sulit bf_admin_config (hanya Admin boleh baca). Untuk notifikasi permohonan baharu secara automatik 24/7, pautkan Supabase Database Webhook pada jadual bf_bookings ke Edge Function / Telegram / Make.com.'),
+      h('div', { class:'grid2' },
+        h('div', { class:'field' },
+          h('label', { class:'lbl' }, 'URL Webhook (HTTPS)'),
+          h('input', { class:'inp', type:'url', placeholder:'https://...', value:nf.webhookUrl || '', onInput() { nf.webhookUrl = this.value; } })),
+        h('div', { class:'field', style:{ alignContent:'end' } },
+          h('label', { style:{ display:'flex', alignItems:'center', gap:'10px', minHeight:'46px', cursor:'pointer', fontWeight:600, fontSize:'.88rem' } },
+            h('input', { type:'checkbox', checked: nf.notifyOnDecision ? true : null, onChange() { nf.notifyOnDecision = this.checked; } }),
+            'Hantar webhook apabila Admin meluluskan / menolak tempahan'))
+      ),
+      h('div', { class:'kb-action-row', style:{ marginTop:'14px' } },
+        h('button', { type:'submit', class:'btn primary' }, 'Simpan Webhook')
+      )
+    ));
+
+    // 3. Makluman Tab Utama
     const annForm = S.ui.annForm;
     const annErr = h('div', { class:'err' });
     const anns = S.announcements.length ? S.announcements : DEFAULT_ANNOUNCEMENTS;
@@ -2759,17 +3594,15 @@ function viewAdmin() {
       class:'panel',
       onSubmit: async (e) => {
         e.preventDefault();
+        clearFocusOverlay();
         const title = clamp(annForm.title, 90);
         const body = clamp(annForm.body, 220);
         if (!title || !body) { annErr.textContent = 'Sila lengkapkan tajuk dan kandungan makluman.'; return; }
         annErr.textContent = '';
 
-        let next;
-        if (S.ui.editingAnnId) {
-          next = anns.map(a => a.id === S.ui.editingAnnId ? { ...a, tag: annForm.tag, title, body } : a);
-        } else {
-          next = [...anns, { id: newUid('ann'), tag: annForm.tag, title, body }];
-        }
+        const next = S.ui.editingAnnId
+          ? anns.map(a => a.id === S.ui.editingAnnId ? { ...a, tag: annForm.tag, title, body } : a)
+          : [...anns, { id: newUid('ann'), tag: annForm.tag, title, body }];
         try {
           await dbSaveAnnouncements(next);
           S.ui.editingAnnId = null;
@@ -2777,8 +3610,7 @@ function viewAdmin() {
           renderAll();
           toast('Makluman berjaya disimpan ke Tab Utama.');
         } catch (err) {
-          renderAll();
-          toast('Makluman disimpan secara tempatan (gagal segerak ke awan).', 'bad');
+          toast(err.message || 'Gagal menyimpan makluman ke awan.', 'bad');
         }
       }
     },
@@ -2804,7 +3636,7 @@ function viewAdmin() {
           required:true, onInput() { annForm.body = this.value; }
         }, annForm.body)
       ),
-      h('div', { style:{ display:'flex', gap:'10px', alignItems:'center', marginTop:'14px', flexWrap:'wrap' } },
+      h('div', { class:'kb-action-row', style:{ display:'flex', gap:'10px', alignItems:'center', marginTop:'14px', flexWrap:'wrap' } },
         h('button', { type:'submit', class:'btn primary' }, S.ui.editingAnnId ? 'Kemaskini Makluman' : 'Tambah Makluman'),
         S.ui.editingAnnId ? h('button', {
           type:'button', class:'btn ghost',
@@ -2824,12 +3656,11 @@ function viewAdmin() {
             anns.length > 1 ? h('button', {
               type:'button', class:'btn bad sm',
               onClick: async () => {
-                const next = anns.filter(x => x.id !== a.id);
                 try {
-                  await dbSaveAnnouncements(next);
+                  await dbSaveAnnouncements(anns.filter(x => x.id !== a.id));
                   toast('Makluman dipadam.');
                 } catch (err) {
-                  toast('Makluman dipadam secara tempatan.', 'bad');
+                  toast(err.message || 'Gagal memadam makluman.', 'bad');
                 }
                 renderAll();
               }
@@ -2839,59 +3670,58 @@ function viewAdmin() {
       ))
     ));
 
-    // Status Sistem & Penyegerakan Ringkas
-    const isLive = S.mode === 'cloud' && S.cloudState === 'live';
+    // 4. Status Sistem & Penyegerakan
+    const isLive = S.cloudState === 'live';
     root.append(h('section', { class:'panel' },
       h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'10px' } },
         h('div', null,
-          h('h3', { style:{ margin:0 } }, 'Status Sistem'),
+          h('h3', { style:{ margin:0 } }, 'Status Keselamatan & Awan'),
           h('p', { style:{ margin:'4px 0 0', color:'var(--fg-2)', fontSize:'.86rem' } },
             isLive
-              ? 'Pangkalan data awan aktif dan disegerakkan secara automatik.'
-              : (S.cloudError ? `Ralat sambungan: ${S.cloudError}` : 'Berjalan dalam mod tempatan.'))
+              ? `Supabase Auth + RLS aktif · Tetingkap jadual awam: ${S.loadedRange.from} hingga ${S.loadedRange.to} · Segerak setiap ${S.realtimeReady ? '45s + Masa Nyata' : '30s'}.`
+              : `Ralat sambungan: ${S.cloudError || 'Tidak bersambung'}`)
         ),
         h('div', { style:{ display:'flex', gap:'8px', alignItems:'center', flexWrap:'wrap' } },
-          h('span', { class:`pill ${isLive ? 'approved' : 'pending'}` }, isLive ? 'Awan Aktif' : 'Mod Tempatan'),
-          S.mode === 'cloud' ? h('button', {
+          h('span', { class:`pill ${isLive ? 'approved' : 'rejected'}` }, isLive ? 'Awan & RLS Aktif' : 'Ralat Sambungan'),
+          h('button', {
             type:'button', class:'btn ghost sm',
-            onClick: async () => { await syncFromSupabase(false); if (S.cloudState === 'live') toast('Data berjaya disegerakkan.'); }
-          }, ic('refresh', 15), 'Segerak Semula') : null
+            onClick: async () => { await syncFromSupabase(false, true); if (S.cloudState === 'live') toast('Data berjaya disegerakkan.'); }
+          }, ic('refresh', 15), 'Segerak Semula')
         )
       )
     ));
 
-    // Tukar Kata Laluan Admin & Log Keluar
+    // 5. Tukar Kata Laluan Admin (Supabase Auth — tiada lagi SHA-256 tempatan!)
     const pErr = h('div', { class:'err' });
-    const oldIn = h('input', { class:'inp', type:'password', placeholder:'Kata laluan semasa', required:true });
-    const newIn = h('input', { class:'inp', type:'password', placeholder:'Kata laluan baharu (min 6 aksara)', required:true });
-    const cfmIn = h('input', { class:'inp', type:'password', placeholder:'Sahkan kata laluan baharu', required:true });
+    const newIn = h('input', { class:'inp', type:'password', autocomplete:'new-password', placeholder:'Kata laluan baharu (min 8 aksara)', required:true });
+    const cfmIn = h('input', { class:'inp', type:'password', autocomplete:'new-password', placeholder:'Sahkan kata laluan baharu', required:true });
 
     root.append(h('form', {
       class:'panel', style:{ maxWidth:'540px' },
       onSubmit: async (e) => {
         e.preventDefault();
-        const oldHash = await sha256(oldIn.value);
-        if (oldHash !== S.adminCreds.passwordHash) { pErr.textContent = 'Kata laluan semasa tidak tepat.'; return; }
-        if (newIn.value.length < 6) { pErr.textContent = 'Kata laluan baharu mesti sekurang-kurangnya 6 aksara.'; return; }
+        clearFocusOverlay();
+        if (newIn.value.length < 8) { pErr.textContent = 'Kata laluan baharu mesti sekurang-kurangnya 8 aksara.'; return; }
         if (newIn.value !== cfmIn.value) { pErr.textContent = 'Pengesahan kata laluan tidak sepadan.'; return; }
         pErr.textContent = '';
         try {
-          await dbUpdateAdminPassword(newIn.value);
-          oldIn.value = ''; newIn.value = ''; cfmIn.value = '';
-          toast('Kata laluan Admin berjaya dikemas kini.');
+          const { error } = await S.sb.auth.updateUser({ password: newIn.value });
+          if (error) throw error;
+          newIn.value = ''; cfmIn.value = '';
+          toast('Kata laluan akaun Admin (Supabase Auth) berjaya dikemas kini.');
         } catch (err) {
-          toast('Gagal mengemas kini kata laluan.', 'bad');
+          pErr.textContent = err.message || 'Gagal mengemas kini kata laluan.';
+          toast(pErr.textContent, 'bad');
         }
       }
     },
       h('h3', null, 'Tukar Kata Laluan Admin'),
-      h('p', null, 'Kata laluan disulitkan dengan SHA-256.'),
+      h('p', null, 'Diuruskan secara selamat melalui Supabase Auth.'),
       h('div', { style:{ display:'grid', gap:'12px' } },
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Kata Laluan Semasa'), oldIn),
         h('div', { class:'field' }, h('label', { class:'lbl' }, 'Kata Laluan Baharu'), newIn),
         h('div', { class:'field' }, h('label', { class:'lbl' }, 'Sahkan Kata Laluan Baharu'), cfmIn),
         pErr,
-        h('div', { style:{ display:'flex', gap:'10px', flexWrap:'wrap' } },
+        h('div', { class:'kb-action-row', style:{ display:'flex', gap:'10px', flexWrap:'wrap' } },
           h('button', { type:'submit', class:'btn primary' }, 'Kemaskini Kata Laluan'),
           h('button', { type:'button', class:'btn bad', onClick:doLogout }, ic('logout', 16), 'Log Keluar Admin'))
       )
@@ -2900,13 +3730,16 @@ function viewAdmin() {
   return root;
 }
 
-/* ================= 11. MODAL LOG MASUK ADMIN ================= */
+/* ================= 11. MODAL LOG MASUK ADMIN (SUPABASE AUTH SEBENAR) ================= */
 function openLoginSheet() {
   const dlg = $('#loginSheet'); dlg.replaceChildren();
-  const idIn = h('input', { class:'inp', type:'text', placeholder:'admin', autocomplete:'username', required:true });
+  const emailIn = h('input', { class:'inp', type:'email', placeholder:'admin@sekolah.edu.my', autocomplete:'email', required:true });
   const pwdIn = h('input', { class:'inp', type:'password', placeholder:'Masukkan kata laluan', autocomplete:'current-password', required:true });
   const errEl = h('div', { class:'err' });
   let showPwd = false;
+  let busy = false;
+
+  const submitBtn = h('button', { type:'submit', class:'btn primary', style:{ flex:2 } }, ic('lock', 16), 'Log Masuk');
 
   const eyeBtn = h('button', {
     type:'button', class:'pwd-eye', 'aria-label':'Tunjuk atau sembunyi kata laluan',
@@ -2917,50 +3750,76 @@ function openLoginSheet() {
     class:'sh-body single',
     onSubmit: async (e) => {
       e.preventDefault();
+      if (busy || !S.sb) return;
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
       clearFocusOverlay();
-      const inputHash = await sha256(pwdIn.value);
-      if (idIn.value.trim() === (S.adminCreds.username || 'admin') && inputHash === S.adminCreds.passwordHash) {
-        S.isAdmin = true;
-        try { localStorage.setItem(LS.adminSess, '1'); } catch (err) {}
+      errEl.textContent = '';
+      busy = true;
+      submitBtn.disabled = true;
+      submitBtn.replaceChildren(h('span', { class:'spin' }), 'Mengesahkan...');
+
+      try {
+        const { error } = await S.sb.auth.signInWithPassword({
+          email: emailIn.value.trim(),
+          password: pwdIn.value
+        });
+        if (error) throw new Error('Emel atau kata laluan tidak sah.');
+
+        const okAdmin = await refreshAdminSession();
+        if (!okAdmin) {
+          await S.sb.auth.signOut();
+          throw new Error('Akaun ini tidak berdaftar sebagai Admin (bf_admins).');
+        }
+
         closeDialog(dlg);
-        S.view = 'admin'; S.ui.admTab = 'queue'; renderAll();
-        toast('Selamat datang, Admin.');
-      } else {
-        errEl.textContent = 'ID Admin atau Kata Laluan tidak sah.';
+        S.view = 'admin'; S.ui.admTab = 'queue';
+        await syncFromSupabase(true, true);
+        renderAll();
+        toast(`Selamat datang, ${S.adminEmail}.`);
+      } catch (err) {
+        errEl.textContent = err.message || 'Log masuk gagal.';
+      } finally {
+        busy = false;
+        submitBtn.disabled = false;
+        submitBtn.replaceChildren(ic('lock', 16), 'Log Masuk');
       }
     }
   },
-    h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'12px' } },
-      h('div', null, h('h3', { style:{ margin:0, fontSize:'1.25rem' } }, 'Log Masuk Admin'), h('p', { style:{ margin:'2px 0 0', color:'var(--fg-2)', fontSize:'.84rem' } }, 'SK Dato Sharif Hamid')),
-      S.mode === 'local' ? h('button', { type:'button', class:'btn ghost sm', onClick:() => { idIn.value = 'admin'; pwdIn.value = 'BookFirst2026'; errEl.textContent = ''; } }, 'Isi Pantas') : null
-    ),
-    h('div', { class:'field' }, h('label', { class:'lbl' }, 'ID Admin'), idIn),
+    h('div', null,
+      h('h3', { style:{ margin:0, fontSize:'1.25rem' } }, 'Log Masuk Admin'),
+      h('p', { style:{ margin:'2px 0 0', color:'var(--fg-2)', fontSize:'.84rem' } }, 'Pengesahan Supabase Auth · SK Dato Sharif Hamid')),
+    h('div', { class:'field' }, h('label', { class:'lbl' }, 'Emel Admin'), emailIn),
     h('div', { class:'field' }, h('label', { class:'lbl' }, 'Kata Laluan'), h('div', { class:'pwd-wrap' }, pwdIn, eyeBtn)),
     errEl,
-    h('div', { style:{ display:'flex', gap:'10px', marginTop:'4px' } },
+    h('div', { class:'kb-action-row', style:{ display:'flex', gap:'10px', marginTop:'4px' } },
       h('button', { type:'button', class:'btn ghost', style:{ flex:1 }, onClick:() => closeDialog(dlg) }, 'Batal'),
-      h('button', { type:'submit', class:'btn primary', style:{ flex:2 } }, ic('lock', 16), 'Log Masuk'))
+      submitBtn)
   );
 
   dlg.append(
     h('div', { class:'sh narrow', role:'document' },
-      h('div', { class:'sh-kb-blur', 'aria-hidden':'true', onClick:() => { if (document.activeElement) document.activeElement.blur(); clearFocusOverlay(); } }),
+      h('div', { class:'sh-kb-blur', 'aria-hidden':'true' }),
       h('div', { class:'drag-pill' }), form),
     h('div', { class:'toasts' })
   );
   openDialog(dlg);
 }
 
-function doLogout() {
+async function doLogout() {
+  try { if (S.sb) await S.sb.auth.signOut(); } catch (e) {}
   S.isAdmin = false;
-  try { localStorage.setItem(LS.adminSess, '0'); } catch (e) {}
+  S.adminEmail = '';
+  S.adminQueue = [];
+  S.adminAllRows = [];
+  S.adminConfig = { webhookUrl: '', notifyOnDecision: false };
+  S.ui.lastNotifBooking = null;
   if (S.view === 'admin') S.view = 'home';
-  renderAll(); toast('Anda telah log keluar daripada akaun Admin.');
+  renderAll();
+  toast('Anda telah log keluar daripada akaun Admin.');
 }
 
 /* ================= 12. SHEET TEMPAHAN GURU (iOS BOTTOM SHEET) ================= */
-let Sh = { room:null, date:null, start:null, end:null, contactType:'phone', submitting:false, pendingId:null, done:null };
+let Sh = { room:null, date:null, start:null, end:null, contactType:'phone', submitting:false, done:null };
 
 function openDialog(dlg) {
   document.documentElement.style.overflow = 'hidden';
@@ -2978,11 +3837,16 @@ function closeDialog(dlg) {
 }
 
 function openBookingSheet(roomId, presetDate = null, presetStart = null) {
+  // Bug 7: Jangan benarkan guru biasa membuka tarikh melebihi had 4 minggu melalui Jadual
+  if (presetDate && !S.isAdmin && isBeyondBookingWindow(presetDate)) {
+    toast(`Tempahan hanya dibenarkan sehingga ${dLong(maxBookableDate())} (${bookingWeeksLimit()} minggu).`, 'bad');
+    return;
+  }
   const last = getLastUser();
   const initDate = presetDate || firstBookableDate(roomId);
-  const initStart = (presetDate && presetStart != null) ? presetStart : null;
+  const initStart = (presetDate && presetStart != null && !isPastSlot(presetDate, presetStart)) ? presetStart : null;
   const initEnd = initStart != null ? initStart + STEP : null;
-  Sh = { room:ROOM_BY[roomId], date:initDate, start:initStart, end:initEnd, contactType:last.contactType || 'phone', submitting:false, pendingId:null, done:null };
+  Sh = { room:ROOM_BY[roomId], date:initDate, start:initStart, end:initEnd, contactType:last.contactType || 'phone', submitting:false, done:null };
   const dlg = $('#sheet'); dlg.replaceChildren();
 
   const hero = h('div', { class:'sh-hero' },
@@ -3009,13 +3873,13 @@ function openBookingSheet(roomId, presetDate = null, presetStart = null) {
 
   const left = h('div', { class:'col' },
     h('section', null, h('h4', { class:'step-h' }, h('span', { class:'step-n' }, '1'), 'Pilih tarikh'), h('div', { id:'calWrap' })),
-    h('section', null, h('h4', { class:'step-h' }, ic('clock', 16), 'Jadual disahkan pada tarikh ini'), h('div', { id:'schedWrap' })));
+    h('section', null, h('h4', { class:'step-h' }, ic('clock', 16), 'Jadual aktif pada tarikh ini'), h('div', { id:'schedWrap' })));
 
   const right = h('div', { class:'col' },
     h('section', null,
       h('h4', { class:'step-h' }, h('span', { class:'step-n' }, '2'), 'Pilih masa', h('span', { class:'sub', id:'durSub' })),
       h('div', { id:'slotWrap' }),
-      h('p', { class:'hint' }, 'Ketik masa mula, kemudian ketik masa tamat untuk tempoh lebih panjang (slot 30 minit).'),
+      h('p', { class:'hint' }, `Ketik masa mula, kemudian ketik masa tamat (slot 30 minit). Maksimum ${maxPendingLimit()} permohonan Menunggu bagi setiap guru.`),
       h('div', { class:'legend' },
         h('span', null, h('i'), 'Kosong'),
         h('span', null, h('i', { class:'s' }), 'Dipilih'),
@@ -3033,7 +3897,7 @@ function openBookingSheet(roomId, presetDate = null, presetStart = null) {
 
   dlg.append(
     h('div', { class:'sh', role:'document' },
-      h('div', { class:'sh-kb-blur', 'aria-hidden':'true', onClick:() => { if (document.activeElement) document.activeElement.blur(); clearFocusOverlay(); } }),
+      h('div', { class:'sh-kb-blur', 'aria-hidden':'true' }),
       h('div', { class:'drag-pill' }), hero,
       h('div', { class:'sh-body', id:'shBody' }, left, right),
       h('div', { class:'sh-foot', id:'shFoot' })),
@@ -3060,13 +3924,14 @@ function switchContactType(t) {
 
 function renderSheetCal() {
   const wrap = $('#calWrap'); if (!wrap) return; wrap.replaceChildren();
+  const weeks = bookingWeeksLimit();
   const t = new Date(), dow = (t.getDay() + 6) % 7, mon = addDays(t, -dow), ts = todayStr();
-  const last = addDays(mon, WEEKS * 7 - 1);
+  const last = addDays(mon, weeks * 7 - 1);
   const label = mon.getMonth() === last.getMonth() ? `${MON_FULL[mon.getMonth()]} ${mon.getFullYear()}` : `${MON[mon.getMonth()]} – ${MON[last.getMonth()]} ${last.getFullYear()}`;
   const cells = [];
-  for (let i = 0; i < WEEKS * 7; i++) {
+  for (let i = 0; i < weeks * 7; i++) {
     const d = addDays(mon, i), ds = ymd(d), past = ds < ts, wk = isWeekend(ds), hol = getHolidayOn(Sh.room.id, ds);
-    const appCnt = getApprovedBookingsOn(Sh.room.id, ds).length;
+    const activeCnt = getActiveBookingsOn(Sh.room.id, ds).length;
     cells.push(h('button', {
       type:'button', class:`day${ds === ts ? ' today' : ''}${hol ? ' hol-day' : ''}`,
       'aria-pressed': String(Sh.date === ds), disabled:(past || wk || hol) ? true : null,
@@ -3075,7 +3940,7 @@ function renderSheetCal() {
     },
       hol ? h('span', { class:'mo' }, 'Cuti') : (d.getDate() === 1 || i === 0 ? h('span', { class:'mo' }, MON[d.getMonth()]) : null),
       String(d.getDate()),
-      (!hol && !past && appCnt) ? h('span', { class:'dt' }) : null));
+      (!hol && !past && activeCnt) ? h('span', { class:'dt' }) : null));
   }
   wrap.append(h('div', { class:'cal-m' }, label), h('div', { class:'dow' }, DOW.map(x => h('span', null, x))), h('div', { class:'days' }, cells));
 }
@@ -3085,16 +3950,16 @@ function renderSheetSlots() {
   const map = slotMapFor(Sh.room.id, Sh.date), cells = [];
   for (let m = DAY_START; m < DAY_END; m += STEP) {
     const entry = map.get(m), past = isPastSlot(Sh.date, m), sel = Sh.start != null && m >= Sh.start && m < Sh.end;
-    const isOwnPending = Sh.submitting && entry && entry.kind === 'booking' && entry.data.id === Sh.pendingId;
     let cls = 'slot', sm = '';
     if (past) cls += ' past';
-    else if (entry && !isOwnPending) {
+    else if (entry) {
       if (entry.kind === 'block') { cls += ' blk'; sm = 'Dikosongkan'; }
+      else if (entry.data.status === 'pending') { cls += ' busy'; sm = 'Menunggu'; }
       else { cls += ' busy'; sm = 'Penuh'; }
     }
     if (sel) { cls += ' sel'; sm = 'Dipilih'; }
     cells.push(h('button', {
-      type:'button', class:cls, disabled:(past || (entry && !isOwnPending)) ? true : null,
+      type:'button', class:cls, disabled:(past || !!entry) ? true : null,
       'aria-pressed': String(!!sel),
       title: entry && entry.kind === 'block' ? `Dikosongkan: ${entry.data.reason}` : null,
       onClick: () => pickSlot(m)
@@ -3122,13 +3987,14 @@ function renderSheetSched() {
   const list = [];
   getBlocksOn(Sh.room.id, Sh.date).forEach(b => list.push({ start:b.start, end:b.end, kind:'block', title:'Dikosongkan Admin', sub:b.reason }));
   getApprovedBookingsOn(Sh.room.id, Sh.date).forEach(b => list.push({ start:b.start, end:b.end, kind:'approved', title:b.name, sub:b.purpose }));
+  getPendingBookingsOn(Sh.room.id, Sh.date).forEach(b => list.push({ start:b.start, end:b.end, kind:'pending', title:b.name, sub:b.purpose }));
   list.sort((a, b) => a.start - b.start);
-  if (!list.length) { wrap.append(h('div', { class:'none' }, `Belum ada sesi disahkan pada ${dShort(Sh.date)}.`)); return; }
+  if (!list.length) { wrap.append(h('div', { class:'none' }, `Belum ada sesi aktif pada ${dShort(Sh.date)}.`)); return; }
   wrap.append(h('div', { class:'sched' }, list.map(x =>
     h('div', { class:'sc' },
       h('span', { class:'t' }, `${fm(x.start)}–${fm(x.end)}`),
       h('div', { class:'w' }, h('b', null, x.title), x.sub ? ` — ${x.sub}` : ''),
-      h('span', { class:`pill ${x.kind === 'block' ? 'block' : 'approved'}` }, x.kind === 'block' ? 'Sekatan' : 'Disahkan'))
+      h('span', { class:`pill ${x.kind}` }, x.kind === 'block' ? 'Sekatan' : (x.kind === 'pending' ? 'Menunggu' : 'Disahkan')))
   )));
 }
 
@@ -3153,18 +4019,19 @@ function renderSheetFoot() {
     const rec = Sh.done;
     foot.append(
       h('div', { class:'sum' },
-        h('b', null, Sh.room ? Sh.room.name : (rec.status === 'approved' ? 'Tempahan Disahkan' : 'Permohonan Dihantar')),
+        h('b', null, `${Sh.room ? Sh.room.name : ''} · #${rec.ref}`),
         h('span', null, `${dShort(rec.date)} · ${fm(rec.start)}–${fm(rec.end)}`)),
       h('div', { style:{ display:'flex', gap:'10px', flexWrap:'wrap' } },
         h('button', {
           type:'button', class:'btn ghost',
           onClick: () => {
+            // Bug 4: Tetapkan carian SELEPAS go('check') supaya tidak dikosongkan semula!
             closeDialog($('#sheet'));
-            S.ui.checkQuery = rec.contactValue || '';
-            S.ui.checkContact = rec.contactValue || '';
-            S.ui.checkDate = '';
-            S.ui.checkSearched = true;
+            const q = rec.contactValue || ('#' + rec.ref);
             go('check');
+            S.ui.checkQuery = q;
+            S.ui.checkDate = '';
+            runCheckSearch(q, '');
           }
         }, ic('search', 16), 'Semak Status'),
         h('button', { type:'button', class:'btn primary', onClick:() => closeDialog($('#sheet')) }, 'Selesai'))
@@ -3211,6 +4078,21 @@ async function submitBooking() {
     return;
   }
   if (purpose.length < 3) { toast('Sila nyatakan tujuan penggunaan bilik.', 'bad'); return; }
+
+  // Bug 6: Semak tarikh & masa lepas semula semasa hantar!
+  if (Sh.date < todayStr() || isPastSlot(Sh.date, Sh.start)) {
+    Sh.start = null; Sh.end = null;
+    renderSheetCal(); renderSheetSlots(); renderSheetFoot();
+    toast('Masa yang dipilih telah berlalu. Sila pilih slot masa terkini.', 'bad');
+    return;
+  }
+
+  // Bug 7: Semak had 4 minggu semula semasa hantar!
+  if (!S.isAdmin && isBeyondBookingWindow(Sh.date)) {
+    toast(`Tarikh melebihi had tempahan ${bookingWeeksLimit()} minggu (${dLong(maxBookableDate())}).`, 'bad');
+    return;
+  }
+
   if (getHolidayOn(Sh.room.id, Sh.date) || isWeekend(Sh.date)) {
     toast('Tarikh yang dipilih ditutup untuk tempahan.', 'bad'); return;
   }
@@ -3239,6 +4121,7 @@ async function submitBooking() {
     Sh.done = rec;
     Sh.submitting = false;
 
+    const adminWaUrl = rec.status === 'pending' ? buildAdminWhatsAppUrl(rec) : '';
     const body = $('#shBody');
     if (body) {
       body.replaceChildren(h('div', { class:'done' },
@@ -3246,118 +4129,58 @@ async function submitBooking() {
         h('h3', null, rec.status === 'approved' ? 'Tempahan Disahkan!' : 'Permohonan Dihantar!'),
         h('p', null, rec.status === 'approved'
           ? 'Slot anda telah disahkan secara automatik dalam jadual.'
-          : 'Slot anda dikunci mengikut giliran (First Come, First Serve) sementara menunggu pengesahan Admin.'),
+          : 'Slot anda dikunci mengikut giliran (First Come, First Serve) sementara menunggu pengesahan Admin. Simpan kod rujukan di bawah.'),
         h('div', { class:'recap-box' },
+          // Papar kod rujukan (#BF-xxx) kepada guru dengan salin satu ketikan
+          h('button', {
+            type:'button', class:'recap-code', title:'Ketik untuk salin kod rujukan',
+            onClick: async () => {
+              const ok = await copyText('#' + rec.ref);
+              toast(ok ? `Kod rujukan #${rec.ref} disalin.` : `Kod rujukan: #${rec.ref}`);
+            }
+          }, `#${rec.ref}`, ic('copy', 16)),
           h('strong', null, `${Sh.room.name} · ${dLong(rec.date)}`),
-          h('span', { class:'tabular', style:{ color:'var(--fg-2)', fontWeight:'700' } }, `${fm(rec.start)} – ${fm(rec.end)} (${dur(rec.end - rec.start)})`)
+          h('span', { class:'tabular', style:{ color:'var(--fg-2)', fontWeight:'700' } }, `${fm(rec.start)} – ${fm(rec.end)} (${dur(rec.end - rec.start)})`),
+          adminWaUrl ? h('a', {
+            href: adminWaUrl, target:'_blank', rel:'noopener noreferrer',
+            class:'btn wa sm', style:{ marginTop:'6px' }
+          }, ic('send', 15), 'Maklumkan Admin via WhatsApp') : null
         )
       ));
     }
 
     renderSheetFoot();
     renderAll();
-    toast(rec.status === 'approved' ? 'Tempahan berjaya disahkan.' : 'Permohonan tempahan berjaya dihantar.');
+    toast(rec.status === 'approved' ? `Tempahan #${rec.ref} berjaya disahkan.` : `Permohonan #${rec.ref} berjaya dihantar.`);
   } catch (e) {
+    // Bug 2: Papar ralat jelas, JANGAN sekali-kali palsukan kejayaan!
     Sh.submitting = false;
     if (e && e.code === 'SLOT_TAKEN') {
       Sh.start = null; Sh.end = null;
       await syncFromSupabase(true);
       renderSheetSlots(); renderSheetSched(); renderSheetFoot();
-      toast('Maaf, slot ini baru sahaja ditempah. Sila pilih masa lain.', 'bad');
+      toast('Maaf, slot ini baru sahaja ditempah atau disekat. Sila pilih masa lain.', 'bad');
+    } else if (e && e.code === 'PAST_SLOT') {
+      Sh.start = null; Sh.end = null;
+      renderSheetCal(); renderSheetSlots(); renderSheetFoot();
+      toast('Masa yang dipilih telah berlalu. Sila pilih slot masa terkini.', 'bad');
+    } else if (e && e.code === 'BEYOND_WINDOW') {
+      renderSheetFoot();
+      toast(`Tarikh melebihi had tempahan ${bookingWeeksLimit()} minggu.`, 'bad');
+    } else if (e && e.code === 'HOLIDAY_CLOSED') {
+      await syncFromSupabase(true, true);
+      renderSheetCal(); renderSheetFoot();
+      toast('Tarikh ini telah ditetapkan sebagai hari cuti.', 'bad');
+    } else if (e && e.code === 'PENDING_LIMIT') {
+      renderSheetFoot();
+      toast(`Had maksimum ${e.limit || maxPendingLimit()} permohonan Menunggu bagi setiap guru telah dicapai. Sila tunggu kelulusan atau batalkan permohonan sedia ada.`, 'bad');
     } else if (e && e.code === 'OFFLINE') {
       renderSheetFoot();
-      toast('Tiada sambungan internet. Sila cuba semula.', 'bad');
+      toast('Tiada sambungan internet. Tempahan tidak disimpan.', 'bad');
     } else {
       renderSheetFoot();
-      toast('Gagal menghantar tempahan. Sila cuba lagi.', 'bad');
+      toast('Gagal menghantar tempahan ke pelayan awan: ' + (e && e.message ? e.message : 'Sila cuba semula.'), 'bad');
     }
-  }
-}
-
-/* ================= 13. INISIALISASI, IKON HOMESCREEN & PENDENGAR MASA NYATA ================= */
-function renderBrandIconBlob(size) {
-  return new Promise(resolve => {
-    try {
-      const c = document.createElement('canvas');
-      c.width = size; c.height = size;
-      const ctx = c.getContext('2d');
-      if (!ctx) { resolve(''); return; }
-
-      const r = size * 0.24;
-      ctx.beginPath();
-      ctx.moveTo(r, 0);
-      ctx.lineTo(size - r, 0);
-      ctx.quadraticCurveTo(size, 0, size, r);
-      ctx.lineTo(size, size - r);
-      ctx.quadraticCurveTo(size, size, size - r, size);
-      ctx.lineTo(r, size);
-      ctx.quadraticCurveTo(0, size, 0, size - r);
-      ctx.lineTo(0, r);
-      ctx.quadraticCurveTo(0, 0, r, 0);
-      ctx.closePath();
-
-      const g = ctx.createLinearGradient(0, 0, size, size);
-      g.addColorStop(0, '#0a84ff');
-      g.addColorStop(0.38, '#5e5ce6');
-      g.addColorStop(0.70, '#bf5af2');
-      g.addColorStop(1, '#ff375f');
-      ctx.fillStyle = g;
-      ctx.fill();
-
-      const s = size / 24;
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 2.2 * s;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-
-      ctx.beginPath();
-      ctx.moveTo(7 * s, 3.5 * s);
-      ctx.lineTo(17 * s, 3.5 * s);
-      ctx.quadraticCurveTo(18.5 * s, 3.5 * s, 18.5 * s, 5 * s);
-      ctx.lineTo(18.5 * s, 20.2 * s);
-      ctx.quadraticCurveTo(18.5 * s, 20.8 * s, 17.86 * s, 20.52 * s);
-      ctx.lineTo(12 * s, 16 * s);
-      ctx.lineTo(6.14 * s, 20.52 * s);
-      ctx.quadraticCurveTo(5.5 * s, 20.8 * s, 5.5 * s, 20.2 * s);
-      ctx.lineTo(5.5 * s, 5 * s);
-      ctx.quadraticCurveTo(5.5 * s, 3.5 * s, 7 * s, 3.5 * s);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(10.4 * s, 8.6 * s);
-      ctx.lineTo(12 * s, 7.5 * s);
-      ctx.lineTo(12 * s, 13.5 * s);
-      ctx.stroke();
-
-      c.toBlob(blob => resolve(blob ? URL.createObjectURL(blob) : ''), 'image/png');
-    } catch (e) {
-      resolve('');
-    }
-  });
-}
-
-async function initAppIcons() {
-  const [icon180, icon512] = await Promise.all([renderBrandIconBlob(180), renderBrandIconBlob(512)]);
-  const touchEl = $('#appleTouchIcon');
-  if (touchEl && icon180) touchEl.setAttribute('href', icon180);
-
-  const manifestEl = $('#appManifest');
-  if (manifestEl && (icon180 || icon512)) {
-    const manifest = {
-      name: 'BookNow! — SK Dato Sharif Hamid',
-      short_name: 'BookNow!',
-      description: 'Sistem Tempahan Bilik Khas SK Dato Sharif Hamid',
-      start_url: './',
-      display: 'standalone',
-      background_color: '#090A0F',
-      theme_color: '#090A0F',
-      icons: [
-        ...(icon180 ? [{ src: icon180, sizes: '180x180', type: 'image/png' }] : []),
-        ...(icon512 ? [{ src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] : [])
-      ]
-    };
-    const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-    manifestEl.setAttribute('href', URL.createObjectURL(mBlob));
   }
 }
 
@@ -3365,74 +4188,99 @@ async function initAppIcons() {
 let pollTimer = null;
 function scheduleCloudPoll() {
   if (pollTimer) clearInterval(pollTimer);
+  // Kurangkan kekerapan: 45s jika Realtime aktif, 30s sebagai sandaran
+  const intervalMs = S.realtimeReady ? 45000 : 30000;
   pollTimer = setInterval(() => {
-    if (!document.hidden && S.mode === 'cloud') syncFromSupabase(true);
-  }, 8000);
+    if (!document.hidden && S.sb) syncFromSupabase(true, false);
+  }, intervalMs);
 }
 
 async function boot() {
   try {
     S.theme = localStorage.getItem(LS.theme) || 'dark';
-    S.isAdmin = localStorage.getItem(LS.adminSess) === '1';
   } catch (e) {}
   document.documentElement.setAttribute('data-theme', S.theme);
   const mt = $('#metaThemeColor');
   if (mt) mt.setAttribute('content', S.theme === 'dark' ? '#090A0F' : '#f5f5f7');
 
-  const defaultHash = await sha256('BookFirst2026');
-  S.adminCreds = { username:'admin', passwordHash:defaultHash };
-
   const { cfg } = getActiveSupabaseConfig();
-  if (cfg) {
-    try {
-      S.sb = createClient(cfg.url, cfg.anonKey, { auth: { persistSession: false } });
-      S.mode = 'cloud';
-      S.cloudState = 'connecting';
-      S.projectRef = parseProjectRef(cfg.url);
-
-      loadLocalFallback(defaultHash);
-      renderAll();
-
-      await syncFromSupabase(true);
-
-      if (canUseRealtime()) {
-        try {
-          S.sbChannel = S.sb.channel('bookfirst-live')
-            .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_bookings' }, () => syncFromSupabase(true))
-            .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_holidays' }, () => syncFromSupabase(true))
-            .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_blocks' }, () => syncFromSupabase(true))
-            .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_settings' }, () => syncFromSupabase(true))
-            .subscribe();
-        } catch (rtErr) {}
-      }
-
-      scheduleCloudPoll();
-    } catch (e) {
-      S.mode = 'local';
-      S.cloudState = 'local';
-      loadLocalFallback(defaultHash);
-    }
-  } else {
-    loadLocalFallback(defaultHash);
+  if (!cfg) {
+    S.mode = 'error_sdk';
+    S.sdkError = 'Konfigurasi SUPABASE_CONFIG tiada.';
+    renderAll();
+    return;
   }
 
-  S.animUntil = Date.now() + 900;
-  renderAll();
-}
-
-function loadLocalFallback(defaultHash) {
-  const seed = seedLocalData();
+  // Bug 12: Muatkan SDK secara dinamik supaya ralat CDN memaparkan UI ralat yang kemas
+  let createClientFn;
   try {
-    S.bookings = JSON.parse(localStorage.getItem(LS.bookings)) || seed.bookings;
-    S.holidays = JSON.parse(localStorage.getItem(LS.holidays)) || seed.holidays;
-    S.blocks = JSON.parse(localStorage.getItem(LS.blocks)) || seed.blocks;
-    const savedAnns = JSON.parse(localStorage.getItem(LS.announcements));
-    S.announcements = (savedAnns && savedAnns.length) ? savedAnns : seed.announcements;
-    const savedAdmin = JSON.parse(localStorage.getItem(LS.adminSettings));
-    if (savedAdmin && savedAdmin.passwordHash) S.adminCreds = savedAdmin;
-    else S.adminCreds = { username:'admin', passwordHash:defaultHash };
+    createClientFn = await loadSupabaseSDK();
+  } catch (sdkErr) {
+    S.mode = 'error_sdk';
+    S.sdkError = sdkErr && sdkErr.message ? sdkErr.message : 'CDN Supabase tidak dapat dicapai.';
+    renderAll();
+    return;
+  }
+
+  try {
+    S.sb = createClientFn(cfg.url, cfg.anonKey, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+      }
+    });
+    S.mode = 'cloud';
+    S.cloudState = 'connecting';
+    S.projectRef = parseProjectRef(cfg.url);
+
+    // Bug 10: JANGAN muatkan data contoh palsu dalam mod awan!
+    S.bookings = [];
+    S.holidays = [];
+    S.blocks = [];
+    S.announcements = DEFAULT_ANNOUNCEMENTS;
+
+    // Pantau perubahan sesi Supabase Auth
+    S.sb.auth.onAuthStateChange((_event, session) => {
+      if (!session) {
+        if (S.isAdmin) {
+          S.isAdmin = false;
+          S.adminEmail = '';
+          S.adminQueue = [];
+          S.adminAllRows = [];
+          if (S.view === 'admin') S.view = 'home';
+          renderAll();
+        }
+      }
+    });
+
+    await refreshAdminSession();
+    S.animUntil = Date.now() + 900;
+    renderAll();
+
+    await syncFromSupabase(true, true);
+
+    if (canUseRealtime()) {
+      try {
+        S.sbChannel = S.sb.channel('booknow-v5-live')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_bookings' }, () => syncFromSupabase(true, false))
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_holidays' }, () => syncFromSupabase(true, true))
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_blocks' }, () => syncFromSupabase(true, true))
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_settings' }, () => syncFromSupabase(true, true))
+          .subscribe(status => {
+            if (status === 'SUBSCRIBED') {
+              S.realtimeReady = true;
+              scheduleCloudPoll();
+            }
+          });
+      } catch (rtErr) {}
+    }
+
+    scheduleCloudPoll();
   } catch (e) {
-    S.bookings = seed.bookings; S.holidays = seed.holidays; S.blocks = seed.blocks; S.announcements = seed.announcements;
+    S.cloudState = 'error';
+    S.cloudError = e && e.message ? e.message : 'Gagal memulakan sambungan Supabase.';
+    renderAll();
   }
 }
 
@@ -3443,7 +4291,7 @@ $('#brand').addEventListener('click', () => go('home'));
   d.addEventListener('click', e => { if (e.target === d) closeDialog(d); });
 });
 
-/* ================= 14. APPLE FOCUS POP-UP, BLUR BACKGROUND & ZOOM RESTORE ================= */
+/* ================= 14. APPLE FOCUS POP-UP (Bug 1: TANPA MENYEKAT KLIK BUTANG!) ================= */
 let kbBlurTimer = null;
 
 function restoreNormalViewportZoom() {
@@ -3471,7 +4319,7 @@ function isKeyboardInput(el) {
   if (el.tagName === 'TEXTAREA') return true;
   if (el.tagName === 'INPUT') {
     const t = (el.type || 'text').toLowerCase();
-    return ['text', 'tel', 'email', 'password', 'search', 'number'].includes(t);
+    return ['text', 'tel', 'email', 'password', 'search', 'number', 'url'].includes(t);
   }
   return false;
 }
@@ -3499,6 +4347,14 @@ document.addEventListener('focusin', e => {
   }
 });
 
+// Bug 1: Apabila pengguna mengetik butang atau kawasan luar input, buang lapisan kabur
+// serta-merta TANPA menyekat peristiwa klik pada butang!
+document.addEventListener('pointerdown', e => {
+  if (!document.body.classList.contains('kb-open') && !document.querySelector('.kb-sheet-on')) return;
+  if (isKeyboardInput(e.target) || (e.target && e.target.closest && e.target.closest('.field.kb-field-on, .kb-host'))) return;
+  clearFocusOverlay();
+}, { passive: true });
+
 document.addEventListener('focusout', e => {
   if (!isKeyboardInput(e.target)) return;
   if (kbBlurTimer) clearTimeout(kbBlurTimer);
@@ -3507,12 +4363,7 @@ document.addEventListener('focusout', e => {
     if (!isKeyboardInput(active)) {
       clearFocusOverlay();
     }
-  }, 130);
-});
-
-$('#kbBlur').addEventListener('click', () => {
-  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-  clearFocusOverlay();
+  }, 80);
 });
 
 document.addEventListener('click', e => {
@@ -3535,10 +4386,10 @@ document.addEventListener('keydown', e => {
 window.addEventListener('resize', placeInd);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInd);
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && S.mode === 'cloud') syncFromSupabase(true);
+  if (!document.hidden && S.sb) syncFromSupabase(true, false);
 });
 window.addEventListener('online', () => {
-  if (S.mode === 'cloud') syncFromSupabase(true);
+  if (S.sb) syncFromSupabase(true, true);
 });
 
 boot();
