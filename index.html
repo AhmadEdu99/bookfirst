@@ -496,162 +496,186 @@ a:hover{text-decoration:underline}
   margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
 }
 
-/* ================= TAB SEMAKAN: SPOTLIGHT & KAD KEPUTUSAN ================= */
-.check-bar{
-  display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px;border-radius:24px;
-  background:var(--glass-strong);border:1px solid var(--line);
-  box-shadow:var(--shadow-1),var(--inner-hi);
-  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);margin-bottom:14px;
-  transition:box-shadow .3s var(--ease),border-color .25s;
+/* ================= TAB SEMAKAN: SPOTLIGHT & PASS CARD (RINGKAS & PREMIUM) ================= */
+.check-shell{
+  max-width:700px;
+  margin:0 auto;
+  padding-top:26px;
 }
-.check-bar:focus-within{
-  border-color:color-mix(in srgb,var(--blue-2) 55%,var(--line));
-  box-shadow:var(--shadow-1),0 0 0 3px color-mix(in srgb,var(--blue-2) 15%,transparent);
+.check-shell.is-idle{
+  padding-top:clamp(40px,8vh,84px);
 }
-.check-in-wrap{position:relative;display:flex;align-items:center;flex:1 1 220px;min-width:0}
-.check-in-wrap.is-date{flex:0 1 195px}
-.check-in-wrap .ic{position:absolute;left:14px;color:var(--fg-3);pointer-events:none;z-index:1}
-.check-in-wrap .inp{padding-left:40px;padding-right:38px;font-weight:600}
-.check-in-wrap.is-date .inp{padding-right:12px}
-.check-clear-in{
-  position:absolute;right:8px;width:28px;height:28px;border:0;border-radius:999px;
-  background:var(--fill);color:var(--fg-3);display:grid;place-items:center;cursor:pointer;
-  transition:background-color .2s,color .2s,transform .22s var(--spring);
+.check-hero{
+  margin-bottom:20px;
+  transition:text-align .25s var(--ease);
 }
-.check-clear-in:hover{background:var(--fill-hover);color:var(--fg);transform:scale(1.06)}
+.check-shell.is-idle .check-hero{text-align:center}
+.check-hero h2{
+  margin:0;
+  font-size:clamp(1.75rem,4.5vw,2.35rem);
+  letter-spacing:-.038em;
+  font-weight:800;
+  line-height:1.08;
+}
+.check-hero p{
+  margin:6px 0 0;
+  color:var(--fg-2);
+  font-size:.92rem;
+}
 
+/* Bar Carian Spotlight Tunggal */
+.check-spot{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 6px 6px 14px;
+  border-radius:999px;
+  background:var(--glass-strong);
+  border:1px solid var(--line-strong);
+  box-shadow:var(--shadow-1),var(--inner-hi);
+  -webkit-backdrop-filter:saturate(180%) blur(24px);
+  backdrop-filter:saturate(180%) blur(24px);
+  transition:border-color .22s var(--ease),box-shadow .25s var(--ease),transform .25s var(--ease);
+}
+.check-spot:focus-within{
+  border-color:var(--blue-2);
+  box-shadow:var(--shadow-1),0 0 0 4px color-mix(in srgb,var(--blue-2) 15%,transparent);
+}
+.check-spot-ic{color:var(--fg-3);flex:none}
+.check-spot-inp{
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:none;
+  background:transparent;
+  color:var(--fg);
+  font:inherit;
+  font-size:16px;
+  font-weight:500;
+  padding:9px 4px;
+}
+.check-spot-inp::placeholder{color:var(--fg-3);font-weight:450}
+.check-spot-btn{
+  width:34px;height:34px;border:0;border-radius:999px;
+  background:transparent;color:var(--fg-3);
+  display:grid;place-items:center;cursor:pointer;flex:none;
+  transition:background-color .18s,color .18s,transform .22s var(--spring);
+}
+.check-spot-btn:hover{background:var(--fill-hover);color:var(--fg)}
+.check-spot-btn.is-on{background:var(--brand-soft);color:var(--blue)}
+.check-spot-submit{min-height:40px;padding:8px 18px;font-size:.86rem}
+
+/* Pilihan Tarikh Boleh Lipat */
+.check-date-row{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin-top:10px;padding:8px 12px;border-radius:16px;
+  background:var(--glass);border:1px solid var(--line);
+  animation:rise .25s var(--ease) both;
+}
+.check-date-row label{font-size:.76rem;font-weight:650;color:var(--fg-2);margin-right:auto}
+.check-date-row .inp{width:auto;min-height:36px;padding:6px 12px;font-size:.85rem;border-radius:10px}
+
+/* Cip Carian Pantas */
 .check-quick{
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-2px 0 18px;padding:0 4px;
-  font-size:.79rem;color:var(--fg-3);
+  display:flex;align-items:center;justify-content:flex-start;gap:7px;flex-wrap:wrap;
+  margin:12px 2px 0;font-size:.76rem;color:var(--fg-3);
 }
+.check-shell.is-idle .check-quick{justify-content:center}
 .check-quick-chip{
-  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
-  border:1px solid var(--line);background:var(--glass-strong);color:var(--fg-2);
-  font-size:.77rem;font-weight:600;cursor:pointer;
-  transition:transform .28s var(--spring),border-color .2s,color .2s,background-color .2s;
+  display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;
+  border:1px solid var(--line);background:var(--glass);color:var(--fg-2);
+  font-size:.76rem;font-weight:600;cursor:pointer;
+  transition:border-color .18s,color .18s,background-color .18s,transform .22s var(--spring);
 }
-.check-quick-chip:hover{border-color:var(--blue-2);color:var(--fg);background:var(--bg-2);transform:translateY(-1px)}
+.check-quick-chip:hover{border-color:var(--line-strong);color:var(--fg);background:var(--bg-2);transform:translateY(-1px)}
 
-.check-summary{
-  display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;
-  padding:13px 18px;border-radius:20px;margin-bottom:18px;
-  background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-xs);
-  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+/* Bar Ringkasan & Tapisan Minimalis */
+.check-meta-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;
+  margin:22px 2px 12px;
 }
-.check-sum-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;color:var(--fg-2)}
-.check-sum-meta strong{color:var(--fg);font-weight:700}
-.check-sum-count{
-  display:inline-flex;align-items:center;justify-content:center;padding:3px 10px;border-radius:999px;
-  background:var(--brand-soft);border:1px solid var(--line);color:var(--fg);
-  font-size:.75rem;font-weight:800;font-variant-numeric:tabular-nums;
+.check-meta-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.check-meta-count{font-size:.82rem;font-weight:700;color:var(--fg-2);font-variant-numeric:tabular-nums}
+.check-meta-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.check-reset-btn{
+  border:0;background:none;color:var(--fg-3);font:inherit;font-size:.8rem;font-weight:650;
+  padding:5px 8px;border-radius:8px;cursor:pointer;transition:color .18s,background-color .18s;
 }
-.check-sum-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.check-reset-btn:hover{color:var(--fg);background:var(--fill)}
 
-.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
-.res-card{
-  position:relative;display:flex;flex-direction:column;gap:15px;padding:22px;border-radius:26px;
-  background:var(--glass-strong);border:1px solid var(--line);
-  box-shadow:var(--shadow-1),var(--inner-hi);
-  -webkit-backdrop-filter:saturate(160%) blur(24px);backdrop-filter:saturate(160%) blur(24px);
-  overflow:hidden;isolation:isolate;
-  transition:transform .42s var(--ease),box-shadow .42s var(--ease),border-color .3s;
+/* Senarai Kad Pas Minimalis */
+.res-list{display:grid;gap:12px}
+.res-pass{
+  position:relative;display:grid;gap:12px;
+  padding:18px 20px 16px 23px;
+  border-radius:20px;
+  background:var(--glass-strong);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-xs),var(--inner-hi);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  overflow:hidden;
+  transition:transform .32s var(--ease),box-shadow .32s var(--ease),border-color .22s;
 }
-.res-card::before{
-  content:"";position:absolute;inset:0 0 auto 0;height:3px;z-index:2;
-  background:var(--brand);opacity:.88;
+.res-pass::before{
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:3.5px;border-radius:0 4px 4px 0;
+  background:var(--fg-3);opacity:.45;
 }
-.res-card::after{
-  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s;
-  background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),var(--card-glow,rgba(10,132,255,.15)),transparent 62%);
-}
-.res-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-2)}
-.res-card:hover::after{opacity:1}
-.res-card > *{position:relative;z-index:1}
+.res-pass.is-green::before{background:var(--green);opacity:1}
+.res-pass.is-amber::before{background:var(--orange);opacity:1}
+.res-pass.is-red::before{background:var(--red);opacity:1}
+.res-pass:hover{transform:translateY(-2px);box-shadow:var(--shadow-1);border-color:var(--line-strong)}
 
-.res-card.is-green{
-  --card-glow:rgba(48,209,88,.18);
-  border-color:color-mix(in srgb,var(--green) 36%,var(--line));
-  background:linear-gradient(155deg,color-mix(in srgb,var(--green) 8%,var(--bg-2)) 0%,var(--glass-strong) 58%);
-}
-.res-card.is-green::before{background:linear-gradient(90deg,#30d158,#0d9e86)}
-.res-card.is-amber{
-  --card-glow:rgba(255,159,10,.18);
-  border-color:color-mix(in srgb,var(--orange) 36%,var(--line));
-  background:linear-gradient(155deg,color-mix(in srgb,var(--orange) 8%,var(--bg-2)) 0%,var(--glass-strong) 58%);
-}
-.res-card.is-amber::before{background:linear-gradient(90deg,#ff9f0a,#ffd60a)}
-.res-card.is-red{
-  --card-glow:rgba(255,69,58,.16);
-  border-color:color-mix(in srgb,var(--red) 36%,var(--line));
-  background:linear-gradient(155deg,color-mix(in srgb,var(--red) 8%,var(--bg-2)) 0%,var(--glass-strong) 58%);
-}
-.res-card.is-red::before{background:linear-gradient(90deg,#ff453a,#ff375f)}
-.res-card.is-done,.res-card.is-expired{--card-glow:rgba(142,142,147,.14);border-color:var(--line)}
-.res-card.is-done::before{background:linear-gradient(90deg,#8e8e93,#aeaeb2)}
-.res-card.is-expired::before{background:linear-gradient(90deg,#8e8e93,#636366)}
-
-.res-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.res-room-wrap{display:flex;align-items:center;gap:12px;min-width:0}
-.res-icon{
-  width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;
-  background:var(--brand-soft);color:var(--fg);border:1px solid var(--line);
-}
-.res-card.is-green .res-icon{background:var(--green-bg);color:var(--green);border-color:color-mix(in srgb,var(--green) 24%,transparent)}
-.res-card.is-amber .res-icon{background:var(--amber-bg);color:var(--amber);border-color:color-mix(in srgb,var(--orange) 24%,transparent)}
-.res-card.is-red .res-icon{background:var(--red-bg);color:var(--red);border-color:color-mix(in srgb,var(--red) 24%,transparent)}
-.res-card.is-done .res-icon,.res-card.is-expired .res-icon{background:var(--fill);color:var(--fg-3)}
-
-.res-title-grp{min-width:0}
-.res-room{margin:0;font-size:1.1rem;font-weight:800;letter-spacing:-.025em;line-height:1.2}
-.res-rel{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:.73rem;font-weight:700;color:var(--fg-3)}
-.res-rel.is-live{color:var(--green)}
-.res-rel.is-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);color:var(--green);animation:pulse 2s infinite}
-
-.res-st{
-  flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
-  font-size:.73rem;font-weight:800;letter-spacing:.02em;white-space:nowrap;
-}
-.res-card.is-green .res-st{background:var(--green);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--green) 32%,transparent)}
-.res-card.is-amber .res-st{background:var(--amber-bg);color:var(--amber);border:1px solid color-mix(in srgb,var(--orange) 30%,transparent)}
-.res-card.is-red .res-st{background:var(--red);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--red) 30%,transparent)}
-.res-card.is-done .res-st{background:var(--fill);color:var(--fg-2)}
-.res-card.is-expired .res-st{background:var(--fill);color:var(--fg-3);border:1px dashed var(--line-strong)}
-
-.res-bento{
-  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;
-  padding:13px 15px;border-radius:var(--r-md);background:var(--fill);border:1px solid var(--line);
-}
-.res-date-lbl{font-size:.69rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-3)}
-.res-date-val{font-size:.96rem;font-weight:800;letter-spacing:-.015em;color:var(--fg);margin-top:2px}
-.res-time-box{text-align:right}
-.res-time-val{font-size:1.02rem;font-weight:800;letter-spacing:-.02em;color:var(--fg);font-variant-numeric:tabular-nums}
-.res-dur-chip{
-  display:inline-block;margin-top:3px;padding:2px 9px;border-radius:999px;
-  background:var(--bg-2);border:1px solid var(--line);font-size:.69rem;font-weight:700;color:var(--fg-2);
-}
-
-.res-details{display:grid;gap:8px;padding:2px 2px 0}
-.res-who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.91rem;font-weight:700;color:var(--fg)}
-.res-unit{padding:2px 10px;border-radius:999px;background:var(--fill);border:1px solid var(--line);font-size:.73rem;font-weight:600;color:var(--fg-2)}
-.res-purp{font-size:.87rem;color:var(--fg-2);line-height:1.48;overflow-wrap:anywhere}
-.res-note{
-  display:flex;align-items:flex-start;gap:8px;padding:10px 13px;border-radius:14px;
-  background:var(--red-bg);border:1px solid color-mix(in srgb,var(--red) 25%,transparent);
-  color:var(--red);font-size:.81rem;font-weight:600;line-height:1.4;
-}
-.res-foot{
-  margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  padding-top:12px;border-top:1px solid var(--line);font-size:.75rem;color:var(--fg-3);
-}
-.res-ts{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
-
+.rp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rp-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.rp-room{margin:0;font-size:1.02rem;font-weight:750;letter-spacing:-.02em;color:var(--fg)}
 .ref-chip{
-  display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;
-  background:var(--fill);border:1px solid var(--line);color:var(--fg);
-  font-family:var(--mono);font-size:.73rem;font-weight:800;
-  cursor:pointer;transition:background-color .18s,transform .22s var(--spring),border-color .18s;
+  display:inline-flex;align-items:center;gap:5px;padding:2.5px 8px;border-radius:999px;
+  background:var(--fill);border:1px solid var(--line);color:var(--fg-2);
+  font-family:var(--mono);font-size:.71rem;font-weight:750;cursor:pointer;
+  transition:background-color .18s,color .18s,border-color .18s;
 }
-.ref-chip:hover{background:var(--bg-2);border-color:var(--blue-2);transform:translateY(-1px)}
+.ref-chip:hover{background:var(--bg-2);color:var(--fg);border-color:var(--blue-2)}
+
+.rp-status{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  font-size:.73rem;font-weight:750;white-space:nowrap;
+}
+.rp-status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.res-pass.is-green .rp-status{background:var(--green-bg);color:var(--green)}
+.res-pass.is-amber .rp-status{background:var(--amber-bg);color:var(--amber)}
+.res-pass.is-red .rp-status{background:var(--red-bg);color:var(--red)}
+.res-pass.is-done .rp-status,.res-pass.is-expired .rp-status{background:var(--fill);color:var(--fg-3)}
+
+.rp-when{
+  display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;
+  padding:10px 13px;border-radius:13px;
+  background:var(--fill);border:1px solid var(--line);
+  font-size:.87rem;font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums;
+}
+.rp-when-item{display:inline-flex;align-items:center;gap:6px}
+.rp-when-item .ic{color:var(--fg-3)}
+.rp-dur{font-size:.76rem;font-weight:600;color:var(--fg-3)}
+.rp-live{
+  margin-left:auto;display:inline-flex;align-items:center;gap:6px;
+  font-size:.72rem;font-weight:750;color:var(--green);
+}
+.rp-live::before{content:"";width:6.5px;height:6.5px;border-radius:50%;background:var(--green);color:var(--green);animation:pulse 2s infinite}
+
+.rp-info{display:grid;gap:3px;font-size:.87rem}
+.rp-who{font-weight:650;color:var(--fg)}
+.rp-who span{font-weight:500;color:var(--fg-3)}
+.rp-purp{color:var(--fg-2);line-height:1.45;overflow-wrap:anywhere}
+.rp-note{
+  margin-top:4px;padding:8px 11px;border-radius:11px;
+  background:var(--red-bg);color:var(--red);font-size:.8rem;font-weight:600;line-height:1.4;
+}
+
+.rp-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding-top:10px;border-top:1px solid var(--line);font-size:.74rem;color:var(--fg-3);
+}
+.rp-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rp-acts .btn.sm{min-height:34px;padding:5px 12px;font-size:.78rem}
 
 /* ================= BUTANG (TOUCH TARGET >= 40-44PX) ================= */
 .btn{
@@ -1231,6 +1255,10 @@ dialog.sheet.in::backdrop{opacity:1}
   .seg::-webkit-scrollbar{display:none}
   .adm-pill .txt,.hide-sm{display:none}
   .adm-pill{padding:3px}
+  .check-shell{padding-top:14px}
+  .check-spot{padding:5px 5px 5px 12px}
+  .check-spot-submit{padding:8px 14px}
+  .res-pass{padding:16px 16px 14px 19px;border-radius:18px}
 }
 @media (max-width:640px){
   .tl-board{min-width:860px}
@@ -1266,35 +1294,48 @@ dialog.sheet.in::backdrop{opacity:1}
   .blob,.notice-belt{animation:none!important}
 }
 
-/* ================= PAPARAN MEMUATKAN (gaya Apple) ================= */
+/* ================= PAPARAN MEMUATKAN (1.5s Logo Intro — Gaya Apple) ================= */
 #bootMsg{
   position:fixed;inset:0;z-index:999;background:var(--bg);color:var(--fg);font-family:var(--font);
   display:flex;flex-direction:column;align-items:center;text-align:center;
   padding:env(safe-area-inset-top,0px) 32px calc(36px + env(safe-area-inset-bottom,0px));
-  transition:opacity .45s var(--ease),visibility .45s;-webkit-font-smoothing:antialiased;
+  transition:opacity .48s var(--ease),transform .48s var(--ease),visibility .48s;
+  -webkit-font-smoothing:antialiased;
 }
-#bootMsg.done{opacity:0;visibility:hidden;pointer-events:none}
+#bootMsg.done{opacity:0;transform:scale(1.03);visibility:hidden;pointer-events:none}
 #bootMsg [hidden]{display:none}
-.boot-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:bootIn .7s var(--ease) both}
-.boot-icon{width:96px;height:96px;border-radius:22.5%;background:var(--brand);display:grid;place-items:center;box-shadow:0 18px 40px -12px rgba(94,92,230,.55),inset 0 1px 0 rgba(255,255,255,.35)}
-.boot-icon svg{width:52px;height:52px}
-#bootMsg h1{margin:22px 0 0;font-size:1.75rem;font-weight:700;letter-spacing:-.022em}
-.boot-sub{margin:4px 0 0;color:var(--fg-3);font-size:.95rem}
-.boot-foot{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px}
-.boot-foot p{margin:0;color:var(--fg-3);font-size:.85rem;max-width:32ch;line-height:1.45}
-.boot-spin{position:relative;width:28px;height:28px;color:var(--fg-2)}
-.boot-spin i{position:absolute;left:12.750px;top:0;width:2.500px;height:8px;border-radius:2px;background:currentColor;transform-origin:1.250px 14px;animation:bootSpin .8s linear infinite}
-.boot-spin i:nth-child(1){transform:rotate(0deg);opacity:0.2;animation-delay:-0.7s}
-.boot-spin i:nth-child(2){transform:rotate(45deg);opacity:0.31;animation-delay:-0.6s}
-.boot-spin i:nth-child(3){transform:rotate(90deg);opacity:0.43;animation-delay:-0.5s}
-.boot-spin i:nth-child(4){transform:rotate(135deg);opacity:0.54;animation-delay:-0.4s}
-.boot-spin i:nth-child(5){transform:rotate(180deg);opacity:0.66;animation-delay:-0.3s}
-.boot-spin i:nth-child(6){transform:rotate(225deg);opacity:0.77;animation-delay:-0.2s}
-.boot-spin i:nth-child(7){transform:rotate(270deg);opacity:0.89;animation-delay:-0.1s}
-.boot-spin i:nth-child(8){transform:rotate(315deg);opacity:1.0;animation-delay:-0.0s}
+.boot-main{
+  position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  animation:bootIn .65s var(--ease) both;
+}
+.boot-main::before{
+  content:"";position:absolute;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(94,92,230,.26) 0%,rgba(191,90,242,.10) 45%,transparent 72%);
+  filter:blur(24px);pointer-events:none;z-index:-1;
+}
+.boot-icon{
+  width:92px;height:92px;border-radius:24px;background:var(--brand);
+  display:grid;place-items:center;
+  box-shadow:0 20px 44px -12px rgba(94,92,230,.55),inset 0 1px 0 rgba(255,255,255,.38);
+}
+.boot-icon svg{width:50px;height:50px}
+#bootMsg h1{margin:20px 0 0;font-size:1.7rem;font-weight:800;letter-spacing:-.03em}
+.boot-sub{margin:4px 0 0;color:var(--fg-3);font-size:.9rem;font-weight:500}
+.boot-foot{min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px}
+.boot-foot p{margin:0;color:var(--fg-3);font-size:.82rem;max-width:32ch;line-height:1.45}
+.boot-spin{position:relative;width:24px;height:24px;color:var(--fg-3)}
+.boot-spin i{position:absolute;left:10.9px;top:0;width:2.2px;height:7px;border-radius:2px;background:currentColor;transform-origin:1.1px 12px;animation:bootSpin .8s linear infinite}
+.boot-spin i:nth-child(1){transform:rotate(0deg);opacity:.2;animation-delay:-.7s}
+.boot-spin i:nth-child(2){transform:rotate(45deg);opacity:.31;animation-delay:-.6s}
+.boot-spin i:nth-child(3){transform:rotate(90deg);opacity:.43;animation-delay:-.5s}
+.boot-spin i:nth-child(4){transform:rotate(135deg);opacity:.54;animation-delay:-.4s}
+.boot-spin i:nth-child(5){transform:rotate(180deg);opacity:.66;animation-delay:-.3s}
+.boot-spin i:nth-child(6){transform:rotate(225deg);opacity:.77;animation-delay:-.2s}
+.boot-spin i:nth-child(7){transform:rotate(270deg);opacity:.89;animation-delay:-.1s}
+.boot-spin i:nth-child(8){transform:rotate(315deg);opacity:1;animation-delay:0s}
 @keyframes bootSpin{0%{opacity:1}100%{opacity:.18}}
-@keyframes bootIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
-#bootBtn{margin-top:8px;border:0;border-radius:999px;background:#0071e3;color:#fff;font:600 1rem var(--font);min-height:48px;padding:0 34px;cursor:pointer;transition:transform .15s var(--ease)}
+@keyframes bootIn{from{opacity:0;transform:scale(.93) translateY(6px)}to{opacity:1;transform:none}}
+#bootBtn{margin-top:8px;border:0;border-radius:999px;background:#0071e3;color:#fff;font:600 .95rem var(--font);min-height:46px;padding:0 32px;cursor:pointer;transition:transform .15s var(--ease)}
 #bootBtn:active{transform:scale(.96)}
 </style>
 </head>
@@ -2602,11 +2643,19 @@ function renderCloudErrorBanner() {
   );
 }
 
+const SPLASH_MIN_MS = 1500;
+let splashClosing = false;
+
 function hideSplash() {
   const el = $('#bootMsg');
-  if (!el || el.classList.contains('done')) return;
-  el.classList.add('done');
-  setTimeout(() => el.remove(), 500);
+  if (!el || el.classList.contains('done') || splashClosing) return;
+  splashClosing = true;
+  const started = window.__BOOT_START || Date.now();
+  const wait = Math.max(0, SPLASH_MIN_MS - (Date.now() - started));
+  setTimeout(() => {
+    el.classList.add('done');
+    setTimeout(() => el.remove(), 520);
+  }, wait);
 }
 
 function renderAll() {
@@ -3114,61 +3163,283 @@ async function runCheckSearch(rawQuery, rawDate) {
 }
 
 function viewCheck() {
-  const root = h('div', null);
+  const isIdle = !S.ui.checkSearched;
+  const root = h('div', { class: `check-shell${isIdle ? ' is-idle' : ''}` });
   const errBanner = renderCloudErrorBanner();
   if (errBanner) root.append(errBanner);
 
-  root.append(riseEl(h('div', { class:'page-h' },
-    h('div', null,
-      h('h2', null, 'Semakan'),
-      h('p', null, 'Guna Telefon, Emel atau #BF-xxx.'))
+  root.append(riseEl(h('div', { class:'check-hero' },
+    h('h2', null, 'Semakan'),
+    h('p', null, 'Semak status tempahan dengan Telefon, Emel atau #BF-xxx.')
   ), 0));
 
-  const clearQueryBtn = h('button', {
-    type:'button', class:'check-clear-in', 'aria-label':'Padam teks carian',
+  const clearBtn = h('button', {
+    type:'button', class:'check-spot-btn', 'aria-label':'Padam carian',
     hidden: !(S.ui.checkQuery && S.ui.checkQuery.length),
     onClick() {
       S.ui.checkQuery = '';
       S.ui.checkErr = '';
       contactIn.value = '';
-      clearQueryBtn.hidden = true;
+      clearBtn.hidden = true;
       contactIn.focus();
     }
-  }, ic('x', 13));
+  }, ic('x', 15));
 
   const contactIn = h('input', {
-    class:'inp', type:'text', maxlength:'80',
+    class:'check-spot-inp', type:'text', maxlength:'80',
     placeholder:'Telefon, Emel atau #BF-xxx',
-    value:S.ui.checkQuery || '',
+    value: S.ui.checkQuery || '',
     onInput() {
       S.ui.checkQuery = this.value;
       S.ui.checkErr = '';
-      clearQueryBtn.hidden = !this.value.length;
+      clearBtn.hidden = !this.value.length;
     }
   });
 
-  const dateIn = h('input', {
-    class:'inp', type:'date',
-    'aria-label':'Tapis tarikh tempahan (pilihan)',
-    value:S.ui.checkDate || '',
-    onChange() { S.ui.checkDate = this.value; S.ui.checkErr = ''; }
-  });
+  const dateToggleBtn = h('button', {
+    type:'button',
+    class:`check-spot-btn${(S.ui.checkDateOpen || S.ui.checkDate) ? ' is-on' : ''}`,
+    title:'Tapis ikut tarikh (pilihan)',
+    'aria-label':'Tapis tarikh',
+    'aria-expanded': String(!!(S.ui.checkDateOpen || S.ui.checkDate)),
+    onClick() {
+      S.ui.checkDateOpen = !S.ui.checkDateOpen;
+      if (!S.ui.checkDateOpen) S.ui.checkDate = '';
+      renderAll();
+    }
+  }, ic('calendar', 16));
 
-  root.append(riseEl(h('form', {
-    class:'check-bar',
+  const form = h('form', {
     onSubmit: async (e) => {
       e.preventDefault();
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
       clearFocusOverlay();
-      await runCheckSearch(contactIn.value, dateIn.value);
+      await runCheckSearch(contactIn.value, S.ui.checkDate || '');
     }
   },
-    h('div', { class:'check-in-wrap' }, ic('search', 16), contactIn, clearQueryBtn),
-    h('div', { class:'check-in-wrap is-date' }, ic('calendar', 16), dateIn),
-    h('button', { type:'submit', class:'btn primary', disabled: S.ui.checkLoading ? true : null },
-      S.ui.checkLoading ? h('span', { class:'spin' }) : ic('search', 16),
-      S.ui.checkLoading ? 'Mencari...' : 'Cari')
+    h('div', { class:'check-spot' },
+      h('span', { class:'check-spot-ic' }, ic('search', 17)),
+      contactIn,
+      clearBtn,
+      dateToggleBtn,
+      h('button', {
+        type:'submit', class:'btn primary check-spot-submit',
+        disabled: S.ui.checkLoading ? true : null
+      },
+        S.ui.checkLoading ? h('span', { class:'spin' }) : null,
+        S.ui.checkLoading ? 'Semak...' : 'Semak')
+    ),
+    (S.ui.checkDateOpen || S.ui.checkDate) ? h('div', { class:'check-date-row' },
+      h('label', { for:'chkDateIn' }, 'Tapis tarikh (pilihan)'),
+      h('input', {
+        id:'chkDateIn', class:'inp', type:'date',
+        value: S.ui.checkDate || '',
+        onChange() { S.ui.checkDate = this.value; S.ui.checkErr = ''; }
+      }),
+      S.ui.checkDate ? h('button', {
+        type:'button', class:'check-reset-btn',
+        onClick: () => { S.ui.checkDate = ''; renderAll(); }
+      }, 'Buang') : null
+    ) : null
+  );
+
+  root.append(riseEl(form, 1));
+
+  // Cip carian pantas (1 ketikan)
+  const savedContact = getMyContact();
+  const savedRefs = getMyRefs().slice(0, 3);
+  if (savedContact || savedRefs.length) {
+    root.append(riseEl(h('div', { class:'check-quick' },
+      h('span', null, 'Pantas:'),
+      savedContact ? h('button', {
+        type:'button', class:'check-quick-chip',
+        onClick: () => runCheckSearch(savedContact, S.ui.checkDate || '')
+      }, ic(savedContact.includes('@') ? 'mail' : 'phone', 13), savedContact) : null,
+      savedRefs.map(ref => h('button', {
+        type:'button', class:'check-quick-chip',
+        onClick: () => runCheckSearch('#' + ref, '')
+      }, '#' + ref))
+    ), 1));
+  }
+
+  if (S.ui.checkErr) {
+    root.append(h('div', { class:'err', style:{ marginTop:'10px', textAlign: isIdle ? 'center' : 'left' } }, S.ui.checkErr));
+  }
+
+  if (!S.ui.checkSearched) return root;
+
+  const allResults = S.ui.checkResults || [];
+  const cntApp = allResults.filter(b => b.status === 'approved').length;
+  const cntPen = allResults.filter(b => b.status === 'pending' && !isExpiredPending(b)).length;
+  const cntOther = allResults.filter(b => b.status === 'rejected' || b.status === 'cancelled' || isExpiredPending(b)).length;
+  const sf = S.ui.checkStatusFilter || 'all';
+
+  const resetSearch = () => {
+    S.ui.checkSearched = false;
+    S.ui.checkQuery = '';
+    S.ui.checkLastQuery = '';
+    S.ui.checkDate = '';
+    S.ui.checkLastDate = '';
+    S.ui.checkDateOpen = false;
+    S.ui.checkResults = [];
+    S.ui.checkStatusFilter = 'all';
+    S.ui.checkErr = '';
+    S.ui.cancelId = null;
+    renderAll();
+  };
+
+  root.append(riseEl(h('div', { class:'check-meta-bar' },
+    h('div', { class:'check-meta-left' },
+      allResults.length > 1 ? h('div', { class:'seg', role:'group', 'aria-label':'Tapis status' },
+        [
+          ['all', `Semua (${allResults.length})`],
+          ...(cntApp ? [['approved', `Lulus (${cntApp})`]] : []),
+          ...(cntPen ? [['pending', `Menunggu (${cntPen})`]] : []),
+          ...(cntOther ? [['rejected', `Lain (${cntOther})`]] : [])
+        ].map(([val, lbl]) =>
+          h('button', {
+            type:'button', 'aria-pressed': String(sf === val),
+            onClick: () => { S.ui.checkStatusFilter = val; renderAll(); }
+          }, lbl))
+      ) : h('span', { class:'check-meta-count' }, `${allResults.length} rekod ditemui`)
+    ),
+    h('div', { class:'check-meta-right' },
+      S.ui.checkLastDate ? h('span', { class:'chip' }, ic('calendar', 13), dShort(S.ui.checkLastDate)) : null,
+      h('button', { type:'button', class:'check-reset-btn', onClick: resetSearch }, 'Set semula')
+    )
   ), 1));
+
+  if (!allResults.length) {
+    root.append(riseEl(h('div', { class:'empty' },
+      h('div', { class:'orb' }, ic('search', 26)),
+      h('h3', null, 'Tiada rekod ditemui'),
+      h('p', null, 'Semak semula no. telefon, emel atau kod rujukan anda.'),
+      h('button', { type:'button', class:'btn primary', onClick: () => go('rooms') }, ic('calendar', 16), 'Buat Tempahan')
+    ), 2));
+    return root;
+  }
+
+  const results = allResults.filter(b => {
+    if (sf === 'all') return true;
+    if (sf === 'pending') return b.status === 'pending' && !isExpiredPending(b);
+    if (sf === 'rejected') return b.status === 'rejected' || b.status === 'cancelled' || isExpiredPending(b);
+    return b.status === sf;
+  });
+
+  root.append(h('div', { class:'res-list' }, results.map((b, idx) => {
+    const r = ROOM_BY[b.room];
+    const expired = isExpiredPending(b);
+    const isApproved = b.status === 'approved';
+    const isPastDone = isApproved && isPastBooking(b);
+    const isRed = b.status === 'rejected' || b.status === 'cancelled';
+    const isPending = b.status === 'pending' && !expired;
+    const canSelfCancel = (isPending || (isApproved && !isPastDone)) && !isPastBooking(b);
+
+    const tone = expired ? 'is-expired' : (isPastDone ? 'is-done' : (isApproved ? 'is-green' : (isRed ? 'is-red' : 'is-amber')));
+    const stLabel = expired ? 'Luput'
+      : (isPastDone ? 'Selesai'
+      : (isApproved ? 'Diluluskan'
+      : (b.status === 'rejected' ? 'Ditolak'
+      : (b.status === 'cancelled' ? 'Dibatalkan' : 'Menunggu'))));
+
+    const rel = relativeDateBadge(b);
+    const isCancellingThis = S.ui.cancelId === b.id;
+
+    let cancelSection = null;
+    if (isCancellingThis) {
+      const needContactVerify = b.matchedBy !== 'contact';
+      cancelSection = h('div', { class:'cancel-box' },
+        h('p', null, `Batal #${b.ref}? Slot akan dibuka semula.`),
+        needContactVerify ? h('input', {
+          class:'inp', type:'text', maxlength:'80',
+          placeholder:'Masukkan Telefon / Emel berdaftar',
+          value: S.ui.cancelContactInput || getMyContact() || '',
+          onInput() { S.ui.cancelContactInput = this.value; }
+        }) : null,
+        h('div', { class:'cancel-box-act' },
+          h('button', {
+            type:'button', class:'btn bad sm', disabled: S.ui.cancelBusy ? true : null,
+            onClick: async () => {
+              const verifyContact = needContactVerify
+                ? String(S.ui.cancelContactInput || getMyContact() || '').trim()
+                : S.ui.checkLastQuery;
+              if (normContactKey(verifyContact).length < 5) {
+                toast('Masukkan Telefon atau Emel berdaftar.', 'bad');
+                return;
+              }
+              S.ui.cancelBusy = true; renderAll();
+              try {
+                await dbCancelOwnBooking(b.id, b.ref, verifyContact);
+                S.ui.cancelId = null;
+                S.ui.cancelContactInput = '';
+                toast(`#${b.ref} dibatalkan.`);
+                await runCheckSearch(S.ui.checkLastQuery, S.ui.checkLastDate);
+              } catch (err) {
+                toast(err.message || 'Gagal membatalkan tempahan.', 'bad');
+              } finally {
+                S.ui.cancelBusy = false; renderAll();
+              }
+            }
+          }, S.ui.cancelBusy ? h('span', { class:'spin' }) : ic('x', 14), S.ui.cancelBusy ? 'Batal...' : 'Ya, Batal'),
+          h('button', {
+            type:'button', class:'btn ghost sm', disabled: S.ui.cancelBusy ? true : null,
+            onClick: () => { S.ui.cancelId = null; renderAll(); }
+          }, 'Kembali')
+        )
+      );
+    }
+
+    return riseEl(h('article', { class:`res-pass ${tone}` },
+      h('div', { class:'rp-top' },
+        h('div', { class:'rp-title-row' },
+          h('h3', { class:'rp-room' }, r ? r.name : b.room),
+          h('button', {
+            type:'button', class:'ref-chip', title:'Salin kod rujukan',
+            onClick: async () => {
+              const ok = await copyText('#' + b.ref);
+              toast(ok ? `#${b.ref} disalin.` : `#${b.ref}`);
+            }
+          }, `#${b.ref}`, ic('copy', 11))
+        ),
+        h('span', { class:'rp-status' }, stLabel)
+      ),
+
+      h('div', { class:'rp-when' },
+        h('span', { class:'rp-when-item' }, ic('calendar', 14), dShort(b.date)),
+        h('span', { class:'rp-when-item' }, ic('clock', 14), `${fm(b.start)} – ${fm(b.end)}`, h('span', { class:'rp-dur' }, `(${dur(b.end - b.start)})`)),
+        rel.live ? h('span', { class:'rp-live' }, rel.text) : null
+      ),
+
+      h('div', { class:'rp-info' },
+        h('div', { class:'rp-who' }, b.name, b.unit ? h('span', null, ` · ${b.unit}`) : null),
+        h('div', { class:'rp-purp' }, b.purpose),
+        (isRed && b.note) ? h('div', { class:'rp-note' }, `Catatan: ${b.note}`) : null
+      ),
+
+      cancelSection,
+
+      h('div', { class:'rp-foot' },
+        h('span', null, isPending ? 'Slot dikunci sementara pengesahan' : `Dihantar ${fmtExactTime(b.createdAt)}`),
+        h('div', { class:'rp-acts' },
+          isApproved && !isPastDone ? h('button', {
+            type:'button', class:'btn ghost sm',
+            onClick: () => { S.ui.schedDate = b.date; go('today'); ensureDateInLoadedRange(b.date); }
+          }, 'Jadual') : null,
+          canSelfCancel && !isCancellingThis ? h('button', {
+            type:'button', class:'btn bad sm',
+            onClick: () => { S.ui.cancelId = b.id; S.ui.cancelContactInput = getMyContact() || ''; renderAll(); }
+          }, 'Batal') : null,
+          (isRed || expired) ? h('button', {
+            type:'button', class:'btn ghost sm',
+            onClick: () => openBookingSheet(b.room)
+          }, 'Tempah Lagi') : null
+        )
+      )
+    ), 2 + Math.min(idx, 5));
+  })));
+
+  return root;
+}
 
   // Cip carian pantas (hubungan & kod rujukan terakhir pada peranti ini)
   const savedContact = getMyContact();
