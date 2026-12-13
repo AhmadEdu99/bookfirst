@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="BookDulu">
-<meta name="theme-color" id="metaThemeColor" content="#090A0F">
+<meta name="theme-color" id="metaThemeColor" content="#141215">
 <script>
 /* Set tema awal serta-merta (Auto ikut masa 07:00-18:59 siang, 19:00-06:59 malam, atau pilihan manual) */
 (function(){
@@ -20,17 +20,17 @@
     var t=m==='auto'?((h>=7&&h<19)?'light':'dark'):m;
     document.documentElement.setAttribute('data-theme',t);
     var mt=document.getElementById('metaThemeColor');
-    if(mt)mt.setAttribute('content',t==='dark'?'#090A0F':'#f5f5f7');
+    if(mt)mt.setAttribute('content',t==='dark'?'#141215':'#faf6f0');
   }catch(e){}
 })();
 </script>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230a84ff'/%3E%3Cstop offset='38%25' stop-color='%235e5ce6'/%3E%3Cstop offset='70%25' stop-color='%23bf5af2'/%3E%3Cstop offset='100%25' stop-color='%23ff375f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 13h24a3.5 3.5 0 0 1 3.5 3.5v34.2a1 1 0 0 1-1.6.8L32 41l-13.9 10.5a1 1 0 0 1-1.6-.8V16.5A3.5 3.5 0 0 1 20 13z' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M28.5 23.5 32 21v14' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fff8e6'/%3E%3Cstop offset='100%25' stop-color='%23fee6ce'/%3E%3C/linearGradient%3E%3ClinearGradient id='bm' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fd5686'/%3E%3Cstop offset='100%25' stop-color='%23de4068'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cpath d='M18 11h28a4 4 0 0 1 4 4v36.5a1.5 1.5 0 0 1-2.4 1.2L32 41.2 16.4 52.7A1.5 1.5 0 0 1 14 51.5V15a4 4 0 0 1 4-4z' fill='none' stroke='url(%23bm)' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='28' r='9' fill='%23ffce4d'/%3E%3Cpath d='M29.8 25.2 32.3 23.4v9.6' fill='none' stroke='%23de4068' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" id="faviconPng" sizes="192x192">
 <link rel="apple-touch-icon" id="appleTouchIcon" sizes="180x180">
 <link rel="apple-touch-icon-precomposed" id="appleTouchIconPre" sizes="180x180">
 <link rel="manifest" id="appManifest">
 <script>
-/* Jana ikon PNG secara segerak untuk iOS & Android Add to Homescreen (elak blob URL yang tidak disokong pelancar OS) */
+/* Jana ikon PNG bertema Karang · Pic · Emas untuk iOS & Android Add to Homescreen */
 (function(){
   try{
     function makeIcon(size, rounded){
@@ -38,12 +38,13 @@
       c.width=size;c.height=size;
       var ctx=c.getContext('2d');
       if(!ctx)return '';
-      var g=ctx.createLinearGradient(0,0,size,size);
-      g.addColorStop(0,'#0a84ff');
-      g.addColorStop(0.38,'#5e5ce6');
-      g.addColorStop(0.70,'#bf5af2');
-      g.addColorStop(1,'#ff375f');
-      ctx.fillStyle=g;
+
+      /* Latar krim gading & pic hangat */
+      var bg=ctx.createLinearGradient(0,0,size,size);
+      bg.addColorStop(0,'#fff8e6');
+      bg.addColorStop(0.55,'#fef0dc');
+      bg.addColorStop(1,'#f8dfc8');
+      ctx.fillStyle=bg;
       if(rounded){
         var r=size*0.24;
         ctx.beginPath();
@@ -55,9 +56,15 @@
       }else{
         ctx.fillRect(0,0,size,size);
       }
+
       var s=size/24;
-      ctx.strokeStyle='#ffffff';
-      ctx.lineWidth=2.2*s;
+      /* Penanda buku merah jambu karang */
+      var bm=ctx.createLinearGradient(5*s,3*s,19*s,21*s);
+      bm.addColorStop(0,'#fd5686');
+      bm.addColorStop(0.6,'#f34c7b');
+      bm.addColorStop(1,'#de4068');
+      ctx.strokeStyle=bm;
+      ctx.lineWidth=2.3*s;
       ctx.lineCap='round';
       ctx.lineJoin='round';
       ctx.beginPath();
@@ -70,11 +77,22 @@
       ctx.lineTo(5.5*s,5*s);
       ctx.quadraticCurveTo(5.5*s,3.5*s,7*s,3.5*s);
       ctx.stroke();
+
+      /* Aksen bulatan kuning emas + angka 1 */
+      ctx.fillStyle='#ffce4d';
       ctx.beginPath();
-      ctx.moveTo(10.4*s,8.6*s);ctx.lineTo(12*s,7.5*s);ctx.lineTo(12*s,13.5*s);
+      ctx.arc(12*s,10.2*s,3.4*s,0,Math.PI*2);
+      ctx.fill();
+
+      ctx.strokeStyle='#de4068';
+      ctx.lineWidth=1.35*s;
+      ctx.beginPath();
+      ctx.moveTo(11.1*s,9.0*s);ctx.lineTo(12.2*s,8.2*s);ctx.lineTo(12.2*s,12.2*s);
       ctx.stroke();
+
       return c.toDataURL('image/png');
     }
+
     var icon180=makeIcon(180,false);
     var icon192=makeIcon(192,true);
     var icon512=makeIcon(512,false);
@@ -97,8 +115,8 @@
         description:'Tempahan Bilik Khas SKDSH',
         start_url:startUrl,
         display:'standalone',
-        background_color:document.documentElement.getAttribute('data-theme')==='light'?'#f5f5f7':'#090A0F',
-        theme_color:document.documentElement.getAttribute('data-theme')==='light'?'#f5f5f7':'#090A0F',
+        background_color:document.documentElement.getAttribute('data-theme')==='light'?'#faf6f0':'#141215',
+        theme_color:document.documentElement.getAttribute('data-theme')==='light'?'#faf6f0':'#141215',
         icons:[
           {src:icon192,sizes:'192x192',type:'image/png',purpose:'any'},
           {src:icon512,sizes:'512x512',type:'image/png',purpose:'any maskable'}
@@ -109,8 +127,6 @@
   }catch(e){}
 })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 /* ==========================================================================
@@ -121,52 +137,52 @@
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,sans-serif;
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
 
-  /* Permukaan & Latar (Light Mode — Apple Clean Canvas + Notion Clarity) */
-  --bg:#f6f7f9;
+  /* Permukaan & Latar (Mod Siang — Krim Gading & Putih Hangat) */
+  --bg:#faf6f0;
   --bg-2:#ffffff;
-  --sheet-bg:rgba(255,255,255,.94);
-  --glass:rgba(255,255,255,.74);
-  --glass-strong:rgba(255,255,255,.88);
+  --sheet-bg:rgba(255,252,248,.95);
+  --glass:rgba(255,251,245,.76);
+  --glass-strong:rgba(255,252,247,.90);
 
-  /* Tipografi & Kontras */
-  --fg:#111318;
-  --fg-2:#4b5162;
-  --fg-3:#7c8292;
+  /* Tipografi & Kontras (Arang Batu & Kelabu Hangat) */
+  --fg:#1f272d;
+  --fg-2:#5b626a;
+  --fg-3:#8a837e;
 
-  /* Garis & Isian Halus (Linear Hairline System) */
-  --line:rgba(15,23,42,.09);
-  --line-strong:rgba(15,23,42,.16);
-  --fill:rgba(15,23,42,.05);
-  --fill-hover:rgba(15,23,42,.09);
-  --inner-hi:inset 0 1px 0 rgba(255,255,255,.85);
+  /* Garis & Isian Halus */
+  --line:rgba(31,39,45,.09);
+  --line-strong:rgba(31,39,45,.16);
+  --fill:rgba(120,95,78,.065);
+  --fill-hover:rgba(120,95,78,.115);
+  --inner-hi:inset 0 1px 0 rgba(255,255,255,.90);
 
   /* Aksen Semantik */
-  --blue:#0066db;
-  --blue-2:#0a84ff;
-  --orange:#e68600;
-  --green:#117a3b;
-  --green-bg:rgba(22,163,74,.13);
-  --amber:#92400e;
-  --amber-bg:rgba(245,158,11,.15);
+  --blue:#d63661;
+  --blue-2:#fa4a7d;
+  --orange:#e09124;
+  --green:#16803c;
+  --green-bg:rgba(63,202,99,.14);
+  --amber:#9a5b13;
+  --amber-bg:rgba(255,206,77,.24);
   --red:#c81e32;
   --red-bg:rgba(225,29,72,.11);
 
-  /* Identiti Jenama */
-  --brand:linear-gradient(120deg,#0a84ff 0%,#5e5ce6 42%,#bf5af2 78%,#ff375f 100%);
-  --brand-btn:linear-gradient(120deg,#0066db 0%,#5250d4 52%,#9b42d0 100%);
-  --brand-soft:linear-gradient(120deg,rgba(10,132,255,.12),rgba(191,90,242,.12) 62%,rgba(255,55,95,.09));
+  /* Identiti Jenama (Karang -> Pic -> Emas) */
+  --brand:linear-gradient(125deg,#fa4a7d 0%,#f37186 48%,#f5a673 78%,#ffce4d 100%);
+  --brand-btn:linear-gradient(125deg,#de4068 0%,#f34c7b 52%,#f08a6c 100%);
+  --brand-soft:linear-gradient(125deg,rgba(250,74,125,.13),rgba(243,141,136,.13) 56%,rgba(255,206,77,.17));
 
   /* Elevasi & Bayang */
-  --shadow-xs:0 1px 2px rgba(15,23,42,.04);
-  --shadow-1:0 1px 2px rgba(15,23,42,.04),0 8px 24px -4px rgba(15,23,42,.07);
-  --shadow-2:0 4px 12px rgba(15,23,42,.06),0 24px 60px -8px rgba(15,23,42,.16);
+  --shadow-xs:0 1px 2px rgba(31,39,45,.05);
+  --shadow-1:0 1px 2px rgba(31,39,45,.05),0 8px 24px -4px rgba(120,85,68,.09);
+  --shadow-2:0 4px 12px rgba(31,39,45,.07),0 24px 60px -8px rgba(120,85,68,.16);
 
-  /* Aurora Ambient (Terkawal & Tidak Mengganggu Keterbacaan) */
-  --blob-a:#9ec5ff;
-  --blob-b:#dec0ff;
-  --blob-c:#ffc2d1;
-  --blob-d:#ffe0ad;
-  --blob-o:.36;
+  /* Aurora Ambient (Pic, Ros Lembut & Emas) */
+  --blob-a:#ffd1dc;
+  --blob-b:#fee8d2;
+  --blob-c:#fff0b8;
+  --blob-d:#f9d5c8;
+  --blob-o:.50;
 
   /* Lengkungan & Fizik Pergerakan */
   --r-sm:12px;
@@ -179,42 +195,42 @@
 }
 
 :root[data-theme="dark"]{
-  --bg:#090a0f;
-  --bg-2:#13151d;
-  --sheet-bg:rgba(19,21,29,.95);
-  --glass:rgba(19,21,29,.68);
-  --glass-strong:rgba(21,23,32,.84);
+  --bg:#141215;
+  --bg-2:#1e1a1f;
+  --sheet-bg:rgba(28,24,29,.95);
+  --glass:rgba(30,26,31,.72);
+  --glass-strong:rgba(34,29,36,.86);
 
-  --fg:#f4f5f8;
-  --fg-2:#b6bccb;
-  --fg-3:#7c8396;
+  --fg:#fdfaf5;
+  --fg-2:#c9c0bc;
+  --fg-3:#8e8583;
 
-  --line:rgba(255,255,255,.09);
-  --line-strong:rgba(255,255,255,.16);
-  --fill:rgba(255,255,255,.06);
-  --fill-hover:rgba(255,255,255,.11);
-  --inner-hi:inset 0 1px 0 rgba(255,255,255,.06);
+  --line:rgba(255,244,232,.10);
+  --line-strong:rgba(255,244,232,.18);
+  --fill:rgba(255,244,232,.065);
+  --fill-hover:rgba(255,244,232,.12);
+  --inner-hi:inset 0 1px 0 rgba(255,244,232,.07);
 
-  --blue:#58a6ff;
-  --blue-2:#0a84ff;
-  --orange:#ff9f0a;
-  --green:#32d74b;
-  --green-bg:rgba(48,209,88,.16);
-  --amber:#ffb340;
-  --amber-bg:rgba(255,159,10,.18);
-  --red:#ff6b6b;
-  --red-bg:rgba(255,69,58,.17);
+  --blue:#ff759b;
+  --blue-2:#fa4a7d;
+  --orange:#ffce4d;
+  --green:#3fca63;
+  --green-bg:rgba(63,202,99,.17);
+  --amber:#ffce4d;
+  --amber-bg:rgba(255,206,77,.18);
+  --red:#ff6b7a;
+  --red-bg:rgba(255,82,102,.18);
 
-  --brand-soft:linear-gradient(120deg,rgba(10,132,255,.20),rgba(191,90,242,.20) 62%,rgba(255,55,95,.15));
+  --brand-soft:linear-gradient(125deg,rgba(250,74,125,.22),rgba(243,141,136,.18) 56%,rgba(255,206,77,.16));
 
-  --shadow-xs:0 1px 2px rgba(0,0,0,.35);
-  --shadow-1:0 1px 2px rgba(0,0,0,.4),0 10px 28px -4px rgba(0,0,0,.5);
-  --shadow-2:0 28px 72px rgba(0,0,0,.72);
+  --shadow-xs:0 1px 2px rgba(0,0,0,.38);
+  --shadow-1:0 1px 2px rgba(0,0,0,.42),0 10px 28px -4px rgba(0,0,0,.52);
+  --shadow-2:0 28px 72px rgba(0,0,0,.74);
 
-  --blob-a:#0b469e;
-  --blob-b:#5b24b8;
-  --blob-c:#8f1b4b;
-  --blob-d:#8a4c00;
+  --blob-a:#9e2348;
+  --blob-b:#8f4830;
+  --blob-c:#8a6214;
+  --blob-d:#6e2646;
   --blob-o:.34;
   color-scheme:dark;
 }
@@ -1329,13 +1345,49 @@ dialog.sheet.in::backdrop{opacity:1}
 @keyframes bootIn{from{opacity:0;transform:scale(.93) translateY(6px)}to{opacity:1;transform:none}}
 #bootBtn{margin-top:8px;border:0;border-radius:999px;background:#0071e3;color:#fff;font:600 .95rem var(--font);min-height:46px;padding:0 32px;cursor:pointer;transition:transform .15s var(--ease)}
 #bootBtn:active{transform:scale(.96)}
+  
+/* ================= PADANAN TEMA KARANG · PIC · EMAS ================= */
+.mark{
+  background:linear-gradient(135deg,#fff8e6 0%,#fee6ce 100%);
+  box-shadow:0 4px 14px rgba(243,76,123,.28),inset 0 1px 0 rgba(255,255,255,.85);
+  overflow:hidden;
+}
+.mark img,.boot-icon img{width:100%;height:100%;object-fit:cover;display:block}
+.sched-date-btn[aria-expanded="true"]{box-shadow:0 4px 14px rgba(243,76,123,.22)}
+.cal-pop-day.is-sel{box-shadow:0 5px 14px rgba(243,76,123,.34)}
+.btn.primary{box-shadow:0 6px 18px rgba(243,76,123,.32),inset 0 1px 0 rgba(255,255,255,.26)}
+.btn.primary:hover{box-shadow:0 10px 26px rgba(240,138,108,.40)}
+.room::after{background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(250,74,125,.14),transparent 62%)}
+.empty .orb{box-shadow:0 12px 30px rgba(243,76,123,.30)}
+.day[aria-pressed="true"]{box-shadow:0 6px 16px rgba(243,76,123,.34)}
+.slot.sel{box-shadow:0 6px 16px rgba(243,76,123,.32)}
+.ring{box-shadow:0 16px 36px rgba(243,76,123,.36)}
+.boot-main::before{background:radial-gradient(circle,rgba(250,74,125,.25) 0%,rgba(255,206,77,.16) 48%,transparent 72%)}
+.boot-icon{
+  background:linear-gradient(135deg,#fff8e6 0%,#fee6ce 100%);
+  box-shadow:0 20px 44px -12px rgba(243,76,123,.44),inset 0 1px 0 rgba(255,255,255,.85);
+  overflow:hidden;
+}
+#bootBtn{background:var(--brand-btn)}
 </style>
 </head>
 <body>
 
 <div id="bootMsg" role="status" aria-live="polite">
   <div class="boot-main">
-    <div class="boot-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10A1.5 1.5 0 0 1 18.500 5v15.200c0 .600-.150.600-.640.320L12 16l-5.860 4.520c-.490.280-.640.280-.640-.320V5A1.5 1.5 0 0 1 7 3.500Z"/><path d="M10.400 8.600 12 7.500v6"/></svg></div>
+    <div class="boot-icon" aria-hidden="true">
+  <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+    <defs>
+      <linearGradient id="bmBoot" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fd5686"/>
+        <stop offset="100%" stop-color="#de4068"/>
+      </linearGradient>
+    </defs>
+    <path d="M18 11h28a4 4 0 0 1 4 4v36.5a1.5 1.5 0 0 1-2.4 1.2L32 41.2 16.4 52.7A1.5 1.5 0 0 1 14 51.5V15a4 4 0 0 1 4-4z" fill="none" stroke="url(#bmBoot)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="32" cy="28" r="9" fill="#ffce4d"/>
+    <path d="M29.8 25.2 32.3 23.4v9.6" fill="none" stroke="#de4068" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</div>
     <h1>BookDulu</h1>
     <p class="boot-sub">SK Dato Sharif Hamid</p>
   </div>
@@ -4640,7 +4692,7 @@ function applyResolvedTheme() {
   S.theme = resolved;
   document.documentElement.setAttribute('data-theme', resolved);
   const mt = $('#metaThemeColor');
-  if (mt) mt.setAttribute('content', resolved === 'dark' ? '#090A0F' : '#f5f5f7');
+if (mt) mt.setAttribute('content', resolved === 'dark' ? '#141215' : '#faf6f0');
   return changed;
 }
 function setThemeMode(mode, notify = false) {
