@@ -24,107 +24,84 @@
   }catch(e){}
 })();
 </script>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fff8e6'/%3E%3Cstop offset='100%25' stop-color='%23fee6ce'/%3E%3C/linearGradient%3E%3ClinearGradient id='bm' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fd5686'/%3E%3Cstop offset='100%25' stop-color='%23de4068'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cpath d='M18 11h28a4 4 0 0 1 4 4v36.5a1.5 1.5 0 0 1-2.4 1.2L32 41.2 16.4 52.7A1.5 1.5 0 0 1 14 51.5V15a4 4 0 0 1 4-4z' fill='none' stroke='url(%23bm)' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='28' r='9' fill='%23ffce4d'/%3E%3Cpath d='M29.8 25.2 32.3 23.4v9.6' fill='none' stroke='%23de4068' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="icon" type="image/png" id="faviconPng" sizes="192x192">
-<link rel="apple-touch-icon" id="appleTouchIcon" sizes="180x180">
-<link rel="apple-touch-icon-precomposed" id="appleTouchIconPre" sizes="180x180">
+<link rel="icon" type="image/jpeg" href="logo.jpeg">
+<link rel="icon" type="image/png" id="faviconPng" sizes="192x192" href="logo.jpeg">
+<link rel="apple-touch-icon" id="appleTouchIcon" sizes="180x180" href="logo.jpeg">
+<link rel="apple-touch-icon-precomposed" id="appleTouchIconPre" sizes="180x180" href="logo.jpeg">
 <link rel="manifest" id="appManifest">
 <script>
-/* Jana ikon PNG bertema Karang · Pic · Emas untuk iOS & Android Add to Homescreen */
+/* Jana ikon PWA & Homescreen daripada logo.jpeg (buang jidar putih secara automatik) */
 (function(){
-  try{
-    function makeIcon(size, rounded){
-      var c=document.createElement('canvas');
-      c.width=size;c.height=size;
-      var ctx=c.getContext('2d');
-      if(!ctx)return '';
-
-      /* Latar krim gading & pic hangat */
-      var bg=ctx.createLinearGradient(0,0,size,size);
-      bg.addColorStop(0,'#fff8e6');
-      bg.addColorStop(0.55,'#fef0dc');
-      bg.addColorStop(1,'#f8dfc8');
-      ctx.fillStyle=bg;
-      if(rounded){
-        var r=size*0.24;
-        ctx.beginPath();
-        ctx.moveTo(r,0);ctx.lineTo(size-r,0);ctx.quadraticCurveTo(size,0,size,r);
-        ctx.lineTo(size,size-r);ctx.quadraticCurveTo(size,size,size-r,size);
-        ctx.lineTo(r,size);ctx.quadraticCurveTo(0,size,0,size-r);
-        ctx.lineTo(0,r);ctx.quadraticCurveTo(0,0,r,0);ctx.closePath();
-        ctx.fill();
-      }else{
-        ctx.fillRect(0,0,size,size);
-      }
-
-      var s=size/24;
-      /* Penanda buku merah jambu karang */
-      var bm=ctx.createLinearGradient(5*s,3*s,19*s,21*s);
-      bm.addColorStop(0,'#fd5686');
-      bm.addColorStop(0.6,'#f34c7b');
-      bm.addColorStop(1,'#de4068');
-      ctx.strokeStyle=bm;
-      ctx.lineWidth=2.3*s;
-      ctx.lineCap='round';
-      ctx.lineJoin='round';
-      ctx.beginPath();
-      ctx.moveTo(7*s,3.5*s);ctx.lineTo(17*s,3.5*s);
-      ctx.quadraticCurveTo(18.5*s,3.5*s,18.5*s,5*s);
-      ctx.lineTo(18.5*s,20.2*s);
-      ctx.quadraticCurveTo(18.5*s,20.8*s,17.86*s,20.52*s);
-      ctx.lineTo(12*s,16*s);ctx.lineTo(6.14*s,20.52*s);
-      ctx.quadraticCurveTo(5.5*s,20.8*s,5.5*s,20.2*s);
-      ctx.lineTo(5.5*s,5*s);
-      ctx.quadraticCurveTo(5.5*s,3.5*s,7*s,3.5*s);
-      ctx.stroke();
-
-      /* Aksen bulatan kuning emas + angka 1 */
-      ctx.fillStyle='#ffce4d';
-      ctx.beginPath();
-      ctx.arc(12*s,10.2*s,3.4*s,0,Math.PI*2);
-      ctx.fill();
-
-      ctx.strokeStyle='#de4068';
-      ctx.lineWidth=1.35*s;
-      ctx.beginPath();
-      ctx.moveTo(11.1*s,9.0*s);ctx.lineTo(12.2*s,8.2*s);ctx.lineTo(12.2*s,12.2*s);
-      ctx.stroke();
-
-      return c.toDataURL('image/png');
-    }
-
-    var icon180=makeIcon(180,false);
-    var icon192=makeIcon(192,true);
-    var icon512=makeIcon(512,false);
-    if(icon180){
-      var t1=document.getElementById('appleTouchIcon');
-      var t2=document.getElementById('appleTouchIconPre');
-      if(t1)t1.setAttribute('href',icon180);
-      if(t2)t2.setAttribute('href',icon180);
-    }
-    if(icon192){
-      var f1=document.getElementById('faviconPng');
-      if(f1)f1.setAttribute('href',icon192);
-    }
-    var mEl=document.getElementById('appManifest');
-    if(mEl&&(icon192||icon512)){
+  var logoSrc='logo.jpeg';
+  function setManifest(icon192, icon512){
+    try{
+      var mEl=document.getElementById('appManifest');
+      if(!mEl)return;
       var startUrl=/^https?:/.test(location.href)?location.href.split('#')[0]:'./';
+      var theme=document.documentElement.getAttribute('data-theme')==='light'?'#faf6f0':'#141215';
       var mf={
         name:'BookDulu — SK Dato Sharif Hamid',
         short_name:'BookDulu',
         description:'Tempahan Bilik Khas SKDSH',
         start_url:startUrl,
         display:'standalone',
-        background_color:document.documentElement.getAttribute('data-theme')==='light'?'#faf6f0':'#141215',
-        theme_color:document.documentElement.getAttribute('data-theme')==='light'?'#faf6f0':'#141215',
+        background_color:theme,
+        theme_color:theme,
         icons:[
           {src:icon192,sizes:'192x192',type:'image/png',purpose:'any'},
           {src:icon512,sizes:'512x512',type:'image/png',purpose:'any maskable'}
         ]
       };
       mEl.setAttribute('href','data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(mf)));
+    }catch(e){}
+  }
+
+  function renderCroppedIcon(img, size, rounded){
+    var c=document.createElement('canvas');
+    c.width=size;c.height=size;
+    var ctx=c.getContext('2d');
+    if(!ctx)return '';
+    ctx.fillStyle='#fef3e0';
+    if(rounded){
+      var r=size*0.24;
+      ctx.beginPath();
+      ctx.moveTo(r,0);ctx.lineTo(size-r,0);ctx.quadraticCurveTo(size,0,size,r);
+      ctx.lineTo(size,size-r);ctx.quadraticCurveTo(size,size,size-r,size);
+      ctx.lineTo(r,size);ctx.quadraticCurveTo(0,size,0,size-r);
+      ctx.lineTo(0,r);ctx.quadraticCurveTo(0,0,r,0);ctx.closePath();
+      ctx.clip();
     }
-  }catch(e){}
+    ctx.fillRect(0,0,size,size);
+    /* Potong bahagian tengah (buang ruang putih & bayang luar pada gambar 1024x1024) */
+    var pad=Math.round(Math.min(img.naturalWidth,img.naturalHeight)*0.125);
+    var side=Math.min(img.naturalWidth,img.naturalHeight)-(pad*2);
+    ctx.drawImage(img, pad, pad, side, side, 0, 0, size, size);
+    return c.toDataURL('image/png');
+  }
+
+  var img=new Image();
+  img.onload=function(){
+    try{
+      var i180=renderCroppedIcon(img,180,false);
+      var i192=renderCroppedIcon(img,192,true);
+      var i512=renderCroppedIcon(img,512,false);
+      if(i180){
+        var t1=document.getElementById('appleTouchIcon');
+        var t2=document.getElementById('appleTouchIconPre');
+        if(t1)t1.setAttribute('href',i180);
+        if(t2)t2.setAttribute('href',i180);
+      }
+      if(i192){
+        var f1=document.getElementById('faviconPng');
+        if(f1)f1.setAttribute('href',i192);
+      }
+      setManifest(i192||logoSrc, i512||logoSrc);
+    }catch(e){
+      setManifest(logoSrc, logoSrc);
+    }
+  };
+  img.onerror=function(){ setManifest(logoSrc, logoSrc); };
+  img.src=logoSrc;
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -1369,13 +1346,31 @@ dialog.sheet.in::backdrop{opacity:1}
   overflow:hidden;
 }
 #bootBtn{background:var(--brand-btn)}
+
+/* ================= LOGO BAHARU (POTONG JIDAR PUTIH AUTOMATIK) ================= */
+.mark,
+.boot-icon{
+  background:linear-gradient(135deg,#fef8e7 0%,#fde3cc 100%);
+  overflow:hidden;
+  padding:0;
+}
+.mark img,
+.boot-icon img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transform:scale(1.26);
+  display:block;
+  pointer-events:none;
+}
+  
 </style>
 </head>
 <body>
 
 <div id="bootMsg" role="status" aria-live="polite">
   <div class="boot-main">
-    <div class="boot-icon" aria-hidden="true">
+    <div class="boot-icon" aria-hidden="true"><img src="logo.jpeg" alt="BookDulu"></div>
   <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
     <defs>
       <linearGradient id="bmBoot" x1="0" y1="0" x2="1" y2="1">
@@ -1404,7 +1399,7 @@ dialog.sheet.in::backdrop{opacity:1}
 <header class="topbar">
   <div class="wrap bar">
     <button class="brand" type="button" id="brand" aria-label="BookDulu SK Dato Sharif Hamid">
-      <span class="mark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v15.2a.4.4 0 0 1-.64.32L12 16l-5.86 4.52a.4.4 0 0 1-.64-.32V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M10.4 8.6 12 7.5v6"/></svg></span>
+     <span class="mark"><img src="logo.jpeg" alt="BookDulu"></span>
       <span class="brand-txt"><span>BookDulu</span><small>SK Dato Sharif Hamid</small></span>
     </button>
     <nav class="tabs" id="tabs" aria-label="Menu utama"><span class="ind still" id="ind"></span></nav>
