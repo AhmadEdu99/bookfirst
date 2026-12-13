@@ -812,43 +812,57 @@ dialog.sheet.in::backdrop{opacity:1}
 .toast.bad{background:rgba(190,24,40,.96)}
 .toast.out{opacity:0;transform:translateY(-10px) scale(.95)}
 
-/* Apple Premium Focus Pop-Up & Blur Background (Keyboard UX) */
-.kb-blur{
-  position:fixed;inset:0;z-index:85;opacity:0;pointer-events:none;
-  background:rgba(8,10,20,.46);
-  -webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(18px) saturate(165%);
-  transition:opacity .42s cubic-bezier(.22,1,.36,1);
+/* Fokus Input Bersih (Tanpa Blur Screen di Semakan, Tetapan & Borang) */
+.kb-blur,.sh-kb-blur{display:none!important;opacity:0!important;pointer-events:none!important}
+.inp:focus,.inp:focus-visible{
+  outline:none;
+  border-color:var(--blue-2);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--blue-2) 22%,transparent);
 }
-:root:not([data-theme="dark"]) .kb-blur{background:rgba(235,238,248,.52)}
-body.kb-open .kb-blur{opacity:1;pointer-events:none}
-.kb-host{
-  position:relative!important;z-index:95!important;animation:none!important;
-  border:0!important;outline:none!important;
-  transform:translateY(-2px) scale(1.018)!important;
-  box-shadow:0 28px 64px -12px rgba(0,0,0,.58),0 0 44px -6px rgba(10,132,255,.30),0 0 72px -10px rgba(191,90,242,.22)!important;
-  transition:transform .52s cubic-bezier(.22,1,.36,1),box-shadow .52s cubic-bezier(.22,1,.36,1),background-color .42s cubic-bezier(.22,1,.36,1)!important;
+
+/* UI & UX Ringkas: Sub-Tab & Panel Tetapan Admin */
+.set-shell{display:grid;gap:16px}
+.set-nav{
+  display:flex;gap:6px;padding:5px;border-radius:16px;
+  background:var(--fill);border:1px solid var(--line);
+  width:fit-content;max-width:100%;overflow-x:auto;
+  scrollbar-width:none;
 }
-:root:not([data-theme="dark"]) .kb-host{
-  box-shadow:0 24px 56px -12px rgba(30,25,70,.18),0 0 40px -6px rgba(10,132,255,.22),0 0 64px -10px rgba(191,90,242,.16)!important;
+.set-nav::-webkit-scrollbar{display:none}
+.set-tab{
+  appearance:none;border:0;background:transparent;color:var(--fg-2);
+  font:inherit;font-size:.84rem;font-weight:700;padding:9px 15px;
+  border-radius:12px;cursor:pointer;white-space:nowrap;
+  transition:background-color .2s,color .2s,box-shadow .2s;
 }
-.field.kb-host{background:var(--sheet-bg)}
-.sh-kb-blur{
-  position:absolute;inset:0;z-index:20;opacity:0;pointer-events:none;
-  background:rgba(8,10,20,.48);
-  -webkit-backdrop-filter:blur(14px) saturate(155%);backdrop-filter:blur(14px) saturate(155%);
-  transition:opacity .42s cubic-bezier(.22,1,.36,1);
+.set-tab:hover{color:var(--fg)}
+.set-tab.on{
+  background:var(--sheet-bg);color:var(--fg);
+  box-shadow:0 2px 10px rgba(0,0,0,.10);
 }
-:root:not([data-theme="dark"]) .sh-kb-blur{background:rgba(240,242,250,.56)}
-.sh.kb-sheet-on .sh-kb-blur{opacity:1;pointer-events:none}
-.field.kb-field-on{
-  position:relative;z-index:30;border:0!important;outline:none!important;
-  background:var(--sheet-bg);
-  transform:translateY(-2px) scale(1.018);
-  box-shadow:0 28px 64px -12px rgba(0,0,0,.62),0 0 44px -6px rgba(10,132,255,.32),0 0 72px -10px rgba(191,90,242,.24);
+.set-card{max-width:780px}
+.set-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.set-head h3{margin:0}
+.set-sub{margin:4px 0 0;font-size:.84rem;color:var(--fg-2);line-height:1.45}
+.set-adv{
+  margin-top:16px;padding:12px 14px;border-radius:16px;
+  background:var(--fill);border:1px solid var(--line);
 }
-:root:not([data-theme="dark"]) .field.kb-field-on{
-  box-shadow:0 24px 56px -12px rgba(30,25,70,.18),0 0 40px -6px rgba(10,132,255,.24),0 0 64px -10px rgba(191,90,242,.18);
+.set-adv summary{
+  cursor:pointer;font-size:.84rem;font-weight:700;color:var(--fg-2);
+  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
+.set-adv summary::-webkit-scrollbar{display:none}
+.set-adv summary::-webkit-details-marker{display:none}
+.set-adv summary::after{content:'▾';font-size:.92rem;transition:transform .2s}
+.set-adv[open] summary::after{transform:rotate(180deg)}
+.set-adv-body{margin-top:14px;display:grid;gap:12px}
+.set-status{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:13px 15px;border-radius:16px;background:var(--fill);border:1px solid var(--line);
+  margin-bottom:18px;
+}
+.set-divider{height:1px;background:var(--line);margin:16px 0}
 
 /* Responsive Mobile-First */
 @media (max-width:980px){
@@ -1028,7 +1042,6 @@ body.kb-open .kb-blur{opacity:1;pointer-events:none}
 
 <dialog class="sheet" id="sheet" aria-label="Tempah bilik"></dialog>
 <dialog class="sheet" id="loginSheet" aria-label="Log Masuk Admin"></dialog>
-<div class="kb-blur" id="kbBlur" aria-hidden="true"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script type="module">
@@ -1383,6 +1396,7 @@ const S = {
     blkErr: '',
     annForm: { tag:'Makluman', title:'', body:'' },
     editingAnnId: null,
+    settingsTab: 'polisi', // 'polisi' | 'makluman' | 'akaun'
     rulesForm: null,
     notifForm: null
   }
@@ -2050,9 +2064,8 @@ function buildAdminWhatsAppUrl(rec) {
   if (!waNum) return '';
   const rName = ROOM_BY[rec.room]?.name || rec.room;
   const msg = [
-    `Salam Admin BookNow! SK Dato Sharif Hamid,`,
+    `Hello Admin BookNow! SK Dato Sharif Hamid,`,
     `Saya telah menghantar permohonan tempahan bilik khas:`,
-    `• Kod Rujukan: #${rec.ref}`,
     `• Bilik: ${rName}`,
     `• Tarikh: ${dLong(rec.date)}`,
     `• Masa: ${fm(rec.start)} – ${fm(rec.end)}`,
@@ -3508,224 +3521,276 @@ function viewAdmin() {
     ));
   }
 
-  /* --- SUB-TAB 4: TETAPAN (PERATURAN, NOTIFIKASI, MAKLUMAN, KATA LALUAN SUPABASE AUTH) --- */
+  /* --- SUB-TAB 4: TETAPAN (UI & UX RINGKAS 3 SUB-TAB) --- */
   else if (tab === 'settings') {
     if (!S.ui.rulesForm) S.ui.rulesForm = { ...S.rules };
     if (!S.ui.notifForm) S.ui.notifForm = { ...S.adminConfig };
+    const stTab = S.ui.settingsTab || 'polisi';
+    const shell = h('div', { class:'set-shell' });
 
-    // 1. Polisi Tempahan & Had Permohonan Menunggu + No. WhatsApp Admin
-    const rf = S.ui.rulesForm;
-    root.append(h('form', {
-      class:'panel',
-      onSubmit: async (e) => {
-        e.preventDefault();
-        clearFocusOverlay();
-        try {
-          await dbSavePublicRules(rf);
-          S.ui.rulesForm = { ...S.rules };
-          renderAll();
-          toast('Tetapan polisi & WhatsApp Admin berjaya disimpan.');
-        } catch (err) {
-          toast(err.message || 'Gagal menyimpan tetapan.', 'bad');
-        }
-      }
-    },
-      h('h3', null, 'Polisi Tempahan & Notifikasi WhatsApp'),
-      h('p', null, 'Hadkan permohonan Menunggu setiap guru supaya slot tidak dikunci sesuka hati, dan tetapkan No. WhatsApp Admin untuk makluman pantas.'),
-      h('div', { class:'grid3' },
-        h('div', { class:'field' },
-          h('label', { class:'lbl' }, 'Had Menunggu / Guru'),
-          h('input', { class:'inp', type:'number', min:'1', max:'20', value:String(rf.maxPendingPerUser), required:true, onInput() { rf.maxPendingPerUser = Number(this.value); } })),
-        h('div', { class:'field' },
-          h('label', { class:'lbl' }, 'Had Tempahan (Minggu)'),
-          h('input', { class:'inp', type:'number', min:'1', max:'12', value:String(rf.bookingWeeksLimit), required:true, onInput() { rf.bookingWeeksLimit = Number(this.value); } })),
-        h('div', { class:'field' },
-          h('label', { class:'lbl' }, 'No. WhatsApp Admin ', h('em', null, '(pilihan)')),
-          h('input', { class:'inp', type:'tel', maxlength:'20', placeholder:'cth. 0123456789', value:rf.adminWhatsapp || '', onInput() { rf.adminWhatsapp = this.value; } }))
-      ),
-      h('div', { class:'kb-action-row', style:{ marginTop:'14px' } },
-        h('button', { type:'submit', class:'btn primary' }, 'Simpan Polisi')
+    // Navigasi sub-tab ringkas supaya skrin tidak terlalu panjang
+    shell.append(h('div', { class:'set-nav', role:'tablist', 'aria-label':'Kategori Tetapan' },
+      [
+        ['polisi', 'Polisi & Notifikasi'],
+        ['makluman', 'Makluman Utama'],
+        ['akaun', 'Akaun & Sistem']
+      ].map(([key, label]) =>
+        h('button', {
+          type:'button',
+          role:'tab',
+          'aria-selected': stTab === key ? 'true' : 'false',
+          class:'set-tab' + (stTab === key ? ' on' : ''),
+          onClick: () => { S.ui.settingsTab = key; renderAll(); }
+        }, label)
       )
     ));
 
-    // 2. Webhook Notifikasi Automatik (Telegram / Emel / n8n / Make / Edge Function)
-    const nf = S.ui.notifForm;
-    root.append(h('form', {
-      class:'panel',
-      onSubmit: async (e) => {
-        e.preventDefault();
-        clearFocusOverlay();
-        if (nf.webhookUrl && !/^https:\/\//i.test(nf.webhookUrl.trim())) {
-          toast('URL Webhook mesti bermula dengan https://', 'bad');
-          return;
-        }
-        try {
-          await dbSaveAdminNotifConfig(nf);
-          S.ui.notifForm = { ...S.adminConfig };
-          renderAll();
-          toast('Tetapan webhook notifikasi disimpan dengan selamat.');
-        } catch (err) {
-          toast(err.message || 'Gagal menyimpan konfigurasi webhook.', 'bad');
-        }
-      }
-    },
-      h('h3', null, 'Notifikasi Automatik (Telegram / Emel Webhook)'),
-      h('p', null, 'Disimpan dalam jadual sulit bf_admin_config (hanya Admin boleh baca). Untuk notifikasi permohonan baharu secara automatik 24/7, pautkan Supabase Database Webhook pada jadual bf_bookings ke Edge Function / Telegram / Make.com.'),
-      h('div', { class:'grid2' },
-        h('div', { class:'field' },
-          h('label', { class:'lbl' }, 'URL Webhook (HTTPS)'),
-          h('input', { class:'inp', type:'url', placeholder:'https://...', value:nf.webhookUrl || '', onInput() { nf.webhookUrl = this.value; } })),
-        h('div', { class:'field', style:{ alignContent:'end' } },
-          h('label', { style:{ display:'flex', alignItems:'center', gap:'10px', minHeight:'46px', cursor:'pointer', fontWeight:600, fontSize:'.88rem' } },
-            h('input', { type:'checkbox', checked: nf.notifyOnDecision ? true : null, onChange() { nf.notifyOnDecision = this.checked; } }),
-            'Hantar webhook apabila Admin meluluskan / menolak tempahan'))
-      ),
-      h('div', { class:'kb-action-row', style:{ marginTop:'14px' } },
-        h('button', { type:'submit', class:'btn primary' }, 'Simpan Webhook')
-      )
-    ));
+    // SUB-TAB 1: POLISI TEMPAHAN + PILIHAN LANJUTAN WEBHOOK
+    if (stTab === 'polisi') {
+      const rf = S.ui.rulesForm;
+      const nf = S.ui.notifForm;
 
-    // 3. Makluman Tab Utama
-    const annForm = S.ui.annForm;
-    const annErr = h('div', { class:'err' });
-    const anns = S.announcements.length ? S.announcements : DEFAULT_ANNOUNCEMENTS;
+      shell.append(h('div', { class:'panel set-card' },
+        h('form', {
+          onSubmit: async (e) => {
+            e.preventDefault();
+            try {
+              await dbSavePublicRules(rf);
+              S.ui.rulesForm = { ...S.rules };
+              renderAll();
+              toast('Tetapan polisi berjaya disimpan.');
+            } catch (err) {
+              toast(err.message || 'Gagal menyimpan tetapan.', 'bad');
+            }
+          }
+        },
+          h('div', { class:'set-head' },
+            h('div', null,
+              h('h3', null, 'Polisi Tempahan'),
+              h('p', { class:'set-sub' }, 'Hadkan tempahan guru dan tetapkan nombor WhatsApp Admin jika perlu.')
+            )
+          ),
+          h('div', { class:'grid3' },
+            h('div', { class:'field' },
+              h('label', { class:'lbl' }, 'Had Menunggu / Guru'),
+              h('input', {
+                class:'inp', type:'number', min:'1', max:'20',
+                value:String(rf.maxPendingPerUser), required:true,
+                onInput() { rf.maxPendingPerUser = Number(this.value); }
+              })),
+            h('div', { class:'field' },
+              h('label', { class:'lbl' }, 'Had Tempahan (Minggu)'),
+              h('input', {
+                class:'inp', type:'number', min:'1', max:'12',
+                value:String(rf.bookingWeeksLimit), required:true,
+                onInput() { rf.bookingWeeksLimit = Number(this.value); }
+              })),
+            h('div', { class:'field' },
+              h('label', { class:'lbl' }, 'No. WhatsApp Admin ', h('em', null, '(pilihan)')),
+              h('input', {
+                class:'inp', type:'tel', maxlength:'20', placeholder:'cth. 0123456789',
+                value:rf.adminWhatsapp || '',
+                onInput() { rf.adminWhatsapp = this.value; }
+              }))
+          ),
+          h('div', { style:{ marginTop:'14px' } },
+            h('button', { type:'submit', class:'btn primary' }, 'Simpan Polisi')
+          )
+        ),
 
-    root.append(h('form', {
-      class:'panel',
-      onSubmit: async (e) => {
-        e.preventDefault();
-        clearFocusOverlay();
-        const title = clamp(annForm.title, 90);
-        const body = clamp(annForm.body, 220);
-        if (!title || !body) { annErr.textContent = 'Sila lengkapkan tajuk dan kandungan makluman.'; return; }
-        annErr.textContent = '';
-
-        const next = S.ui.editingAnnId
-          ? anns.map(a => a.id === S.ui.editingAnnId ? { ...a, tag: annForm.tag, title, body } : a)
-          : [...anns, { id: newUid('ann'), tag: annForm.tag, title, body }];
-        try {
-          await dbSaveAnnouncements(next);
-          S.ui.editingAnnId = null;
-          S.ui.annForm = { tag:'Makluman', title:'', body:'' };
-          renderAll();
-          toast('Makluman berjaya disimpan ke Tab Utama.');
-        } catch (err) {
-          toast(err.message || 'Gagal menyimpan makluman ke awan.', 'bad');
-        }
-      }
-    },
-      h('h3', null, S.ui.editingAnnId ? 'Edit Makluman Tab Utama' : 'Makluman Tab Utama'),
-      h('p', null, 'Urus teks makluman bergerak yang dipaparkan pada Tab Utama.'),
-      h('div', { class:'grid2' },
-        h('div', { class:'field' },
-          h('label', { class:'lbl' }, 'Label'),
-          h('select', { class:'inp', onChange() { annForm.tag = this.value; } },
-            ['Makluman', 'Penting', 'Jadual'].map(t =>
-              h('option', { value:t, selected:annForm.tag === t ? true : null }, t)))),
-        h('div', { class:'field' },
-          h('label', { class:'lbl' }, 'Tajuk Ringkas'),
-          h('input', {
-            class:'inp', type:'text', maxlength:'90', placeholder:'cth. Makluman Penyelenggaraan',
-            value:annForm.title, required:true, onInput() { annForm.title = this.value; }
-          }))
-      ),
-      h('div', { class:'field', style:{ marginTop:'12px' } },
-        h('label', { class:'lbl' }, 'Kandungan Makluman'),
-        h('textarea', {
-          class:'inp', maxlength:'220', rows:'2', placeholder:'Tulis makluman untuk guru di sini...',
-          required:true, onInput() { annForm.body = this.value; }
-        }, annForm.body)
-      ),
-      h('div', { class:'kb-action-row', style:{ display:'flex', gap:'10px', alignItems:'center', marginTop:'14px', flexWrap:'wrap' } },
-        h('button', { type:'submit', class:'btn primary' }, S.ui.editingAnnId ? 'Kemaskini Makluman' : 'Tambah Makluman'),
-        S.ui.editingAnnId ? h('button', {
-          type:'button', class:'btn ghost',
-          onClick: () => { S.ui.editingAnnId = null; S.ui.annForm = { tag:'Makluman', title:'', body:'' }; renderAll(); }
-        }, 'Batal Edit') : null,
-        annErr
-      ),
-      h('div', { class:'list', style:{ marginTop:'16px' } }, anns.map(a =>
-        h('div', { class:'sc' },
-          h('span', { class:'pill ' + (String(a.tag || '').toLowerCase().includes('penting') ? 'rejected' : 'approved') }, a.tag || 'Makluman'),
-          h('div', { class:'w' }, h('b', null, a.title), ` — ${a.body}`),
-          h('div', { style:{ display:'flex', gap:'6px', flexWrap:'wrap' } },
-            h('button', {
-              type:'button', class:'btn ghost sm',
-              onClick: () => { S.ui.editingAnnId = a.id; S.ui.annForm = { tag:a.tag || 'Makluman', title:a.title || '', body:a.body || '' }; renderAll(); }
-            }, 'Edit'),
-            anns.length > 1 ? h('button', {
-              type:'button', class:'btn bad sm',
-              onClick: async () => {
-                try {
-                  await dbSaveAnnouncements(anns.filter(x => x.id !== a.id));
-                  toast('Makluman dipadam.');
-                } catch (err) {
-                  toast(err.message || 'Gagal memadam makluman.', 'bad');
-                }
-                renderAll();
+        // Tetapan teknikal Webhook disimpan dalam bahagian boleh lipat
+        h('details', { class:'set-adv' },
+          h('summary', null, 'Pilihan Lanjutan: Webhook Automatik'),
+          h('form', {
+            class:'set-adv-body',
+            onSubmit: async (e) => {
+              e.preventDefault();
+              if (nf.webhookUrl && !/^https:\/\//i.test(nf.webhookUrl.trim())) {
+                toast('URL Webhook mesti bermula dengan https://', 'bad');
+                return;
               }
-            }, 'Padam') : null
+              try {
+                await dbSaveAdminNotifConfig(nf);
+                S.ui.notifForm = { ...S.adminConfig };
+                renderAll();
+                toast('Tetapan webhook disimpan.');
+              } catch (err) {
+                toast(err.message || 'Gagal menyimpan konfigurasi webhook.', 'bad');
+              }
+            }
+          },
+            h('div', { class:'field' },
+              h('label', { class:'lbl' }, 'URL Webhook (HTTPS)'),
+              h('input', {
+                class:'inp', type:'url', placeholder:'https://...',
+                value:nf.webhookUrl || '',
+                onInput() { nf.webhookUrl = this.value; }
+              })),
+            h('label', { style:{ display:'flex', alignItems:'center', gap:'10px', cursor:'pointer', fontWeight:600, fontSize:'.85rem' } },
+              h('input', {
+                type:'checkbox',
+                checked: nf.notifyOnDecision ? true : null,
+                onChange() { nf.notifyOnDecision = this.checked; }
+              }),
+              'Hantar webhook apabila Admin meluluskan atau menolak tempahan'),
+            h('div', null,
+              h('button', { type:'submit', class:'btn ghost sm' }, 'Simpan Webhook')
+            )
           )
         )
-      ))
-    ));
+      ));
+    }
 
-    // 4. Status Sistem & Penyegerakan
-    const isLive = S.cloudState === 'live';
-    root.append(h('section', { class:'panel' },
-      h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'10px' } },
-        h('div', null,
-          h('h3', { style:{ margin:0 } }, 'Status Keselamatan & Awan'),
-          h('p', { style:{ margin:'4px 0 0', color:'var(--fg-2)', fontSize:'.86rem' } },
-            isLive
-              ? `Supabase Auth + RLS aktif · Tetingkap jadual awam: ${S.loadedRange.from} hingga ${S.loadedRange.to} · Segerak setiap ${S.realtimeReady ? '45s + Masa Nyata' : '30s'}.`
-              : `Ralat sambungan: ${S.cloudError || 'Tidak bersambung'}`)
-        ),
-        h('div', { style:{ display:'flex', gap:'8px', alignItems:'center', flexWrap:'wrap' } },
-          h('span', { class:`pill ${isLive ? 'approved' : 'rejected'}` }, isLive ? 'Awan & RLS Aktif' : 'Ralat Sambungan'),
-          h('button', {
-            type:'button', class:'btn ghost sm',
-            onClick: async () => { await syncFromSupabase(false, true); if (S.cloudState === 'live') toast('Data berjaya disegerakkan.'); }
-          }, ic('refresh', 15), 'Segerak Semula')
-        )
-      )
-    ));
+    // SUB-TAB 2: MAKLUMAN TAB UTAMA
+    else if (stTab === 'makluman') {
+      const annForm = S.ui.annForm;
+      const annErr = h('div', { class:'err' });
+      const anns = S.announcements.length ? S.announcements : DEFAULT_ANNOUNCEMENTS;
 
-    // 5. Tukar Kata Laluan Admin (Supabase Auth — tiada lagi SHA-256 tempatan!)
-    const pErr = h('div', { class:'err' });
-    const newIn = h('input', { class:'inp', type:'password', autocomplete:'new-password', placeholder:'Kata laluan baharu (min 8 aksara)', required:true });
-    const cfmIn = h('input', { class:'inp', type:'password', autocomplete:'new-password', placeholder:'Sahkan kata laluan baharu', required:true });
+      shell.append(h('form', {
+        class:'panel set-card',
+        onSubmit: async (e) => {
+          e.preventDefault();
+          const title = clamp(annForm.title, 90);
+          const body = clamp(annForm.body, 220);
+          if (!title || !body) { annErr.textContent = 'Sila lengkapkan tajuk dan kandungan makluman.'; return; }
+          annErr.textContent = '';
 
-    root.append(h('form', {
-      class:'panel', style:{ maxWidth:'540px' },
-      onSubmit: async (e) => {
-        e.preventDefault();
-        clearFocusOverlay();
-        if (newIn.value.length < 8) { pErr.textContent = 'Kata laluan baharu mesti sekurang-kurangnya 8 aksara.'; return; }
-        if (newIn.value !== cfmIn.value) { pErr.textContent = 'Pengesahan kata laluan tidak sepadan.'; return; }
-        pErr.textContent = '';
-        try {
-          const { error } = await S.sb.auth.updateUser({ password: newIn.value });
-          if (error) throw error;
-          newIn.value = ''; cfmIn.value = '';
-          toast('Kata laluan akaun Admin (Supabase Auth) berjaya dikemas kini.');
-        } catch (err) {
-          pErr.textContent = err.message || 'Gagal mengemas kini kata laluan.';
-          toast(pErr.textContent, 'bad');
+          const next = S.ui.editingAnnId
+            ? anns.map(a => a.id === S.ui.editingAnnId ? { ...a, tag: annForm.tag, title, body } : a)
+            : [...anns, { id: newUid('ann'), tag: annForm.tag, title, body }];
+          try {
+            await dbSaveAnnouncements(next);
+            S.ui.editingAnnId = null;
+            S.ui.annForm = { tag:'Makluman', title:'', body:'' };
+            renderAll();
+            toast('Makluman berjaya disimpan ke Tab Utama.');
+          } catch (err) {
+            toast(err.message || 'Gagal menyimpan makluman.', 'bad');
+          }
         }
-      }
-    },
-      h('h3', null, 'Tukar Kata Laluan Admin'),
-      h('p', null, 'Diuruskan secara selamat melalui Supabase Auth.'),
-      h('div', { style:{ display:'grid', gap:'12px' } },
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Kata Laluan Baharu'), newIn),
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Sahkan Kata Laluan Baharu'), cfmIn),
-        pErr,
-        h('div', { class:'kb-action-row', style:{ display:'flex', gap:'10px', flexWrap:'wrap' } },
-          h('button', { type:'submit', class:'btn primary' }, 'Kemaskini Kata Laluan'),
-          h('button', { type:'button', class:'btn bad', onClick:doLogout }, ic('logout', 16), 'Log Keluar Admin'))
-      )
-    ));
+      },
+        h('div', { class:'set-head' },
+          h('div', null,
+            h('h3', null, S.ui.editingAnnId ? 'Edit Makluman' : 'Makluman Tab Utama'),
+            h('p', { class:'set-sub' }, 'Dipaparkan pada jalur berita bergerak di halaman utama.')
+          )
+        ),
+        h('div', { class:'grid2' },
+          h('div', { class:'field' },
+            h('label', { class:'lbl' }, 'Label'),
+            h('select', { class:'inp', onChange() { annForm.tag = this.value; } },
+              ['Makluman', 'Penting', 'Jadual'].map(t =>
+                h('option', { value:t, selected:annForm.tag === t ? true : null }, t)))),
+          h('div', { class:'field' },
+            h('label', { class:'lbl' }, 'Tajuk Ringkas'),
+            h('input', {
+              class:'inp', type:'text', maxlength:'90', placeholder:'cth. Penyelenggaraan Makmal',
+              value:annForm.title, required:true, onInput() { annForm.title = this.value; }
+            }))
+        ),
+        h('div', { class:'field', style:{ marginTop:'12px' } },
+          h('label', { class:'lbl' }, 'Kandungan'),
+          h('textarea', {
+            class:'inp', maxlength:'220', rows:'2', placeholder:'Tulis makluman ringkas untuk guru...',
+            required:true, onInput() { annForm.body = this.value; }
+          }, annForm.body)
+        ),
+        h('div', { style:{ display:'flex', gap:'10px', alignItems:'center', marginTop:'14px', flexWrap:'wrap' } },
+          h('button', { type:'submit', class:'btn primary' }, S.ui.editingAnnId ? 'Simpan Perubahan' : 'Tambah Makluman'),
+          S.ui.editingAnnId ? h('button', {
+            type:'button', class:'btn ghost',
+            onClick: () => { S.ui.editingAnnId = null; S.ui.annForm = { tag:'Makluman', title:'', body:'' }; renderAll(); }
+          }, 'Batal') : null,
+          annErr
+        ),
+        h('div', { class:'list', style:{ marginTop:'16px' } }, anns.map(a =>
+          h('div', { class:'sc' },
+            h('span', { class:'pill ' + (String(a.tag || '').toLowerCase().includes('penting') ? 'rejected' : 'approved') }, a.tag || 'Makluman'),
+            h('div', { class:'w' }, h('b', null, a.title), ` — ${a.body}`),
+            h('div', { style:{ display:'flex', gap:'6px', flexWrap:'wrap' } },
+              h('button', {
+                type:'button', class:'btn ghost sm',
+                onClick: () => { S.ui.editingAnnId = a.id; S.ui.annForm = { tag:a.tag || 'Makluman', title:a.title || '', body:a.body || '' }; renderAll(); }
+              }, 'Edit'),
+              anns.length > 1 ? h('button', {
+                type:'button', class:'btn bad sm',
+                onClick: async () => {
+                  try {
+                    await dbSaveAnnouncements(anns.filter(x => x.id !== a.id));
+                    toast('Makluman dipadam.');
+                  } catch (err) {
+                    toast(err.message || 'Gagal memadam makluman.', 'bad');
+                  }
+                  renderAll();
+                }
+              }, 'Padam') : null
+            )
+          )
+        ))
+      ));
+    }
+
+    // SUB-TAB 3: AKAUN ADMIN & STATUS AWAN
+    else {
+      const isLive = S.cloudState === 'live';
+      const pErr = h('div', { class:'err' });
+      const newIn = h('input', { class:'inp', type:'password', autocomplete:'new-password', placeholder:'Minimum 8 aksara', required:true });
+      const cfmIn = h('input', { class:'inp', type:'password', autocomplete:'new-password', placeholder:'Ulang kata laluan baharu', required:true });
+
+      shell.append(h('div', { class:'panel set-card' },
+        h('div', { class:'set-status' },
+          h('div', null,
+            h('strong', { style:{ fontSize:'.88rem' } }, isLive ? 'Sambungan Awan Aktif' : 'Sambungan Tergendala'),
+            h('p', { class:'set-sub' }, isLive
+              ? `Tetingkap jadual: ${S.loadedRange.from} – ${S.loadedRange.to} · Segerak automatik.`
+              : (S.cloudError || 'Tidak bersambung ke Supabase'))
+          ),
+          h('div', { style:{ display:'flex', gap:'8px', alignItems:'center', flexWrap:'wrap' } },
+            h('span', { class:`pill ${isLive ? 'approved' : 'rejected'}` }, isLive ? 'Aktif' : 'Ralat'),
+            h('button', {
+              type:'button', class:'btn ghost sm',
+              onClick: async () => { await syncFromSupabase(false, true); if (S.cloudState === 'live') toast('Data berjaya disegerakkan.'); }
+            }, ic('refresh', 14), 'Segerak')
+          )
+        ),
+        h('form', {
+          onSubmit: async (e) => {
+            e.preventDefault();
+            if (newIn.value.length < 8) { pErr.textContent = 'Kata laluan baharu mesti sekurang-kurangnya 8 aksara.'; return; }
+            if (newIn.value !== cfmIn.value) { pErr.textContent = 'Pengesahan kata laluan tidak sepadan.'; return; }
+            pErr.textContent = '';
+            try {
+              const { error } = await S.sb.auth.updateUser({ password: newIn.value });
+              if (error) throw error;
+              newIn.value = ''; cfmIn.value = '';
+              toast('Kata laluan akaun Admin berjaya dikemas kini.');
+            } catch (err) {
+              pErr.textContent = err.message || 'Gagal mengemas kini kata laluan.';
+              toast(pErr.textContent, 'bad');
+            }
+          }
+        },
+          h('div', { class:'set-head' },
+            h('div', null,
+              h('h3', null, 'Kata Laluan Admin'),
+              h('p', { class:'set-sub' }, 'Diuruskan secara selamat melalui Supabase Auth.')
+            )
+          ),
+          h('div', { class:'grid2' },
+            h('div', { class:'field' }, h('label', { class:'lbl' }, 'Kata Laluan Baharu'), newIn),
+            h('div', { class:'field' }, h('label', { class:'lbl' }, 'Sahkan Kata Laluan'), cfmIn)
+          ),
+          pErr,
+          h('div', { style:{ display:'flex', gap:'10px', marginTop:'14px', flexWrap:'wrap' } },
+            h('button', { type:'submit', class:'btn primary' }, 'Kemaskini Kata Laluan'),
+            h('button', { type:'button', class:'btn bad', onClick:doLogout }, ic('logout', 15), 'Log Keluar Admin')
+          )
+        )
+      ));
+    }
+
+    root.append(shell);
   }
   return root;
 }
@@ -3798,7 +3863,6 @@ function openLoginSheet() {
 
   dlg.append(
     h('div', { class:'sh narrow', role:'document' },
-      h('div', { class:'sh-kb-blur', 'aria-hidden':'true' }),
       h('div', { class:'drag-pill' }), form),
     h('div', { class:'toasts' })
   );
@@ -3897,7 +3961,6 @@ function openBookingSheet(roomId, presetDate = null, presetStart = null) {
 
   dlg.append(
     h('div', { class:'sh', role:'document' },
-      h('div', { class:'sh-kb-blur', 'aria-hidden':'true' }),
       h('div', { class:'drag-pill' }), hero,
       h('div', { class:'sh-body', id:'shBody' }, left, right),
       h('div', { class:'sh-foot', id:'shFoot' })),
@@ -4315,55 +4378,24 @@ function clearFocusOverlay() {
 }
 
 function isKeyboardInput(el) {
-  if (!el || !el.classList || !el.classList.contains('inp')) return false;
-  if (el.tagName === 'TEXTAREA') return true;
+  if (!el) return false;
+  if (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') return true;
   if (el.tagName === 'INPUT') {
     const t = (el.type || 'text').toLowerCase();
-    return ['text', 'tel', 'email', 'password', 'search', 'number', 'url'].includes(t);
+    return ['text', 'tel', 'email', 'password', 'search', 'number', 'url', 'date'].includes(t);
   }
   return false;
 }
 
+// Tiada lagi kesan blur skrin apabila pengguna mengetik kotak input di Semakan, Tetapan atau borang
 document.addEventListener('focusin', e => {
-  const el = e.target;
-  if (!isKeyboardInput(el)) return;
-  if (kbBlurTimer) { clearTimeout(kbBlurTimer); kbBlurTimer = null; }
-
-  const sh = el.closest('.sh');
-  if (sh) {
-    document.body.classList.remove('kb-open');
-    document.querySelectorAll('.kb-host').forEach(n => n.classList.remove('kb-host'));
-    document.querySelectorAll('.kb-field-on').forEach(n => n.classList.remove('kb-field-on'));
-    const fld = el.closest('.field') || el;
-    sh.classList.add('kb-sheet-on');
-    fld.classList.add('kb-field-on');
-    setTimeout(() => { try { fld.scrollIntoView({ behavior:'smooth', block:'center' }); } catch (err) {} }, 120);
-  } else {
-    document.querySelectorAll('.kb-host').forEach(n => n.classList.remove('kb-host'));
-    const host = el.closest('.check-bar, .ask, .field') || el;
-    document.body.classList.add('kb-open');
-    host.classList.add('kb-host');
-    setTimeout(() => { try { host.scrollIntoView({ behavior:'smooth', block:'center' }); } catch (err) {} }, 120);
-  }
+  if (!isKeyboardInput(e.target)) return;
+  document.body.classList.remove('kb-open');
 });
-
-// Bug 1: Apabila pengguna mengetik butang atau kawasan luar input, buang lapisan kabur
-// serta-merta TANPA menyekat peristiwa klik pada butang!
-document.addEventListener('pointerdown', e => {
-  if (!document.body.classList.contains('kb-open') && !document.querySelector('.kb-sheet-on')) return;
-  if (isKeyboardInput(e.target) || (e.target && e.target.closest && e.target.closest('.field.kb-field-on, .kb-host'))) return;
-  clearFocusOverlay();
-}, { passive: true });
 
 document.addEventListener('focusout', e => {
   if (!isKeyboardInput(e.target)) return;
-  if (kbBlurTimer) clearTimeout(kbBlurTimer);
-  kbBlurTimer = setTimeout(() => {
-    const active = document.activeElement;
-    if (!isKeyboardInput(active)) {
-      clearFocusOverlay();
-    }
-  }, 80);
+  restoreNormalViewportZoom();
 });
 
 document.addEventListener('click', e => {
