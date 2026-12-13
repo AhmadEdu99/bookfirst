@@ -11,16 +11,16 @@
 <meta name="apple-mobile-web-app-title" content="BookDulu">
 <meta name="theme-color" id="metaThemeColor" content="#141215">
 <script>
-/* Set tema awal serta-merta (Auto ikut masa 07:00-18:59 siang, 19:00-06:59 malam, atau pilihan manual) */
+/* Tema awal ikut masa semasa dibuka: 07:00-18:59 siang, 19:00-06:59 malam. Selepas itu boleh ditukar bebas melalui butang. */
 (function(){
   try{
-    var m=localStorage.getItem('bf_v5_theme')||'auto';
-    if(m!=='auto'&&m!=='light'&&m!=='dark')m='auto';
     var h=new Date().getHours();
-    var t=m==='auto'?((h>=7&&h<19)?'light':'dark'):m;
+    var t=(h>=7&&h<19)?'light':'dark';
     document.documentElement.setAttribute('data-theme',t);
     var mt=document.getElementById('metaThemeColor');
     if(mt)mt.setAttribute('content',t==='dark'?'#141215':'#faf6f0');
+    localStorage.removeItem('bf_v5_theme'); /* buang simpanan lama */
+    localStorage.removeItem('bf_v5_my_refs'); /* kod rujukan tak lagi disimpan di pelayar awam */
   }catch(e){}
 })();
 </script>
@@ -330,15 +330,6 @@ a:hover{text-decoration:underline}
 .icon-btn:hover{background:var(--fill-hover);color:var(--fg);border-color:var(--line-strong);transform:scale(1.04)}
 .icon-btn:active{transform:scale(.95)}
 
-.theme-btn{position:relative}
-.theme-btn .auto-tag{
-  position:absolute;right:-2px;bottom:-2px;
-  min-width:15px;height:15px;padding:0 3px;border-radius:999px;
-  background:var(--brand);color:#fff;font-size:.54rem;font-weight:800;
-  line-height:15px;text-align:center;letter-spacing:0;
-  box-shadow:0 2px 6px rgba(0,0,0,.28);pointer-events:none;
-}
-
 .adm-pill{
   display:inline-flex;align-items:center;gap:7px;padding:3px 11px 3px 4px;border-radius:999px;
   background:var(--fill);border:1px solid var(--line);font-size:.79rem;font-weight:700;color:var(--fg);
@@ -422,8 +413,8 @@ a:hover{text-decoration:underline}
 .sc-track{display:flex;transition:transform .68s var(--ease);will-change:transform}
 .sc-slide{flex:0 0 100%;min-width:100%;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:stretch}
 .sc-media{position:relative;min-height:330px;overflow:hidden;background:var(--fill)}
-.sc-media img,.sc-media svg.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ease)}
-.sc-slide.is-active .sc-media svg.art{transform:scale(1.025)}
+.sc-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ease)}
+.sc-slide.is-active .sc-media img{transform:scale(1.025)}
 .sc-info{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:32px 34px}
 .sc-info h2{margin:0;font-size:clamp(1.42rem,2.9vw,2rem);letter-spacing:-.035em;font-weight:800;line-height:1.12}
 .sc-info p{margin:0;color:var(--fg-2);font-size:.93rem;font-weight:600}
@@ -441,7 +432,9 @@ a:hover{text-decoration:underline}
 .sc-arrows{display:flex;align-items:center;gap:7px}
 
 /* ================= PEMILIH TARIKH & POPOVER KALENDAR ================= */
-.sched-date-wrap{position:relative;z-index:40;display:inline-flex;align-items:center}
+.page-h--sched{padding-bottom:14px}
+.sched-date-row{position:relative;z-index:40;display:flex;justify-content:center;padding:0 0 22px}
+.sched-date-wrap{display:inline-flex;align-items:center}
 .sched-date-bar{
   display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;
   background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-1);
@@ -458,11 +451,11 @@ a:hover{text-decoration:underline}
 .sched-date-btn[aria-expanded="true"]{background:var(--bg-2);box-shadow:0 4px 14px rgba(10,132,255,.2)}
 
 .cal-pop{
-  position:absolute;top:calc(100% + 10px);right:0;z-index:45;width:min(324px,92vw);
+  position:absolute;top:calc(100% - 12px);left:0;right:0;margin:0 auto;z-index:45;width:min(324px,92vw);
   padding:16px;border-radius:24px;background:var(--sheet-bg);border:1px solid var(--line-strong);
   box-shadow:var(--shadow-2),var(--inner-hi);
   -webkit-backdrop-filter:saturate(180%) blur(28px);backdrop-filter:saturate(180%) blur(28px);
-  animation:pop .28s var(--spring) both;transform-origin:top right;
+  animation:pop .28s var(--spring) both;transform-origin:top center;
 }
 .cal-pop-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .cal-pop-title{font-size:.93rem;font-weight:800;letter-spacing:-.02em;padding-left:4px}
@@ -558,15 +551,12 @@ a:hover{text-decoration:underline}
 .check-spot-btn.is-on{background:var(--brand-soft);color:var(--blue)}
 .check-spot-submit{min-height:40px;padding:8px 18px;font-size:.86rem}
 
-/* Pilihan Tarikh Boleh Lipat */
-.check-date-row{
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-  margin-top:10px;padding:8px 12px;border-radius:16px;
-  background:var(--glass);border:1px solid var(--line);
-  animation:rise .25s var(--ease) both;
-}
-.check-date-row label{font-size:.76rem;font-weight:650;color:var(--fg-2);margin-right:auto}
-.check-date-row .inp{width:auto;min-height:36px;padding:6px 12px;font-size:.85rem;border-radius:10px}
+/* Paparan Kalendar (tab Semakan) */
+.check-cal-wrap{position:relative;z-index:40}
+.cal-pop--check{top:calc(100% + 10px);left:auto;right:0;margin:0;transform-origin:top right}
+.cal-pop-day.is-static{cursor:default}
+.cal-pop-day.is-static:hover{background:transparent}
+.cal-pop-day.is-static.is-hol:hover{background:var(--red-bg)}
 
 /* Cip Carian Pantas */
 .check-quick{
@@ -621,13 +611,6 @@ a:hover{text-decoration:underline}
 .rp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .rp-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
 .rp-room{margin:0;font-size:1.02rem;font-weight:750;letter-spacing:-.02em;color:var(--fg)}
-.ref-chip{
-  display:inline-flex;align-items:center;gap:5px;padding:2.5px 8px;border-radius:999px;
-  background:var(--fill);border:1px solid var(--line);color:var(--fg-2);
-  font-family:var(--mono);font-size:.71rem;font-weight:750;cursor:pointer;
-  transition:background-color .18s,color .18s,border-color .18s;
-}
-.ref-chip:hover{background:var(--bg-2);color:var(--fg);border-color:var(--blue-2)}
 
 .rp-status{
   display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
@@ -715,9 +698,10 @@ a:hover{text-decoration:underline}
 }
 .room:hover{transform:translateY(-5px);box-shadow:var(--shadow-2);border-color:var(--line-strong)}
 .room:hover::after{opacity:1}
+.art-ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--fg-3);background:var(--brand-soft)}
 .pic{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--fill);flex:none}
-.pic img,.pic svg.art{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ease)}
-.room:hover .pic img,.room:hover .pic svg.art{transform:scale(1.05)}
+.pic img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ease)}
+.room:hover .pic img{transform:scale(1.05)}
 .pic::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to top,rgba(0,0,0,.20),transparent);pointer-events:none}
 
 .st{
@@ -893,12 +877,30 @@ a:hover{text-decoration:underline}
 }
 .item:hover{transform:translateY(-2px);box-shadow:var(--shadow-1);border-color:var(--line-strong)}
 
-.dbox{
-  width:60px;padding:8px 0;border-radius:15px;text-align:center;
-  background:var(--brand-soft);border:1px solid var(--line);line-height:1.12;
+/* Kad admin ringkas (Giliran) & padat (Rekod) */
+.item.item--sm{grid-template-columns:minmax(0,1fr) auto;padding:11px 15px;border-radius:17px;gap:6px 12px}
+.item.item--sm:hover{transform:none}
+.item--sm .itop{gap:4px 8px}
+.item--sm .itop strong{font-size:.9rem}
+.item--sm .itop .tm{font-size:.82rem}
+.idate{
+  font-size:.78rem;font-weight:800;font-variant-numeric:tabular-nums;text-transform:uppercase;letter-spacing:.02em;
+  padding:2px 8px;border-radius:7px;background:var(--brand-soft);border:1px solid var(--line);color:var(--fg);
 }
-.dbox b{display:block;font-size:1.32rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.dbox span{font-size:.64rem;font-weight:700;color:var(--fg-2);text-transform:uppercase;letter-spacing:.05em}
+.item--sm .isub{
+  margin-top:3px;font-size:.84rem;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+}
+.iunit,.ipur{color:var(--fg-2)}
+.item--sm .imeta{margin-top:2px;font-size:.76rem}
+.item--sm .inote{margin-top:6px;padding:6px 10px;font-size:.78rem}
+.item--sm .iact .btn.sm{min-height:34px;padding:5px 11px;font-size:.78rem}
+.list--tight{gap:7px}
+.item.item--rec{padding:8px 12px;border-radius:14px;gap:4px 10px}
+.item--rec .isub{-webkit-line-clamp:1}
+.item--rec .iact{gap:5px}
+.item--rec .iact .btn.sm{min-height:32px;padding:5px 10px}
+.item--rec .iact .lbl{display:none}
 
 .imain{min-width:0}
 .itop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px}
@@ -1075,7 +1077,7 @@ dialog.sheet.in::backdrop{opacity:1}
 .drag-pill{display:none;width:40px;height:4.5px;border-radius:999px;background:var(--line-strong);margin:10px auto 4px;flex:none}
 
 .sh-hero{position:relative;flex:none;height:160px;overflow:hidden;background:var(--fill)}
-.sh-hero img,.sh-hero svg.art{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.sh-hero img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
 .sh-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(9,10,22,.88) 0%,rgba(9,10,22,.54) 52%,rgba(9,10,22,.12) 100%)}
 .sh-cap{position:absolute;z-index:2;left:24px;right:68px;bottom:16px;color:#fff}
 .sh-cap small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
@@ -1232,6 +1234,8 @@ dialog.sheet.in::backdrop{opacity:1}
   .sc-bar{padding:11px 16px}
   .item{grid-template-columns:auto minmax(0,1fr)}
   .item .iact{grid-column:1/-1;justify-content:flex-start}
+  .item.item--sm{grid-template-columns:minmax(0,1fr)}
+  .item.item--sm .iact{grid-column:auto}
   dialog.sheet[open]{align-items:flex-end;padding:0}
   .sh{width:100%;max-height:92vh;max-height:92dvh;border-radius:28px 28px 0 0;border-bottom:0;transform:translateY(100%) scale(1)}
   .sh.narrow{width:100%}
@@ -1258,7 +1262,7 @@ dialog.sheet.in::backdrop{opacity:1}
   .tl-row{grid-template-columns:116px repeat(20,minmax(0,1fr))}
   .tl-sticky{padding:6px 8px}
   .tl-sticky strong{font-size:.75rem}
-  .cal-pop{left:auto;right:0;width:min(316px,calc(100vw - 32px));transform-origin:top right}
+  .cal-pop{width:min(316px,calc(100vw - 32px))}
   .sched-date-wrap{max-width:100%}
 }
 @media (max-width:520px){
@@ -1279,8 +1283,8 @@ dialog.sheet.in::backdrop{opacity:1}
   .res-card{padding:18px;border-radius:24px}
   .panel{padding:16px;border-radius:22px}
   .item{padding:13px 14px;border-radius:19px;gap:8px 12px}
-  .dbox{width:52px;padding:7px 0;border-radius:13px}
-  .dbox b{font-size:1.18rem}
+  .item.item--sm{padding:10px 12px;border-radius:15px}
+  .item.item--rec{padding:8px 11px;border-radius:13px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
@@ -1480,9 +1484,7 @@ const STATUS_TXT = {
 };
 
 const LS = {
-  theme: 'bf_v5_theme',
   lastUser: 'bf_v5_last_user',
-  myRefs: 'bf_v5_my_refs',
   myContact: 'bf_v5_my_contact',
   sbOverride: 'bf_supabase_override'
 };
@@ -1538,17 +1540,6 @@ function toWaPhone(v) {
   return digits;
 }
 
-function getMyRefs() { try { return JSON.parse(localStorage.getItem(LS.myRefs)) || []; } catch (e) { return []; } }
-function rememberMyRef(code) {
-  if (!code) return;
-  const list = getMyRefs().filter(x => x !== code);
-  list.unshift(code);
-  try { localStorage.setItem(LS.myRefs, JSON.stringify(list.slice(0, 40))); } catch (e) {}
-}
-function removeMyRef(id, ref) {
-  const list = getMyRefs().filter(x => x !== id && x !== ref);
-  try { localStorage.setItem(LS.myRefs, JSON.stringify(list)); } catch (e) {}
-}
 function getMyContact() { try { return localStorage.getItem(LS.myContact) || ''; } catch (e) { return ''; } }
 function rememberMyContact(val) { try { localStorage.setItem(LS.myContact, String(val || '').trim()); } catch (e) {} }
 function getLastUser() { try { return JSON.parse(localStorage.getItem(LS.lastUser)) || {}; } catch (e) { return {}; } }
@@ -1643,96 +1634,33 @@ const ROOMS = [
 const ROOM_BY = Object.fromEntries(ROOMS.map(r => [r.id, r]));
 
 const DEFAULT_ANNOUNCEMENTS = [
-  { id:'ann_1', tag:'Info', title:'BookDulu SKDSH', body:'Tempah dari 07:00. Semak status guna Telefon, Emel atau #BF-xxx.' },
+  { id:'ann_1', tag:'Info', title:'BookDulu SKDSH', body:'Tempah dari 07:00. Semak status guna Telefon atau Emel.' },
   { id:'ann_2', tag:'Penting', title:'Siapa Cepat, Dia Dapat', body:'Slot dikunci ikut giliran sementara pengesahan Admin.' },
   { id:'ann_3', tag:'Jadual', title:'Waktu Operasi', body:'Isnin–Jumaat, 07:00 – 17:00.' }
 ];
 
-function rng(seed){let s=seed>>>0;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
-const R = (x,y,w,hh,f,rx=0,ex='') => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" rx="${rx.toFixed(1)}" fill="${f}" ${ex}/>`;
-const svgHead = (alt = '') => `<svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice"${alt ? ` role="img" aria-label="${alt.replace(/"/g, '&quot;')}"` : ' aria-hidden="true"'}>`;
-const grad = (id,a,b,x2=1,y2=1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
-const screenGrad = id => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset=".55" stop-color="#bf5af2"/><stop offset="1" stop-color="#ff375f"/></linearGradient>`;
-
-function sceneMakmal(p, alt){
-  let o = svgHead(alt)+'<defs>'+grad(p+'w','#dbe8ff','#eee2ff')+grad(p+'f','#cdd8f0','#a3b3d8',0,1)+screenGrad(p+'s')+grad(p+'l','#64d2ff','#5e5ce6')+'</defs>';
-  o += R(0,0,640,236,`url(#${p}w)`)+R(0,236,640,164,`url(#${p}f)`)+R(0,232,640,6,'#fff',0,'opacity=".65"');
-  o += '<polygon points="314,16 326,16 438,158 202,158" fill="#fff" opacity=".28"/>';
-  o += R(196,22,248,8,'#8e8e93',4)+R(204,30,232,128,`url(#${p}s)`,8);
-  o += R(228,58,120,10,'#fff',5,'opacity=".9"')+R(228,78,168,8,'#fff',4,'opacity=".55"')+R(228,94,138,8,'#fff',4,'opacity=".55"');
-  o += '<circle cx="396" cy="126" r="17" fill="none" stroke="#fff" stroke-width="6" opacity=".85"/>';
-  o += R(296,0,48,16,'#3a3a3c',6)+'<circle cx="320" cy="16" r="5" fill="#ffd60a"/>';
-  o += R(34,56,122,84,'#fff',8,'opacity=".92"')+'<path d="M50 78h62M50 95h86M50 112h46" stroke="#0a84ff" stroke-width="4" stroke-linecap="round" opacity=".7"/>';
-  o += R(486,52,112,86,'#fff',10,'opacity=".6"')+R(494,60,96,70,`url(#${p}s)`,6,'opacity=".28"');
-  o += R(486,176,116,10,'#fff',4)+R(492,186,6,40,'#c7c7cc')+R(590,186,6,40,'#c7c7cc');
-  o += R(520,172,40,4,'#8e8e93',2)+R(524,148,32,24,'#ff9f0a',3)+'<circle cx="540" cy="160" r="3.2" fill="#fff" opacity=".9"/>';
-  for(let r=0;r<5;r++){
-    const sc=0.62+r*0.14, y=252+r*30;
-    for(let c=0;c<4;c++){
-      const x=320+(c-1.5)*128*sc;
-      o += `<ellipse cx="${x.toFixed(1)}" cy="${(y+14*sc).toFixed(1)}" rx="${(52*sc).toFixed(1)}" ry="${(4*sc).toFixed(1)}" fill="#1d1d1f" opacity=".08"/>`;
-      o += R(x-50*sc,y,100*sc,9*sc,'#fff',3*sc)+R(x-17*sc,y+13*sc,34*sc,11*sc,'#5e5ce6',5*sc,'opacity=".7"');
-      o += R(x-21*sc,y-3*sc,42*sc,4*sc,'#8e8e93',2*sc)+R(x-18*sc,y-25*sc,36*sc,22*sc,`url(#${p}l)`,3*sc);
-      o += `<circle cx="${x.toFixed(1)}" cy="${(y-14*sc).toFixed(1)}" r="${(3*sc).toFixed(1)}" fill="#fff" opacity=".9"/>`;
-    }
-  }
-  return o+'</svg>';
-}
-function scenePusat(p, alt){
-  const rnd=rng(11), cols=['#0a84ff','#5e5ce6','#bf5af2','#ff375f','#ff9f0a','#30d158','#64d2ff','#ffd60a'];
-  let o = svgHead(alt)+'<defs>'+grad(p+'w','#ffe9dc','#ffe0ee')+grad(p+'f','#f2dfcf','#e0c1ac',0,1)+grad(p+'m','#64d2ff','#0a84ff')+'</defs>';
-  o += R(0,0,640,250,`url(#${p}w)`)+R(0,250,640,150,`url(#${p}f)`)+R(0,246,640,6,'#fff',0,'opacity=".6"');
-  for(let i=0;i<3;i++){
-    const x=28+i*196,y=26,w=180,hh=196;
-    o += R(x,y,w,hh,'#d7a96f',10)+R(x+8,y+8,w-16,hh-16,'#f4dcb8',6);
-    const rows=4, rh=(hh-16)/rows;
-    for(let r=0;r<rows;r++){
-      let bx=x+14, by=y+8+(r+1)*rh;
-      while(bx<x+w-24){
-        const bw=7+Math.floor(rnd()*7), bh=rh*(0.55+rnd()*0.33);
-        o += R(bx,by-5-bh,bw,bh,cols[Math.floor(rnd()*cols.length)],1.5);
-        bx += bw+1.5;
-      }
-      o += R(x+8,by-5,w-16,5,'#b98550',2);
-    }
-  }
-  o += R(70,302,500,14,'#fff',7)+R(90,316,8,52,'#c7c7cc')+R(542,316,8,52,'#c7c7cc');
-  for(let k=0;k<4;k++){
-    const cx=130+k*127;
-    o += R(cx-26,330,52,24,'#5e5ce6',12,'opacity=".8"');
-    o += R(cx-42,236,84,54,'#1c1c1e',7)+R(cx-37,241,74,44,`url(#${p}m)`,4)+R(cx-4,290,8,10,'#8e8e93')+R(cx-16,298,32,4,'#8e8e93',2);
-    o += R(cx-24,246,34,4,'#fff',2,'opacity=".8"')+R(cx-24,255,48,4,'#fff',2,'opacity=".45"')+R(cx-24,264,26,4,'#fff',2,'opacity=".45"');
-    o += R(cx-27,305,54,6,'#e5e5ea',3);
-  }
-  o += R(220,0,60,8,'#fff',4,'opacity=".9"')+R(380,0,60,8,'#fff',4,'opacity=".9"');
-  return o+'</svg>';
-}
-function sceneMesyuarat(p, alt){
-  let o = svgHead(alt)+'<defs>'+grad(p+'w','#e6eeff','#f1e6ff')+grad(p+'f','#d3dbed','#aebad8',0,1)+screenGrad(p+'s')+grad(p+'sky','#9ad0ff','#ffd1b0',0,1)+grad(p+'t','#f7efe4','#e2cfb8',0,1)+'</defs>';
-  o += R(0,0,640,250,`url(#${p}w)`)+R(0,250,640,150,`url(#${p}f)`)+R(0,246,640,6,'#fff',0,'opacity=".6"');
-  o += R(40,38,130,114,'#fff',10)+R(48,46,114,98,`url(#${p}sky)`,6)+R(103,46,4,98,'#fff')+R(48,93,114,4,'#fff');
-  o += '<ellipse cx="362" cy="170" rx="150" ry="14" fill="#bf5af2" opacity=".18"/>';
-  o += R(262,36,200,118,'#1c1c1e',9)+R(268,42,188,106,`url(#${p}s)`,5);
-  o += '<circle cx="320" cy="96" r="22" fill="none" stroke="#fff" stroke-width="7" opacity=".85"/>'+R(356,82,70,9,'#fff',4,'opacity=".9"')+R(356,100,50,7,'#fff',3,'opacity=".55"');
-  o += R(298,160,128,8,'#d1d1d6',4);
-  for(let i=0;i<5;i++) o += R(150+i*75,196,52,28,'#5e5ce6',13,'opacity=".85"');
-  o += R(118,222,404,106,`url(#${p}t)`,48)+R(136,232,368,44,'#fff',34,'opacity=".28"');
-  o += R(200,262,36,26,'#fff',3)+R(262,266,36,26,'#fff',3,'opacity=".9"')+R(400,258,40,28,'#fff',3);
-  o += '<circle cx="338" cy="278" r="9" fill="#ff9f0a"/><circle cx="470" cy="280" r="7" fill="#30d158"/>';
-  for(let j=0;j<5;j++) o += R(150+j*75,322,52,28,'#5e5ce6',13);
-  o += R(80,252,30,44,'#5e5ce6',14)+R(530,252,30,44,'#5e5ce6',14);
-  return o+'</svg>';
-}
-
-let artSeq = 0;
+/* ================= GAMBAR BILIK (FAIL DIMUAT NAIK BERSAMA HTML) =================
+   Letakkan fail dalam folder yang sama dengan index.html:
+     makmal.jpeg     -> Makmal Komputer
+     pusat.jpeg      -> Pusat Sumber
+     mesyuarat.jpeg  -> Bilik Mesyuarat
+   (Sambungan .jpg / .png / .webp turut dikesan jika .jpeg tiada.) */
+const ROOM_IMG_EXT = ['jpeg', 'jpg', 'png', 'webp'];
 function roomArt(roomId, alt = '') {
-  const p = `${roomId}_${++artSeq}_`;
-  const markup = roomId === 'makmal'
-    ? sceneMakmal(p, alt)
-    : (roomId === 'pusat' ? scenePusat(p, alt) : sceneMesyuarat(p, alt));
-  const holder = document.createElement('div');
-  holder.innerHTML = markup;
-  return holder.firstElementChild;
+  const img = new Image();
+  img.alt = alt || '';
+  img.decoding = 'async';
+  let i = 0;
+  img.onerror = () => {
+    i++;
+    if (i < ROOM_IMG_EXT.length) { img.src = `${roomId}.${ROOM_IMG_EXT[i]}`; return; }
+    // Semua sambungan gagal: papar ruang ganti ringkas dengan ikon bilik
+    img.onerror = null;
+    const ph = h('div', { class:'art-ph', role:'img', 'aria-label': alt || 'Gambar bilik' }, ic(roomIconName(roomId), 44));
+    if (img.parentNode) img.replaceWith(ph);
+  };
+  img.src = `${roomId}.${ROOM_IMG_EXT[0]}`;
+  return img;
 }
 
 /* ================= 4. STATE & DATA LAYER (SUPABASE AUTH + RLS SELAMAT) ================= */
@@ -1745,7 +1673,6 @@ const S = {
   sbChannel: null,
   realtimeReady: false,
   projectRef: '',
-  themeMode: 'auto',
   theme: 'dark',
   isAdmin: false,
   adminEmail: '',
@@ -1767,14 +1694,13 @@ const S = {
   adminConfig: { webhookUrl: '', notifyOnDecision: false },
   ui: {
     heroSlide: 0,
-    todayFilter: 'all',
     schedDate: '',
     schedCalOpen: false,
     schedCalMonth: '',
     checkQuery: '',
-    checkDate: '',
     checkLastQuery: '',
-    checkLastDate: '',
+    checkCalOpen: false,
+    checkCalMonth: '',
     checkResults: [],
     checkStatusFilter: 'all',
     checkSearched: false,
@@ -2158,11 +2084,11 @@ async function dbCreateBooking(payload) {
   return rec;
 }
 
-async function dbCheckBookings(query, dateStr) {
+async function dbCheckBookings(query) {
   if (!S.sb) throw new Error('Sambungan pangkalan data tidak tersedia.');
   const { data, error } = await S.sb.rpc('bf_check_bookings', {
     p_query: query,
-    p_date: dateStr || null
+    p_date: null
   });
   if (error) throw new Error(error.message || 'Gagal menyemak status tempahan.');
   return (data || []).map(mapPublicBooking);
@@ -2454,7 +2380,6 @@ function buildTeacherNotifLinks(b, forcedStatus = null, forcedNote = null) {
   const lines = [
     `Salam ${b.name},`,
     `Status tempahan bilik khas BookDulu SK Dato Sharif Hamid anda:`,
-    `• Kod Rujukan: #${b.ref}`,
     `• Bilik: ${rName}`,
     `• Tarikh: ${dLong(b.date)}`,
     `• Masa: ${fm(b.start)} – ${fm(b.end)}`,
@@ -2467,7 +2392,7 @@ function buildTeacherNotifLinks(b, forcedStatus = null, forcedNote = null) {
   return {
     waUrl: waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}` : '',
     mailUrl: b.contactType === 'email' && b.contactValue
-      ? `mailto:${encodeURIComponent(b.contactValue)}?subject=${encodeURIComponent(`[BookDulu #${b.ref}] Status Tempahan: ${stWord}`)}&body=${encodeURIComponent(msg)}`
+      ? `mailto:${encodeURIComponent(b.contactValue)}?subject=${encodeURIComponent(`[BookDulu] Status Tempahan: ${stWord}`)}&body=${encodeURIComponent(msg)}`
       : ''
   };
 }
@@ -2593,23 +2518,13 @@ function renderChrome() {
 
   const tools = $('#tools'); tools.replaceChildren();
 
-  const themeLbl = S.themeMode === 'auto'
-    ? `Tema: Auto (${S.theme === 'dark' ? 'Malam' : 'Siang'})`
-    : (S.themeMode === 'light' ? 'Tema: Siang' : 'Tema: Malam');
+  const themeLbl = S.theme === 'dark' ? 'Mod Malam' : 'Mod Siang';
   tools.append(h('button', {
     type:'button', class:'icon-btn theme-btn',
     'aria-label': themeLbl,
     title: themeLbl + ' — Ketik untuk tukar',
-    onClick: () => {
-      const autoT = getAutoThemeByTime();
-      const oppT = autoT === 'dark' ? 'light' : 'dark';
-      const nextMode = S.themeMode === 'auto' ? oppT : (S.themeMode === oppT ? autoT : 'auto');
-      setThemeMode(nextMode, true);
-    }
-  },
-    ic(S.theme === 'dark' ? 'moon' : 'sun', 18),
-    S.themeMode === 'auto' ? h('span', { class:'auto-tag', 'aria-hidden':'true' }, 'A') : null
-  ));
+    onClick: () => setTheme(S.theme === 'dark' ? 'light' : 'dark', true)
+  }, ic(S.theme === 'dark' ? 'moon' : 'sun', 18)));
 
   if (S.isAdmin) {
     tools.append(
@@ -2662,6 +2577,7 @@ function go(v) {
   S.view = v; S.animUntil = Date.now() + 900;
   S.ui.rejecting = null; S.ui.confirmId = null; S.ui.deleteId = null; S.ui.bulkClearConfirm = false;
   S.ui.schedCalOpen = false;
+  S.ui.checkCalOpen = false;
   S.ui.cancelId = null;
   if (v === 'check') {
     S.ui.checkSearched = false;
@@ -2989,8 +2905,11 @@ function viewToday() {
     ensureDateInLoadedRange(S.ui.schedDate);
   };
 
-  root.append(riseEl(h('div', { class:'page-h' },
-    h('div', null, h('h2', null, 'Jadual'), h('p', null, subTxt)),
+  root.append(riseEl(h('div', { class:'page-h page-h--sched' },
+    h('div', null, h('h2', null, 'Jadual'), h('p', null, subTxt))
+  ), 0));
+
+  root.append(riseEl(h('div', { class:'sched-date-row' },
     h('div', { class:'sched-date-wrap', id:'schedDateWrap', onClick:e => e.stopPropagation() },
       h('div', { class:'sched-date-bar', role:'group', 'aria-label':'Navigasi tarikh jadual' },
         h('button', { type:'button', class:'icon-btn', 'aria-label':'Hari sebelumnya', title:'Hari sebelumnya', onClick:e => shiftSchedDate(-1, e) }, ic('left', 17)),
@@ -3106,54 +3025,6 @@ function viewToday() {
       h('span', null, h('i', { class:'hol' }), 'Cuti'))
   ), 2));
 
-  // Penapis & Senarai Kronologi
-  const f = S.ui.todayFilter;
-  root.append(h('div', { style:{ display:'flex', justifyContent:'space-between', alignItems:'center', flexWrap:'wrap', gap:'12px', marginBottom:'14px' } },
-    h('h3', { style:{ margin:0, fontSize:'1.06rem' } }, 'Senarai Sesi'),
-    h('div', { class:'seg', role:'group', 'aria-label':'Tapis bilik' },
-      [['all','Semua'], ['makmal','Makmal Komputer'], ['pusat','Pusat Sumber'], ['mesyuarat','Bilik Mesyuarat']].map(([val, lbl]) =>
-        h('button', { type:'button', 'aria-pressed':String(f === val), onClick:() => { S.ui.todayFilter = val; renderAll(); } }, lbl)))
-  ));
-
-  const targetRooms = f === 'all' ? ROOMS : ROOMS.filter(r => r.id === f);
-  const events = [];
-  targetRooms.forEach(r => {
-    const hol = getHolidayOn(r.id, t);
-    if (hol) {
-      events.push({ kind:'hol', room:r.name, start:DAY_START, end:DAY_END, title:'Cuti / Ditutup', sub:hol.title });
-      return;
-    }
-    getBlocksOn(r.id, t).forEach(b => events.push({ kind:'block', room:r.name, start:b.start, end:b.end, title:'Disekat Admin', sub:b.reason || 'Sekatan masa' }));
-    getApprovedBookingsOn(r.id, t).forEach(b => events.push({ kind:'approved', room:r.name, start:b.start, end:b.end, title:b.name, unit:b.unit, sub:b.purpose, done:isPastBooking(b) }));
-    getPendingBookingsOn(r.id, t).forEach(b => events.push({ kind:'pending', room:r.name, start:b.start, end:b.end, title:b.name, unit:b.unit, sub:b.purpose }));
-  });
-  events.sort((a, b) => a.start - b.start || a.room.localeCompare(b.room));
-
-  if (!events.length) {
-    root.append(riseEl(h('div', { class:'empty' },
-      h('div', { class:'orb' }, ic('calendar', 28)),
-      h('h3', null, 'Tiada sesi'),
-      h('p', null, holAll ? `Cuti: ${holAll.title}` : (wk ? 'Hujung minggu.' : 'Semua slot masih kosong.')),
-      (!holAll && !wk && !beyondLimit) ? h('button', { type:'button', class:'btn primary', onClick:() => openBookingSheet(f === 'all' ? 'makmal' : f, t) }, ic('calendar', 16), 'Tempah') : null
-    ), 3));
-  } else {
-    root.append(h('div', { class:'list' }, events.map((ev, idx) => {
-      const stCls = ev.kind === 'hol' ? 'hol' : (ev.kind === 'block' ? 'block' : (ev.kind === 'pending' ? 'pending' : (ev.done ? 'done' : 'approved')));
-      const stTxt = ev.kind === 'hol' ? 'Cuti' : (ev.kind === 'block' ? 'Dikosongkan' : (ev.kind === 'pending' ? 'Menunggu' : (ev.done ? 'Selesai' : 'Diluluskan')));
-      const dObj = parseD(t);
-      return riseEl(h('article', { class:'item' },
-        h('div', { class:'dbox' }, h('b', null, String(dObj.getDate())), h('span', null, MON[dObj.getMonth()])),
-        h('div', { class:'imain' },
-          h('div', { class:'itop' },
-            h('strong', null, ev.room),
-            h('span', { class:'tm' }, `${fm(ev.start)} – ${fm(ev.end)}`),
-            h('span', { class:`pill ${stCls}` }, stTxt)),
-          h('div', { class:'isub' }, h('strong', null, ev.title), ev.unit ? ` · ${ev.unit}` : '', ev.sub ? ` — ${ev.sub}` : '')
-        )
-      ), 3 + Math.min(idx, 6));
-    })));
-  }
-
   return root;
 }
 
@@ -3176,40 +3047,36 @@ function relativeDateBadge(b) {
   return { text:'Tarikh lepas', live:false };
 }
 
-async function runCheckSearch(rawQuery, rawDate) {
+async function runCheckSearch(rawQuery) {
   if (S.ui.checkLoading) return;
   const q = String(rawQuery || '').trim();
-  const d = String(rawDate || '').trim();
-  const isRef = /^#?bf-\d+$/i.test(q);
 
   if (!q) {
-    S.ui.checkErr = 'Masukkan Telefon, Emel atau #BF-xxx.';
+    S.ui.checkErr = 'Masukkan Telefon atau Emel.';
     S.ui.checkSearched = false;
     renderAll();
     return;
   }
-  if (!isRef && normContactKey(q).length < 5) {
-    S.ui.checkErr = 'Masukkan Telefon, Emel atau #BF-xxx yang sah.';
+  if (normContactKey(q).length < 5) {
+    S.ui.checkErr = 'Masukkan Telefon atau Emel yang sah.';
     S.ui.checkSearched = false;
     renderAll();
     return;
   }
 
   S.ui.checkQuery = q;
-  S.ui.checkDate = d;
   S.ui.checkErr = '';
   S.ui.checkLoading = true;
   S.ui.cancelId = null;
   renderAll();
 
   try {
-    const rows = await dbCheckBookings(q, d);
+    const rows = await dbCheckBookings(q);
     S.ui.checkResults = rows;
     S.ui.checkLastQuery = q;
-    S.ui.checkLastDate = d;
     S.ui.checkStatusFilter = 'all';
     S.ui.checkSearched = true;
-    if (!isRef) rememberMyContact(q);
+    rememberMyContact(q);
   } catch (e) {
     S.ui.checkErr = e.message || 'Gagal menyemak status tempahan.';
     S.ui.checkSearched = false;
@@ -3217,6 +3084,61 @@ async function runCheckSearch(rawQuery, rawDate) {
     S.ui.checkLoading = false;
     renderAll();
   }
+}
+
+/* Paparan kalendar sahaja (tanpa pilihan tarikh) untuk tab Semakan */
+function renderCheckCalendarPopover() {
+  const ts = todayStr();
+  if (!S.ui.checkCalMonth) S.ui.checkCalMonth = ts.slice(0, 7);
+  const [yy, mm] = S.ui.checkCalMonth.split('-').map(Number);
+  const firstOfMonth = new Date(yy, mm - 1, 1);
+  const startOffset = (firstOfMonth.getDay() + 6) % 7;
+  const gridStart = addDays(firstOfMonth, -startOffset);
+  const daysInMonth = new Date(yy, mm, 0).getDate();
+  const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+
+  const shiftMonth = (delta, e) => {
+    if (e) e.stopPropagation();
+    const d = new Date(yy, mm - 1 + delta, 1);
+    S.ui.checkCalMonth = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+    renderAll();
+  };
+
+  const days = [];
+  for (let i = 0; i < totalCells; i++) {
+    const d = addDays(gridStart, i);
+    const ds = ymd(d);
+    const hol = getAnyHolidayOn(ds);
+    const cls = [
+      'cal-pop-day', 'is-static',
+      d.getMonth() !== (mm - 1) ? 'is-other' : '',
+      ds === ts ? 'is-today' : '',
+      hol ? 'is-hol' : ''
+    ].filter(Boolean).join(' ');
+    days.push(h('div', { class:cls, title: hol ? `${dLong(ds)} (${hol.title})` : dLong(ds) }, String(d.getDate())));
+  }
+
+  return h('div', { class:'cal-pop cal-pop--check', role:'dialog', 'aria-label':'Kalendar', onClick:e => e.stopPropagation() },
+    h('div', { class:'cal-pop-head' },
+      h('span', { class:'cal-pop-title' }, `${MON_FULL[mm - 1]} ${yy}`),
+      h('div', { class:'cal-pop-nav' },
+        h('button', { type:'button', class:'icon-btn', 'aria-label':'Bulan sebelumnya', onClick:e => shiftMonth(-1, e) }, ic('left', 16)),
+        h('button', { type:'button', class:'icon-btn', 'aria-label':'Bulan seterusnya', onClick:e => shiftMonth(1, e) }, ic('right', 16))
+      )
+    ),
+    h('div', { class:'cal-pop-dow' }, DOW.map(x => h('span', null, x))),
+    h('div', { class:'cal-pop-grid' }, days),
+    h('div', { class:'cal-pop-foot' },
+      h('button', {
+        type:'button', class:'btn ghost sm', style:{ minHeight:'36px', padding:'5px 14px', fontSize:'.8rem' },
+        onClick: (e) => { e.stopPropagation(); S.ui.checkCalMonth = todayStr().slice(0, 7); renderAll(); }
+      }, 'Hari Ini'),
+      h('button', {
+        type:'button', class:'btn ghost sm', style:{ minHeight:'36px', padding:'5px 14px', fontSize:'.8rem' },
+        onClick: (e) => { e.stopPropagation(); S.ui.checkCalOpen = false; renderAll(); }
+      }, 'Tutup')
+    )
+  );
 }
 
 function viewCheck() {
@@ -3227,7 +3149,7 @@ function viewCheck() {
 
   root.append(riseEl(h('div', { class:'check-hero' },
     h('h2', null, 'Semakan'),
-    h('p', null, 'Semak status tempahan dengan Telefon, Emel atau #BF-xxx.')
+    h('p', null, 'Semak status tempahan dengan Telefon atau Emel.')
   ), 0));
 
   const clearBtn = h('button', {
@@ -3244,7 +3166,7 @@ function viewCheck() {
 
   const contactIn = h('input', {
     class:'check-spot-inp', type:'text', maxlength:'80',
-    placeholder:'Telefon, Emel atau #BF-xxx',
+    placeholder:'Telefon atau Emel',
     value: S.ui.checkQuery || '',
     onInput() {
       S.ui.checkQuery = this.value;
@@ -3253,15 +3175,17 @@ function viewCheck() {
     }
   });
 
-  const dateToggleBtn = h('button', {
+  const calToggleBtn = h('button', {
     type:'button',
-    class:`check-spot-btn${(S.ui.checkDateOpen || S.ui.checkDate) ? ' is-on' : ''}`,
-    title:'Tapis ikut tarikh (pilihan)',
-    'aria-label':'Tapis tarikh',
-    'aria-expanded': String(!!(S.ui.checkDateOpen || S.ui.checkDate)),
-    onClick() {
-      S.ui.checkDateOpen = !S.ui.checkDateOpen;
-      if (!S.ui.checkDateOpen) S.ui.checkDate = '';
+    class:`check-spot-btn${S.ui.checkCalOpen ? ' is-on' : ''}`,
+    title:'Kalendar',
+    'aria-label':'Buka kalendar',
+    'aria-expanded': String(!!S.ui.checkCalOpen),
+    'aria-haspopup':'dialog',
+    onClick(e) {
+      e.stopPropagation();
+      S.ui.checkCalOpen = !S.ui.checkCalOpen;
+      if (S.ui.checkCalOpen) S.ui.checkCalMonth = todayStr().slice(0, 7);
       renderAll();
     }
   }, ic('calendar', 16));
@@ -3271,51 +3195,37 @@ function viewCheck() {
       e.preventDefault();
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
       clearFocusOverlay();
-      await runCheckSearch(contactIn.value, S.ui.checkDate || '');
+      await runCheckSearch(contactIn.value);
     }
   },
-    h('div', { class:'check-spot' },
-      h('span', { class:'check-spot-ic' }, ic('search', 17)),
-      contactIn,
-      clearBtn,
-      dateToggleBtn,
-      h('button', {
-        type:'submit', class:'btn primary check-spot-submit',
-        disabled: S.ui.checkLoading ? true : null
-      },
-        S.ui.checkLoading ? h('span', { class:'spin' }) : null,
-        S.ui.checkLoading ? 'Semak...' : 'Semak')
-    ),
-    (S.ui.checkDateOpen || S.ui.checkDate) ? h('div', { class:'check-date-row' },
-      h('label', { for:'chkDateIn' }, 'Tapis tarikh (pilihan)'),
-      h('input', {
-        id:'chkDateIn', class:'inp', type:'date',
-        value: S.ui.checkDate || '',
-        onChange() { S.ui.checkDate = this.value; S.ui.checkErr = ''; }
-      }),
-      S.ui.checkDate ? h('button', {
-        type:'button', class:'check-reset-btn',
-        onClick: () => { S.ui.checkDate = ''; renderAll(); }
-      }, 'Buang') : null
-    ) : null
+    h('div', { class:'check-cal-wrap', id:'checkCalWrap' },
+      h('div', { class:'check-spot' },
+        h('span', { class:'check-spot-ic' }, ic('search', 17)),
+        contactIn,
+        clearBtn,
+        calToggleBtn,
+        h('button', {
+          type:'submit', class:'btn primary check-spot-submit',
+          disabled: S.ui.checkLoading ? true : null
+        },
+          S.ui.checkLoading ? h('span', { class:'spin' }) : null,
+          S.ui.checkLoading ? 'Semak...' : 'Semak')
+      ),
+      S.ui.checkCalOpen ? renderCheckCalendarPopover() : null
+    )
   );
 
   root.append(riseEl(form, 1));
 
   // Cip carian pantas (1 ketikan)
   const savedContact = getMyContact();
-  const savedRefs = getMyRefs().slice(0, 3);
-  if (savedContact || savedRefs.length) {
+  if (savedContact) {
     root.append(riseEl(h('div', { class:'check-quick' },
       h('span', null, 'Pantas:'),
-      savedContact ? h('button', {
+      h('button', {
         type:'button', class:'check-quick-chip',
-        onClick: () => runCheckSearch(savedContact, S.ui.checkDate || '')
-      }, ic(savedContact.includes('@') ? 'mail' : 'phone', 13), savedContact) : null,
-      savedRefs.map(ref => h('button', {
-        type:'button', class:'check-quick-chip',
-        onClick: () => runCheckSearch('#' + ref, '')
-      }, '#' + ref))
+        onClick: () => runCheckSearch(savedContact)
+      }, ic(savedContact.includes('@') ? 'mail' : 'phone', 13), savedContact)
     ), 1));
   }
 
@@ -3335,9 +3245,7 @@ function viewCheck() {
     S.ui.checkSearched = false;
     S.ui.checkQuery = '';
     S.ui.checkLastQuery = '';
-    S.ui.checkDate = '';
-    S.ui.checkLastDate = '';
-    S.ui.checkDateOpen = false;
+    S.ui.checkCalOpen = false;
     S.ui.checkResults = [];
     S.ui.checkStatusFilter = 'all';
     S.ui.checkErr = '';
@@ -3361,7 +3269,6 @@ function viewCheck() {
       ) : h('span', { class:'check-meta-count' }, `${allResults.length} rekod ditemui`)
     ),
     h('div', { class:'check-meta-right' },
-      S.ui.checkLastDate ? h('span', { class:'chip' }, ic('calendar', 13), dShort(S.ui.checkLastDate)) : null,
       h('button', { type:'button', class:'check-reset-btn', onClick: resetSearch }, 'Set semula')
     )
   ), 1));
@@ -3406,7 +3313,7 @@ function viewCheck() {
     if (isCancellingThis) {
       const needContactVerify = b.matchedBy !== 'contact';
       cancelSection = h('div', { class:'cancel-box' },
-        h('p', null, `Batal #${b.ref}? Slot akan dibuka semula.`),
+        h('p', null, 'Batal tempahan ini? Slot akan dibuka semula.'),
         needContactVerify ? h('input', {
           class:'inp', type:'text', maxlength:'80',
           placeholder:'Masukkan Telefon / Emel berdaftar',
@@ -3429,8 +3336,8 @@ function viewCheck() {
                 await dbCancelOwnBooking(b.id, b.ref, verifyContact);
                 S.ui.cancelId = null;
                 S.ui.cancelContactInput = '';
-                toast(`#${b.ref} dibatalkan.`);
-                await runCheckSearch(S.ui.checkLastQuery, S.ui.checkLastDate);
+                toast('Tempahan dibatalkan.');
+                await runCheckSearch(S.ui.checkLastQuery);
               } catch (err) {
                 toast(err.message || 'Gagal membatalkan tempahan.', 'bad');
               } finally {
@@ -3449,14 +3356,7 @@ function viewCheck() {
     return riseEl(h('article', { class:`res-pass ${tone}` },
       h('div', { class:'rp-top' },
         h('div', { class:'rp-title-row' },
-          h('h3', { class:'rp-room' }, r ? r.name : b.room),
-          h('button', {
-            type:'button', class:'ref-chip', title:'Salin kod rujukan',
-            onClick: async () => {
-              const ok = await copyText('#' + b.ref);
-              toast(ok ? `#${b.ref} disalin.` : `#${b.ref}`);
-            }
-          }, `#${b.ref}`, ic('copy', 11))
+          h('h3', { class:'rp-room' }, r ? r.name : b.room)
         ),
         h('span', { class:'rp-status' }, stLabel)
       ),
@@ -3505,7 +3405,7 @@ function timeOpts(from, to, sel) {
   return a;
 }
 
-function adminBookingCard(b, queuePos) {
+function adminBookingCard(b, queuePos, rec = false) {
   const d = parseD(b.date), r = ROOM_BY[b.room];
   const expired = isExpiredPending(b);
   const st = expired ? 'expired' : ((b.status === 'approved' && isPastBooking(b)) ? 'done' : b.status);
@@ -3516,17 +3416,24 @@ function adminBookingCard(b, queuePos) {
     ? h('a', { href:`tel:${String(b.contactValue).replace(/[\s-]/g, '')}` }, ic('phone', 13), ' ', b.contactValue)
     : h('a', { href:`mailto:${b.contactValue}` }, ic('mail', 13), ' ', b.contactValue);
 
+  /* Baris atas ringkas: [giliran] tarikh · bilik · masa · status · rujukan */
   const top = h('div', { class:'itop' },
     (queuePos != null && !expired) ? h('span', { class:'qbadge' }, `#${queuePos + 1}`) : null,
-    h('span', { class:'refcode' }, `#${b.ref}`),
+    h('span', { class:'idate' }, `${d.getDate()} ${MON[d.getMonth()]}`),
     h('strong', null, r ? r.name : b.room),
-    h('span', { class:'tm' }, `${fm(b.start)} – ${fm(b.end)}`),
-    h('span', { class:`pill ${st}` }, STATUS_TXT[st]));
+    h('span', { class:'tm' }, `${fm(b.start)}–${fm(b.end)}`),
+    h('span', { class:`pill ${st}` }, STATUS_TXT[st]),
+    h('span', { class:'refcode', title:`Dihantar ${fmtExactTime(b.createdAt)}` }, `#${b.ref}`));
 
+  /* Data guru: satu blok padat — nama · unit — tujuan, kemudian hubungan */
+  const teacherTxt = `${b.name}${b.unit ? ' · ' + b.unit : ''}${b.purpose ? ' — ' + b.purpose : ''}`;
   const main = h('div', { class:'imain' },
     top,
-    h('div', { class:'isub' }, h('strong', null, b.name), b.unit ? ` · ${b.unit}` : '', ' — ', b.purpose),
-    h('div', { class:'imeta' }, contactLink, h('span', { class:'tabular' }, fmtExactTime(b.createdAt))),
+    h('div', { class:'isub', title:teacherTxt },
+      h('strong', null, b.name),
+      b.unit ? h('span', { class:'iunit' }, ` · ${b.unit}`) : null,
+      b.purpose ? h('span', { class:'ipur' }, ` — ${b.purpose}`) : null),
+    h('div', { class:'imeta' }, contactLink),
     expired ? h('div', { class:'inote', style:{ background:'var(--fill)', color:'var(--fg-2)' } }, 'Tarikh sudah lepas (Luput).') : null,
     (b.status === 'rejected' || b.status === 'cancelled') && b.note ? h('div', { class:'inote' }, `Catatan: ${b.note}`) : null);
 
@@ -3563,18 +3470,16 @@ function adminBookingCard(b, queuePos) {
     }
     // Butang notifikasi pantas WhatsApp / Emel ke guru
     if (notifLinks.waUrl) {
-      act.append(h('a', { href:notifLinks.waUrl, target:'_blank', rel:'noopener noreferrer', class:'btn wa sm', title:'Hantar notifikasi WhatsApp kepada guru' }, ic('send', 14), 'WhatsApp'));
+      act.append(h('a', { href:notifLinks.waUrl, target:'_blank', rel:'noopener noreferrer', class:'btn wa sm', title:'Hantar notifikasi WhatsApp kepada guru', 'aria-label':'WhatsApp' }, ic('send', 14), h('span', { class:'lbl' }, 'WhatsApp')));
     } else if (notifLinks.mailUrl) {
-      act.append(h('a', { href:notifLinks.mailUrl, class:'btn ghost sm', title:'Hantar notifikasi Emel kepada guru' }, ic('mail', 14), 'Emel'));
+      act.append(h('a', { href:notifLinks.mailUrl, class:'btn ghost sm', title:'Hantar notifikasi Emel kepada guru', 'aria-label':'Emel' }, ic('mail', 14), h('span', { class:'lbl' }, 'Emel')));
     }
     act.append(h('button', {
-      type:'button', class:'btn bad sm', disabled:busy, title:'Padam tempahan ini',
+      type:'button', class:'btn bad sm', disabled:busy, title:'Padam tempahan ini', 'aria-label':'Padam',
       onClick:() => { S.ui.deleteId = b.id; S.ui.rejecting = null; S.ui.confirmId = null; renderAll(); }
-    }, ic('trash', 14), 'Padam'));
+    }, ic('trash', 14), h('span', { class:'lbl' }, 'Padam')));
   }
-  return h('article', { class:'item' },
-    h('div', { class:'dbox' }, h('b', null, String(d.getDate())), h('span', null, MON[d.getMonth()])),
-    main, act);
+  return h('article', { class:`item item--sm${rec ? ' item--rec' : ''}` }, main, act);
 }
 
 async function handleAdminDecide(b, status, note) {
@@ -3603,7 +3508,6 @@ async function handleAdminDelete(b) {
   S.ui.busy[b.id] = true; renderAll();
   try {
     await dbDeleteBooking(b.id);
-    removeMyRef(b.id, b.ref);
     S.ui.deleteId = null;
     toast(`#${b.ref} dipadam.`);
   } catch (e) {
@@ -3752,9 +3656,9 @@ function viewAdmin() {
     } else if (!S.adminAllRows.length) {
       root.append(h('div', { class:'empty' }, h('div', { class:'orb' }, ic('calendar', 30)), h('h3', null, 'Tiada rekod'), h('p', null, 'Tiada padanan.')));
     } else {
-      root.append(h('div', { class:'list' }, S.adminAllRows.map(b => {
+      root.append(h('div', { class:'list list--tight' }, S.adminAllRows.map(b => {
         const qIdx = activeQueue.findIndex(q => q.id === b.id);
-        return adminBookingCard(b, qIdx >= 0 ? qIdx : null);
+        return adminBookingCard(b, qIdx >= 0 ? qIdx : null, true);
       })));
 
       root.append(h('div', { class:'pager' },
@@ -4519,7 +4423,7 @@ function renderSheetFoot() {
     const rec = Sh.done;
     foot.append(
       h('div', { class:'sum' },
-        h('b', null, `${Sh.room ? Sh.room.name : ''} · #${rec.ref}`),
+        h('b', null, `${Sh.room ? Sh.room.name : ''}${S.isAdmin ? ' · #' + rec.ref : ''}`),
         h('span', null, `${dShort(rec.date)} · ${fm(rec.start)}–${fm(rec.end)}`)),
       h('div', { style:{ display:'flex', gap:'10px', flexWrap:'wrap' } },
         h('button', {
@@ -4527,11 +4431,10 @@ function renderSheetFoot() {
           onClick: () => {
             // Bug 4: Tetapkan carian SELEPAS go('check') supaya tidak dikosongkan semula!
             closeDialog($('#sheet'));
-            const q = rec.contactValue || ('#' + rec.ref);
+            const q = rec.contactValue;
             go('check');
             S.ui.checkQuery = q;
-            S.ui.checkDate = '';
-            runCheckSearch(q, '');
+            runCheckSearch(q);
           }
         }, ic('search', 16), 'Semak Status'),
         h('button', { type:'button', class:'btn primary', onClick:() => closeDialog($('#sheet')) }, 'Selesai'))
@@ -4617,7 +4520,6 @@ async function submitBooking() {
       status: S.isAdmin ? 'approved' : 'pending'
     });
 
-    rememberMyRef(rec.ref);
     Sh.done = rec;
     Sh.submitting = false;
 
@@ -4629,16 +4531,16 @@ async function submitBooking() {
         h('h3', null, rec.status === 'approved' ? 'Disahkan!' : 'Dihantar!'),
         h('p', null, rec.status === 'approved'
           ? 'Slot anda telah disahkan dalam jadual.'
-          : 'Slot dikunci sementara pengesahan Admin. Simpan kod rujukan di bawah.'),
+          : 'Slot dikunci sementara pengesahan Admin. Semak status guna Telefon atau Emel anda.'),
         h('div', { class:'recap-box' },
-          // Papar kod rujukan (#BF-xxx) kepada guru dengan salin satu ketikan
-          h('button', {
+          // Kod rujukan (#BF-xxx) hanya dipaparkan kepada Admin
+          S.isAdmin ? h('button', {
             type:'button', class:'recap-code', title:'Ketik untuk salin kod rujukan',
             onClick: async () => {
               const ok = await copyText('#' + rec.ref);
               toast(ok ? `#${rec.ref} disalin.` : `#${rec.ref}`);
             }
-          }, `#${rec.ref}`, ic('copy', 16)),
+          }, `#${rec.ref}`, ic('copy', 16)) : null,
           h('strong', null, `${Sh.room.name} · ${dLong(rec.date)}`),
           h('span', { class:'tabular', style:{ color:'var(--fg-2)', fontWeight:'700' } }, `${fm(rec.start)} – ${fm(rec.end)} (${dur(rec.end - rec.start)})`),
           adminWaUrl ? h('a', {
@@ -4651,7 +4553,7 @@ async function submitBooking() {
 
     renderSheetFoot();
     renderAll();
-    toast(rec.status === 'approved' ? `#${rec.ref} disahkan.` : `#${rec.ref} dihantar.`);
+    toast(rec.status === 'approved' ? 'Tempahan disahkan.' : 'Tempahan dihantar.');
   } catch (e) {
     // Bug 2: Papar ralat jelas, JANGAN sekali-kali palsukan kejayaan!
     Sh.submitting = false;
@@ -4695,46 +4597,25 @@ function scheduleCloudPoll() {
   }, intervalMs);
 }
 
-function getAutoThemeByTime() {
+/* ================= TEMA SIANG / MALAM ================= */
+/* Semasa dibuka: ikut masa (07:00-18:59 siang, selain itu malam). Selepas dibuka: tukar bebas dengan butang. */
+function getThemeByTime() {
   const hr = new Date().getHours();
   return (hr >= 7 && hr < 19) ? 'light' : 'dark';
 }
-function applyResolvedTheme() {
-  const resolved = S.themeMode === 'auto' ? getAutoThemeByTime() : S.themeMode;
-  const changed = S.theme !== resolved;
-  S.theme = resolved;
-  document.documentElement.setAttribute('data-theme', resolved);
+function setTheme(theme, byUser = false) {
+  S.theme = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', S.theme);
   const mt = $('#metaThemeColor');
-if (mt) mt.setAttribute('content', resolved === 'dark' ? '#141215' : '#faf6f0');
-  return changed;
-}
-function setThemeMode(mode, notify = false) {
-  S.themeMode = (mode === 'light' || mode === 'dark') ? mode : 'auto';
-  try { localStorage.setItem(LS.theme, S.themeMode); } catch (e) {}
-  applyResolvedTheme();
-  renderChrome();
-  if (notify) {
-    const msg = S.themeMode === 'auto'
-      ? `Tema: Auto (${S.theme === 'dark' ? 'Malam' : 'Siang'})`
-      : (S.themeMode === 'light' ? 'Tema: Siang' : 'Tema: Malam');
-    toast(msg);
+  if (mt) mt.setAttribute('content', S.theme === 'dark' ? '#141215' : '#faf6f0');
+  if (byUser) {
+    renderChrome();
+    toast(S.theme === 'dark' ? 'Mod Malam' : 'Mod Siang');
   }
-}
-let themeAutoTimer = null;
-function startAutoThemeClock() {
-  if (themeAutoTimer) clearInterval(themeAutoTimer);
-  themeAutoTimer = setInterval(() => {
-    if (S.themeMode === 'auto' && applyResolvedTheme()) renderChrome();
-  }, 60000);
 }
 
 async function boot() {
-  try {
-    const saved = localStorage.getItem(LS.theme);
-    S.themeMode = (saved === 'light' || saved === 'dark' || saved === 'auto') ? saved : 'auto';
-  } catch (e) { S.themeMode = 'auto'; }
-  applyResolvedTheme();
-  startAutoThemeClock();
+  setTheme(getThemeByTime());
 
   const { cfg } = getActiveSupabaseConfig();
   if (!cfg) {
@@ -4869,6 +4750,14 @@ document.addEventListener('focusout', e => {
 });
 
 document.addEventListener('click', e => {
+  if (S.ui.checkCalOpen) {
+    if (!e.target || !e.target.isConnected) return;
+    const cw = $('#checkCalWrap');
+    if (cw && !cw.contains(e.target)) {
+      S.ui.checkCalOpen = false;
+      renderAll();
+    }
+  }
   if (S.ui.schedCalOpen) {
     if (!e.target || !e.target.isConnected) return;
     const wrap = $('#schedDateWrap');
@@ -4879,8 +4768,9 @@ document.addEventListener('click', e => {
   }
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && S.ui.schedCalOpen) {
+  if (e.key === 'Escape' && (S.ui.schedCalOpen || S.ui.checkCalOpen)) {
     S.ui.schedCalOpen = false;
+    S.ui.checkCalOpen = false;
     renderAll();
   }
 });
@@ -4889,7 +4779,6 @@ window.addEventListener('resize', placeInd);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInd);
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) {
-    if (S.themeMode === 'auto' && applyResolvedTheme()) renderChrome();
     if (S.sb) syncFromSupabase(true, false);
   }
 });
