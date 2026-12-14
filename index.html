@@ -1280,6 +1280,22 @@ dialog.sheet.in::backdrop{opacity:1}
   #sheet .sh-hero{height:112px}
   #sheet .sh-hero .gear{display:none}
   #shFoot>div:last-child{width:100%}
+
+  /* Kad bilik: gambar lebih rendah, butang lebih besar */
+  .room .pic{aspect-ratio:16/9}
+  .rooms .rbody{gap:12px;padding:16px}
+  .rooms .rfoot .btn{min-height:50px;font-size:.95rem}
+
+  /* Borang tempahan: sasaran sentuh lebih selesa */
+  #sheet .bk-steps button{min-height:50px}
+  #sheet .day{min-height:46px}
+  #sheet .slot{min-height:50px}
+  #sheet .inp{min-height:48px}
+  #sheet .seg{display:grid;grid-template-columns:1fr 1fr}
+  #sheet .seg button{min-height:42px}
+  #shFoot .btn{min-height:50px}
+  #shFoot .btn.primary{flex:2}
+  #sheet .bk-review div{grid-template-columns:84px minmax(0,1fr)}
 }
 
 .done{grid-column:1/-1;display:grid;justify-items:center;text-align:center;gap:10px;padding:24px 12px 14px}
@@ -1606,7 +1622,10 @@ setTimeout(function(){
 },20000);
 </script>
 <script>
+<script>
 window.addEventListener('error', function(e){
+  /* "Script error." baris 0 = ralat skrip luar, abaikan */
+  if(!e.lineno && /^script error\.?$/i.test(e.message || '')){ console.warn('Ralat skrip luar diabaikan'); return; }
   if(e.message) alert('RALAT: ' + e.message + '\nBaris: ' + e.lineno + ', Lajur: ' + e.colno);
 });
 </script>
