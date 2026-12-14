@@ -3146,13 +3146,13 @@ function renderCheckCalendarPopover() {
       ds === S.ui.checkDate ? 'is-sel' : '',
       hol ? 'is-hol' : ''
     ].filter(Boolean).join(' ');
-        days.push(h('button', {
+    days.push(h('button', {
       type:'button', class:cls, title: hol ? `${dLong(ds)} (${hol.title})` : dLong(ds),
       onClick:e => {
         e.stopPropagation();
-        S.ui.schedDate = ds; S.ui.schedCalMonth = ds.slice(0, 7);
-        go('today');
-        ensureDateInLoadedRange(ds);
+        S.ui.checkDate = ds; S.ui.checkCalOpen = false; S.ui.checkStatusFilter = 'all';
+        const q = S.ui.checkQuery || getMyContact();
+        if (!S.ui.checkSearched && q) runCheckSearch(q); else renderAll();
       }
     }, String(d.getDate())));
   }
