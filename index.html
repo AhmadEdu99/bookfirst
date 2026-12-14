@@ -1268,17 +1268,43 @@ dialog.sheet.in::backdrop{opacity:1}
 .recap-code:hover{border-color:var(--blue-2);transform:scale(1.02)}
 
 /* ================= DYNAMIC ISLAND TOASTS ================= */
-.toasts{position:fixed;left:0;right:0;top:calc(14px + env(safe-area-inset-top,0px));z-index:120;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 16px}
-.toast{
-  max-width:min(440px,100%);padding:10px 17px;border-radius:999px;
-  background:rgba(15,17,24,.94);color:#fff;border:1px solid rgba(255,255,255,.15);
-  font-size:.85rem;font-weight:600;box-shadow:0 12px 36px rgba(0,0,0,.38);
-  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-  display:flex;gap:9px;align-items:center;animation:pop .38s var(--spring) both;
-  transition:opacity .32s,transform .32s;
+.toasts{
+  position:fixed;left:0;right:0;top:calc(12px + env(safe-area-inset-top,0px));z-index:200;
+  display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 14px;
 }
-.toast.bad{background:rgba(190,24,40,.96)}
-.toast.out{opacity:0;transform:translateY(-10px) scale(.95)}
+.toast{
+  pointer-events:auto;cursor:pointer;user-select:none;
+  max-width:min(360px,calc(100vw - 28px));
+  padding:7px 15px 7px 8px;border-radius:999px;
+  background:var(--sheet-bg);color:var(--fg);
+  border:1px solid var(--line-strong);
+  box-shadow:0 10px 30px rgba(0,0,0,.15),0 2px 6px rgba(0,0,0,.07),var(--inner-hi);
+  -webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:.83rem;font-weight:650;letter-spacing:-.01em;line-height:1.25;
+  animation:toastIn .42s var(--spring) both;
+  transition:opacity .26s var(--ease),transform .26s var(--ease);
+}
+:root[data-theme="dark"] .toast{
+  box-shadow:0 12px 36px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.35),var(--inner-hi);
+}
+.toast:active{transform:scale(.96)}
+.toast-ic{
+  width:26px;height:26px;flex:none;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--green-bg);color:var(--green);
+}
+.toast-txt{
+  min-width:0;overflow:hidden;text-overflow:ellipsis;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+}
+.toast.bad{border-color:color-mix(in srgb,var(--red) 34%,var(--line-strong))}
+.toast.bad .toast-ic{background:var(--red-bg);color:var(--red)}
+.toast.info .toast-ic{background:var(--brand-soft);color:var(--blue)}
+.toast.warn{border-color:color-mix(in srgb,var(--orange) 34%,var(--line-strong))}
+.toast.warn .toast-ic{background:var(--amber-bg);color:var(--amber)}
+.toast.out{opacity:0;transform:translateY(-12px) scale(.9);pointer-events:none}
+@keyframes toastIn{from{opacity:0;transform:translateY(-16px) scale(.86)}to{opacity:1;transform:none}}
 
 .kb-blur,.sh-kb-blur{display:none!important;opacity:0!important;pointer-events:none!important}
 
@@ -2581,13 +2607,56 @@ function firstBookableDate(roomId) {
 }
 
 /* ================= 6. TOAST (DYNAMIC ISLAND) ================= */
-function toast(msg, kind = 'ok') {
+function toastMeta(msg, kind, icon) {
+  const s = String(msg || '').toLowerCase();
+  if (icon) return { cls: kind === 'ok' ? '' : kind, ic: icon };
+  if (kind === 'bad') return { cls:'bad', ic: /internet|sambung|had|luput|berlalu|tamat/.test(s) ? 'alert' : 'x' };
+  if (s.includes('mod malam')) return { cls:'info', ic:'moon' };
+  if (s.includes('mod siang')) return { cls:'info', ic:'sun' };
+  if (s.includes('dipadam') || s.includes('dibersihkan')) return { cls:'warn', ic:'trash' };
+  if (s.includes('ditolak') || s.includes('dibatalkan')) return { cls:'warn', ic:'x' };
+  if (s.includes('disalin')) return { cls:'info', ic:'copy' };
+  if (s.includes('disegerak')) return { cls:'info', ic:'refresh' };
+  if (s.includes('csv')) return { cls:'info', ic:'download' };
+  if (s.includes('log keluar')) return { cls:'info', ic:'logout' };
+  if (s.includes('selamat datang')) return { cls:'info', ic:'shield' };
+  if (s.includes('sekatan') || s.includes('kata laluan')) return { cls:'info', ic:'lock' };
+  if (s.includes('cuti')) return { cls:'info', ic:'calendar' };
+  return { cls: kind === 'ok' ? '' : kind, ic:'check' };
+}
+
+function toast(msg, kind = 'ok', icon = null) {
   let host = $('#toasts');
   const openDlg = $('#sheet').open ? $('#sheet') : ($('#loginSheet').open ? $('#loginSheet') : null);
   if (openDlg) host = openDlg.querySelector('.toasts') || host;
-  const t = h('div', { class:'toast' + (kind === 'bad' ? ' bad' : ''), role:'status' }, kind === 'bad' ? ic('x', 16) : ic('check', 16), msg);
+  if (!host) return;
+
+  const active = Array.from(host.querySelectorAll('.toast:not(.out)'));
+  if (active.length >= 2) {
+    active.slice(0, active.length - 1).forEach(el => {
+      el.classList.add('out');
+      setTimeout(() => el.remove(), 260);
+    });
+  }
+
+  const meta = toastMeta(msg, kind, icon);
+  const dismiss = () => {
+    if (t.classList.contains('out')) return;
+    t.classList.add('out');
+    setTimeout(() => t.remove(), 280);
+  };
+  const t = h('div', {
+    class: `toast${meta.cls ? ' ' + meta.cls : ''}`,
+    role: kind === 'bad' ? 'alert' : 'status',
+    title: 'Ketik untuk tutup',
+    onClick: dismiss
+  },
+    h('span', { class:'toast-ic' }, ic(meta.ic, 14)),
+    h('span', { class:'toast-txt' }, msg)
+  );
   host.append(t);
-  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 360); }, 3800);
+  const durMs = kind === 'bad' ? 4200 : (meta.ic === 'moon' || meta.ic === 'sun' ? 2200 : 3200);
+  setTimeout(dismiss, durMs);
 }
 
 /* ================= 7. HEADER & NAVIGASI ================= */
@@ -4933,7 +5002,7 @@ function setTheme(theme, byUser = false) {
   if (mt) mt.setAttribute('content', S.theme === 'dark' ? '#141215' : '#faf6f0');
   if (byUser) {
     renderChrome();
-    toast(S.theme === 'dark' ? 'Mod Malam' : 'Mod Siang');
+    toast(S.theme === 'dark' ? 'Mod Malam' : 'Mod Siang', 'info', S.theme === 'dark' ? 'moon' : 'sun');
   }
 }
 
