@@ -1174,11 +1174,20 @@ dialog.sheet.in::backdrop{opacity:1}
   font-size:.88rem;font-weight:600;cursor:pointer;display:grid;place-items:center;
   font-variant-numeric:tabular-nums;transition:background-color .2s,transform .35s var(--spring),color .2s,border-color .2s;
 }
-.day:hover:not(:disabled){background:var(--fill-hover)}
 .day:disabled{color:var(--fg-3);opacity:.38;cursor:not-allowed}
 .day.today{border-color:var(--blue-2);color:var(--blue);font-weight:750}
 .day.hol-day{background:var(--red-bg);color:var(--red);opacity:.88}
-.day[aria-pressed="true"]{background:var(--brand-btn);border-color:transparent;color:#fff;transform:scale(1.05);box-shadow:0 6px 16px rgba(94,92,230,.34)}
+.day:active:not(:disabled):not([aria-pressed="true"]){background:var(--fill-hover);transform:scale(.95)}
+@media (hover:hover) and (pointer:fine){
+  .day:hover:not(:disabled):not([aria-pressed="true"]){background:var(--fill-hover)}
+}
+.day[aria-pressed="true"],
+.day[aria-pressed="true"]:hover,
+.day[aria-pressed="true"]:active,
+.day[aria-pressed="true"]:focus-visible{
+  background:var(--brand-btn);border-color:transparent;color:#fff;font-weight:750;
+  transform:scale(1.05);box-shadow:0 6px 16px rgba(243,76,123,.34);
+}
 .day .dt{position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--blue-2)}
 .day[aria-pressed="true"] .dt{background:#fff}
 .day .mo{position:absolute;top:2px;left:0;right:0;text-align:center;font-size:.49rem;font-weight:800;text-transform:uppercase;color:var(--fg-3)}
