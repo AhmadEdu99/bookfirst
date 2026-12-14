@@ -553,6 +553,8 @@ a:hover{text-decoration:underline}
 
 /* Paparan Kalendar (tab Semakan) */
 .check-cal-wrap{position:relative;z-index:40}
+.check-shell form.rise{position:relative;z-index:40}
+.cal-pop--check .cal-pop-day{min-height:40px}
 .cal-pop--check{top:calc(100% + 10px);left:auto;right:0;margin:0;transform-origin:top right}
 .cal-pop-day.is-static{cursor:default}
 .cal-pop-day.is-static:hover{background:transparent}
@@ -3139,12 +3141,20 @@ function renderCheckCalendarPopover() {
     const ds = ymd(d);
     const hol = getAnyHolidayOn(ds);
     const cls = [
-      'cal-pop-day', 'is-static',
+      'cal-pop-day',
       d.getMonth() !== (mm - 1) ? 'is-other' : '',
       ds === ts ? 'is-today' : '',
       hol ? 'is-hol' : ''
     ].filter(Boolean).join(' ');
-    days.push(h('div', { class:cls, title: hol ? `${dLong(ds)} (${hol.title})` : dLong(ds) }, String(d.getDate())));
+        days.push(h('button', {
+      type:'button', class:cls, title: hol ? `${dLong(ds)} (${hol.title})` : dLong(ds),
+      onClick:e => {
+        e.stopPropagation();
+        S.ui.schedDate = ds; S.ui.schedCalMonth = ds.slice(0, 7);
+        go('today');
+        ensureDateInLoadedRange(ds);
+      }
+    }, String(d.getDate())));
   }
 
   return h('div', { class:'cal-pop cal-pop--check', role:'dialog', 'aria-label':'Kalendar', onClick:e => e.stopPropagation() },
