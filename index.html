@@ -2549,15 +2549,18 @@ function buildTeacherNotifLinks(b, forcedStatus = null, forcedNote = null) {
   const stWord = st === 'approved' ? 'DILULUSKAN'
     : (st === 'rejected' ? 'DITOLAK'
     : (st === 'cancelled' ? 'DIBATALKAN' : 'MENUNGGU PENGESAHAN'));
+  const stIcon = st === 'approved' ? '✅' : (st === 'rejected' ? '❌' : (st === 'cancelled' ? '🚫' : '⏳'));
   const lines = [
-    `Salam ${b.name},`,
+    `Hello ${b.name} 👋`,
     `Status tempahan bilik khas BookDulu SK Dato Sharif Hamid anda:`,
-    `• Bilik: ${rName}`,
-    `• Tarikh: ${dLong(b.date)}`,
-    `• Masa: ${fm(b.start)} – ${fm(b.end)}`,
-    `• Status: ${stWord}`,
-    ...(note ? [`• Catatan: ${note}`] : []),
-    `Terima kasih.`
+    ``,
+    `🏫 Bilik: ${rName}`,
+    `📅 Tarikh: ${dLong(b.date)}`,
+    `⏰ Masa: ${fm(b.start)} – ${fm(b.end)}`,
+    `${stIcon} Status: *${stWord}*`,
+    ...(note ? [`📝 Catatan: ${note}`] : []),
+    ``,
+    `Terima kasih 😊`
   ];
   const msg = lines.join('\n');
   const waNum = b.contactType === 'phone' ? toWaPhone(b.contactValue) : '';
@@ -2574,14 +2577,16 @@ function buildAdminWhatsAppUrl(rec) {
   if (!waNum) return '';
   const rName = ROOM_BY[rec.room]?.name || rec.room;
   const msg = [
-    `Hello Admin BookDulu SK Dato Sharif Hamid,`,
+    `Hello Admin BookDulu SK Dato Sharif Hamid 👋`,
     `Saya telah menghantar permohonan tempahan bilik khas:`,
-    `• Bilik: ${rName}`,
-    `• Tarikh: ${dLong(rec.date)}`,
-    `• Masa: ${fm(rec.start)} – ${fm(rec.end)}`,
-    `• Nama: ${rec.name}${rec.unit ? ' (' + rec.unit + ')' : ''}`,
-    `• Tujuan: ${rec.purpose}`,
-    `Mohon semakan dan kelulusan. Terima kasih.`
+    ``,
+    `🏫 Bilik: ${rName}`,
+    `📅 Tarikh: ${dLong(rec.date)}`,
+    `⏰ Masa: ${fm(rec.start)} – ${fm(rec.end)}`,
+    `👤 Nama: ${rec.name}${rec.unit ? ' (' + rec.unit + ')' : ''}`,
+    `🎯 Tujuan: ${rec.purpose}`,
+    ``,
+    `Mohon semakan dan kelulusan 🙏 Terima kasih.`
   ].join('\n');
   return `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
 }
