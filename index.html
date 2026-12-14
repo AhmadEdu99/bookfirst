@@ -828,7 +828,9 @@ a:hover{text-decoration:underline}
   display:inline-flex;flex-wrap:wrap;gap:3px;padding:3.5px;
   background:var(--fill);border:1px solid var(--line);border-radius:999px;
 }
-.seg.seg--adm{overflow:visible}
+.seg.seg--adm,.seg.seg--chk{overflow:visible}
+.seg.seg--chk{gap:6px}
+.seg.seg--chk button{padding:7px 13px}
 .seg button{
   position:relative;
   border:0;background:none;font-weight:600;font-size:.82rem;color:var(--fg-2);
@@ -3497,30 +3499,8 @@ const resetSearch = () => {
   const cntApp = allResults.filter(b => b.status === 'approved').length;
   const cntPen = allResults.filter(b => b.status === 'pending' && !isExpiredPending(b)).length;
   const cntOther = allResults.filter(b => b.status === 'rejected' || b.status === 'cancelled' || isExpiredPending(b)).length;
-const sf = S.ui.checkStatusFilter || 'all';
-
-  root.append(riseEl(h('div', { class:'check-meta-bar' },
-    h('div', { class:'check-meta-left' },
-      allResults.length > 1 ? h('div', { class:'seg', role:'group', 'aria-label':'Tapis status' },
-        [
-          ['all', `Semua (${allResults.length})`],
-          ...(cntApp ? [['approved', `Lulus (${cntApp})`]] : []),
-          ...(cntPen ? [['pending', `Menunggu (${cntPen})`]] : []),
-          ...(cntOther ? [['rejected', `Lain (${cntOther})`]] : [])
-        ].map(([val, lbl]) =>
-          h('button', {
-            type:'button', 'aria-pressed': String(sf === val),
-            onClick: () => { S.ui.checkStatusFilter = val; renderAll(); }
-          }, lbl))
-      ) : h('span', { class:'check-meta-count' }, `${allResults.length} rekod ditemui`)
-    ),
-    h('div', { class:'check-meta-right' },
-      h('button', { type:'button', class:'check-reset-btn', onClick: resetSearch }, 'Set semula')
-    )
-  ), 1));
-
-  if (!allResults.length) {
-    root.append(riseEl(h('div', { class:'empty' },
+if (!allResults.length) {
+    root.append(riseEl(h('div', { class:'empty', style:{ marginTop:'22px' } },
       h('div', { class:'orb' }, ic('search', 26)),
       h('h3', null, S.ui.checkDate ? 'Tiada tempahan pada tarikh ini' : 'Tiada rekod ditemui'),
       h('p', null, S.ui.checkDate ? 'Pilih tarikh lain atau buang tapisan tarikh.' : 'Semak semula no. telefon, emel atau kod rujukan anda.'),
@@ -3529,12 +3509,41 @@ const sf = S.ui.checkStatusFilter || 'all';
     return root;
   }
 
+  const validTabs = ['approved', 'pending', 'rejected'];
+  const defaultTab = cntApp ? 'approved' : (cntPen ? 'pending' : 'rejected');
+  const sf = validTabs.includes(S.ui.checkStatusFilter) ? S.ui.checkStatusFilter : defaultTab;
+
+  root.append(riseEl(h('div', { class:'check-meta-bar' },
+    h('div', { class:'check-meta-left' },
+      h('div', { class:'seg seg--adm seg--chk', role:'group', 'aria-label':'Tapis status' },
+        [
+          ['approved', 'Lulus', cntApp],
+          ['pending', 'Menunggu', cntPen],
+          ['rejected', 'Dibatalkan', cntOther]
+        ].map(([val, lbl, cnt]) =>
+          h('button', {
+            type:'button', 'aria-pressed': String(sf === val),
+            onClick: () => { S.ui.checkStatusFilter = val; renderAll(); }
+          }, lbl, cnt > 0 ? h('span', { class:'seg-bdg', 'aria-label':`${cnt} ${lbl.toLowerCase()}` }, String(cnt)) : null))
+      )
+    )
+  ), 1));
+
   const results = allResults.filter(b => {
-    if (sf === 'all') return true;
     if (sf === 'pending') return b.status === 'pending' && !isExpiredPending(b);
     if (sf === 'rejected') return b.status === 'rejected' || b.status === 'cancelled' || isExpiredPending(b);
     return b.status === sf;
   });
+
+  if (!results.length) {
+    const emptyLbl = sf === 'approved' ? 'diluluskan' : (sf === 'pending' ? 'menunggu' : 'dibatalkan');
+    root.append(riseEl(h('div', { class:'empty' },
+      h('div', { class:'orb' }, ic('search', 26)),
+      h('h3', null, `Tiada tempahan ${emptyLbl}`),
+      h('p', null, 'Pilih kategori lain di atas untuk melihat rekod anda.')
+    ), 2));
+    return root;
+  }
 
   root.append(h('div', { class:'res-list' }, results.map((b, idx) => {
     const r = ROOM_BY[b.room];
