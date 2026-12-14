@@ -1169,11 +1169,7 @@ dialog.sheet.in::backdrop{opacity:1}
 .bk-steps button.on{border-color:var(--blue-2);color:var(--fg)}
 .bk-steps button.ok{border-color:var(--blue-2);color:var(--fg-2)}
 .bk-steps button:not(.on):not(.ok) .step-n{background:var(--fill);color:var(--fg-3)}
-.bk-rooms{display:grid;gap:10px}
-.bk-room{display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 16px;border:1.5px solid var(--line);border-radius:var(--r-md);background:var(--bg-2);color:var(--fg);text-align:left;cursor:pointer}
-.bk-room[aria-pressed="true"]{border-color:var(--blue-2);background:var(--brand-soft)}
-.bk-room b,.bk-room small{display:block}
-.bk-room small{color:var(--fg-2);font-size:.8rem}
+.home-cta{display:flex;justify-content:center;width:100%;max-width:420px;min-height:52px;margin:14px auto}
 .bk-review{margin:0;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-2);overflow:hidden}
 .bk-review div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:.86rem}
 .bk-review div:last-child{border-bottom:0}
@@ -1185,6 +1181,7 @@ dialog.sheet.in::backdrop{opacity:1}
 @media (max-width:720px){
   #sheet .sh{height:92vh;height:92dvh}
   #sheet .sh-hero{height:112px}
+  #sheet .sh-hero .gear{display:none}
   #shFoot>div:last-child{width:100%}
 }
 
@@ -2743,9 +2740,7 @@ function viewHome() {
       h('div', { class:'sc-info' },
         h('h2', null, r.name),
         h('p', null, tl.cap),
-        h('div', { class:'gear' }, r.gear.map(g => h('span', { class:'chip' }, ic(g.i, 15), h('b', null, String(g.n)), g.t))),
-        h('div', { class:'sc-act' },
-          h('button', { type:'button', class:'btn primary', onClick:() => openBookingSheet(r.id) }, ic('calendar', 17), 'Tempah'))));
+                h('div', { class:'gear' }, r.gear.map(g => h('span', { class:'chip' }, ic(g.i, 15), h('b', null, String(g.n)), g.t)))));
   });
 
   let touchStartX = 0;
@@ -2773,6 +2768,8 @@ function viewHome() {
     h('button', { type:'button', class:'icon-btn', 'aria-label':'Bilik sebelumnya', onClick:() => setHeroSlide(S.ui.heroSlide - 1) }, ic('left', 18)),
     h('button', { type:'button', class:'icon-btn', 'aria-label':'Bilik seterusnya', onClick:() => setHeroSlide(S.ui.heroSlide + 1) }, ic('right', 18))
   );
+
+    root.append(riseEl(h('button', { type:'button', class:'btn primary home-cta', onClick:() => go('rooms') }, ic('calendar', 18), 'Tempah Sekarang'), 2));
 
   root.append(riseEl(h('section', { class:'showcase' },
     viewport,
@@ -4302,10 +4299,10 @@ function openBookingSheet(roomId, presetDate = null, presetStart = null) {
     h('button', { type:'button', 'aria-pressed':String(Sh.contactType === 'email'), onClick:() => switchContactType('email') }, 'Emel')
   );
 
-    const p1 = h('div', { class:'col', 'data-step':'1' }, h('div', { class:'bk-rooms', id:'roomWrap' }));
+  const p1 = h('div', { class:'col', 'data-step':'1' },
+    h('section', null, h('h4', { class:'step-h' }, ic('calendar', 16), 'Tarikh'), h('div', { id:'calWrap' })));
 
   const p2 = h('div', { class:'col', 'data-step':'2' },
-    h('section', null, h('h4', { class:'step-h' }, ic('calendar', 16), 'Tarikh'), h('div', { id:'calWrap' })),
     h('section', null,
       h('h4', { class:'step-h' }, ic('clock', 16), 'Masa', h('span', { class:'sub', id:'durSub' })),
       h('div', { id:'slotWrap' }),
@@ -4336,12 +4333,12 @@ function openBookingSheet(roomId, presetDate = null, presetStart = null) {
       h('div', { class:'sh-foot', id:'shFoot' })),
     h('div', { class:'toasts' }));
 
-  renderSheetHero(); renderRoomPick(); renderSheetCal(); renderSheetSlots(); renderSheetSched();
-  goStep(2);
+  renderSheetHero(); renderSheetCal(); renderSheetSlots(); renderSheetSched();
+  goStep(initStart != null ? 2 : 1);
   openDialog(dlg);
 }
 
-const BK_STEPS = ['Pilih Tempat', 'Pilih Tarikh & Masa', 'Isi Butiran', 'Sahkan Tempahan'];
+const BK_STEPS = ['Tarikh', 'Masa', 'Butiran', 'Pengesahan'];
 
 function renderSheetHero() {
   $('#shHero')?.replaceChildren(
@@ -4351,21 +4348,6 @@ function renderSheetHero() {
       h('h3', null, Sh.room.name),
       h('div', { class:'gear' }, Sh.room.gear.map(g => h('span', { class:'chip' }, ic(g.i, 14), h('b', null, String(g.n)), g.t)))),
     h('button', { type:'button', class:'xbtn', 'aria-label':'Tutup', onClick:() => closeDialog($('#sheet')) }, ic('x', 18)));
-}
-
-function renderRoomPick() {
-  $('#roomWrap')?.replaceChildren(...ROOMS.map(r => h('button', {
-    type:'button', class:'bk-room', 'aria-pressed':String(Sh.room.id === r.id), onClick:() => pickRoom(r.id)
-  }, ic(roomIconName(r.id), 24), h('span', null, h('b', null, r.name), h('small', null, r.blurb)))));
-}
-
-function pickRoom(id) {
-  if (Sh.room.id !== id) {
-    Sh.room = ROOM_BY[id]; Sh.start = null; Sh.end = null;
-    if (getHolidayOn(id, Sh.date)) Sh.date = firstBookableDate(id);
-    renderSheetHero(); renderRoomPick(); renderSheetCal(); renderSheetSlots(); renderSheetSched();
-  }
-  goStep(2);
 }
 
 function stepValid(n) {
