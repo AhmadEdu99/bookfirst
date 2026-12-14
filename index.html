@@ -2613,6 +2613,7 @@ function go(v) {
   if (v === 'check') {
     S.ui.checkSearched = false;
     S.ui.checkStatusFilter = 'all';
+    S.ui.checkDate = '';
     S.ui.checkErr = '';
   }
   clearFocusOverlay();
@@ -2881,11 +2882,9 @@ function renderSchedCalendarPopover() {
       title: hol ? `${dLong(ds)} (${hol.title})` : dLong(ds),
       onClick: (e) => {
         e.stopPropagation();
-        S.ui.schedDate = ds;
-        S.ui.schedCalMonth = ds.slice(0, 7);
-        S.ui.schedCalOpen = false;
-        renderAll();
-        ensureDateInLoadedRange(ds);
+        S.ui.checkDate = ds; S.ui.checkCalOpen = false; S.ui.checkStatusFilter = 'all';
+        const q = S.ui.checkQuery || getMyContact();
+        if (!S.ui.checkSearched && q) runCheckSearch(q); else renderAll();
       }
     }, String(d.getDate())));
   }
@@ -3144,6 +3143,7 @@ function renderCheckCalendarPopover() {
       'cal-pop-day',
       d.getMonth() !== (mm - 1) ? 'is-other' : '',
       ds === ts ? 'is-today' : '',
+      ds === S.ui.checkDate ? 'is-sel' : '',
       hol ? 'is-hol' : ''
     ].filter(Boolean).join(' ');
         days.push(h('button', {
@@ -3224,7 +3224,7 @@ function viewCheck() {
     onClick(e) {
       e.stopPropagation();
       S.ui.checkCalOpen = !S.ui.checkCalOpen;
-      if (S.ui.checkCalOpen) S.ui.checkCalMonth = todayStr().slice(0, 7);
+      if (S.ui.checkCalOpen) S.ui.checkCalMonth = (S.ui.checkDate || todayStr()).slice(0, 7);
       renderAll();
     }
   }, ic('calendar', 16));
@@ -3256,6 +3256,16 @@ function viewCheck() {
 
   root.append(riseEl(form, 1));
 
+  if (S.ui.checkDate) {
+    root.append(h('div', { class:'check-quick' },
+      h('span', null, 'Tarikh:'),
+      h('button', {
+        type:'button', class:'check-quick-chip', 'aria-label':'Buang tapisan tarikh',
+        onClick: () => { S.ui.checkDate = ''; S.ui.checkStatusFilter = 'all'; renderAll(); }
+      }, dLong(S.ui.checkDate), ic('x', 13))
+    ));
+  }
+
   // Cip carian pantas (1 ketikan)
   const savedContact = getMyContact();
   if (savedContact) {
@@ -3274,7 +3284,7 @@ function viewCheck() {
 
   if (!S.ui.checkSearched) return root;
 
-  const allResults = S.ui.checkResults || [];
+  const allResults = (S.ui.checkResults || []).filter(b => !S.ui.checkDate || b.date === S.ui.checkDate);
   const cntApp = allResults.filter(b => b.status === 'approved').length;
   const cntPen = allResults.filter(b => b.status === 'pending' && !isExpiredPending(b)).length;
   const cntOther = allResults.filter(b => b.status === 'rejected' || b.status === 'cancelled' || isExpiredPending(b)).length;
@@ -3315,8 +3325,8 @@ function viewCheck() {
   if (!allResults.length) {
     root.append(riseEl(h('div', { class:'empty' },
       h('div', { class:'orb' }, ic('search', 26)),
-      h('h3', null, 'Tiada rekod ditemui'),
-      h('p', null, 'Semak semula no. telefon, emel atau kod rujukan anda.'),
+      h('h3', null, S.ui.checkDate ? 'Tiada tempahan pada tarikh ini' : 'Tiada rekod ditemui'),
+      h('p', null, S.ui.checkDate ? 'Pilih tarikh lain atau buang tapisan tarikh.' : 'Semak semula no. telefon, emel atau kod rujukan anda.'),
       h('button', { type:'button', class:'btn primary', onClick: () => go('rooms') }, ic('calendar', 16), 'Buat Tempahan')
     ), 2));
     return root;
