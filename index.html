@@ -1161,6 +1161,33 @@ dialog.sheet.in::backdrop{opacity:1}
 .sum b{display:block;font-size:.96rem;letter-spacing:-.015em}
 .sum span{color:var(--fg-2);font-variant-numeric:tabular-nums}
 
+/* ---- Tempahan 4 langkah ---- */
+#sheet .sh-body{grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}
+.bk-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.bk-steps button{display:grid;justify-items:center;align-content:start;gap:5px;padding:8px 2px 4px;border:0;border-top:3px solid var(--line-strong);background:none;color:var(--fg-3);font-size:.68rem;font-weight:650;line-height:1.25;text-align:center}
+.bk-steps button:not(:disabled){cursor:pointer}
+.bk-steps button.on{border-color:var(--blue-2);color:var(--fg)}
+.bk-steps button.ok{border-color:var(--blue-2);color:var(--fg-2)}
+.bk-steps button:not(.on):not(.ok) .step-n{background:var(--fill);color:var(--fg-3)}
+.bk-rooms{display:grid;gap:10px}
+.bk-room{display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 16px;border:1.5px solid var(--line);border-radius:var(--r-md);background:var(--bg-2);color:var(--fg);text-align:left;cursor:pointer}
+.bk-room[aria-pressed="true"]{border-color:var(--blue-2);background:var(--brand-soft)}
+.bk-room b,.bk-room small{display:block}
+.bk-room small{color:var(--fg-2);font-size:.8rem}
+.bk-review{margin:0;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-2);overflow:hidden}
+.bk-review div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:.86rem}
+.bk-review div:last-child{border-bottom:0}
+.bk-review dt{color:var(--fg-3);font-weight:600}
+.bk-review dd{margin:0;font-weight:650;overflow-wrap:anywhere}
+@media (min-width:721px){
+  #sheet .sh{width:min(620px,100%);height:min(760px,100%)}
+}
+@media (max-width:720px){
+  #sheet .sh{height:92vh;height:92dvh}
+  #sheet .sh-hero{height:112px}
+  #shFoot>div:last-child{width:100%}
+}
+
 .done{grid-column:1/-1;display:grid;justify-items:center;text-align:center;gap:10px;padding:24px 12px 14px}
 .ring{width:84px;height:84px;border-radius:50%;background:var(--brand-btn);display:grid;place-items:center;box-shadow:0 16px 36px rgba(94,92,230,.36);animation:pop .75s var(--spring)}
 .ring svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .55s .28s var(--ease) forwards}
@@ -4251,10 +4278,10 @@ function openBookingSheet(roomId, presetDate = null, presetStart = null) {
   const initDate = presetDate || firstBookableDate(roomId);
   const initStart = (presetDate && presetStart != null && !isPastSlot(presetDate, presetStart)) ? presetStart : null;
   const initEnd = initStart != null ? initStart + STEP : null;
-  Sh = { room:ROOM_BY[roomId], date:initDate, start:initStart, end:initEnd, contactType:last.contactType || 'phone', submitting:false, done:null };
+  Sh = { room:ROOM_BY[roomId], date:initDate, start:initStart, end:initEnd, contactType:last.contactType || 'phone', submitting:false, done:null, step:2, stepAt:0 };
   const dlg = $('#sheet'); dlg.replaceChildren();
 
-  const hero = h('div', { class:'sh-hero' },
+  const hero = h('div', { class:'sh-hero', id:'shHero' });
     roomArt(Sh.room.id),
     h('div', { class:'sh-cap' },
       h('small', null, 'BookDulu • Tempah'),
@@ -4276,13 +4303,12 @@ function openBookingSheet(roomId, presetDate = null, presetStart = null) {
     h('button', { type:'button', 'aria-pressed':String(Sh.contactType === 'email'), onClick:() => switchContactType('email') }, 'Emel')
   );
 
-  const left = h('div', { class:'col' },
-    h('section', null, h('h4', { class:'step-h' }, h('span', { class:'step-n' }, '1'), 'Tarikh'), h('div', { id:'calWrap' })),
-    h('section', null, h('h4', { class:'step-h' }, ic('clock', 16), 'Jadual tarikh ini'), h('div', { id:'schedWrap' })));
+    const p1 = h('div', { class:'col', 'data-step':'1' }, h('div', { class:'bk-rooms', id:'roomWrap' }));
 
-  const right = h('div', { class:'col' },
+  const p2 = h('div', { class:'col', 'data-step':'2' },
+    h('section', null, h('h4', { class:'step-h' }, ic('calendar', 16), 'Tarikh'), h('div', { id:'calWrap' })),
     h('section', null,
-      h('h4', { class:'step-h' }, h('span', { class:'step-n' }, '2'), 'Masa', h('span', { class:'sub', id:'durSub' })),
+      h('h4', { class:'step-h' }, ic('clock', 16), 'Masa', h('span', { class:'sub', id:'durSub' })),
       h('div', { id:'slotWrap' }),
       h('p', { class:'hint' }, `Ketik mula & tamat (30 min). Had ${maxPendingLimit()} menunggu.`),
       h('div', { class:'legend' },
@@ -4290,8 +4316,10 @@ function openBookingSheet(roomId, presetDate = null, presetStart = null) {
         h('span', null, h('i', { class:'s' }), 'Dipilih'),
         h('span', null, h('i', { class:'k' }), 'Disekat'),
         h('span', null, h('i', { class:'b' }), 'Penuh'))),
+    h('section', null, h('h4', { class:'step-h' }, 'Jadual tarikh ini'), h('div', { id:'schedWrap' })));
+
+  const p3 = h('div', { class:'col', 'data-step':'3' },
     h('section', null,
-      h('h4', { class:'step-h' }, h('span', { class:'step-n' }, '3'), 'Butiran'),
       h('div', { class:'grid2' },
         h('div', { class:'field' }, h('label', { class:'lbl', for:'fName' }, 'Nama'), nameIn),
         h('div', { class:'field' }, h('label', { class:'lbl', for:'fUnit' }, 'Kelas / Unit ', h('em', null, '(pilihan)')), unitIn)),
@@ -4300,15 +4328,90 @@ function openBookingSheet(roomId, presetDate = null, presetStart = null) {
       h('div', { class:'field', style:{ marginTop:'12px' } },
         h('label', { class:'lbl', for:'fWhy' }, 'Tujuan'), whyIn)));
 
+  const p4 = h('div', { class:'col', 'data-step':'4' }, h('div', { id:'reviewWrap' }));
+
   dlg.append(
     h('div', { class:'sh', role:'document' },
       h('div', { class:'drag-pill' }), hero,
-      h('div', { class:'sh-body', id:'shBody' }, left, right),
+      h('div', { class:'sh-body', id:'shBody' }, h('nav', { class:'bk-steps', id:'bkStepper', 'aria-label':'Langkah tempahan' }), p1, p2, p3, p4),
       h('div', { class:'sh-foot', id:'shFoot' })),
     h('div', { class:'toasts' }));
 
-  renderSheetCal(); renderSheetSlots(); renderSheetSched(); renderSheetFoot();
+  renderSheetHero(); renderRoomPick(); renderSheetCal(); renderSheetSlots(); renderSheetSched();
+  goStep(2);
   openDialog(dlg);
+}
+
+const BK_STEPS = ['Pilih Tempat', 'Pilih Tarikh & Masa', 'Isi Butiran', 'Sahkan Tempahan'];
+
+function renderSheetHero() {
+  $('#shHero')?.replaceChildren(
+    roomArt(Sh.room.id),
+    h('div', { class:'sh-cap' },
+      h('small', null, 'BookDulu • Tempah'),
+      h('h3', null, Sh.room.name),
+      h('div', { class:'gear' }, Sh.room.gear.map(g => h('span', { class:'chip' }, ic(g.i, 14), h('b', null, String(g.n)), g.t)))),
+    h('button', { type:'button', class:'xbtn', 'aria-label':'Tutup', onClick:() => closeDialog($('#sheet')) }, ic('x', 18)));
+}
+
+function renderRoomPick() {
+  $('#roomWrap')?.replaceChildren(...ROOMS.map(r => h('button', {
+    type:'button', class:'bk-room', 'aria-pressed':String(Sh.room.id === r.id), onClick:() => pickRoom(r.id)
+  }, ic(roomIconName(r.id), 24), h('span', null, h('b', null, r.name), h('small', null, r.blurb)))));
+}
+
+function pickRoom(id) {
+  if (Sh.room.id !== id) {
+    Sh.room = ROOM_BY[id]; Sh.start = null; Sh.end = null;
+    if (getHolidayOn(id, Sh.date)) Sh.date = firstBookableDate(id);
+    renderSheetHero(); renderRoomPick(); renderSheetCal(); renderSheetSlots(); renderSheetSched();
+  }
+  goStep(2);
+}
+
+function stepValid(n) {
+  if (n === 2) return Sh.start != null && Sh.end != null;
+  if (n === 3) return clamp($('#fName')?.value, 60).length >= 2
+    && validateContact(Sh.contactType, clamp($('#fContact')?.value, 80))
+    && clamp($('#fWhy')?.value, 160).length >= 3;
+  return true;
+}
+
+function renderStepper() {
+  $('#bkStepper')?.replaceChildren(...BK_STEPS.map((lbl, i) => {
+    const n = i + 1;
+    return h('button', {
+      type:'button', class: n === Sh.step ? 'on' : (n < Sh.step ? 'ok' : ''),
+      'aria-current': n === Sh.step ? 'step' : null,
+      disabled: (n > Sh.step || Sh.submitting) ? true : null,
+      onClick:() => goStep(n)
+    }, h('span', { class:'step-n' }, n < Sh.step ? ic('check', 13) : String(n)), h('span', null, lbl));
+  }));
+}
+
+function renderReview() {
+  const v = id => ($('#' + id)?.value || '').trim();
+  const rows = [
+    ['Tempat', Sh.room.name],
+    ['Tarikh', dLong(Sh.date)],
+    ['Masa', `${fm(Sh.start)} – ${fm(Sh.end)} (${dur(Sh.end - Sh.start)})`],
+    ['Nama', v('fName')],
+    ['Kelas / Unit', v('fUnit') || '—'],
+    [Sh.contactType === 'email' ? 'Emel' : 'Telefon', v('fContact')],
+    ['Tujuan', v('fWhy')]
+  ];
+  $('#reviewWrap')?.replaceChildren(h('dl', { class:'bk-review' },
+    rows.map(([k, val]) => h('div', null, h('dt', null, k), h('dd', null, val)))));
+}
+
+function goStep(n) {
+  Sh.step = n;
+  Sh.stepAt = Date.now();
+  document.querySelectorAll('#shBody [data-step]').forEach(el => { el.hidden = Number(el.dataset.step) !== n; });
+  if (n === 4) renderReview();
+  renderSheetFoot();
+  const body = $('#shBody');
+  if (body) body.scrollTop = 0;
 }
 
 function switchContactType(t) {
@@ -4442,11 +4545,13 @@ function renderSheetFoot() {
     return;
   }
 
-  const nameVal = clamp($('#fName')?.value, 60);
-  const contactVal = clamp($('#fContact')?.value, 80);
-  const whyVal = clamp($('#fWhy')?.value, 160);
-  const hasSlot = Sh.start != null && Sh.end != null;
-  const ok = hasSlot && nameVal.length >= 2 && validateContact(Sh.contactType, contactVal) && whyVal.length >= 3 && !Sh.submitting;
+    const hasSlot = stepValid(2);
+  // Slot diambil / berlalu semasa hantar: kembali ke langkah 2
+  if (Sh.step > 2 && !hasSlot) { goStep(2); return; }
+  renderStepper();
+
+  const isLast = Sh.step === 4;
+  const ok = (isLast ? [2, 3].every(stepValid) : stepValid(Sh.step)) && !Sh.submitting;
 
   foot.append(
     h('div', { class:'sum' },
@@ -4455,13 +4560,19 @@ function renderSheetFoot() {
         ? `${dShort(Sh.date)} · ${fm(Sh.start)} – ${fm(Sh.end)} (${dur(Sh.end - Sh.start)})`
         : `${dShort(Sh.date)} · Pilih masa`)),
     h('div', { style:{ display:'flex', gap:'10px' } },
-      h('button', { type:'button', class:'btn ghost', disabled:Sh.submitting ? true : null, onClick:() => closeDialog($('#sheet')) }, 'Batal'),
+      h('button', {
+        type:'button', class:'btn ghost', disabled:Sh.submitting ? true : null,
+        onClick:() => Sh.step === 1 ? closeDialog($('#sheet')) : goStep(Sh.step - 1)
+      }, Sh.step === 1 ? 'Batal' : 'Kembali'),
       h('button', {
         type:'button', class:'btn primary', disabled:!ok ? true : null,
-        onClick:submitBooking
+        onClick:() => {
+          if (!isLast) { if (stepValid(Sh.step)) goStep(Sh.step + 1); }
+          else if (Date.now() - Sh.stepAt > 400) submitBooking(); // elak ketik dua kali
+        }
       },
-        Sh.submitting ? h('span', { class:'spin' }) : ic('check', 16),
-        Sh.submitting ? 'Menghantar...' : (S.isAdmin ? 'Sahkan' : 'Hantar')))
+        Sh.submitting ? h('span', { class:'spin' }) : (isLast ? ic('check', 16) : ic('right', 16)),
+        Sh.submitting ? 'Menghantar...' : (!isLast ? 'Seterusnya' : (S.isAdmin ? 'Sahkan' : 'Hantar'))))
   );
 }
 
