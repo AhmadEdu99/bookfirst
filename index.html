@@ -1484,6 +1484,11 @@ setTimeout(function(){
   document.getElementById('bootBtn').hidden=false;
 },20000);
 </script>
+<script>
+window.addEventListener('error', function(e){
+  if(e.message) alert('RALAT: ' + e.message + '\nBaris: ' + e.lineno + ', Lajur: ' + e.colno);
+});
+</script>
 <script type="module">
 const SUPABASE_CONFIG = {
   url: "https://svfqoneztonavgkvcowg.supabase.co",
