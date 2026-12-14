@@ -554,16 +554,56 @@ a:hover{text-decoration:underline}
 
 /* Paparan Kalendar (tab Semakan) */
 .check-cal-wrap{position:relative;z-index:40}
-.panel.has-pop{position:relative;z-index:45}
+.panel.has-pop{position:relative;z-index:48}
 .adm-pick{display:grid;gap:12px}
 .adm-drop{position:relative}
+.adm-drop.is-open,.field:has(.adm-drop.is-open){z-index:120}
 .adm-drop-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;cursor:pointer}
 .adm-drop-val{display:inline-flex;align-items:center;gap:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .adm-drop-chev{flex:none;color:var(--fg-3);transition:transform .2s var(--ease),color .2s}
 .adm-drop-btn[aria-expanded="true"]{border-color:var(--blue-2);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue-2) 18%,transparent)}
 .adm-drop-btn[aria-expanded="true"] .adm-drop-chev{transform:rotate(90deg);color:var(--blue)}
-.cal-pop--adm{top:calc(100% + 8px);left:0;right:auto;margin:0;transform-origin:top left}
+.cal-pop--adm{top:calc(100% + 8px);left:0;right:auto;margin:0;z-index:120;transform-origin:top left}
 .cal-pop--adm.is-right{left:auto;right:0;transform-origin:top right}
+.sch-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sch-ic{
+  width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center;
+  border:1px solid var(--line);
+}
+.sch-ic.hol{background:var(--red-bg);color:var(--red);border-color:color-mix(in srgb,var(--red) 18%,transparent)}
+.sch-ic.blk{background:var(--amber-bg);color:var(--amber);border-color:color-mix(in srgb,var(--orange) 22%,transparent)}
+.sch-head h3{margin:0;font-size:1.05rem;line-height:1.2}
+.sch-act{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.sch-list{display:grid;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.sch-list-lbl{font-size:.71rem;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-3);margin:0 0 2px}
+.sch-item{
+  display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:16px;
+  background:var(--bg-2);border:1px solid var(--line);box-shadow:var(--shadow-xs);
+  transition:border-color .2s,box-shadow .2s;
+}
+.sch-item:hover{border-color:var(--line-strong);box-shadow:var(--shadow-1)}
+.sch-badge{
+  flex:none;min-width:56px;padding:7px 9px;border-radius:12px;
+  display:grid;place-items:center;gap:1px;text-align:center;line-height:1.1;font-variant-numeric:tabular-nums;
+}
+.sch-badge strong{font-size:.86rem;font-weight:800}
+.sch-badge small{font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.85}
+.sch-badge.hol{background:var(--red-bg);color:var(--red)}
+.sch-badge.blk{background:var(--amber-bg);color:var(--amber)}
+.sch-info{flex:1;min-width:0;display:grid;gap:2px}
+.sch-info b{font-size:.9rem;font-weight:700;color:var(--fg);overflow-wrap:anywhere;line-height:1.25}
+.sch-info span{font-size:.78rem;color:var(--fg-2);overflow-wrap:anywhere}
+.sch-del{
+  width:36px;height:36px;flex:none;border-radius:11px;cursor:pointer;display:grid;place-items:center;
+  background:var(--red-bg);color:var(--red);border:1px solid color-mix(in srgb,var(--red) 18%,transparent);
+  transition:transform .24s var(--spring),background-color .2s;
+}
+.sch-del:hover{background:color-mix(in srgb,var(--red) 18%,transparent);transform:scale(1.05)}
+.sch-del:active{transform:scale(.95)}
+.sch-empty{
+  margin-top:16px;padding:14px;border-radius:14px;text-align:center;
+  background:var(--fill);border:1px dashed var(--line-strong);color:var(--fg-3);font-size:.82rem;
+}
 .check-shell form.rise{position:relative;z-index:40}
 .cal-pop--check .cal-pop-day{min-height:40px}
 .cal-pop--check{top:calc(100% + 10px);left:auto;right:0;margin:0;transform-origin:top right}
@@ -3806,223 +3846,268 @@ function viewAdmin() {
     }
   }
 
-  /* --- SUB-TAB 3: CUTI & MASA DIKOSONGKAN (Bug 8 & Bug 9) --- */
+/* --- SUB-TAB 3: CUTI & MASA DIKOSONGKAN (Bug 8 & Bug 9) --- */
   else if (tab === 'schedule') {
     const hol = S.ui.hol, blk = S.ui.blk;
     if (!hol.startDate) hol.startDate = todayStr();
     if (!hol.endDate) hol.endDate = hol.startDate;
     if (!blk.date) blk.date = todayStr();
 
-    const saveHolidayNow = async (holPayload) => {
-      S.ui.holBusy = true; S.ui.holErr = ''; renderAll();
-      try {
-        const cancelledCnt = await dbAddHolidayWithCancellations(holPayload);
-        hol.title = '';
-        S.ui.holAnchor = false;
-        S.ui.holConflicts = null;
-        toast(cancelledCnt > 0
-          ? `Hari cuti disimpan. ${cancelledCnt} tempahan terlibat telah dibatalkan secara automatik.`
-          : 'Hari cuti berjaya disimpan.');
-      } catch (err) {
-        // Bug 9: Pengendalian ralat jelas
-        S.ui.holErr = err.message || 'Gagal menyimpan hari cuti.';
-        toast(S.ui.holErr, 'bad');
-      } finally {
-        S.ui.holBusy = false; renderAll();
-      }
-    };
+    const schTab = S.ui.schedSubTab || 'hol';
+    const shell = h('div', { class:'set-shell' });
 
-root.append(h('form', {
-      class:`panel${(S.ui.admOpen === 'holStart' || S.ui.admOpen === 'holEnd') ? ' has-pop' : ''}`,
-      onSubmit: async (e) => {
-        e.preventDefault();
-        if (S.ui.holBusy) return;
-        clearFocusOverlay();
-        const endD = hol.endDate || hol.startDate;
-        if (!hol.startDate) { S.ui.holErr = 'Sila pilih tarikh mula.'; renderAll(); return; }
-        if (endD < hol.startDate) { S.ui.holErr = 'Tarikh tamat tidak boleh sebelum tarikh mula.'; renderAll(); return; }
-        const title = clamp(hol.title, 100);
-        if (!title) { S.ui.holErr = 'Sila masukkan nama cuti.'; renderAll(); return; }
-        S.ui.holErr = '';
+    shell.append(h('div', { class:'set-nav', role:'tablist', 'aria-label':'Pengurusan Cuti dan Sekatan' },
+      [
+        ['hol', `Hari Cuti${S.holidays.length ? ` (${S.holidays.length})` : ''}`],
+        ['blk', `Sekat Masa${S.blocks.length ? ` (${S.blocks.length})` : ''}`]
+      ].map(([key, label]) =>
+        h('button', {
+          type:'button', role:'tab',
+          'aria-selected': schTab === key ? 'true' : 'false',
+          class: 'set-tab' + (schTab === key ? ' on' : ''),
+          onClick: () => { S.ui.schedSubTab = key; S.ui.admOpen = ''; S.ui.holConflicts = null; renderAll(); }
+        }, label)
+      )
+    ));
 
-        // Bug 8: Semak tempahan lulus/menunggu yang bertindih sebelum simpan!
-        S.ui.holBusy = true; renderAll();
+    if (schTab === 'hol') {
+      const saveHolidayNow = async (holPayload) => {
+        S.ui.holBusy = true; S.ui.holErr = ''; renderAll();
         try {
-          const conflicts = await dbFindHolidayConflicts(hol.startDate, endD, hol.room);
-          if (conflicts.length > 0) {
-            S.ui.holBusy = false;
-            S.ui.holConflicts = { hol: { startDate: hol.startDate, endDate: endD, room: hol.room, title }, conflicts };
-            renderAll();
-            return;
-          }
-          await saveHolidayNow({ startDate: hol.startDate, endDate: endD, room: hol.room, title });
+          const cancelledCnt = await dbAddHolidayWithCancellations(holPayload);
+          hol.title = '';
+          S.ui.holAnchor = false;
+          S.ui.holConflicts = null;
+          toast(cancelledCnt > 0
+            ? `Hari cuti disimpan. ${cancelledCnt} tempahan terlibat telah dibatalkan secara automatik.`
+            : 'Hari cuti berjaya disimpan.');
         } catch (err) {
-          S.ui.holBusy = false;
-          S.ui.holErr = err.message || 'Gagal menyemak atau menyimpan hari cuti.';
+          // Bug 9: Pengendalian ralat jelas
+          S.ui.holErr = err.message || 'Gagal menyimpan hari cuti.';
           toast(S.ui.holErr, 'bad');
-          renderAll();
-        }
-      }
-    },
-h('h3', null, 'Hari Cuti'),
-      h('p', null, 'Tarikh cuti ditutup pada kalendar guru.'),
-      h('div', { class:'adm-pick' },
-        h('div', { class:'grid2' },
-          h('div', { class:'field' }, h('label', { class:'lbl' }, 'Bilik'),
-            admRoomPick(hol.room, v => { hol.room = v; S.ui.holConflicts = null; })),
-          h('div', { class:'field' }, h('label', { class:'lbl' }, 'Nama Cuti'),
-            h('input', { class:'inp', type:'text', maxlength:'100', placeholder:'cth. Hari Sukan', value:hol.title, required:true, onInput() { hol.title = this.value; } }))
-        ),
-        h('div', { class:'grid2' },
-          h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh Mula'),
-            admDatePop('holStart', dShort(hol.startDate), {
-              monthKey:'holStartMonth', selectedDate:hol.startDate, roomId:hol.room, minDate:todayStr(),
-              ariaLabel:'Pilih tarikh mula cuti',
-              onSelect: ds => {
-                const wasSingle = hol.endDate === hol.startDate;
-                hol.startDate = ds;
-                if (wasSingle || !hol.endDate || hol.endDate < ds) hol.endDate = ds;
-                S.ui.holConflicts = null;
-              }
-            })),
-          h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh Tamat'),
-            admDatePop('holEnd', dShort(hol.endDate), {
-              monthKey:'holEndMonth', selectedDate:hol.endDate, roomId:hol.room, minDate:hol.startDate || todayStr(),
-              popClass:'cal-pop--adm is-right', ariaLabel:'Pilih tarikh tamat cuti',
-              onSelect: ds => { hol.endDate = ds; S.ui.holConflicts = null; }
-            }))
-        )
-      ),
-      h('div', { class:'kb-action-row', style:{ display:'flex', gap:'12px', alignItems:'center', marginTop:'14px', flexWrap:'wrap' } },
-        h('button', { type:'submit', class:'btn primary', disabled: S.ui.holBusy ? true : null },
-          S.ui.holBusy ? h('span', { class:'spin' }) : null,
-          S.ui.holBusy ? 'Menyemak...' : 'Simpan Cuti'),
-        S.ui.holErr ? h('div', { class:'err' }, S.ui.holErr) : null
-      ),
-
-      // Amaran pertindihan cuti dengan tempahan sedia ada (Bug 8)
-      S.ui.holConflicts ? h('div', { class:'conflict-box' },
-        h('h4', null, ic('alert', 18), `${S.ui.holConflicts.conflicts.length} tempahan bertindih:`),
-        h('div', { class:'conflict-list' }, S.ui.holConflicts.conflicts.map(c =>
-          h('div', { class:'conflict-item' },
-            h('span', null, h('strong', null, `#${c.ref} ${c.name}`), ` · ${ROOM_BY[c.room]?.name || c.room} · ${dShort(c.date)} (${fm(c.start)}–${fm(c.end)})`),
-            h('span', { class:`pill ${c.status}` }, STATUS_TXT[c.status])
-          )
-        )),
-        h('div', { style:{ display:'flex', gap:'10px', flexWrap:'wrap' } },
-          h('button', {
-            type:'button', class:'btn bad sm', disabled: S.ui.holBusy ? true : null,
-            onClick: () => saveHolidayNow(S.ui.holConflicts.hol)
-          }, ic('check', 14), `Sahkan & Batal (${S.ui.holConflicts.conflicts.length})`),
-          h('button', {
-            type:'button', class:'btn ghost sm',
-            onClick: () => { S.ui.holConflicts = null; renderAll(); }
-          }, 'Batal')
-        )
-      ) : null,
-
-      S.holidays.length ? h('div', { class:'list', style:{ marginTop:'16px' } }, S.holidays.map(x => {
-        const rangeTxt = x.startDate === x.endDate ? dLong(x.startDate) : `${dShort(x.startDate)} – ${dShort(x.endDate)}`;
-        const rName = x.room === 'all' ? 'Semua Bilik' : (ROOM_BY[x.room]?.name || x.room);
-        return h('div', { class:'sc' },
-          h('span', { class:'pill hol' }, 'Cuti'),
-          h('div', { class:'w' }, h('b', null, `${rangeTxt} · ${rName}`), ` — ${x.title}`),
-          h('button', {
-            type:'button', class:'btn bad sm',
-            onClick: async () => {
-              try {
-                await dbDeleteHoliday(x.id);
-                renderAll(); toast('Hari cuti dipadam.');
-              } catch (err) {
-                toast(err.message || 'Gagal memadam hari cuti.', 'bad');
-              }
-            }
-          }, 'Padam'));
-      })) : null
-    ));
-
-root.append(h('form', {
-      class:`panel${S.ui.admOpen === 'blkDate' ? ' has-pop' : ''}`,
-      onSubmit: async (e) => {
-        e.preventDefault();
-        if (S.ui.blkBusy) return;
-        clearFocusOverlay();
-        if (blk.end <= blk.start) { S.ui.blkErr = 'Masa tamat mesti selepas masa mula.'; renderAll(); return; }
-        if (blk.mode === 'date' && !blk.date) { S.ui.blkErr = 'Sila pilih tarikh.'; renderAll(); return; }
-        S.ui.blkErr = '';
-        S.ui.blkBusy = true; renderAll();
-        try {
-          await dbAddBlock({
-            mode:blk.mode, date:blk.mode === 'date' ? blk.date : '',
-            weekday:blk.mode === 'weekly' ? Number(blk.weekday) : null,
-            start:blk.start, end:blk.end, room:blk.room,
-            reason:clamp(blk.reason, 100) || 'Dikosongkan oleh Admin'
-          });
-          blk.reason = '';
-          toast('Sekatan disimpan.');
-        } catch (err) {
-          S.ui.blkErr = err.message || 'Gagal menyimpan masa dikosongkan.';
-          toast(S.ui.blkErr, 'bad');
         } finally {
-          S.ui.blkBusy = false; renderAll();
+          S.ui.holBusy = false; renderAll();
         }
-      }
-    },
-h('h3', null, 'Sekat Masa'),
-      h('p', null, 'Sekat tarikh khas atau mingguan.'),
-      h('div', { class:'adm-pick' },
-        h('div', { class:'grid2' },
-          h('div', { class:'field' }, h('label', { class:'lbl' }, 'Bilik'),
-            h('select', { class:'inp', onChange() { blk.room = this.value; } },
-              h('option', { value:'all', selected:blk.room === 'all' ? true : null }, 'Semua Bilik'),
-              ROOMS.map(r => h('option', { value:r.id, selected:blk.room === r.id ? true : null }, r.name)))),
-          h('div', { class:'field' }, h('label', { class:'lbl' }, 'Jenis Sekatan'),
-            h('select', { class:'inp', onChange() { blk.mode = this.value; S.ui.admOpen = ''; renderAll(); } },
-              h('option', { value:'date', selected:blk.mode === 'date' ? true : null }, 'Tarikh Tertentu'),
-              h('option', { value:'weekly', selected:blk.mode === 'weekly' ? true : null }, 'Berulang Mingguan')))
-        ),
-        h('div', { class:'grid2' },
-          blk.mode === 'date'
-            ? h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh'),
-                admDatePop('blkDate', dShort(blk.date), {
-                  monthKey:'blkMonth', selectedDate:blk.date, roomId:blk.room, minDate:todayStr(),
-                  ariaLabel:'Pilih tarikh sekatan',
-                  onSelect: ds => { blk.date = ds; }
-                }))
-            : h('div', { class:'field' }, h('label', { class:'lbl' }, 'Hari Mingguan'),
-                h('select', { class:'inp', onChange() { blk.weekday = Number(this.value); } },
-                  [[1,'Setiap Isnin'], [2,'Setiap Selasa'], [3,'Setiap Rabu'], [4,'Setiap Khamis'], [5,'Setiap Jumaat']].map(([v, l]) =>
-                    h('option', { value:String(v), selected:Number(blk.weekday) === v ? true : null }, l)))),
-          h('div', { class:'field' }, h('label', { class:'lbl' }, 'Sebab'), h('input', { class:'inp', type:'text', maxlength:'100', placeholder:'cth. Penyelenggaraan', value:blk.reason, onInput() { blk.reason = this.value; } }))
-        ),
-        h('div', { class:'grid2' },
-          h('div', { class:'field' }, h('label', { class:'lbl' }, 'Masa Mula'), h('select', { class:'inp', onChange() { blk.start = +this.value; if (blk.end <= blk.start) blk.end = blk.start + STEP; renderAll(); } }, timeOpts(DAY_START, DAY_END - STEP, blk.start))),
-          h('div', { class:'field' }, h('label', { class:'lbl' }, 'Masa Tamat'), h('select', { class:'inp', onChange() { blk.end = +this.value; } }, timeOpts(blk.start + STEP, DAY_END, blk.end)))
-        )
-      ),
-      h('div', { class:'kb-action-row', style:{ display:'flex', gap:'12px', alignItems:'center', marginTop:'14px', flexWrap:'wrap' } },
-        h('button', { type:'submit', class:'btn primary', disabled: S.ui.blkBusy ? true : null }, ic('lock', 15), S.ui.blkBusy ? 'Menyimpan...' : 'Simpan Sekatan'),
-        S.ui.blkErr ? h('div', { class:'err' }, S.ui.blkErr) : null
-      ),
-      S.blocks.length ? h('div', { class:'list', style:{ marginTop:'16px' } }, S.blocks.map(x => {
-        const when = x.mode === 'weekly' ? `Setiap ${DOW_FULL[x.weekday]}` : dShort(x.date);
-        const rName = x.room === 'all' ? 'Semua Bilik' : (ROOM_BY[x.room]?.name || x.room);
-        return h('div', { class:'sc' },
-          h('span', { class:'pill block' }, `${fm(x.start)}–${fm(x.end)}`),
-          h('div', { class:'w' }, h('b', null, `${when} · ${rName}`), ` — ${x.reason}`),
-          h('button', {
-            type:'button', class:'btn bad sm',
-            onClick: async () => {
-              try {
-                await dbDeleteBlock(x.id);
-                renderAll(); toast('Sekatan masa dipadam.');
-              } catch (err) {
-                toast(err.message || 'Gagal memadam sekatan masa.', 'bad');
-              }
+      };
+
+      shell.append(h('form', {
+        class:`panel set-card${(S.ui.admOpen === 'holStart' || S.ui.admOpen === 'holEnd') ? ' has-pop' : ''}`,
+        onSubmit: async (e) => {
+          e.preventDefault();
+          if (S.ui.holBusy) return;
+          clearFocusOverlay();
+          const endD = hol.endDate || hol.startDate;
+          if (!hol.startDate) { S.ui.holErr = 'Sila pilih tarikh mula.'; renderAll(); return; }
+          if (endD < hol.startDate) { S.ui.holErr = 'Tarikh tamat tidak boleh sebelum tarikh mula.'; renderAll(); return; }
+          const title = clamp(hol.title, 100);
+          if (!title) { S.ui.holErr = 'Sila masukkan nama cuti.'; renderAll(); return; }
+          S.ui.holErr = '';
+
+          // Bug 8: Semak tempahan lulus/menunggu yang bertindih sebelum simpan!
+          S.ui.holBusy = true; renderAll();
+          try {
+            const conflicts = await dbFindHolidayConflicts(hol.startDate, endD, hol.room);
+            if (conflicts.length > 0) {
+              S.ui.holBusy = false;
+              S.ui.holConflicts = { hol: { startDate: hol.startDate, endDate: endD, room: hol.room, title }, conflicts };
+              renderAll();
+              return;
             }
-          }, 'Padam'));
-      })) : null
-    ));
+            await saveHolidayNow({ startDate: hol.startDate, endDate: endD, room: hol.room, title });
+          } catch (err) {
+            S.ui.holBusy = false;
+            S.ui.holErr = err.message || 'Gagal menyemak atau menyimpan hari cuti.';
+            toast(S.ui.holErr, 'bad');
+            renderAll();
+          }
+        }
+      },
+        h('div', { class:'sch-head' },
+          h('span', { class:'sch-ic hol' }, ic('calendar', 18)),
+          h('div', null,
+            h('h3', null, 'Hari Cuti'),
+            h('p', { class:'set-sub' }, 'Tarikh cuti ditutup automatik pada kalendar guru.'))
+        ),
+        h('div', { class:'adm-pick' },
+          h('div', { class:'grid2' },
+            h('div', { class:'field' }, h('label', { class:'lbl' }, 'Bilik'),
+              admRoomPick(hol.room, v => { hol.room = v; S.ui.holConflicts = null; })),
+            h('div', { class:'field' }, h('label', { class:'lbl' }, 'Nama Cuti'),
+              h('input', { class:'inp', type:'text', maxlength:'100', placeholder:'cth. Hari Sukan', value:hol.title, required:true, onInput() { hol.title = this.value; } }))
+          ),
+          h('div', { class:'grid2' },
+            h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh Mula'),
+              admDatePop('holStart', dShort(hol.startDate), {
+                monthKey:'holStartMonth', selectedDate:hol.startDate, roomId:hol.room, minDate:todayStr(),
+                ariaLabel:'Pilih tarikh mula cuti',
+                onSelect: ds => {
+                  const wasSingle = hol.endDate === hol.startDate;
+                  hol.startDate = ds;
+                  if (wasSingle || !hol.endDate || hol.endDate < ds) hol.endDate = ds;
+                  S.ui.holConflicts = null;
+                }
+              })),
+            h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh Tamat'),
+              admDatePop('holEnd', dShort(hol.endDate), {
+                monthKey:'holEndMonth', selectedDate:hol.endDate, roomId:hol.room, minDate:hol.startDate || todayStr(),
+                popClass:'cal-pop--adm is-right', ariaLabel:'Pilih tarikh tamat cuti',
+                onSelect: ds => { hol.endDate = ds; S.ui.holConflicts = null; }
+              }))
+          )
+        ),
+        h('div', { class:'sch-act' },
+          h('button', { type:'submit', class:'btn primary', disabled: S.ui.holBusy ? true : null },
+            S.ui.holBusy ? h('span', { class:'spin' }) : ic('check', 16),
+            S.ui.holBusy ? 'Menyemak...' : 'Simpan Cuti'),
+          S.ui.holErr ? h('div', { class:'err' }, S.ui.holErr) : null
+        ),
+
+        // Amaran pertindihan cuti dengan tempahan sedia ada (Bug 8)
+        S.ui.holConflicts ? h('div', { class:'conflict-box' },
+          h('h4', null, ic('alert', 18), `${S.ui.holConflicts.conflicts.length} tempahan bertindih:`),
+          h('div', { class:'conflict-list' }, S.ui.holConflicts.conflicts.map(c =>
+            h('div', { class:'conflict-item' },
+              h('span', null, h('strong', null, `#${c.ref} ${c.name}`), ` · ${ROOM_BY[c.room]?.name || c.room} · ${dShort(c.date)} (${fm(c.start)}–${fm(c.end)})`),
+              h('span', { class:`pill ${c.status}` }, STATUS_TXT[c.status])
+            )
+          )),
+          h('div', { style:{ display:'flex', gap:'10px', flexWrap:'wrap' } },
+            h('button', {
+              type:'button', class:'btn bad sm', disabled: S.ui.holBusy ? true : null,
+              onClick: () => saveHolidayNow(S.ui.holConflicts.hol)
+            }, ic('check', 14), `Sahkan & Batal (${S.ui.holConflicts.conflicts.length})`),
+            h('button', {
+              type:'button', class:'btn ghost sm',
+              onClick: () => { S.ui.holConflicts = null; renderAll(); }
+            }, 'Batal')
+          )
+        ) : null,
+
+        S.holidays.length
+          ? h('div', { class:'sch-list' },
+              h('p', { class:'sch-list-lbl' }, `Senarai Cuti (${S.holidays.length})`),
+              S.holidays.map(x => {
+                const sd = parseD(x.startDate), ed = parseD(x.endDate);
+                const sameDay = x.startDate === x.endDate;
+                const badgeMain = sameDay ? String(sd.getDate()) : `${sd.getDate()}–${ed.getDate()}`;
+                const badgeSub = (sameDay || sd.getMonth() === ed.getMonth()) ? MON[sd.getMonth()] : `${MON[sd.getMonth()]}/${MON[ed.getMonth()]}`;
+                const rangeTxt = sameDay ? dLong(x.startDate) : `${dShort(x.startDate)} – ${dShort(x.endDate)}`;
+                const rName = x.room === 'all' ? 'Semua Bilik' : (ROOM_BY[x.room]?.name || x.room);
+                return h('div', { class:'sch-item' },
+                  h('span', { class:'sch-badge hol' }, h('strong', null, badgeMain), h('small', null, badgeSub)),
+                  h('div', { class:'sch-info' },
+                    h('b', null, x.title),
+                    h('span', null, `${rangeTxt} · ${rName}`)),
+                  h('button', {
+                    type:'button', class:'sch-del', title:'Padam hari cuti', 'aria-label':'Padam hari cuti',
+                    onClick: async () => {
+                      try {
+                        await dbDeleteHoliday(x.id);
+                        renderAll(); toast('Hari cuti dipadam.');
+                      } catch (err) {
+                        toast(err.message || 'Gagal memadam hari cuti.', 'bad');
+                      }
+                    }
+                  }, ic('trash', 15)));
+              }))
+          : h('div', { class:'sch-empty' }, 'Tiada hari cuti direkodkan.')
+      ));
+    } else {
+      shell.append(h('form', {
+        class:`panel set-card${S.ui.admOpen === 'blkDate' ? ' has-pop' : ''}`,
+        onSubmit: async (e) => {
+          e.preventDefault();
+          if (S.ui.blkBusy) return;
+          clearFocusOverlay();
+          if (blk.end <= blk.start) { S.ui.blkErr = 'Masa tamat mesti selepas masa mula.'; renderAll(); return; }
+          if (blk.mode === 'date' && !blk.date) { S.ui.blkErr = 'Sila pilih tarikh.'; renderAll(); return; }
+          S.ui.blkErr = '';
+          S.ui.blkBusy = true; renderAll();
+          try {
+            await dbAddBlock({
+              mode:blk.mode, date:blk.mode === 'date' ? blk.date : '',
+              weekday:blk.mode === 'weekly' ? Number(blk.weekday) : null,
+              start:blk.start, end:blk.end, room:blk.room,
+              reason:clamp(blk.reason, 100) || 'Dikosongkan oleh Admin'
+            });
+            blk.reason = '';
+            toast('Sekatan disimpan.');
+          } catch (err) {
+            S.ui.blkErr = err.message || 'Gagal menyimpan masa dikosongkan.';
+            toast(S.ui.blkErr, 'bad');
+          } finally {
+            S.ui.blkBusy = false; renderAll();
+          }
+        }
+      },
+        h('div', { class:'sch-head' },
+          h('span', { class:'sch-ic blk' }, ic('lock', 18)),
+          h('div', null,
+            h('h3', null, 'Sekat Masa'),
+            h('p', { class:'set-sub' }, 'Sekat slot untuk tarikh khas atau berulang mingguan.'))
+        ),
+        h('div', { class:'adm-pick' },
+          h('div', { class:'grid2' },
+            h('div', { class:'field' }, h('label', { class:'lbl' }, 'Bilik'),
+              h('select', { class:'inp', onChange() { blk.room = this.value; } },
+                h('option', { value:'all', selected:blk.room === 'all' ? true : null }, 'Semua Bilik'),
+                ROOMS.map(r => h('option', { value:r.id, selected:blk.room === r.id ? true : null }, r.name)))),
+            h('div', { class:'field' }, h('label', { class:'lbl' }, 'Jenis Sekatan'),
+              h('select', { class:'inp', onChange() { blk.mode = this.value; S.ui.admOpen = ''; renderAll(); } },
+                h('option', { value:'date', selected:blk.mode === 'date' ? true : null }, 'Tarikh Tertentu'),
+                h('option', { value:'weekly', selected:blk.mode === 'weekly' ? true : null }, 'Berulang Mingguan')))
+          ),
+          h('div', { class:'grid2' },
+            blk.mode === 'date'
+              ? h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh'),
+                  admDatePop('blkDate', dShort(blk.date), {
+                    monthKey:'blkMonth', selectedDate:blk.date, roomId:blk.room, minDate:todayStr(),
+                    ariaLabel:'Pilih tarikh sekatan',
+                    onSelect: ds => { blk.date = ds; }
+                  }))
+              : h('div', { class:'field' }, h('label', { class:'lbl' }, 'Hari Mingguan'),
+                  h('select', { class:'inp', onChange() { blk.weekday = Number(this.value); } },
+                    [[1,'Setiap Isnin'], [2,'Setiap Selasa'], [3,'Setiap Rabu'], [4,'Setiap Khamis'], [5,'Setiap Jumaat']].map(([v, l]) =>
+                      h('option', { value:String(v), selected:Number(blk.weekday) === v ? true : null }, l)))),
+            h('div', { class:'field' }, h('label', { class:'lbl' }, 'Sebab'), h('input', { class:'inp', type:'text', maxlength:'100', placeholder:'cth. Penyelenggaraan', value:blk.reason, onInput() { blk.reason = this.value; } }))
+          ),
+          h('div', { class:'grid2' },
+            h('div', { class:'field' }, h('label', { class:'lbl' }, 'Masa Mula'), h('select', { class:'inp', onChange() { blk.start = +this.value; if (blk.end <= blk.start) blk.end = blk.start + STEP; renderAll(); } }, timeOpts(DAY_START, DAY_END - STEP, blk.start))),
+            h('div', { class:'field' }, h('label', { class:'lbl' }, 'Masa Tamat'), h('select', { class:'inp', onChange() { blk.end = +this.value; } }, timeOpts(blk.start + STEP, DAY_END, blk.end)))
+          )
+        ),
+        h('div', { class:'sch-act' },
+          h('button', { type:'submit', class:'btn primary', disabled: S.ui.blkBusy ? true : null }, ic('lock', 15), S.ui.blkBusy ? 'Menyimpan...' : 'Simpan Sekatan'),
+          S.ui.blkErr ? h('div', { class:'err' }, S.ui.blkErr) : null
+        ),
+        S.blocks.length
+          ? h('div', { class:'sch-list' },
+              h('p', { class:'sch-list-lbl' }, `Sekatan Aktif (${S.blocks.length})`),
+              S.blocks.map(x => {
+                const when = x.mode === 'weekly' ? `Setiap ${DOW_FULL[x.weekday]}` : dShort(x.date);
+                const rName = x.room === 'all' ? 'Semua Bilik' : (ROOM_BY[x.room]?.name || x.room);
+                return h('div', { class:'sch-item' },
+                  h('span', { class:'sch-badge blk' }, h('strong', null, fm(x.start)), h('small', null, fm(x.end))),
+                  h('div', { class:'sch-info' },
+                    h('b', null, x.reason),
+                    h('span', null, `${when} · ${rName}`)),
+                  h('button', {
+                    type:'button', class:'sch-del', title:'Padam sekatan masa', 'aria-label':'Padam sekatan masa',
+                    onClick: async () => {
+                      try {
+                        await dbDeleteBlock(x.id);
+                        renderAll(); toast('Sekatan masa dipadam.');
+                      } catch (err) {
+                        toast(err.message || 'Gagal memadam sekatan masa.', 'bad');
+                      }
+                    }
+                  }, ic('trash', 15)));
+              }))
+          : h('div', { class:'sch-empty' }, 'Tiada sekatan masa aktif.')
+      ));
+    }
+
+    root.append(shell);
   }
 
   /* --- SUB-TAB 4: TETAPAN (UI & UX RINGKAS 3 SUB-TAB) --- */
