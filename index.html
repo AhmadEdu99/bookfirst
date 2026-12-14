@@ -4287,12 +4287,7 @@ function openBookingSheet(roomId, presetDate = null, presetStart = null) {
   const dlg = $('#sheet'); dlg.replaceChildren();
 
   const hero = h('div', { class:'sh-hero', id:'shHero' });
-    roomArt(Sh.room.id),
-    h('div', { class:'sh-cap' },
-      h('small', null, 'BookDulu • Tempah'),
-      h('h3', null, Sh.room.name),
-      h('div', { class:'gear' }, Sh.room.gear.map(g => h('span', { class:'chip' }, ic(g.i, 14), h('b', null, String(g.n)), g.t)))),
-    h('button', { type:'button', class:'xbtn', 'aria-label':'Tutup', onClick:() => closeDialog(dlg) }, ic('x', 18)));
+      const hero = h('div', { class:'sh-hero', id:'shHero' });
 
   const nameIn = h('input', { id:'fName', class:'inp', type:'text', maxlength:'60', placeholder:'Nama anda', value:last.name || '', onInput:renderSheetFoot });
   const unitIn = h('input', { id:'fUnit', class:'inp', type:'text', maxlength:'40', placeholder:'4 Amanah / Panitia', value:last.unit || '', onInput:renderSheetFoot });
