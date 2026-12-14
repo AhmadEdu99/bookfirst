@@ -553,6 +553,12 @@ a:hover{text-decoration:underline}
 
 /* Paparan Kalendar (tab Semakan) */
 .check-cal-wrap{position:relative;z-index:40}
+.adm-pick{display:grid;gap:14px}
+.seg.adm-seg{display:flex;flex-wrap:wrap;width:100%;border-radius:18px}
+.seg.adm-seg button{flex:1 1 auto;min-height:42px}
+.adm-cal{width:100%;max-width:420px}
+.adm-cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.adm-cal-h .cal-m{margin:0}
 .check-shell form.rise{position:relative;z-index:40}
 .cal-pop--check .cal-pop-day{min-height:40px}
 .cal-pop--check{top:calc(100% + 10px);left:auto;right:0;margin:0;transform-origin:top right}
@@ -3580,6 +3586,63 @@ async function handleAdminBulkClear() {
   }
 }
 
+function admRoomPick(cur, onPick) {
+  return h('div', { class:'seg adm-seg', role:'group', 'aria-label':'Bilik' },
+    [{ id:'all', name:'Semua Bilik' }, ...ROOMS].map(r => h('button', {
+      type:'button', 'aria-pressed':String(cur === r.id), onClick:() => { onPick(r.id); renderAll(); }
+    }, r.name)));
+}
+
+function admCal(key, roomId, isSel, onPick) {
+  const ts = todayStr();
+  const [yy, mm] = (S.ui[key] || (S.ui[key] = ts.slice(0, 7))).split('-').map(Number);
+  const first = new Date(yy, mm - 1, 1), off = (first.getDay() + 6) % 7;
+  const total = Math.ceil((off + new Date(yy, mm, 0).getDate()) / 7) * 7;
+  const nav = (delta, icon, label) => h('button', {
+    type:'button', class:'icon-btn', 'aria-label':label,
+    onClick:() => { const x = new Date(yy, mm - 1 + delta, 1); S.ui[key] = `${x.getFullYear()}-${pad(x.getMonth() + 1)}`; renderAll(); }
+  }, ic(icon, 16));
+  const cells = [];
+  for (let i = 0; i < total; i++) {
+    const d = addDays(first, i - off), ds = ymd(d);
+    if (d.getMonth() !== mm - 1) { cells.push(h('span', null)); continue; }
+    const hol = roomId === 'all' ? getAnyHolidayOn(ds) : getHolidayOn(roomId, ds);
+    cells.push(h('button', {
+      type:'button', class:`day${ds === ts ? ' today' : ''}${hol ? ' hol-day' : ''}`,
+      'aria-pressed':String(isSel(ds)), disabled: ds < ts ? true : null,
+      title: hol ? `${dLong(ds)} (${hol.title})` : dLong(ds),
+      onClick:() => { onPick(ds); renderAll(); }
+    }, String(d.getDate())));
+  }
+  return h('div', { class:'adm-cal' },
+    h('div', { class:'adm-cal-h' }, nav(-1, 'left', 'Bulan sebelumnya'), h('span', { class:'cal-m' }, `${MON_FULL[mm - 1]} ${yy}`), nav(1, 'right', 'Bulan seterusnya')),
+    h('div', { class:'dow' }, DOW.map(x => h('span', null, x))),
+    h('div', { class:'days' }, cells));
+}
+
+function admSlots(blk) {
+  const map = (blk.mode === 'date' && blk.room !== 'all') ? slotMapFor(blk.room, blk.date) : null;
+  const cells = [];
+  for (let m = DAY_START; m < DAY_END; m += STEP) {
+    const entry = map && map.get(m), sel = m >= blk.start && m < blk.end;
+    let cls = 'slot', sm = '';
+    if (entry) {
+      if (entry.kind === 'block') { cls += ' blk'; sm = 'Disekat'; }
+      else { cls += ' busy'; sm = entry.data.status === 'pending' ? 'Menunggu' : 'Penuh'; }
+    }
+    if (sel) { cls += ' sel'; sm = 'Dipilih'; }
+    cells.push(h('button', {
+      type:'button', class:cls, 'aria-pressed':String(sel),
+      onClick:() => {
+        if (blk.end - blk.start === STEP && m > blk.start) blk.end = m + STEP;
+        else { blk.start = m; blk.end = m + STEP; }
+        renderAll();
+      }
+    }, fm(m), sm ? h('small', null, sm) : null));
+  }
+  return h('div', { class:'slots' }, cells);
+}
+
 function viewAdmin() {
   const root = h('div', null), tab = S.ui.admTab;
   const activeQueue = getActivePendingQueue();
@@ -3732,6 +3795,7 @@ function viewAdmin() {
       try {
         const cancelledCnt = await dbAddHolidayWithCancellations(holPayload);
         hol.title = '';
+        S.ui.holAnchor = false;
         S.ui.holConflicts = null;
         toast(cancelledCnt > 0
           ? `Hari cuti disimpan. ${cancelledCnt} tempahan terlibat telah dibatalkan secara automatik.`
@@ -3779,13 +3843,16 @@ function viewAdmin() {
     },
       h('h3', null, 'Hari Cuti'),
       h('p', null, 'Tarikh cuti ditutup pada kalendar guru.'),
-      h('div', { class:'grid4' },
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh Mula'), h('input', { class:'inp', type:'date', value:hol.startDate, min:todayStr(), required:true, onChange() { hol.startDate = this.value; if (hol.endDate < hol.startDate) hol.endDate = hol.startDate; S.ui.holConflicts = null; renderAll(); } })),
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh Tamat'), h('input', { class:'inp', type:'date', value:hol.endDate, min:hol.startDate, onChange() { hol.endDate = this.value; S.ui.holConflicts = null; } })),
+           h('div', { class:'adm-pick' },
         h('div', { class:'field' }, h('label', { class:'lbl' }, 'Bilik'),
-          h('select', { class:'inp', onChange() { hol.room = this.value; S.ui.holConflicts = null; } },
-            h('option', { value:'all', selected:hol.room === 'all' ? true : null }, 'Semua Bilik'),
-            ROOMS.map(r => h('option', { value:r.id, selected:hol.room === r.id ? true : null }, r.name)))),
+          admRoomPick(hol.room, v => { hol.room = v; S.ui.holConflicts = null; })),
+        h('div', { class:'field' }, h('label', { class:'lbl' }, `Tarikh: ${dShort(hol.startDate)}${hol.endDate > hol.startDate ? ' – ' + dShort(hol.endDate) : ''}`),
+          admCal('holMonth', hol.room, ds => ds >= hol.startDate && ds <= hol.endDate, ds => {
+            if (S.ui.holAnchor && ds >= hol.startDate) { hol.endDate = ds; S.ui.holAnchor = false; }
+            else { hol.startDate = hol.endDate = ds; S.ui.holAnchor = true; }
+            S.ui.holConflicts = null;
+          }),
+          h('p', { class:'hint' }, 'Ketik tarikh mula, kemudian tarikh tamat.')),
         h('div', { class:'field' }, h('label', { class:'lbl' }, 'Nama Cuti'), h('input', { class:'inp', type:'text', maxlength:'100', placeholder:'cth. Hari Sukan', value:hol.title, required:true, onInput() { hol.title = this.value; } }))
       ),
       h('div', { class:'kb-action-row', style:{ display:'flex', gap:'12px', alignItems:'center', marginTop:'14px', flexWrap:'wrap' } },
