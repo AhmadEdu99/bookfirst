@@ -554,8 +554,10 @@ a:hover{text-decoration:underline}
 /* Paparan Kalendar (tab Semakan) */
 .check-cal-wrap{position:relative;z-index:40}
 .adm-pick{display:grid;gap:14px}
-.seg.adm-seg{display:flex;flex-wrap:wrap;width:100%;border-radius:18px}
-.seg.adm-seg button{flex:1 1 auto;min-height:42px}
+.adm-drop{display:grid;gap:10px}
+.adm-drop-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;cursor:pointer}
+.adm-drop-btn svg{flex:none;transition:transform .2s}
+.adm-drop-btn[aria-expanded="true"] svg{transform:rotate(90deg)}
 .adm-cal{width:100%;max-width:420px}
 .adm-cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .adm-cal-h .cal-m{margin:0}
@@ -3587,10 +3589,18 @@ async function handleAdminBulkClear() {
 }
 
 function admRoomPick(cur, onPick) {
-  return h('div', { class:'seg adm-seg', role:'group', 'aria-label':'Bilik' },
-    [{ id:'all', name:'Semua Bilik' }, ...ROOMS].map(r => h('button', {
-      type:'button', 'aria-pressed':String(cur === r.id), onClick:() => { onPick(r.id); renderAll(); }
-    }, r.name)));
+  return h('select', { class:'inp', onChange() { onPick(this.value); renderAll(); } },
+    [{ id:'all', name:'Semua Bilik' }, ...ROOMS].map(r => h('option', { value:r.id, selected:cur === r.id ? true : null }, r.name)));
+}
+
+function admDrop(key, label, content) {
+  const open = S.ui.admOpen === key;
+  return h('div', { class:'adm-drop' },
+    h('button', {
+      type:'button', class:'inp adm-drop-btn', 'aria-expanded':String(open),
+      onClick:() => { S.ui.admOpen = open ? '' : key; renderAll(); }
+    }, h('span', null, label), ic('right', 16)),
+    open ? content() : null);
 }
 
 function admCal(key, roomId, isSel, onPick) {
@@ -3634,7 +3644,7 @@ function admSlots(blk) {
     cells.push(h('button', {
       type:'button', class:cls, 'aria-pressed':String(sel),
       onClick:() => {
-        if (blk.end - blk.start === STEP && m > blk.start) blk.end = m + STEP;
+        if (blk.end - blk.start === STEP && m > blk.start) { blk.end = m + STEP; S.ui.admOpen = ''; }
         else { blk.start = m; blk.end = m + STEP; }
         renderAll();
       }
@@ -3846,13 +3856,14 @@ function viewAdmin() {
            h('div', { class:'adm-pick' },
         h('div', { class:'field' }, h('label', { class:'lbl' }, 'Bilik'),
           admRoomPick(hol.room, v => { hol.room = v; S.ui.holConflicts = null; })),
-        h('div', { class:'field' }, h('label', { class:'lbl' }, `Tarikh: ${dShort(hol.startDate)}${hol.endDate > hol.startDate ? ' – ' + dShort(hol.endDate) : ''}`),
-          admCal('holMonth', hol.room, ds => ds >= hol.startDate && ds <= hol.endDate, ds => {
-            if (S.ui.holAnchor && ds >= hol.startDate) { hol.endDate = ds; S.ui.holAnchor = false; }
-            else { hol.startDate = hol.endDate = ds; S.ui.holAnchor = true; }
-            S.ui.holConflicts = null;
-          }),
-          h('p', { class:'hint' }, 'Ketik tarikh mula, kemudian tarikh tamat.')),
+        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh'),
+          admDrop('hol', `${dShort(hol.startDate)}${hol.endDate > hol.startDate ? ' – ' + dShort(hol.endDate) : ''}`, () => [
+            admCal('holMonth', hol.room, ds => ds >= hol.startDate && ds <= hol.endDate, ds => {
+              if (S.ui.holAnchor && ds >= hol.startDate) { hol.endDate = ds; S.ui.holAnchor = false; S.ui.admOpen = ''; }
+              else { hol.startDate = hol.endDate = ds; S.ui.holAnchor = true; }
+              S.ui.holConflicts = null;
+            }),
+            h('p', { class:'hint' }, 'Ketik tarikh mula, kemudian tarikh tamat. Sehari sahaja? Tutup selepas ketik.')])),
         h('div', { class:'field' }, h('label', { class:'lbl' }, 'Nama Cuti'), h('input', { class:'inp', type:'text', maxlength:'100', placeholder:'cth. Hari Sukan', value:hol.title, required:true, onInput() { hol.title = this.value; } }))
       ),
       h('div', { class:'kb-action-row', style:{ display:'flex', gap:'12px', alignItems:'center', marginTop:'14px', flexWrap:'wrap' } },
@@ -3938,15 +3949,17 @@ function viewAdmin() {
             h('option', { value:'all', selected:blk.room === 'all' ? true : null }, 'Semua Bilik'),
             ROOMS.map(r => h('option', { value:r.id, selected:blk.room === r.id ? true : null }, r.name)))),
         h('div', { class:'field' }, h('label', { class:'lbl' }, 'Jenis Sekatan'),
-          h('select', { class:'inp', onChange() { blk.mode = this.value; renderAll(); } },
+          h('select', { class:'inp', onChange() { blk.mode = this.value; S.ui.admOpen = ''; renderAll(); } },
             h('option', { value:'date', selected:blk.mode === 'date' ? true : null }, 'Tarikh Tertentu'),
             h('option', { value:'weekly', selected:blk.mode === 'weekly' ? true : null }, 'Berulang Mingguan'))),
         blk.mode === 'date'
-          ? h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh'), h('input', { class:'inp', type:'date', value:blk.date, min:todayStr(), onChange() { blk.date = this.value; } }))
+          ? h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh'),
+              admDrop('blkDate', dShort(blk.date), () => admCal('blkMonth', blk.room, ds => ds === blk.date, ds => { blk.date = ds; S.ui.admOpen = ''; })))
           : h('div', { class:'field' }, h('label', { class:'lbl' }, 'Hari Mingguan'),
               h('select', { class:'inp', onChange() { blk.weekday = Number(this.value); } },
                 [[1,'Setiap Isnin'], [2,'Setiap Selasa'], [3,'Setiap Rabu'], [4,'Setiap Khamis'], [5,'Setiap Jumaat']].map(([v, l]) =>
-                  h('option', { value:String(v), selected:blk.weekday === v ? true : null }, l)))),
+                  h('option', { value:String(v), selected:Number(blk.weekday) === v ? true : null }, l)))),
+        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Masa'), admDrop('blkTime', `${fm(blk.start)} – ${fm(blk.end)}`, () => admSlots(blk))),
         h('div', { class:'field' }, h('label', { class:'lbl' }, 'Sebab'), h('input', { class:'inp', type:'text', maxlength:'100', placeholder:'cth. Penyelenggaraan', value:blk.reason, onInput() { blk.reason = this.value; } }))
       ),
       h('div', { class:'grid2', style:{ marginTop:'12px' } },
