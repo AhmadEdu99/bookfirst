@@ -546,10 +546,31 @@ a:hover{text-decoration:underline}
   width:34px;height:34px;border:0;border-radius:999px;
   background:transparent;color:var(--fg-3);
   display:grid;place-items:center;cursor:pointer;flex:none;
-  transition:background-color .18s,color .18s,transform .22s var(--spring);
+  transition:background-color .18s,color .18s,border-color .18s,transform .22s var(--spring);
 }
 .check-spot-btn:hover{background:var(--fill-hover);color:var(--fg)}
 .check-spot-btn.is-on{background:var(--brand-soft);color:var(--blue)}
+.check-spot-btn.is-clear{
+  background:var(--fill);
+  border:1px solid var(--line);
+  color:var(--fg-2);
+  box-shadow:var(--shadow-xs),var(--inner-hi);
+  animation:pop .26s var(--spring) both;
+}
+.check-spot-btn.is-clear:active{
+  background:var(--red-bg);
+  border-color:color-mix(in srgb,var(--red) 28%,transparent);
+  color:var(--red);
+  transform:scale(.92);
+}
+@media (hover:hover) and (pointer:fine){
+  .check-spot-btn.is-clear:hover{
+    background:var(--red-bg);
+    border-color:color-mix(in srgb,var(--red) 28%,transparent);
+    color:var(--red);
+    transform:scale(1.06);
+  }
+}
 .check-spot-submit{min-height:40px;padding:8px 18px;font-size:.86rem}
 
 /* Paparan Kalendar (tab Semakan) */
@@ -3370,17 +3391,27 @@ function viewCheck() {
     h('p', null, 'Semak status tempahan dengan Telefon atau Emel.')
   ), 0));
 
+const resetSearch = () => {
+    S.ui.checkSearched = false;
+    S.ui.checkQuery = '';
+    S.ui.checkLastQuery = '';
+    S.ui.checkDate = '';
+    S.ui.checkCalOpen = false;
+    S.ui.checkResults = [];
+    S.ui.checkStatusFilter = 'all';
+    S.ui.checkErr = '';
+    S.ui.cancelId = null;
+    renderAll();
+  };
+
   const clearBtn = h('button', {
-    type:'button', class:'check-spot-btn', 'aria-label':'Padam carian',
-    hidden: !(S.ui.checkQuery && S.ui.checkQuery.length),
-    onClick() {
-      S.ui.checkQuery = '';
-      S.ui.checkErr = '';
-      contactIn.value = '';
-      clearBtn.hidden = true;
-      contactIn.focus();
-    }
-  }, ic('x', 15));
+    type:'button',
+    class:'check-spot-btn is-clear',
+    title:'Padam carian & keputusan',
+    'aria-label':'Padam carian dan keputusan',
+    hidden: !S.ui.checkSearched,
+    onClick: resetSearch
+  }, ic('x', 14));
 
   const contactIn = h('input', {
     class:'check-spot-inp', type:'text', maxlength:'80',
@@ -3389,7 +3420,6 @@ function viewCheck() {
     onInput() {
       S.ui.checkQuery = this.value;
       S.ui.checkErr = '';
-      clearBtn.hidden = !this.value.length;
     }
   });
 
@@ -3467,19 +3497,7 @@ function viewCheck() {
   const cntApp = allResults.filter(b => b.status === 'approved').length;
   const cntPen = allResults.filter(b => b.status === 'pending' && !isExpiredPending(b)).length;
   const cntOther = allResults.filter(b => b.status === 'rejected' || b.status === 'cancelled' || isExpiredPending(b)).length;
-  const sf = S.ui.checkStatusFilter || 'all';
-
-  const resetSearch = () => {
-    S.ui.checkSearched = false;
-    S.ui.checkQuery = '';
-    S.ui.checkLastQuery = '';
-    S.ui.checkCalOpen = false;
-    S.ui.checkResults = [];
-    S.ui.checkStatusFilter = 'all';
-    S.ui.checkErr = '';
-    S.ui.cancelId = null;
-    renderAll();
-  };
+const sf = S.ui.checkStatusFilter || 'all';
 
   root.append(riseEl(h('div', { class:'check-meta-bar' },
     h('div', { class:'check-meta-left' },
