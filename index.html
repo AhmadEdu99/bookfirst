@@ -1272,9 +1272,13 @@ dialog.sheet.in::backdrop{opacity:1}
 .bk-review div:last-child{border-bottom:0}
 .bk-review dt{color:var(--fg-3);font-weight:600}
 .bk-review dd{margin:0;font-weight:650;overflow-wrap:anywhere}
-.why-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
-.why-chips button{min-height:46px;padding:10px 14px;text-align:left;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg-2);color:var(--fg);font-size:.86rem;font-weight:600;cursor:pointer}
-.why-chips button[aria-pressed="true"]{border-color:var(--blue-2);background:var(--brand-soft);box-shadow:0 0 0 1px var(--blue-2);font-weight:750}
+.why-drop{position:relative}
+.why-menu{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:40;display:grid;gap:2px;max-height:272px;overflow-y:auto;overscroll-behavior:contain;padding:6px;border-radius:var(--r-md);border:1px solid var(--line-strong);background:var(--sheet-bg);box-shadow:var(--shadow-2),var(--inner-hi);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);transform-origin:top center;animation:pop .28s var(--spring) both}
+.why-menu button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:9px 12px;border:0;border-radius:var(--r-sm);background:none;color:var(--fg);font-size:.88rem;font-weight:600;text-align:left;cursor:pointer}
+.why-menu button:hover{background:var(--fill-hover)}
+.why-menu button[aria-pressed="true"]{background:var(--brand-soft);font-weight:750}
+.why-menu .ic{color:var(--blue);visibility:hidden}
+.why-menu button[aria-pressed="true"] .ic{visibility:visible}
 @media (min-width:721px){
   #sheet .sh{width:min(620px,100%);height:min(760px,100%)}
 }
@@ -1624,7 +1628,6 @@ setTimeout(function(){
   document.getElementById('bootBtn').hidden=false;
 },20000);
 </script>
-<script>
 <script>
 window.addEventListener('error', function(e){
   /* "Script error." baris 0 = ralat skrip luar, abaikan */
@@ -4692,18 +4695,6 @@ function openBookingSheet(roomId, presetDate = null, presetStart = null) {
     }
   }, whyBtn, whyMenu);
   dlg.onclick = e => { if (!whyDrop.contains(e.target)) setWhyOpen(false); };
-    [...Sh.room.purposes, 'Lain-lain'].map(p => h('button', {
-      type:'button', 'aria-pressed':'false',
-      onClick() {
-        if (this.getAttribute('aria-pressed') === 'true') return;
-        Array.from(this.parentNode.children).forEach(b => b.setAttribute('aria-pressed', String(b === this)));
-        const other = p === 'Lain-lain';
-        whyIn.hidden = !other;
-        whyIn.value = other ? '' : p;
-        if (other) whyIn.focus();
-        renderSheetFoot();
-      }
-    }, p)));
   const contactSeg = h('div', { class:'seg', id:'cSeg', style:{ marginBottom:'8px' } },
     h('button', { type:'button', 'aria-pressed':String(Sh.contactType === 'phone'), onClick:() => switchContactType('phone') }, 'Telefon'),
     h('button', { type:'button', 'aria-pressed':String(Sh.contactType === 'email'), onClick:() => switchContactType('email') }, 'Emel')
