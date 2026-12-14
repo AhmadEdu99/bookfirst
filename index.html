@@ -477,6 +477,7 @@ a:hover{text-decoration:underline}
   background:var(--brand-btn);color:#fff;font-weight:800;opacity:1;
   transform:scale(1.04);box-shadow:0 5px 14px rgba(94,92,230,.34);
 }
+.cal-pop-day:disabled{color:var(--fg-3);opacity:.32;cursor:not-allowed;pointer-events:none}
 .cal-pop-foot{
   display:flex;align-items:center;justify-content:flex-end;gap:8px;
   margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
@@ -553,14 +554,16 @@ a:hover{text-decoration:underline}
 
 /* Paparan Kalendar (tab Semakan) */
 .check-cal-wrap{position:relative;z-index:40}
-.adm-pick{display:grid;gap:14px}
-.adm-drop{display:grid;gap:10px}
+.panel.has-pop{position:relative;z-index:45}
+.adm-pick{display:grid;gap:12px}
+.adm-drop{position:relative}
 .adm-drop-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;cursor:pointer}
-.adm-drop-btn svg{flex:none;transition:transform .2s}
-.adm-drop-btn[aria-expanded="true"] svg{transform:rotate(90deg)}
-.adm-cal{width:100%;max-width:420px}
-.adm-cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.adm-cal-h .cal-m{margin:0}
+.adm-drop-val{display:inline-flex;align-items:center;gap:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-drop-chev{flex:none;color:var(--fg-3);transition:transform .2s var(--ease),color .2s}
+.adm-drop-btn[aria-expanded="true"]{border-color:var(--blue-2);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue-2) 18%,transparent)}
+.adm-drop-btn[aria-expanded="true"] .adm-drop-chev{transform:rotate(90deg);color:var(--blue)}
+.cal-pop--adm{top:calc(100% + 8px);left:0;right:auto;margin:0;transform-origin:top left}
+.cal-pop--adm.is-right{left:auto;right:0;transform-origin:top right}
 .check-shell form.rise{position:relative;z-index:40}
 .cal-pop--check .cal-pop-day{min-height:40px}
 .cal-pop--check{top:calc(100% + 10px);left:auto;right:0;margin:0;transform-origin:top right}
@@ -1303,6 +1306,7 @@ dialog.sheet.in::backdrop{opacity:1}
   .stats{gap:8px}
   .stat{padding:12px 14px}
   .grid2,.grid3,.grid4{grid-template-columns:minmax(0,1fr)}
+  .cal-pop--adm,.cal-pop--adm.is-right{left:0;right:0;margin:0 auto;transform-origin:top center}
   .brand-txt small{display:none}
 }
 @media (max-width:420px){
@@ -2615,8 +2619,9 @@ function go(v) {
   if (v === 'admin' && !S.isAdmin) v = 'home';
   S.view = v; S.animUntil = Date.now() + 900;
   S.ui.rejecting = null; S.ui.confirmId = null; S.ui.deleteId = null; S.ui.bulkClearConfirm = false;
-  S.ui.schedCalOpen = false;
+S.ui.schedCalOpen = false;
   S.ui.checkCalOpen = false;
+  S.ui.admOpen = '';
   S.ui.cancelId = null;
   if (v === 'check') {
     S.ui.checkSearched = false;
@@ -2850,11 +2855,20 @@ function ensureDateInLoadedRange(ds) {
   }
 }
 
-function renderSchedCalendarPopover() {
-  const selDate = S.ui.schedDate || todayStr();
+function renderCalendarPopout({
+  monthKey,
+  selectedDate,
+  roomId = 'all',
+  minDate = null,
+  ariaLabel = 'Pilih tarikh',
+  popClass = '',
+  onSelect,
+  onClose
+}) {
   const ts = todayStr();
-  if (!S.ui.schedCalMonth) S.ui.schedCalMonth = selDate.slice(0, 7);
-  const [yy, mm] = S.ui.schedCalMonth.split('-').map(Number);
+  const baseDate = selectedDate || ts;
+  if (!S.ui[monthKey]) S.ui[monthKey] = baseDate.slice(0, 7);
+  const [yy, mm] = S.ui[monthKey].split('-').map(Number);
   const firstOfMonth = new Date(yy, mm - 1, 1);
   const startOffset = (firstOfMonth.getDay() + 6) % 7;
   const gridStart = addDays(firstOfMonth, -startOffset);
@@ -2864,7 +2878,7 @@ function renderSchedCalendarPopover() {
   const shiftMonth = (delta, e) => {
     if (e) e.stopPropagation();
     const d = new Date(yy, mm - 1 + delta, 1);
-    S.ui.schedCalMonth = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+    S.ui[monthKey] = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
     renderAll();
   };
 
@@ -2873,9 +2887,10 @@ function renderSchedCalendarPopover() {
     const d = addDays(gridStart, i);
     const ds = ymd(d);
     const isOther = d.getMonth() !== (mm - 1);
-    const isSel = ds === selDate;
+    const isSel = ds === selectedDate;
     const isTod = ds === ts;
-    const hol = getAnyHolidayOn(ds);
+    const isDis = !!(minDate && ds < minDate);
+    const hol = roomId === 'all' ? getAnyHolidayOn(ds) : getHolidayOn(roomId, ds);
     const cls = [
       'cal-pop-day',
       isOther ? 'is-other' : '',
@@ -2886,18 +2901,25 @@ function renderSchedCalendarPopover() {
 
     dayButtons.push(h('button', {
       type:'button', class:cls,
+      disabled: isDis ? true : null,
       'aria-pressed':String(isSel),
       title: hol ? `${dLong(ds)} (${hol.title})` : dLong(ds),
       onClick: (e) => {
         e.stopPropagation();
-        S.ui.checkDate = ds; S.ui.checkCalOpen = false; S.ui.checkStatusFilter = 'all';
-        const q = S.ui.checkQuery || getMyContact();
-        if (!S.ui.checkSearched && q) runCheckSearch(q); else renderAll();
+        if (isDis) return;
+        S.ui[monthKey] = ds.slice(0, 7);
+        onSelect(ds);
       }
     }, String(d.getDate())));
   }
 
-  return h('div', { class:'cal-pop', role:'dialog', 'aria-label':'Pilih tarikh jadual', onClick:e => e.stopPropagation() },
+  const canPickToday = !minDate || ts >= minDate;
+
+  return h('div', {
+    class:`cal-pop${popClass ? ' ' + popClass : ''}`,
+    role:'dialog', 'aria-label':ariaLabel,
+    onClick:e => e.stopPropagation()
+  },
     h('div', { class:'cal-pop-head' },
       h('span', { class:'cal-pop-title' }, `${MON_FULL[mm - 1]} ${yy}`),
       h('div', { class:'cal-pop-nav' },
@@ -2908,16 +2930,35 @@ function renderSchedCalendarPopover() {
     h('div', { class:'cal-pop-dow' }, DOW.map(x => h('span', null, x))),
     h('div', { class:'cal-pop-grid' }, dayButtons),
     h('div', { class:'cal-pop-foot' },
+      canPickToday ? h('button', {
+        type:'button', class:'btn ghost sm', style:{ minHeight:'36px', padding:'5px 14px', fontSize:'.8rem' },
+        onClick: (e) => { e.stopPropagation(); S.ui[monthKey] = ts.slice(0, 7); onSelect(ts); }
+      }, 'Hari Ini') : null,
       h('button', {
         type:'button', class:'btn ghost sm', style:{ minHeight:'36px', padding:'5px 14px', fontSize:'.8rem' },
-        onClick: (e) => { e.stopPropagation(); S.ui.schedDate = todayStr(); S.ui.schedCalMonth = todayStr().slice(0, 7); S.ui.schedCalOpen = false; renderAll(); }
-      }, 'Hari Ini'),
-      h('button', {
-        type:'button', class:'btn ghost sm', style:{ minHeight:'36px', padding:'5px 14px', fontSize:'.8rem' },
-        onClick: (e) => { e.stopPropagation(); S.ui.schedCalOpen = false; renderAll(); }
+        onClick: (e) => { e.stopPropagation(); onClose(); }
       }, 'Tutup')
     )
   );
+}
+
+function renderSchedCalendarPopover() {
+  return renderCalendarPopout({
+    monthKey: 'schedCalMonth',
+    selectedDate: S.ui.schedDate || todayStr(),
+    roomId: 'all',
+    ariaLabel: 'Pilih tarikh jadual',
+    onSelect: (ds) => {
+      S.ui.schedDate = ds;
+      S.ui.schedCalOpen = false;
+      renderAll();
+      ensureDateInLoadedRange(ds);
+    },
+    onClose: () => {
+      S.ui.schedCalOpen = false;
+      renderAll();
+    }
+  });
 }
 
 function viewToday() {
@@ -3593,64 +3634,35 @@ function admRoomPick(cur, onPick) {
     [{ id:'all', name:'Semua Bilik' }, ...ROOMS].map(r => h('option', { value:r.id, selected:cur === r.id ? true : null }, r.name)));
 }
 
-function admDrop(key, label, content) {
+function admDatePop(key, label, opts) {
   const open = S.ui.admOpen === key;
-  return h('div', { class:'adm-drop' },
+  return h('div', { class:`adm-drop${open ? ' is-open' : ''}`, onClick:e => e.stopPropagation() },
     h('button', {
-      type:'button', class:'inp adm-drop-btn', 'aria-expanded':String(open),
-      onClick:() => { S.ui.admOpen = open ? '' : key; renderAll(); }
-    }, h('span', null, label), ic('right', 16)),
-    open ? content() : null);
-}
-
-function admCal(key, roomId, isSel, onPick) {
-  const ts = todayStr();
-  const [yy, mm] = (S.ui[key] || (S.ui[key] = ts.slice(0, 7))).split('-').map(Number);
-  const first = new Date(yy, mm - 1, 1), off = (first.getDay() + 6) % 7;
-  const total = Math.ceil((off + new Date(yy, mm, 0).getDate()) / 7) * 7;
-  const nav = (delta, icon, label) => h('button', {
-    type:'button', class:'icon-btn', 'aria-label':label,
-    onClick:() => { const x = new Date(yy, mm - 1 + delta, 1); S.ui[key] = `${x.getFullYear()}-${pad(x.getMonth() + 1)}`; renderAll(); }
-  }, ic(icon, 16));
-  const cells = [];
-  for (let i = 0; i < total; i++) {
-    const d = addDays(first, i - off), ds = ymd(d);
-    if (d.getMonth() !== mm - 1) { cells.push(h('span', null)); continue; }
-    const hol = roomId === 'all' ? getAnyHolidayOn(ds) : getHolidayOn(roomId, ds);
-    cells.push(h('button', {
-      type:'button', class:`day${ds === ts ? ' today' : ''}${hol ? ' hol-day' : ''}`,
-      'aria-pressed':String(isSel(ds)), disabled: ds < ts ? true : null,
-      title: hol ? `${dLong(ds)} (${hol.title})` : dLong(ds),
-      onClick:() => { onPick(ds); renderAll(); }
-    }, String(d.getDate())));
-  }
-  return h('div', { class:'adm-cal' },
-    h('div', { class:'adm-cal-h' }, nav(-1, 'left', 'Bulan sebelumnya'), h('span', { class:'cal-m' }, `${MON_FULL[mm - 1]} ${yy}`), nav(1, 'right', 'Bulan seterusnya')),
-    h('div', { class:'dow' }, DOW.map(x => h('span', null, x))),
-    h('div', { class:'days' }, cells));
-}
-
-function admSlots(blk) {
-  const map = (blk.mode === 'date' && blk.room !== 'all') ? slotMapFor(blk.room, blk.date) : null;
-  const cells = [];
-  for (let m = DAY_START; m < DAY_END; m += STEP) {
-    const entry = map && map.get(m), sel = m >= blk.start && m < blk.end;
-    let cls = 'slot', sm = '';
-    if (entry) {
-      if (entry.kind === 'block') { cls += ' blk'; sm = 'Disekat'; }
-      else { cls += ' busy'; sm = entry.data.status === 'pending' ? 'Menunggu' : 'Penuh'; }
-    }
-    if (sel) { cls += ' sel'; sm = 'Dipilih'; }
-    cells.push(h('button', {
-      type:'button', class:cls, 'aria-pressed':String(sel),
-      onClick:() => {
-        if (blk.end - blk.start === STEP && m > blk.start) { blk.end = m + STEP; S.ui.admOpen = ''; }
-        else { blk.start = m; blk.end = m + STEP; }
+      type:'button', class:'inp adm-drop-btn',
+      'aria-expanded':String(open), 'aria-haspopup':'dialog',
+      onClick:(e) => {
+        e.stopPropagation();
+        clearFocusOverlay();
+        S.ui.admOpen = open ? '' : key;
+        if (!open && opts.selectedDate) S.ui[opts.monthKey] = opts.selectedDate.slice(0, 7);
         renderAll();
       }
-    }, fm(m), sm ? h('small', null, sm) : null));
-  }
-  return h('div', { class:'slots' }, cells);
+    },
+      h('span', { class:'adm-drop-val' }, ic('calendar', 15), h('span', null, label)),
+      h('span', { class:'adm-drop-chev' }, ic('right', 15))),
+    open ? renderCalendarPopout({
+      ...opts,
+      popClass: opts.popClass || 'cal-pop--adm',
+      onSelect: (ds) => {
+        opts.onSelect(ds);
+        S.ui.admOpen = '';
+        renderAll();
+      },
+      onClose: () => {
+        S.ui.admOpen = '';
+        renderAll();
+      }
+    }) : null);
 }
 
 function viewAdmin() {
@@ -3671,9 +3683,10 @@ function viewAdmin() {
       ].map(([val, lbl]) =>
         h('button', {
           type:'button', 'aria-pressed':String(tab === val),
-          onClick: () => {
+    onClick: () => {
             S.ui.admTab = val;
             S.ui.holConflicts = null;
+            S.ui.admOpen = '';
             renderAll();
             if (val === 'all') loadAdminAllPage(1, false);
             else if (val === 'settings') syncAdminData(true).then(() => renderAll());
@@ -3819,8 +3832,8 @@ function viewAdmin() {
       }
     };
 
-    root.append(h('form', {
-      class:'panel',
+root.append(h('form', {
+      class:`panel${(S.ui.admOpen === 'holStart' || S.ui.admOpen === 'holEnd') ? ' has-pop' : ''}`,
       onSubmit: async (e) => {
         e.preventDefault();
         if (S.ui.holBusy) return;
@@ -3851,20 +3864,34 @@ function viewAdmin() {
         }
       }
     },
-      h('h3', null, 'Hari Cuti'),
+h('h3', null, 'Hari Cuti'),
       h('p', null, 'Tarikh cuti ditutup pada kalendar guru.'),
-           h('div', { class:'adm-pick' },
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Bilik'),
-          admRoomPick(hol.room, v => { hol.room = v; S.ui.holConflicts = null; })),
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh'),
-          admDrop('hol', `${dShort(hol.startDate)}${hol.endDate > hol.startDate ? ' – ' + dShort(hol.endDate) : ''}`, () => [
-            admCal('holMonth', hol.room, ds => ds >= hol.startDate && ds <= hol.endDate, ds => {
-              if (S.ui.holAnchor && ds >= hol.startDate) { hol.endDate = ds; S.ui.holAnchor = false; S.ui.admOpen = ''; }
-              else { hol.startDate = hol.endDate = ds; S.ui.holAnchor = true; }
-              S.ui.holConflicts = null;
-            }),
-            h('p', { class:'hint' }, 'Ketik tarikh mula, kemudian tarikh tamat. Sehari sahaja? Tutup selepas ketik.')])),
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Nama Cuti'), h('input', { class:'inp', type:'text', maxlength:'100', placeholder:'cth. Hari Sukan', value:hol.title, required:true, onInput() { hol.title = this.value; } }))
+      h('div', { class:'adm-pick' },
+        h('div', { class:'grid2' },
+          h('div', { class:'field' }, h('label', { class:'lbl' }, 'Bilik'),
+            admRoomPick(hol.room, v => { hol.room = v; S.ui.holConflicts = null; })),
+          h('div', { class:'field' }, h('label', { class:'lbl' }, 'Nama Cuti'),
+            h('input', { class:'inp', type:'text', maxlength:'100', placeholder:'cth. Hari Sukan', value:hol.title, required:true, onInput() { hol.title = this.value; } }))
+        ),
+        h('div', { class:'grid2' },
+          h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh Mula'),
+            admDatePop('holStart', dShort(hol.startDate), {
+              monthKey:'holStartMonth', selectedDate:hol.startDate, roomId:hol.room, minDate:todayStr(),
+              ariaLabel:'Pilih tarikh mula cuti',
+              onSelect: ds => {
+                const wasSingle = hol.endDate === hol.startDate;
+                hol.startDate = ds;
+                if (wasSingle || !hol.endDate || hol.endDate < ds) hol.endDate = ds;
+                S.ui.holConflicts = null;
+              }
+            })),
+          h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh Tamat'),
+            admDatePop('holEnd', dShort(hol.endDate), {
+              monthKey:'holEndMonth', selectedDate:hol.endDate, roomId:hol.room, minDate:hol.startDate || todayStr(),
+              popClass:'cal-pop--adm is-right', ariaLabel:'Pilih tarikh tamat cuti',
+              onSelect: ds => { hol.endDate = ds; S.ui.holConflicts = null; }
+            }))
+        )
       ),
       h('div', { class:'kb-action-row', style:{ display:'flex', gap:'12px', alignItems:'center', marginTop:'14px', flexWrap:'wrap' } },
         h('button', { type:'submit', class:'btn primary', disabled: S.ui.holBusy ? true : null },
@@ -3914,8 +3941,8 @@ function viewAdmin() {
       })) : null
     ));
 
-    root.append(h('form', {
-      class:'panel',
+root.append(h('form', {
+      class:`panel${S.ui.admOpen === 'blkDate' ? ' has-pop' : ''}`,
       onSubmit: async (e) => {
         e.preventDefault();
         if (S.ui.blkBusy) return;
@@ -3941,30 +3968,37 @@ function viewAdmin() {
         }
       }
     },
-      h('h3', null, 'Sekat Masa'),
+h('h3', null, 'Sekat Masa'),
       h('p', null, 'Sekat tarikh khas atau mingguan.'),
-      h('div', { class:'grid4' },
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Bilik'),
-          h('select', { class:'inp', onChange() { blk.room = this.value; } },
-            h('option', { value:'all', selected:blk.room === 'all' ? true : null }, 'Semua Bilik'),
-            ROOMS.map(r => h('option', { value:r.id, selected:blk.room === r.id ? true : null }, r.name)))),
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Jenis Sekatan'),
-          h('select', { class:'inp', onChange() { blk.mode = this.value; S.ui.admOpen = ''; renderAll(); } },
-            h('option', { value:'date', selected:blk.mode === 'date' ? true : null }, 'Tarikh Tertentu'),
-            h('option', { value:'weekly', selected:blk.mode === 'weekly' ? true : null }, 'Berulang Mingguan'))),
-        blk.mode === 'date'
-          ? h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh'),
-              admDrop('blkDate', dShort(blk.date), () => admCal('blkMonth', blk.room, ds => ds === blk.date, ds => { blk.date = ds; S.ui.admOpen = ''; })))
-          : h('div', { class:'field' }, h('label', { class:'lbl' }, 'Hari Mingguan'),
-              h('select', { class:'inp', onChange() { blk.weekday = Number(this.value); } },
-                [[1,'Setiap Isnin'], [2,'Setiap Selasa'], [3,'Setiap Rabu'], [4,'Setiap Khamis'], [5,'Setiap Jumaat']].map(([v, l]) =>
-                  h('option', { value:String(v), selected:Number(blk.weekday) === v ? true : null }, l)))),
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Masa'), admDrop('blkTime', `${fm(blk.start)} – ${fm(blk.end)}`, () => admSlots(blk))),
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Sebab'), h('input', { class:'inp', type:'text', maxlength:'100', placeholder:'cth. Penyelenggaraan', value:blk.reason, onInput() { blk.reason = this.value; } }))
-      ),
-      h('div', { class:'grid2', style:{ marginTop:'12px' } },
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Masa Mula'), h('select', { class:'inp', onChange() { blk.start = +this.value; if (blk.end <= blk.start) blk.end = blk.start + STEP; renderAll(); } }, timeOpts(DAY_START, DAY_END - STEP, blk.start))),
-        h('div', { class:'field' }, h('label', { class:'lbl' }, 'Masa Tamat'), h('select', { class:'inp', onChange() { blk.end = +this.value; } }, timeOpts(blk.start + STEP, DAY_END, blk.end)))
+      h('div', { class:'adm-pick' },
+        h('div', { class:'grid2' },
+          h('div', { class:'field' }, h('label', { class:'lbl' }, 'Bilik'),
+            h('select', { class:'inp', onChange() { blk.room = this.value; } },
+              h('option', { value:'all', selected:blk.room === 'all' ? true : null }, 'Semua Bilik'),
+              ROOMS.map(r => h('option', { value:r.id, selected:blk.room === r.id ? true : null }, r.name)))),
+          h('div', { class:'field' }, h('label', { class:'lbl' }, 'Jenis Sekatan'),
+            h('select', { class:'inp', onChange() { blk.mode = this.value; S.ui.admOpen = ''; renderAll(); } },
+              h('option', { value:'date', selected:blk.mode === 'date' ? true : null }, 'Tarikh Tertentu'),
+              h('option', { value:'weekly', selected:blk.mode === 'weekly' ? true : null }, 'Berulang Mingguan')))
+        ),
+        h('div', { class:'grid2' },
+          blk.mode === 'date'
+            ? h('div', { class:'field' }, h('label', { class:'lbl' }, 'Tarikh'),
+                admDatePop('blkDate', dShort(blk.date), {
+                  monthKey:'blkMonth', selectedDate:blk.date, roomId:blk.room, minDate:todayStr(),
+                  ariaLabel:'Pilih tarikh sekatan',
+                  onSelect: ds => { blk.date = ds; }
+                }))
+            : h('div', { class:'field' }, h('label', { class:'lbl' }, 'Hari Mingguan'),
+                h('select', { class:'inp', onChange() { blk.weekday = Number(this.value); } },
+                  [[1,'Setiap Isnin'], [2,'Setiap Selasa'], [3,'Setiap Rabu'], [4,'Setiap Khamis'], [5,'Setiap Jumaat']].map(([v, l]) =>
+                    h('option', { value:String(v), selected:Number(blk.weekday) === v ? true : null }, l)))),
+          h('div', { class:'field' }, h('label', { class:'lbl' }, 'Sebab'), h('input', { class:'inp', type:'text', maxlength:'100', placeholder:'cth. Penyelenggaraan', value:blk.reason, onInput() { blk.reason = this.value; } }))
+        ),
+        h('div', { class:'grid2' },
+          h('div', { class:'field' }, h('label', { class:'lbl' }, 'Masa Mula'), h('select', { class:'inp', onChange() { blk.start = +this.value; if (blk.end <= blk.start) blk.end = blk.start + STEP; renderAll(); } }, timeOpts(DAY_START, DAY_END - STEP, blk.start))),
+          h('div', { class:'field' }, h('label', { class:'lbl' }, 'Masa Tamat'), h('select', { class:'inp', onChange() { blk.end = +this.value; } }, timeOpts(blk.start + STEP, DAY_END, blk.end)))
+        )
       ),
       h('div', { class:'kb-action-row', style:{ display:'flex', gap:'12px', alignItems:'center', marginTop:'14px', flexWrap:'wrap' } },
         h('button', { type:'submit', class:'btn primary', disabled: S.ui.blkBusy ? true : null }, ic('lock', 15), S.ui.blkBusy ? 'Menyimpan...' : 'Simpan Sekatan'),
@@ -4950,7 +4984,7 @@ document.addEventListener('click', e => {
       renderAll();
     }
   }
-  if (S.ui.schedCalOpen) {
+if (S.ui.schedCalOpen) {
     if (!e.target || !e.target.isConnected) return;
     const wrap = $('#schedDateWrap');
     if (wrap && !wrap.contains(e.target)) {
@@ -4958,14 +4992,24 @@ document.addEventListener('click', e => {
       renderAll();
     }
   }
+  if (S.ui.admOpen) {
+    if (!e.target || !e.target.isConnected) return;
+    const aw = $('.adm-drop.is-open');
+    if (!aw || !aw.contains(e.target)) {
+      S.ui.admOpen = '';
+      renderAll();
+    }
+  }
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && (S.ui.schedCalOpen || S.ui.checkCalOpen)) {
+  if (e.key === 'Escape' && (S.ui.schedCalOpen || S.ui.checkCalOpen || S.ui.admOpen)) {
     S.ui.schedCalOpen = false;
     S.ui.checkCalOpen = false;
+    S.ui.admOpen = '';
     renderAll();
   }
 });
+```[cite: 1]
 
 window.addEventListener('resize', placeInd);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInd);
