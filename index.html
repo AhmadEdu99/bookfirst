@@ -807,10 +807,22 @@ a:hover{text-decoration:underline}
   display:inline-flex;flex-wrap:wrap;gap:3px;padding:3.5px;
   background:var(--fill);border:1px solid var(--line);border-radius:999px;
 }
+.seg.seg--adm{overflow:visible}
 .seg button{
+  position:relative;
   border:0;background:none;font-weight:600;font-size:.82rem;color:var(--fg-2);
   padding:7px 14px;min-height:36px;border-radius:999px;cursor:pointer;
   transition:background-color .22s,color .22s,box-shadow .22s;
+}
+.seg-bdg{
+  position:absolute;top:-6px;right:-4px;z-index:2;pointer-events:none;
+  min-width:20px;height:20px;padding:0 5.5px;border-radius:999px;
+  background:var(--brand-btn);color:#fff;
+  font-size:.67rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;
+  display:grid;place-items:center;
+  box-shadow:0 0 0 2px var(--bg),0 4px 12px rgba(243,76,123,.44),inset 0 1px 0 rgba(255,255,255,.32);
+  animation:pop .45s var(--spring);
+}
 }
 .seg button:hover{color:var(--fg)}
 .seg button[aria-pressed="true"]{
@@ -3714,16 +3726,16 @@ function viewAdmin() {
     h('div', null,
       h('h2', null, 'Admin'),
       h('p', null, S.adminEmail || 'Portal Admin')),
-    h('div', { class:'seg', role:'group', 'aria-label':'Sub-tab Admin' },
+h('div', { class:'seg seg--adm', role:'group', 'aria-label':'Sub-tab Admin' },
       [
-        ['queue', `Giliran (${activeQueue.length}${expiredQueue.length ? '+' + expiredQueue.length + ' luput' : ''})`],
-        ['all', 'Rekod'],
-        ['schedule', 'Cuti'],
-        ['settings', 'Tetapan']
-      ].map(([val, lbl]) =>
+        ['queue', 'Giliran', activeQueue.length],
+        ['all', 'Rekod', 0],
+        ['schedule', 'Cuti', 0],
+        ['settings', 'Tetapan', 0]
+      ].map(([val, lbl, cnt]) =>
         h('button', {
           type:'button', 'aria-pressed':String(tab === val),
-    onClick: () => {
+          onClick: () => {
             S.ui.admTab = val;
             S.ui.holConflicts = null;
             S.ui.admOpen = '';
@@ -3731,7 +3743,7 @@ function viewAdmin() {
             if (val === 'all') loadAdminAllPage(1, false);
             else if (val === 'settings') syncAdminData(true).then(() => renderAll());
           }
-        }, lbl)))
+        }, lbl, cnt > 0 ? h('span', { class:'seg-bdg', 'aria-label':`${cnt} giliran menunggu` }, String(cnt)) : null)))
   ), 0));
 
   // Banner pantas notifikasi kepada guru selepas lulus / tolak
