@@ -2051,7 +2051,10 @@ async function loadSupabaseSDK() {
 }
 
 /* --- Pengesahan Sesi Admin via Supabase Auth + bf_admins --- */
-async function refreshAdminSession() {
+function resolveAdminRoom(email) {
+  return 'all';
+}
+  async function refreshAdminSession() {
   if (!S.sb) return false;
   try {
     const { data: { session }, error } = await S.sb.auth.getSession();
