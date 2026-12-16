@@ -2068,10 +2068,10 @@ async function loadSupabaseSDK() {
 
 /* --- Pengesahan Sesi Admin via Supabase Auth + bf_admins --- */
 const ADMIN_ROOM_MAP = {
-  'admin@sekolah.edu.my': 'makmal',      // Admin 1: Makmal Komputer
-  'admin2@sekolah.edu.my': 'pusat',      // Admin 2: Pusat Sumber
-  'admin3@sekolah.edu.my': 'mesyuarat',  // Admin 3: Bilik Mesyuarat
-  'admin4@sekolah.edu.my': 'all'         // Admin 4: Kawal Semua Bilik
+  'admin@moe-dl.edu.my': 'makmal',      // Admin 1: Makmal Komputer
+  'admin2@moe-dl.edu.my': 'pusat',      // Admin 2: Pusat Sumber
+  'admin3@moe-dl.edu.my': 'mesyuarat',  // Admin 3: Bilik Mesyuarat
+  'admin4@moe-dl.edu.my': 'all'         // Admin 4: Kawal Semua Bilik
 };
 
 function resolveAdminRoom(email) {
@@ -4186,11 +4186,6 @@ h('div', { class:'seg seg--adm', role:'group', 'aria-label':'Sub-tab Admin' },
   }
 
 /* --- SUB-TAB 3: CUTI & MASA DIKOSONGKAN (Bug 8 & Bug 9) --- */
-  else if (tab === 'schedule') {
-    const hol = S.ui.hol, blk = S.ui.blk;
-    if (!hol.startDate) hol.startDate = todayStr();
-    if (!hol.endDate) hol.endDate = hol.startDate;
-    if (!blk.date) blk.date = todayStr();
     else if (tab === 'schedule') {
     const hol = S.ui.hol, blk = S.ui.blk;
     if (!hol.startDate) hol.startDate = todayStr();
@@ -4736,7 +4731,7 @@ h('div', { class:'seg seg--adm', role:'group', 'aria-label':'Sub-tab Admin' },
 /* ================= 11. MODAL LOG MASUK ADMIN (SUPABASE AUTH SEBENAR) ================= */
 function openLoginSheet() {
   const dlg = $('#loginSheet'); dlg.replaceChildren();
-  const emailIn = h('input', { class:'inp', type:'email', placeholder:'admin@sekolah.edu.my', autocomplete:'email', required:true });
+  const emailIn = h('input', { class:'inp', type:'email', placeholder:'admin@moe-dl.edu.my', autocomplete:'email', required:true });
   const pwdIn = h('input', { class:'inp', type:'password', placeholder:'Kata laluan', autocomplete:'current-password', required:true });
   const errEl = h('div', { class:'err' });
   let showPwd = false;
