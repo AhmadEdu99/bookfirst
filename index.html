@@ -1643,23 +1643,25 @@ setTimeout(function(){
 },20000);
 </script>
 <script>
-window.addEventListener('error', function(e){
-  /* "Script error." baris 0 = ralat skrip luar, abaikan */
-  if(!e.lineno && /^script error\.?$/i.test(e.message || '')){
-    console.warn('Ralat skrip luar diabaikan');
-    return;
-  }
-  console.error('Ralat aplikasi:', e.message, e.lineno, e.colno, e.error);
-  var host = document.getElementById('toasts');
-  if (host) {
-    var t = document.createElement('div');
-    t.className = 'toast bad';
-    t.setAttribute('role', 'alert');
-    t.textContent = 'Ralat teknikal berlaku. Sila muat semula halaman jika paparan terganggu.';
-    t.onclick = function(){ t.remove(); };
-    host.appendChild(t);
-    setTimeout(function(){ if (t.parentNode) t.remove(); }, 5000);
-  }
+function paparRalatSkrin(msg) {
+  var b = document.getElementById('bootMsg');
+  if (!b) return;
+  b.classList.remove('done');
+  var f = b.querySelector('.boot-foot');
+  if (f) f.hidden = false;
+  document.getElementById('bootTitle').textContent = 'Ralat Dikesan:';
+  var t = document.getElementById('bootText');
+  t.textContent = msg;
+  t.hidden = false;
+  document.getElementById('bootBtn').hidden = false;
+}
+window.addEventListener('error', function(e) {
+  if (!e.lineno && /^script error\.?$/i.test(e.message || '')) return;
+  paparRalatSkrin((e.message || 'Ralat tidak diketahui') + ' (Baris ' + e.lineno + ')');
+});
+window.addEventListener('unhandledrejection', function(e) {
+  var r = e.reason && e.reason.message ? e.reason.message : String(e.reason || 'Ralat sambungan');
+  paparRalatSkrin(r);
 });
 </script>
 <script type="module">
