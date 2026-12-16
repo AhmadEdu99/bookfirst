@@ -2011,8 +2011,8 @@ const mapAnnouncement = (r, idx = 0) => ({
 /* --- Muatkan Supabase SDK Secara Dinamik (Bug 12: jangan biar halaman kosong jika CDN disekat) --- */
 async function loadSupabaseSDK() {
   const cdns = [
-    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm',
-    'https://esm.sh/@supabase/supabase-js@2'
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',
+    'https://esm.sh/@supabase/supabase-js@2.49.4'
   ];
   let lastErr = null;
   for (const url of cdns) {
@@ -2077,9 +2077,11 @@ function computePublicDateWindow() {
   };
 }
 
-async function syncFromSupabase(silent = true, forceMeta = false) {
-  if (!S.sb || isSyncingCloud) return;
-  isSyncingCloud = true;
+let isSyncingCloud = false;
+let pendingSync = false;
+let pendingForceMeta = false;
+let lastMetaSyncAt = 0;
+let lastCloudSig = '';
   try {
     const win = computePublicDateWindow();
     const needMeta = forceMeta || (Date.now() - lastMetaSyncAt > 120000) || !S.holidays.length && lastMetaSyncAt === 0;
@@ -2146,7 +2148,8 @@ async function syncFromSupabase(silent = true, forceMeta = false) {
       });
     }
 
-    const sig = JSON.stringify([win, nextBookings, nextHolidays, nextBlocks, nextAnns, nextRules]);
+    const timeBucket = `${todayStr()}_${Math.floor(nowMin() / STEP)}`;     
+    const sig = JSON.stringify([timeBucket, win, nextBookings, nextHolidays, nextBlocks, nextAnns, nextRules]);
     const changed = sig !== lastCloudSig || S.cloudState !== 'live';
     lastCloudSig = sig;
 
@@ -2171,8 +2174,14 @@ async function syncFromSupabase(silent = true, forceMeta = false) {
     S.cloudError = e && e.message ? e.message : 'Ralat rangkaian';
     if (!silent) toast('Gagal sambung pelayan.', 'bad');
     if (!isKeyboardInput(document.activeElement)) renderAll();
-  } finally {
+} finally {
     isSyncingCloud = false;
+    if (pendingSync) {
+      const fmFlag = pendingForceMeta;
+      pendingSync = false;
+      pendingForceMeta = false;
+      syncFromSupabase(true, fmFlag);
+    }
   }
 }
 
@@ -2359,17 +2368,7 @@ async function dbDeleteBooking(id) {
   await syncFromSupabase(true);
 }
 
-async function dbBulkClearBookings(mode) {
-  if (!S.sb || !S.isAdmin) throw new Error('Akses Admin diperlukan.');
-  // Ambil semua calon untuk dipadam (mengikut kelompok agar melepasi had 1,000 baris)
-  const ids = [];
-  let offset = 0;
-  const pageSize = 1000;
-  while (true) {
-    const { data, error } = await S.sb
-      .from('bf_bookings')
-      .select('id, date, end_min, status')
-      .range(offset, offset + pageSize - 1);
+async function dbBulkClearBookings(mode)
     if (error) throw new Error(error.message || 'Gagal membaca rekod untuk dibersihkan.');
     const batch = data || [];
     batch.forEach(r => {
@@ -5232,11 +5231,25 @@ async function boot() {
 
     if (canUseRealtime()) {
       try {
+if (canUseRealtime()) {
+      try {
+        let rtTimer = null, rtForceMeta = false;
+        const scheduleRealtimeSync = (forceMeta = false) => {
+          if (forceMeta) rtForceMeta = true;
+          if (rtTimer) clearTimeout(rtTimer);
+          rtTimer = setTimeout(() => {
+            const fmFlag = rtForceMeta;
+            rtTimer = null;
+            rtForceMeta = false;
+            syncFromSupabase(true, fmFlag);
+          }, 450);
+        };
+
         S.sbChannel = S.sb.channel('bookdulu-v5-live')
-          .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_bookings' }, () => syncFromSupabase(true, false))
-          .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_holidays' }, () => syncFromSupabase(true, true))
-          .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_blocks' }, () => syncFromSupabase(true, true))
-          .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_settings' }, () => syncFromSupabase(true, true))
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_bookings' }, () => scheduleRealtimeSync(false))
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_holidays' }, () => scheduleRealtimeSync(true))
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_blocks' }, () => scheduleRealtimeSync(true))
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'bf_settings' }, () => scheduleRealtimeSync(true))
           .subscribe(status => {
             if (status === 'SUBSCRIBED') {
               S.realtimeReady = true;
