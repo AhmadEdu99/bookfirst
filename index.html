@@ -2091,9 +2091,31 @@ let pendingSync = false;
 let pendingForceMeta = false;
 let lastMetaSyncAt = 0;
 let lastCloudSig = '';
+
+function computePublicDateWindow() {
+  const now = new Date();
+  const defaultFrom = ymd(addDays(now, -7));
+  const defaultTo = ymd(addDays(now, Math.max(45, bookingWeeksLimit() * 7 + 14)));
+  const focus = S.ui.schedDate || todayStr();
+  const focusD = parseD(focus);
+  const fFrom = ymd(addDays(focusD, -7));
+  const fTo = ymd(addDays(focusD, 14));
+  return {
+    from: fFrom < defaultFrom ? fFrom : defaultFrom,
+    to: fTo > defaultTo ? fTo : defaultTo
+  };
+}
+
+async function syncFromSupabase(silent = true, forceMeta = false) {
+  if (!S.sb) return;
+  if (isSyncingCloud) {
+    pendingSync = true;
+    if (forceMeta) pendingForceMeta = true;
+    return;
+  }
+  isSyncingCloud = true;
   try {
     const win = computePublicDateWindow();
-    const needMeta = forceMeta || (Date.now() - lastMetaSyncAt > 120000) || !S.holidays.length && lastMetaSyncAt === 0;
 
     // 1. Muat jadual awam tanpa PII dalam tetingkap tarikh sahaja (jimat jalur lebar & elak had 1,000 baris)
     const bkPromise = S.sb
