@@ -1850,7 +1850,23 @@ const ROOMS = [
     purposes:['Mesyuarat Rasmi', 'Perbincangan / Taklimat', 'Kursus / Bengkel', 'Professional Learning Community (PLC)', 'Urusan Pentadbiran'] }
 ];
 const ROOM_BY = Object.fromEntries(ROOMS.map(r => [r.id, r]));
+// Skop kelulusan mengikut emel Supabase Auth (tukar kepada emel sebenar)
+const ADMIN_ROOM_MAP = {
+  'admin1@sekolah.edu.my': 'makmal',    // Admin 1: Makmal Komputer
+  'admin2@sekolah.edu.my': 'pusat',     // Admin 2: Pusat Sumber
+  'admin3@sekolah.edu.my': 'mesyuarat'  // Admin 3: Bilik Mesyuarat
+  // 'superadmin@sekolah.edu.my': 'all' // (Pilihan) jika ada Super Admin
+};
 
+function resolveAdminRoom(email) {
+  return ADMIN_ROOM_MAP[String(email || '').trim().toLowerCase()] || '';
+}
+
+function canManageRoom(roomId) {
+  if (!S.isAdmin) return false;
+  if (S.adminRoom === 'all') return true;
+  return !!S.adminRoom && S.adminRoom === roomId;
+}
 const DEFAULT_ANNOUNCEMENTS = [
   { id:'ann_1', tag:'Info', title:'BookDulu SKDSH', body:'Tempah dari 07:00. Semak status guna Telefon atau Emel.' },
   { id:'ann_2', tag:'Penting', title:'Siapa Cepat, Dia Dapat', body:'Slot dikunci ikut giliran sementara pengesahan Admin.' },
@@ -1906,6 +1922,7 @@ const S = {
   theme: 'dark',
   isAdmin: false,
   adminEmail: '',
+  adminRoom: '',
   view: 'home', // 'home' | 'rooms' | 'today' | 'check' | 'admin'
   animUntil: 0,
   // Data jadual awam (tiada PII: hanya dalam tetingkap tarikh terkini)
@@ -2057,6 +2074,8 @@ async function refreshAdminSession() {
     if (error || !session || !session.user) {
       S.isAdmin = false;
       S.adminEmail = '';
+      S.adminRoom = '';
+      S.ui.fRoom = 'all';
       S.adminQueue = [];
       S.adminAllRows = [];
       S.adminConfig = { webhookUrl: '', notifyOnDecision: false };
@@ -2066,16 +2085,24 @@ async function refreshAdminSession() {
     if (rpcErr || isAdm !== true) {
       S.isAdmin = false;
       S.adminEmail = '';
+      S.adminRoom = '';
+      S.ui.fRoom = 'all';
       return false;
     }
     S.isAdmin = true;
     S.adminEmail = session.user.email || 'Admin';
+    S.adminRoom = resolveAdminRoom(S.adminEmail);
+    S.ui.fRoom = (S.adminRoom && S.adminRoom !== 'all') ? S.adminRoom : 'all';
+    if (S.view === 'rooms') S.view = 'admin';
     return true;
   } catch (e) {
     S.isAdmin = false;
     S.adminEmail = '';
+    S.adminRoom = '';
+    S.ui.fRoom = 'all';
     return false;
   }
+}
 }
 
 /* --- Penyegerakan Berjimat (Tetingkap Tarikh Terkini Sahaja, Tanpa PII Awam) --- */
@@ -4698,6 +4725,8 @@ async function doLogout() {
   try { if (S.sb) await S.sb.auth.signOut(); } catch (e) {}
   S.isAdmin = false;
   S.adminEmail = '';
+  S.adminRoom = '';
+  S.ui.fRoom = 'all';
   S.adminQueue = [];
   S.adminAllRows = [];
   S.adminConfig = { webhookUrl: '', notifyOnDecision: false };
@@ -5265,6 +5294,8 @@ async function boot() {
         if (S.isAdmin) {
           S.isAdmin = false;
           S.adminEmail = '';
+          S.adminRoom = '';
+          S.ui.fRoom = 'all';
           S.adminQueue = [];
           S.adminAllRows = [];
           if (S.view === 'admin') S.view = 'home';
