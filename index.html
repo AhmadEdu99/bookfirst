@@ -3038,14 +3038,6 @@ function renderChrome() {
   }
 }
 
-function placeInd() {
-  const ind = $('#ind'), cur = $('#tabs [aria-current="page"]');
-  if (!ind || !cur) return;
-  ind.style.width = cur.offsetWidth + 'px';
-  ind.style.transform = `translateX(${cur.offsetLeft}px)`;
-  if (ind.classList.contains('still')) requestAnimationFrame(() => requestAnimationFrame(() => ind.classList.remove('still')));
-}
-
 let slideTimer = null;
 function stopAutoSlide() {
   if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
@@ -5679,7 +5671,17 @@ document.addEventListener('keydown', e => {
     renderAll();
   }
 });
+  
+function placeInd() {
+  const ind = $('#ind'), cur = $('#tabs [aria-current="page"]');
+  if (!ind || !cur) return;
+  ind.style.width = cur.offsetWidth + 'px';
+  ind.style.transform = `translateX(${cur.offsetLeft}px)`;
+  if (ind.classList.contains('still')) requestAnimationFrame(() => requestAnimationFrame(() => ind.classList.remove('still')));
+}
 
+window.addEventListener('resize', placeInd);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInd);
 window.addEventListener('resize', placeInd);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInd);
 document.addEventListener('visibilitychange', () => {
