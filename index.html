@@ -681,10 +681,18 @@ a:hover{text-decoration:underline}
 .check-reset-btn:hover{color:var(--fg);background:var(--fill)}
 
 /* Senarai Kad Pas Minimalis */
+/* Senarai Kad Pas Minimalis */
 .res-list{display:grid;gap:12px}
-.stat{
-  padding:16px 20px;border-radius:var(--r-lg);background:var(--sheet-bg);
-  border:1px solid var(--line);box-shadow:var(--shadow-xs),var(--inner-hi);
+.res-pass{
+  position:relative;
+  display:grid;
+  gap:11px;
+  padding:18px 20px 16px 22px;
+  border-radius:var(--r-lg);
+  background:var(--sheet-bg);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-xs),var(--inner-hi);
+  transition:transform .28s var(--ease),box-shadow .28s var(--ease),border-color .22s;
   min-width:0;
 }
 .res-pass::before{
