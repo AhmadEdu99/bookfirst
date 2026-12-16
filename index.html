@@ -1801,11 +1801,7 @@ function toWaPhone(v) {
   else if (!digits.startsWith('60') && digits.length >= 9 && digits.length <= 10) digits = '60' + digits;
   return digits;
 }
-const LS = {
-  lastUser: 'bf_v5_last_user',
-  myContact: 'bf_v5_my_contact'
-};
-
+  
 const REQUEST_TIMEOUT_MS = 15000;
 
 function withTimeout(promise, ms = REQUEST_TIMEOUT_MS, msg = 'Permintaan tamat masa. Sila semak internet anda.') {
@@ -1861,10 +1857,6 @@ function clearMySessionInfo() {
 }
 function getLastUser() { try { return JSON.parse(sessionStorage.getItem(LS.lastUser)) || {}; } catch (e) { return {}; } }
 function setLastUser(u) { try { sessionStorage.setItem(LS.lastUser, JSON.stringify(u)); } catch (e) {} }
-function getMyContact() { try { return localStorage.getItem(LS.myContact) || ''; } catch (e) { return ''; } }
-function rememberMyContact(val) { try { localStorage.setItem(LS.myContact, String(val || '').trim()); } catch (e) {} }
-function getLastUser() { try { return JSON.parse(localStorage.getItem(LS.lastUser)) || {}; } catch (e) { return {}; } }
-function setLastUser(u) { try { localStorage.setItem(LS.lastUser, JSON.stringify(u)); } catch (e) {} }
 
 async function copyText(txt) {
   try {
@@ -2032,12 +2024,11 @@ const S = {
   dirtyRender: false,
   reqSeq: { check: 0, adminAll: 0 },
   ui: {
-  ui: {
     heroSlide: 0,
     schedDate: '',
     schedCalOpen: false,
     schedCalMonth: '',
-    ccheckQuery: '',
+    checkQuery: '',
     checkLastQuery: '',
     checkDate: '',
     checkFromQuick: false,
@@ -2449,46 +2440,7 @@ async function loadAdminAllPage(page = 1, silent = true) {
     }
   }
 }
-  if (!S.sb || !S.isAdmin) return;
-  S.adminAllLoading = true;
-  if (!silent) renderAll();
-  try {
-    const safePage = Math.max(1, page);
-    const from = (safePage - 1) * ADMIN_PAGE_SIZE;
-    const to = from + ADMIN_PAGE_SIZE - 1;
-
-let q = S.sb.from('bf_bookings').select('*', { count: 'exact' });
-    if (S.adminRoom && S.adminRoom !== 'all') {
-      q = q.eq('room', S.adminRoom);
-    } else if (!S.adminRoom) {
-      q = q.eq('room', '__none__');
-    } else if (S.ui.fRoom !== 'all') {
-      q = q.eq('room', S.ui.fRoom);
-    }
-    if (S.ui.fStatus !== 'all') q = q.eq('status', S.ui.fStatus);
-    const term = String(S.ui.fSearch || '').trim();
-    if (term) {
-      const clean = term.replace(/[,%()*\\"]/g, '').trim();
-      if (clean) {
-        q = q.or(`ref.ilike.%${clean}%,name.ilike.%${clean}%,purpose.ilike.%${clean}%`);
-      }
-    }
-    const { data, count, error } = await q
-      .order('created_at', { ascending: false })
-      .range(from, to);
-
-    if (error) throw error;
-    S.adminAllPage = safePage;
-    S.adminAllTotal = count || 0;
-    S.adminAllRows = (data || []).map(mapAdminBooking);
-  } catch (e) {
-    if (!silent) toast('Gagal muat rekod.', 'bad');
-  } finally {
-    S.adminAllLoading = false;
-    if (!isKeyboardInput(document.activeElement)) renderAll();
-  }
-}
-
+  
 /* --- Operasi Tulis Selamat (Bug 2, Bug 3, Bug 8, Bug 9: tiada fallback palsu!) --- */
 async function dbCreateBooking(payload) {
   if (S.isAdmin) {
@@ -2896,6 +2848,9 @@ function buildTeacherNotifLinks(b, forcedStatus = null, forcedNote = null) {
       ? `mailto:${cleanMail}?subject=${encodeURIComponent(`[BookDulu] Status Tempahan: ${stWord}`)}&body=${encodeURIComponent(msg)}`
       : ''
   };
+}
+
+function buildAdminWhatsAppUrl(rec) {
 
 function buildAdminWhatsAppUrl(rec) {
   const waNum = toWaPhone(S.rules.adminWhatsapp);
@@ -4015,7 +3970,7 @@ if (!allResults.length) {
           }, 'Jadual') : null,
           canSelfCancel && !isCancellingThis ? h('button', {
             type:'button', class:'btn bad sm',
-            onClick: () => { S.ui.cancelId = b.id; onClick: () => { S.ui.cancelId = b.id; S.ui.cancelContactInput = ''; renderAll(); } renderAll(); }
+            onClick: () => { S.ui.cancelId = b.id; S.ui.cancelContactInput = ''; renderAll(); }
           }, 'Batal') : null,
           (isRed || expired) ? h('button', {
             type:'button', class:'btn ghost sm',
@@ -5017,9 +4972,12 @@ function closeDialog(dlg) {
 }
 
 function openBookingSheet(roomId, presetDate = null, presetStart = null) {
-  if (S.isAdmin) {
-    if (!ROOM_BY[roomId]) {
+  if (!ROOM_BY[roomId]) {
     toast('Bilik tidak ditemui.', 'bad');
+    return;
+  }
+  if (S.isAdmin) {
+    toast('Akaun Admin tidak boleh membuat tempahan. Sila log keluar atau guna pelayar biasa.', 'bad');
     return;
   }
     toast('Akaun Admin tidak boleh membuat tempahan. Sila log keluar atau guna pelayar biasa.', 'bad');
