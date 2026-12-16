@@ -1600,7 +1600,7 @@ dialog.sheet.in::backdrop{opacity:1}
 
 <div id="bootMsg" role="status" aria-live="polite">
   <div class="boot-main">
-    <div class="boot-icon" aria-hidden="true"><img src="logo.jpeg" alt="BookDulu"></div>
+    <div class="boot-icon" aria-hidden="true"><img src="logo.jpeg" alt="BookDulu" data-try="0" onerror="window.__logoErr(this)"></div>
   </div>
   <div class="boot-foot" hidden>
     <p id="bootTitle"></p>
@@ -1615,7 +1615,7 @@ dialog.sheet.in::backdrop{opacity:1}
 <header class="topbar">
   <div class="wrap bar">
 <button class="brand" type="button" id="brand" aria-label="BookDulu SK Dato Sharif Hamid">
-      <span class="mark"><img src="logo.jpeg" alt="BookDulu"></span>
+      <span class="mark"><img src="logo.jpeg" alt="BookDulu" data-try="0" onerror="window.__logoErr(this)"></span>
       <span class="brand-txt"><span>BookDulu</span><small>SK Dato Sharif Hamid</small></span>
     </button>
     <nav class="tabs" id="tabs" aria-label="Menu utama"><span class="ind still" id="ind"></span></nav>
@@ -1663,6 +1663,22 @@ function paparRalatSkrin(msg) {
   t.hidden = false;
   document.getElementById('bootBtn').hidden = false;
 }
+window.__logoErr = function(img) {
+  var exts = ['jpeg', 'jpg', 'png', 'webp'];
+  var i = Number(img.getAttribute('data-try') || 0) + 1;
+  if (i < exts.length) {
+    img.setAttribute('data-try', String(i));
+    img.src = 'logo.' + exts[i];
+    return;
+  }
+  img.onerror = null;
+  var p = img.parentNode;
+  if (p) {
+    p.style.background = 'var(--brand)';
+    p.style.color = '#fff';
+    p.innerHTML = '<svg viewBox="0 0 24 24" width="56%" height="56%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+  }
+};
 window.addEventListener('error', function(e) {
   if (!e.lineno && /^script error\.?$/i.test(e.message || '')) return;
   paparRalatSkrin((e.message || 'Ralat tidak diketahui') + ' (Baris ' + e.lineno + ')');
