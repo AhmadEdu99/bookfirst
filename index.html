@@ -2239,14 +2239,17 @@ async function syncFromSupabase(silent = true, forceMeta = false) {
   }
 }
 
-async function syncAdminData(silent = true) {
-  if (!S.sb || !S.isAdmin) return;
-  try {
-    // 1. Giliran menunggu (termasuk yang luput supaya admin boleh bersihkan/lihat)
-    const { data: qData, error: qErr } = await S.sb
+// 1. Giliran menunggu (ditapis ikut bilik jagaan Admin)
+    let qPending = S.sb
       .from('bf_bookings')
       .select('*')
-      .eq('status', 'pending')
+      .eq('status', 'pending');
+    if (S.adminRoom && S.adminRoom !== 'all') {
+      qPending = qPending.eq('room', S.adminRoom);
+    } else if (!S.adminRoom) {
+      qPending = qPending.eq('room', '__none__');
+    }
+    const { data: qData, error: qErr } = await qPending
       .order('created_at', { ascending: true })
       .limit(500);
     if (qErr) throw qErr;
@@ -2288,8 +2291,14 @@ async function loadAdminAllPage(page = 1, silent = true) {
     const from = (safePage - 1) * ADMIN_PAGE_SIZE;
     const to = from + ADMIN_PAGE_SIZE - 1;
 
-    let q = S.sb.from('bf_bookings').select('*', { count: 'exact' });
-    if (S.ui.fRoom !== 'all') q = q.eq('room', S.ui.fRoom);
+let q = S.sb.from('bf_bookings').select('*', { count: 'exact' });
+    if (S.adminRoom && S.adminRoom !== 'all') {
+      q = q.eq('room', S.adminRoom);
+    } else if (!S.adminRoom) {
+      q = q.eq('room', '__none__');
+    } else if (S.ui.fRoom !== 'all') {
+      q = q.eq('room', S.ui.fRoom);
+    }
     if (S.ui.fStatus !== 'all') q = q.eq('status', S.ui.fStatus);
     const term = String(S.ui.fSearch || '').trim();
     if (term) {
@@ -2316,6 +2325,10 @@ async function loadAdminAllPage(page = 1, silent = true) {
 
 /* --- Operasi Tulis Selamat (Bug 2, Bug 3, Bug 8, Bug 9: tiada fallback palsu!) --- */
 async function dbCreateBooking(payload) {
+  if (S.isAdmin) {
+    throw new Error('Akaun Admin tidak boleh membuat tempahan. Sila guna pelayar biasa.');
+  }
+  if (!S.sb) throw new Error('Sambungan pangkalan data tidak tersedia.');
   if (!S.sb) throw new Error('Sambungan pangkalan data tidak tersedia.');
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
     const offErr = new Error('Tiada sambungan internet.'); offErr.code = 'OFFLINE'; throw offErr;
@@ -2391,6 +2404,9 @@ async function dbCancelOwnBooking(id, ref, contact) {
 
 async function dbUpdateBookingStatus(b, status, note = '') {
   if (!S.sb || !S.isAdmin) throw new Error('Akses Admin diperlukan.');
+  if (!canManageRoom(b.room)) {
+    throw new Error('Anda hanya dibenarkan mengurus kelulusan bilik di bawah jagaan anda.');
+  }
   const { error } = await S.sb.rpc('bf_update_booking_status', {
     p_id: b.id,
     p_status: status,
@@ -2430,9 +2446,15 @@ async function dbBulkClearBookings(mode) {
 
   // Baca semua rekod secara berperingkat (1,000 baris setiap kali)
   while (true) {
-    const { data, error } = await S.sb
+let qClr = S.sb
       .from('bf_bookings')
-      .select('id, date, end_min, status')
+      .select('id, date, end_min, status');
+    if (S.adminRoom && S.adminRoom !== 'all') {
+      qClr = qClr.eq('room', S.adminRoom);
+    } else if (!S.adminRoom) {
+      return 0;
+    }
+    const { data, error } = await qClr
       .order('id', { ascending: true })
       .range(offset, offset + pageSize - 1);
     if (error) throw new Error(error.message || 'Gagal membaca rekod untuk dibersihkan.');
@@ -2598,9 +2620,15 @@ async function exportAllBookingsCSV() {
     let offset = 0;
     const pageSize = 1000;
     while (true) {
-      const { data, error } = await S.sb
+      let qExp = S.sb
         .from('bf_bookings')
-        .select('*')
+        .select('*');
+      if (S.adminRoom && S.adminRoom !== 'all') {
+        qExp = qExp.eq('room', S.adminRoom);
+      } else if (!S.adminRoom) {
+        break;
+      }
+      const { data, error } = await qExp
         .order('date', { ascending: false })
         .order('start_min', { ascending: true })
         .range(offset, offset + pageSize - 1);
@@ -2829,7 +2857,7 @@ function renderChrome() {
   const tabs = $('#tabs'), ind = $('#ind');
   const items = [
     ['home', 'Utama', 'home'],
-    ['rooms', 'Tempah', 'rooms'],
+    ...(!S.isAdmin ? [['rooms', 'Tempah', 'rooms']] : [])
     ['today', 'Jadual', 'calendar'],
     ['check', 'Semakan', 'search']
   ];
@@ -2903,6 +2931,10 @@ function setHeroSlide(idx) {
 
 function go(v) {
   if (v === 'admin' && !S.isAdmin) v = 'home';
+  if (v === 'rooms' && S.isAdmin) {
+    toast('Akaun Admin tidak boleh membuat tempahan. Sila guna pelayar biasa.', 'bad');
+    v = 'admin';
+  }
   S.view = v; S.animUntil = Date.now() + 900;
   S.ui.rejecting = null; S.ui.confirmId = null; S.ui.deleteId = null; S.ui.bulkClearConfirm = false;
 S.ui.schedCalOpen = false;
@@ -3071,7 +3103,9 @@ function viewHome() {
     h('button', { type:'button', class:'icon-btn', 'aria-label':'Bilik seterusnya', onClick:() => setHeroSlide(S.ui.heroSlide + 1) }, ic('right', 18))
   );
 
+   if (!S.isAdmin) {
     root.append(riseEl(h('button', { type:'button', class:'btn primary home-cta', onClick:() => go('rooms') }, ic('calendar', 18), 'Tempah Sekarang'), 2));
+  }
 
   root.append(riseEl(h('section', { class:'showcase' },
     viewport,
@@ -3648,7 +3682,7 @@ if (!allResults.length) {
       h('div', { class:'orb' }, ic('search', 26)),
       h('h3', null, S.ui.checkDate ? 'Tiada tempahan pada tarikh ini' : 'Tiada rekod ditemui'),
       h('p', null, S.ui.checkDate ? 'Pilih tarikh lain atau buang tapisan tarikh.' : 'Semak semula no. telefon, emel atau kod rujukan anda.'),
-      h('button', { type:'button', class:'btn primary', onClick: () => go('rooms') }, ic('calendar', 16), 'Buat Tempahan')
+      !S.isAdmin ? h('button', { type:'button', class:'btn primary', onClick: () => go('rooms') }, ic('calendar', 16), 'Buat Tempahan') : null
     ), 2));
     return root;
   }
@@ -4044,8 +4078,12 @@ h('div', { class:'seg seg--adm', role:'group', 'aria-label':'Sub-tab Admin' },
 
     root.append(h('div', { class:'filters', style:{ alignItems:'center' } },
       h('select', { class:'inp', style:{ maxWidth:'210px' }, onChange() { f.fRoom = this.value; loadAdminAllPage(1, false); } },
-        h('option', { value:'all', selected:f.fRoom === 'all' ? true : null }, 'Semua bilik'),
-        ROOMS.map(r => h('option', { value:r.id, selected:f.fRoom === r.id ? true : null }, r.name))),
+        ...(S.adminRoom && S.adminRoom !== 'all'
+          ? ROOMS.filter(r => r.id === S.adminRoom).map(r => h('option', { value:r.id, selected:true }, r.name))
+          : [
+              h('option', { value:'all', selected:f.fRoom === 'all' ? true : null }, 'Semua bilik'),
+              ...ROOMS.map(r => h('option', { value:r.id, selected:f.fRoom === r.id ? true : null }, r.name))
+            ])),
       h('select', { class:'inp', style:{ maxWidth:'190px' }, onChange() { f.fStatus = this.value; loadAdminAllPage(1, false); } },
         [['all','Semua status'], ['pending','Menunggu'], ['approved','Diluluskan'], ['rejected','Ditolak'], ['cancelled','Dibatalkan']].map(([v, l]) =>
           h('option', { value:v, selected:f.fStatus === v ? true : null }, l))),
@@ -4763,6 +4801,10 @@ function closeDialog(dlg) {
 }
 
 function openBookingSheet(roomId, presetDate = null, presetStart = null) {
+  if (S.isAdmin) {
+    toast('Akaun Admin tidak boleh membuat tempahan. Sila log keluar atau guna pelayar biasa.', 'bad');
+    return;
+  }
   // Bug 7: Jangan benarkan guru biasa membuka tarikh melebihi had 4 minggu melalui Jadual
   if (presetDate && !S.isAdmin && isBeyondBookingWindow(presetDate)) {
     toast(`Had tempahan hingga ${dShort(maxBookableDate())}.`, 'bad');
