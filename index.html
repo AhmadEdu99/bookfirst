@@ -2071,9 +2071,6 @@ async function refreshAdminSession() {
 }
 
 /* --- Penyegerakan Berjimat (Tetingkap Tarikh Terkini Sahaja, Tanpa PII Awam) --- */
-let isSyncingCloud = false;
-let lastMetaSyncAt = 0;
-let lastCloudSig = '';
 
 function computePublicDateWindow() {
   const now = new Date();
