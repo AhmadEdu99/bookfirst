@@ -2222,7 +2222,11 @@ async function syncFromSupabase(silent = true, forceMeta = false) {
   }
 }
 
-// 1. Giliran menunggu (ditapis ikut bilik jagaan Admin)
+/* --- Penyegerakan Data Admin --- */
+async function syncAdminData(silent = true) {
+  if (!S.sb || !S.isAdmin) return;
+  try {
+    // 1. Giliran menunggu (ditapis ikut bilik jagaan Admin)
     let qPending = S.sb
       .from('bf_bookings')
       .select('*')
