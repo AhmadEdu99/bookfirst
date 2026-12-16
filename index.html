@@ -1850,38 +1850,7 @@ const ROOMS = [
     purposes:['Mesyuarat Rasmi', 'Perbincangan / Taklimat', 'Kursus / Bengkel', 'Professional Learning Community (PLC)', 'Urusan Pentadbiran'] }
 ];
 const ROOM_BY = Object.fromEntries(ROOMS.map(r => [r.id, r]));
-  const ADMIN_ROOM_MAP = {
-  'admin@sekolah.edu.my': 'makmal',    // Admin 1: Makmal Komputer
-  'admin2@sekolah.edu.my': 'pusat',     // Admin 2: Pusat Sumber
-  'admin3@sekolah.edu.my': 'mesyuarat'  // Admin 3: Bilik Mesyuarat
-};
 
-function resolveAdminRoom(email) {
-  return ADMIN_ROOM_MAP[String(email || '').trim().toLowerCase()] || '';
-}
-
-function canManageRoom(roomId) {
-  if (!S.isAdmin) return false;
-  if (S.adminRoom === 'all') return true;
-  return !!S.adminRoom && S.adminRoom === roomId;
-}
-// Skop kelulusan mengikut emel Supabase Auth (tukar kepada emel sebenar)
-const ADMIN_ROOM_MAP = {
-  'admin1@sekolah.edu.my': 'makmal',    // Admin 1: Makmal Komputer
-  'admin2@sekolah.edu.my': 'pusat',     // Admin 2: Pusat Sumber
-  'admin3@sekolah.edu.my': 'mesyuarat'  // Admin 3: Bilik Mesyuarat
-  // 'superadmin@sekolah.edu.my': 'all' // (Pilihan) jika ada Super Admin
-};
-
-function resolveAdminRoom(email) {
-  return ADMIN_ROOM_MAP[String(email || '').trim().toLowerCase()] || '';
-}
-
-function canManageRoom(roomId) {
-  if (!S.isAdmin) return false;
-  if (S.adminRoom === 'all') return true;
-  return !!S.adminRoom && S.adminRoom === roomId;
-}
 const DEFAULT_ANNOUNCEMENTS = [
   { id:'ann_1', tag:'Info', title:'BookDulu SKDSH', body:'Tempah dari 07:00. Semak status guna Telefon atau Emel.' },
   { id:'ann_2', tag:'Penting', title:'Siapa Cepat, Dia Dapat', body:'Slot dikunci ikut giliran sementara pengesahan Admin.' },
