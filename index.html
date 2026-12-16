@@ -2067,8 +2067,21 @@ async function loadSupabaseSDK() {
 }
 
 /* --- Pengesahan Sesi Admin via Supabase Auth + bf_admins --- */
+const ADMIN_ROOM_MAP = {
+  'admin@sekolah.edu.my': 'makmal',      // Admin 1: Makmal Komputer
+  'admin2@sekolah.edu.my': 'pusat',      // Admin 2: Pusat Sumber
+  'admin3@sekolah.edu.my': 'mesyuarat',  // Admin 3: Bilik Mesyuarat
+  'admin4@sekolah.edu.my': 'all'         // Admin 4: Kawal Semua Bilik
+};
+
 function resolveAdminRoom(email) {
-  return 'all';
+  return ADMIN_ROOM_MAP[String(email || '').trim().toLowerCase()] || '';
+}
+
+function canManageRoom(roomId) {
+  if (!S.isAdmin) return false;
+  if (S.adminRoom === 'all') return true;
+  return !!S.adminRoom && S.adminRoom === roomId;
 }
   async function refreshAdminSession() {
   if (!S.sb) return false;
@@ -2411,7 +2424,7 @@ async function dbCancelOwnBooking(id, ref, contact) {
 async function dbUpdateBookingStatus(b, status, note = '') {
   if (!S.sb || !S.isAdmin) throw new Error('Akses Admin diperlukan.');
   if (!canManageRoom(b.room)) {
-    throw new Error('Anda hanya dibenarkan mengurus kelulusan bilik di bawah jagaan anda.');
+    throw new Error('Anda hanya dibenarkan mengurus tempahan bilik di bawah jagaan anda.');
   }
   const { error } = await S.sb.rpc('bf_update_booking_status', {
     p_id: b.id,
@@ -2437,9 +2450,18 @@ async function dbUpdateBookingStatus(b, status, note = '') {
   }
 }
 
-async function dbDeleteBooking(id) {
+async function dbDeleteBooking(id, roomId = null) {
   if (!S.sb || !S.isAdmin) throw new Error('Akses Admin diperlukan.');
-  const { error } = await S.sb.from('bf_bookings').delete().eq('id', id);
+  if (roomId && !canManageRoom(roomId)) {
+    throw new Error('Anda hanya dibenarkan memadam tempahan bilik di bawah jagaan anda.');
+  }
+  let qDel = S.sb.from('bf_bookings').delete().eq('id', id);
+  if (S.adminRoom && S.adminRoom !== 'all') {
+    qDel = qDel.eq('room', S.adminRoom);
+  } else if (!S.adminRoom) {
+    throw new Error('Akaun Admin belum dipadankan dengan mana-mana bilik.');
+  }
+  const { error } = await qDel;
   if (error) throw new Error(error.message || 'Gagal memadam rekod.');
   await syncFromSupabase(true);
 }
@@ -3879,6 +3901,9 @@ const safeTel = String(b.contactValue || '').replace(/[^+\d]/g, '');
     (b.status === 'rejected' || b.status === 'cancelled') && b.note ? h('div', { class:'inote' }, `Catatan: ${b.note}`) : null);
 
   const act = h('div', { class:'iact' });
+  if (!canManageRoom(b.room)) {
+    return h('article', { class:`item item--sm${rec ? ' item--rec' : ''}` }, main, act);
+  }
   if (S.ui.rejecting === b.id) {
     act.append(h('div', { class:'ask' },
       h('input', {
@@ -3946,9 +3971,13 @@ async function handleAdminDecide(b, status, note) {
 }
 
 async function handleAdminDelete(b) {
+  if (!canManageRoom(b.room)) {
+    toast('Anda hanya dibenarkan memadam tempahan bilik di bawah jagaan anda.', 'bad');
+    return;
+  }
   S.ui.busy[b.id] = true; renderAll();
   try {
-    await dbDeleteBooking(b.id);
+    await dbDeleteBooking(b.id, b.room);
     S.ui.deleteId = null;
     toast(`#${b.ref} dipadam.`);
   } catch (e) {
@@ -3973,8 +4002,11 @@ async function handleAdminBulkClear() {
 }
 
 function admRoomPick(cur, onPick) {
+  const opts = (S.adminRoom && S.adminRoom !== 'all')
+    ? ROOMS.filter(r => r.id === S.adminRoom)
+    : [{ id:'all', name:'Semua Bilik' }, ...ROOMS];
   return h('select', { class:'inp', onChange() { onPick(this.value); renderAll(); } },
-    [{ id:'all', name:'Semua Bilik' }, ...ROOMS].map(r => h('option', { value:r.id, selected:cur === r.id ? true : null }, r.name)));
+    opts.map(r => h('option', { value:r.id, selected:cur === r.id ? true : null }, r.name)));
 }
 
 function admDatePop(key, label, opts) {
@@ -4016,7 +4048,7 @@ function viewAdmin() {
   root.append(riseEl(h('div', { class:'page-h' },
     h('div', null,
       h('h2', null, 'Admin'),
-      h('p', null, `${S.adminEmail || 'Portal Admin'}${ROOM_BY[S.adminRoom] ? ' · ' + ROOM_BY[S.adminRoom].name : ''}`)),
+      h('p', null, `${S.adminEmail || 'Portal Admin'}${S.adminRoom === 'all' ? ' · Semua Bilik' : (ROOM_BY[S.adminRoom] ? ' · ' + ROOM_BY[S.adminRoom].name : '')}`)),
 h('div', { class:'seg seg--adm', role:'group', 'aria-label':'Sub-tab Admin' },
       [
         ['queue', 'Giliran', activeQueue.length],
@@ -4159,6 +4191,16 @@ h('div', { class:'seg seg--adm', role:'group', 'aria-label':'Sub-tab Admin' },
     if (!hol.startDate) hol.startDate = todayStr();
     if (!hol.endDate) hol.endDate = hol.startDate;
     if (!blk.date) blk.date = todayStr();
+    else if (tab === 'schedule') {
+    const hol = S.ui.hol, blk = S.ui.blk;
+    if (!hol.startDate) hol.startDate = todayStr();
+    if (!hol.endDate) hol.endDate = hol.startDate;
+    if (!blk.date) blk.date = todayStr();
+    const scopedRoom = (S.adminRoom && S.adminRoom !== 'all') ? S.adminRoom : '';
+    if (scopedRoom) {
+      hol.room = scopedRoom;
+      blk.room = scopedRoom;
+    }
 
     const schTab = S.ui.schedSubTab || 'hol';
     const shell = h('div', { class:'set-shell' });
