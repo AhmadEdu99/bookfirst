@@ -3164,6 +3164,10 @@ function renderAll() {
   }
 }
 
+
+// Dedahkan renderAll kepada skrip/callback luar kerana kod utama menggunakan ES module.
+window.renderAll = renderAll;
+
 /* ================= 8A. PAPARAN 1: TAB UTAMA ================= */
 function viewHome() {
   const root = h('div', null), t = todayStr(), activeIdx = S.ui.heroSlide % ROOMS.length;
