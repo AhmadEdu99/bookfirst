@@ -4676,17 +4676,22 @@ async function doLogout() {
 let Sh = { room:null, date:null, start:null, end:null, contactType:'phone', submitting:false, done:null };
 
 function openDialog(dlg) {
+  if (dlg._closeTimer) { clearTimeout(dlg._closeTimer); dlg._closeTimer = null; }
   document.documentElement.style.overflow = 'hidden';
-  try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
+  try { if (!dlg.open) dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
   requestAnimationFrame(() => requestAnimationFrame(() => dlg.classList.add('in')));
 }
 function closeDialog(dlg) {
   if (!dlg || !dlg.open) return;
   clearFocusOverlay();
   dlg.classList.remove('in');
-  setTimeout(() => {
+  if (dlg._closeTimer) clearTimeout(dlg._closeTimer);
+  dlg._closeTimer = setTimeout(() => {
+    dlg._closeTimer = null;
+    dlg.onclick = null;
     try { dlg.close(); } catch (e) { dlg.removeAttribute('open'); }
-    dlg.replaceChildren(); document.documentElement.style.overflow = '';
+    dlg.replaceChildren();
+    document.documentElement.style.overflow = '';
   }, 340);
 }
 
@@ -4803,6 +4808,13 @@ function renderSheetHero() {
 }
 
 function stepValid(n) {
+  if (n === 1) {
+    return Boolean(Sh.date && Sh.room)
+      && Sh.date >= todayStr()
+      && !isWeekend(Sh.date)
+      && !getHolidayOn(Sh.room.id, Sh.date)
+      && (S.isAdmin || !isBeyondBookingWindow(Sh.date));
+  }
   if (n === 2) return Sh.start != null && Sh.end != null;
   if (n === 3) return clamp($('#fName')?.value, 60).length >= 2
     && validateContact(Sh.contactType, clamp($('#fContact')?.value, 80))
