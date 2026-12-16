@@ -846,7 +846,6 @@ a:hover{text-decoration:underline}
   box-shadow:0 0 0 2px var(--bg),0 4px 12px rgba(243,76,123,.44),inset 0 1px 0 rgba(255,255,255,.32);
   animation:pop .45s var(--spring);
 }
-}
 .seg button:hover{color:var(--fg)}
 .seg button[aria-pressed="true"]{
   background:var(--bg-2);color:var(--fg);font-weight:700;
@@ -1631,8 +1630,21 @@ setTimeout(function(){
 <script>
 window.addEventListener('error', function(e){
   /* "Script error." baris 0 = ralat skrip luar, abaikan */
-  if(!e.lineno && /^script error\.?$/i.test(e.message || '')){ console.warn('Ralat skrip luar diabaikan'); return; }
-  if(e.message) alert('RALAT: ' + e.message + '\nBaris: ' + e.lineno + ', Lajur: ' + e.colno);
+  if(!e.lineno && /^script error\.?$/i.test(e.message || '')){
+    console.warn('Ralat skrip luar diabaikan');
+    return;
+  }
+  console.error('Ralat aplikasi:', e.message, e.lineno, e.colno, e.error);
+  var host = document.getElementById('toasts');
+  if (host) {
+    var t = document.createElement('div');
+    t.className = 'toast bad';
+    t.setAttribute('role', 'alert');
+    t.textContent = 'Ralat teknikal berlaku. Sila muat semula halaman jika paparan terganggu.';
+    t.onclick = function(){ t.remove(); };
+    host.appendChild(t);
+    setTimeout(function(){ if (t.parentNode) t.remove(); }, 5000);
+  }
 });
 </script>
 <script type="module">
