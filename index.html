@@ -139,7 +139,7 @@ window.__BOOT_START = Date.now();
   /* Tipografi & Kontras (Arang Batu & Kelabu Hangat) */
   --fg:#1f272d;
   --fg-2:#5b626a;
-  --fg-3:#8a837e;
+  --fg-3:#66605b;
 
   /* Garis & Isian Halus */
   --line:rgba(31,39,45,.09);
@@ -195,7 +195,7 @@ window.__BOOT_START = Date.now();
 
   --fg:#fdfaf5;
   --fg-2:#c9c0bc;
-  --fg-3:#8e8583;
+  --fg-3:#a89f9c;
 
   --line:rgba(255,244,232,.10);
   --line-strong:rgba(255,244,232,.18);
@@ -438,11 +438,13 @@ a:hover{text-decoration:underline}
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:13px 22px;border-top:1px solid var(--line);background:var(--glass);
 }
-.sc-dots{display:flex;align-items:center;gap:7px}
+.sc-dots{display:flex;align-items:center;gap:10px}
 .sc-dot{
-  width:8px;height:8px;padding:0;border:0;border-radius:999px;background:var(--line-strong);cursor:pointer;
+  position:relative;width:8px;height:8px;padding:0;border:0;border-radius:999px;
+  background:var(--line-strong);cursor:pointer;
   transition:width .38s var(--spring),background-color .25s;
 }
+.sc-dot::after{content:"";position:absolute;inset:-14px -8px}
 .sc-dot[aria-selected="true"]{width:28px;background:var(--brand)}
 .sc-arrows{display:flex;align-items:center;gap:7px}
 
@@ -1257,6 +1259,7 @@ dialog.sheet.in::backdrop{opacity:1}
 .slot.sel small{color:rgba(255,255,255,.88)}
 
 .hint{margin:10px 0 0;font-size:.77rem;color:var(--fg-3)}
+.step-hint{margin:10px 0 0;padding:8px 12px;border-radius:11px;background:var(--amber-bg);color:var(--amber);font-size:.79rem;font-weight:650;line-height:1.4}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:9px;font-size:.72rem;color:var(--fg-2)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:11px;height:11px;border-radius:3.5px;border:1px solid var(--line);background:var(--bg-2)}
@@ -1609,8 +1612,9 @@ dialog.sheet.in::backdrop{opacity:1}
 
 <header class="topbar">
   <div class="wrap bar">
-    <button class="brand" type="button" id="brand" aria-label="BookDulu SK Dato Sharif Hamid">
+<button class="brand" type="button" id="brand" aria-label="BookDulu SK Dato Sharif Hamid">
       <span class="mark"><img src="logo.jpeg" alt="BookDulu"></span>
+      <span class="brand-txt"><span>BookDulu</span><small>SK Dato Sharif Hamid</small></span>
     </button>
     <nav class="tabs" id="tabs" aria-label="Menu utama"><span class="ind still" id="ind"></span></nav>
     <div class="tools" id="tools"></div>
@@ -4770,7 +4774,7 @@ function openBookingSheet(roomId, presetDate = null, presetStart = null) {
         h('span', null, h('i', { class:'b' }), 'Penuh'))),
     h('section', null, h('h4', { class:'step-h' }, 'Jadual tarikh ini'), h('div', { id:'schedWrap' })));
 
-  const p3 = h('div', { class:'col', 'data-step':'3' },
+const p3 = h('div', { class:'col', 'data-step':'3' },
     h('section', null,
       h('div', { class:'grid2' },
         h('div', { class:'field' }, h('label', { class:'lbl', for:'fName' }, 'Nama'), nameIn),
@@ -4778,7 +4782,8 @@ function openBookingSheet(roomId, presetDate = null, presetStart = null) {
       h('div', { class:'field', style:{ marginTop:'12px' } },
         h('label', { class:'lbl', for:'fContact' }, 'Hubungan'), contactSeg, contactIn),
       h('div', { class:'field', style:{ marginTop:'12px' } },
-        h('span', { class:'lbl' }, 'Tujuan'), whyDrop, whyIn)));
+        h('span', { class:'lbl' }, 'Tujuan'), whyDrop, whyIn),
+      h('div', { id:'step3Hint', class:'step-hint', hidden:true })));
 
   const p4 = h('div', { class:'col', 'data-step':'4' }, h('div', { id:'reviewWrap' }));
 
@@ -4993,7 +4998,17 @@ function renderSheetFoot() {
   // Slot diambil / berlalu semasa hantar: kembali ke langkah 2
   if (Sh.step > 2 && !hasSlot) { goStep(2); return; }
   renderStepper();
-
+const s3Hint = $('#step3Hint');
+  if (s3Hint && Sh.step === 3) {
+    const missing = [];
+    if (clamp($('#fName')?.value, 60).length < 2) missing.push('nama (min. 2 aksara)');
+    if (!validateContact(Sh.contactType, clamp($('#fContact')?.value, 80))) {
+      missing.push(Sh.contactType === 'email' ? 'emel yang sah' : 'no. telefon yang sah (9–15 digit)');
+    }
+    if (clamp($('#fWhy')?.value, 160).length < 3) missing.push('tujuan penggunaan');
+    s3Hint.hidden = missing.length === 0;
+    s3Hint.textContent = missing.length ? `Sila lengkapkan: ${missing.join(', ')}.` : '';
+  }
   const isLast = Sh.step === 4;
   const ok = (isLast ? [2, 3].every(stepValid) : stepValid(Sh.step)) && !Sh.submitting;
 
