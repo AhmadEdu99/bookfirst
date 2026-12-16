@@ -2849,9 +2849,7 @@ function buildTeacherNotifLinks(b, forcedStatus = null, forcedNote = null) {
       : ''
   };
 }
-
-function buildAdminWhatsAppUrl(rec) {
-
+  
 function buildAdminWhatsAppUrl(rec) {
   const waNum = toWaPhone(S.rules.adminWhatsapp);
   if (!waNum) return '';
@@ -4976,9 +4974,6 @@ function openBookingSheet(roomId, presetDate = null, presetStart = null) {
     toast('Akaun Admin tidak boleh membuat tempahan. Sila log keluar atau guna pelayar biasa.', 'bad');
     return;
   }
-    toast('Akaun Admin tidak boleh membuat tempahan. Sila log keluar atau guna pelayar biasa.', 'bad');
-    return;
-  }
   // Bug 7: Jangan benarkan guru biasa membuka tarikh melebihi had 4 minggu melalui Jadual
   if (presetDate && !S.isAdmin && isBeyondBookingWindow(presetDate)) {
     toast(`Had tempahan hingga ${dShort(maxBookableDate())}.`, 'bad');
@@ -5684,8 +5679,6 @@ function placeInd() {
   if (ind.classList.contains('still')) requestAnimationFrame(() => requestAnimationFrame(() => ind.classList.remove('still')));
 }
 
-window.addEventListener('resize', placeInd);
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInd);
 window.addEventListener('resize', placeInd);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInd);
 document.addEventListener('visibilitychange', () => {
