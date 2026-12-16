@@ -11,6 +11,8 @@
 <meta name="apple-mobile-web-app-title" content="BookDulu">
 <meta name="theme-color" id="metaThemeColor" content="#141215">
 <script>
+/* Catat masa mula sebenar untuk pengiraan tempoh minimum splash screen */
+window.__BOOT_START = Date.now();
 /* Tema awal ikut masa semasa dibuka: 07:00-18:59 siang, 19:00-06:59 malam. Selepas itu boleh ditukar bebas melalui butang. */
 (function(){
   try{
@@ -24,13 +26,15 @@
   }catch(e){}
 })();
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/jpeg" href="logo.jpeg">
-<link rel="icon" type="image/png" id="faviconPng" sizes="192x192" href="logo.jpeg">
+<link rel="icon" type="image/jpeg" id="faviconPng" sizes="192x192" href="logo.jpeg">
 <link rel="apple-touch-icon" id="appleTouchIcon" sizes="180x180" href="logo.jpeg">
 <link rel="apple-touch-icon-precomposed" id="appleTouchIconPre" sizes="180x180" href="logo.jpeg">
 <link rel="manifest" id="appManifest">
 <script>
-/* Jana ikon PWA & Homescreen daripada logo.jpeg (buang jidar putih secara automatik) */
+/* Jana ikon PWA & Homescreen secara tidak menyekat selepas paparan awal */
 (function(){
   var logoSrc='logo.jpeg';
   function setManifest(icon192, icon512){
@@ -48,11 +52,17 @@
         background_color:theme,
         theme_color:theme,
         icons:[
-          {src:icon192,sizes:'192x192',type:'image/png',purpose:'any'},
-          {src:icon512,sizes:'512x512',type:'image/png',purpose:'any maskable'}
+          {src:icon192,sizes:'192x192',type:/^data:image\/png/.test(icon192)?'image/png':'image/jpeg',purpose:'any'},
+          {src:icon512,sizes:'512x512',type:/^data:image\/png/.test(icon512)?'image/png':'image/jpeg',purpose:'any maskable'}
         ]
       };
-      mEl.setAttribute('href','data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(mf)));
+      var jsonStr=JSON.stringify(mf);
+      if(typeof Blob!=='undefined'&&typeof URL!=='undefined'&&URL.createObjectURL){
+        var blob=new Blob([jsonStr],{type:'application/manifest+json'});
+        mEl.setAttribute('href',URL.createObjectURL(blob));
+      }else{
+        mEl.setAttribute('href','data:application/manifest+json;charset=utf-8,'+encodeURIComponent(jsonStr));
+      }
     }catch(e){}
   }
 
@@ -72,36 +82,41 @@
       ctx.clip();
     }
     ctx.fillRect(0,0,size,size);
-    /* Potong bahagian tengah (buang ruang putih & bayang luar pada gambar 1024x1024) */
     var pad=Math.round(Math.min(img.naturalWidth,img.naturalHeight)*0.125);
     var side=Math.min(img.naturalWidth,img.naturalHeight)-(pad*2);
     ctx.drawImage(img, pad, pad, side, side, 0, 0, size, size);
     return c.toDataURL('image/png');
   }
 
-  var img=new Image();
-  img.onload=function(){
-    try{
-      var i180=renderCroppedIcon(img,180,false);
-      var i192=renderCroppedIcon(img,192,true);
-      var i512=renderCroppedIcon(img,512,false);
-      if(i180){
-        var t1=document.getElementById('appleTouchIcon');
-        var t2=document.getElementById('appleTouchIconPre');
-        if(t1)t1.setAttribute('href',i180);
-        if(t2)t2.setAttribute('href',i180);
+  function runIconBuild(){
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var i180=renderCroppedIcon(img,180,false);
+        var i192=renderCroppedIcon(img,192,true);
+        var i512=renderCroppedIcon(img,512,false);
+        if(i180){
+          var t1=document.getElementById('appleTouchIcon');
+          var t2=document.getElementById('appleTouchIconPre');
+          if(t1)t1.setAttribute('href',i180);
+          if(t2)t2.setAttribute('href',i180);
+        }
+        if(i192){
+          var f1=document.getElementById('faviconPng');
+          if(f1){ f1.setAttribute('type','image/png'); f1.setAttribute('href',i192); }
+        }
+        setManifest(i192||logoSrc, i512||logoSrc);
+      }catch(e){
+        setManifest(logoSrc, logoSrc);
       }
-      if(i192){
-        var f1=document.getElementById('faviconPng');
-        if(f1)f1.setAttribute('href',i192);
-      }
-      setManifest(i192||logoSrc, i512||logoSrc);
-    }catch(e){
-      setManifest(logoSrc, logoSrc);
-    }
-  };
-  img.onerror=function(){ setManifest(logoSrc, logoSrc); };
-  img.src=logoSrc;
+    };
+    img.onerror=function(){ setManifest(logoSrc, logoSrc); };
+    img.src=logoSrc;
+  }
+
+  setManifest(logoSrc, logoSrc);
+  if('requestIdleCallback' in window){ requestIdleCallback(runIconBuild, {timeout:2000}); }
+  else { setTimeout(runIconBuild, 800); }
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
