@@ -645,7 +645,9 @@ a:hover{text-decoration:underline}
   transition:border-color .18s,color .18s,background-color .18s,transform .22s var(--spring);
 }
 .check-quick-chip:hover{border-color:var(--line-strong);color:var(--fg);background:var(--bg-2);transform:translateY(-1px)}
-
+.check-quick-forget{border:0;background:none;color:var(--fg-3);cursor:pointer;padding:4px 7px;border-radius:999px;font-size:.74rem;font-weight:650;transition:color .18s,background-color .18s}
+.check-quick-forget:hover{color:var(--red);background:var(--red-bg)}
+  
 /* Bar Ringkasan & Tapisan Minimalis */
 .check-meta-bar{
   display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;
@@ -2179,12 +2181,15 @@ async function syncAdminData(silent = true) {
         .select('key, value')
         .eq('key', 'notifications')
         .maybeSingle();
-      if (cfgData && cfgData.value) {
-        S.adminConfig = {
-          webhookUrl: String(cfgData.value.webhookUrl || ''),
-          notifyOnDecision: !!cfgData.value.notifyOnDecision
-        };
-      }
+    if (cfgData && cfgData.value) {
+     S.adminConfig = {
+       webhookUrl: String(cfgData.value.webhookUrl || ''),
+       notifyOnDecision: !!cfgData.value.notifyOnDecision
+     };
+     if (!isKeyboardInput(document.activeElement)) {
+       S.ui.notifForm = { ...S.adminConfig };
+     }
+   }
     }
 
     // 3. Jika sedang melihat tab 'Semua Rekod', muatkan halaman semasa dengan paginasi
@@ -2210,8 +2215,10 @@ async function loadAdminAllPage(page = 1, silent = true) {
     if (S.ui.fStatus !== 'all') q = q.eq('status', S.ui.fStatus);
     const term = String(S.ui.fSearch || '').trim();
     if (term) {
-      const clean = term.replace(/[,%()]/g, '');
-      q = q.or(`ref.ilike.%${clean}%,name.ilike.%${clean}%,purpose.ilike.%${clean}%`);
+      const clean = term.replace(/[,%()*\\"]/g, '').trim();
+      if (clean) {
+        q = q.or(`ref.ilike.%${clean}%,name.ilike.%${clean}%,purpose.ilike.%${clean}%`);
+      }
     }
     const { data, count, error } = await q
       .order('created_at', { ascending: false })
@@ -2497,7 +2504,8 @@ async function fireAdminWebhook(eventName, payload) {
 
 /* --- Eksport CSV Semua Rekod (Berperingkat 1,000 baris setiap kelompok) --- */
 function csvCell(v) {
-  const s = String(v == null ? '' : v).replace(/\r?\n/g, ' ');
+  let s = String(v == null ? '' : v).replace(/\r?\n/g, ' ');
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
   return /[",]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
@@ -3451,12 +3459,12 @@ const resetSearch = () => {
     renderAll();
   };
 
-  const clearBtn = h('button', {
+const clearBtn = h('button', {
     type:'button',
     class:'check-spot-btn is-clear',
     title:'Padam carian & keputusan',
     'aria-label':'Padam carian dan keputusan',
-    hidden: !S.ui.checkSearched,
+    hidden: !(S.ui.checkSearched || (S.ui.checkQuery && S.ui.checkQuery.trim())),
     onClick: resetSearch
   }, ic('x', 14));
 
@@ -3467,6 +3475,7 @@ const resetSearch = () => {
     onInput() {
       S.ui.checkQuery = this.value;
       S.ui.checkErr = '';
+      clearBtn.hidden = !(S.ui.checkSearched || this.value.trim());
     }
   });
 
@@ -3523,14 +3532,24 @@ const resetSearch = () => {
   }
 
   // Cip carian pantas (1 ketikan)
-  const savedContact = getMyContact();
+const savedContact = getMyContact();
   if (savedContact) {
     root.append(riseEl(h('div', { class:'check-quick' },
       h('span', null, 'Pantas:'),
       h('button', {
         type:'button', class:'check-quick-chip',
         onClick: () => runCheckSearch(savedContact)
-      }, ic(savedContact.includes('@') ? 'mail' : 'phone', 13), savedContact)
+      }, ic(savedContact.includes('@') ? 'mail' : 'phone', 13), savedContact),
+      h('button', {
+        type:'button', class:'check-quick-forget',
+        title:'Padam maklumat tersimpan pada pelayar ini',
+        'aria-label':'Padam maklumat tersimpan',
+        onClick: () => {
+          try { localStorage.removeItem(LS.myContact); localStorage.removeItem(LS.lastUser); } catch (e) {}
+          toast('Maklumat pelayar dipadam.');
+          renderAll();
+        }
+      }, 'Lupa')
     ), 1));
   }
 
@@ -3712,9 +3731,11 @@ function adminBookingCard(b, queuePos, rec = false) {
   const busy = !!S.ui.busy[b.id];
   const notifLinks = buildTeacherNotifLinks(b);
 
+const safeTel = String(b.contactValue || '').replace(/[^+\d]/g, '');
+  const safeMail = encodeURIComponent(String(b.contactValue || '').trim());
   const contactLink = b.contactType === 'phone'
-    ? h('a', { href:`tel:${String(b.contactValue).replace(/[\s-]/g, '')}` }, ic('phone', 13), ' ', b.contactValue)
-    : h('a', { href:`mailto:${b.contactValue}` }, ic('mail', 13), ' ', b.contactValue);
+    ? h('a', { href:`tel:${safeTel}` }, ic('phone', 13), ' ', b.contactValue)
+    : h('a', { href:`mailto:${safeMail}` }, ic('mail', 13), ' ', b.contactValue);
 
   /* Baris atas ringkas: [giliran] tarikh · bilik · masa · status · rujukan */
   const top = h('div', { class:'itop' },
@@ -4627,6 +4648,9 @@ async function doLogout() {
   S.adminQueue = [];
   S.adminAllRows = [];
   S.adminConfig = { webhookUrl: '', notifyOnDecision: false };
+  S.ui.rulesForm = null;
+  S.ui.notifForm = null;
+  S.ui.editingAnnId = null;
   S.ui.lastNotifBooking = null;
   if (S.view === 'admin') S.view = 'home';
   renderAll();
