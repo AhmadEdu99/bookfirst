@@ -1850,6 +1850,21 @@ const ROOMS = [
     purposes:['Mesyuarat Rasmi', 'Perbincangan / Taklimat', 'Kursus / Bengkel', 'Professional Learning Community (PLC)', 'Urusan Pentadbiran'] }
 ];
 const ROOM_BY = Object.fromEntries(ROOMS.map(r => [r.id, r]));
+  const ADMIN_ROOM_MAP = {
+  'admin1@sekolah.edu.my': 'makmal',    // Admin 1: Makmal Komputer
+  'admin2@sekolah.edu.my': 'pusat',     // Admin 2: Pusat Sumber
+  'admin3@sekolah.edu.my': 'mesyuarat'  // Admin 3: Bilik Mesyuarat
+};
+
+function resolveAdminRoom(email) {
+  return ADMIN_ROOM_MAP[String(email || '').trim().toLowerCase()] || '';
+}
+
+function canManageRoom(roomId) {
+  if (!S.isAdmin) return false;
+  if (S.adminRoom === 'all') return true;
+  return !!S.adminRoom && S.adminRoom === roomId;
+}
 // Skop kelulusan mengikut emel Supabase Auth (tukar kepada emel sebenar)
 const ADMIN_ROOM_MAP = {
   'admin1@sekolah.edu.my': 'makmal',    // Admin 1: Makmal Komputer
@@ -4010,7 +4025,7 @@ function viewAdmin() {
   root.append(riseEl(h('div', { class:'page-h' },
     h('div', null,
       h('h2', null, 'Admin'),
-      h('p', null, S.adminEmail || 'Portal Admin')),
+      h('p', null, `${S.adminEmail || 'Portal Admin'}${ROOM_BY[S.adminRoom] ? ' · ' + ROOM_BY[S.adminRoom].name : ''}`)),
 h('div', { class:'seg seg--adm', role:'group', 'aria-label':'Sub-tab Admin' },
       [
         ['queue', 'Giliran', activeQueue.length],
